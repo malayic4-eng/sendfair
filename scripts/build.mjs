@@ -1551,47 +1551,7 @@ ${faqBlock(faqs)}
 }
 
 // Buying land safely from abroad. Facts checked 21 Nov 2026 against the sources listed on each page.
-const LAND_GUIDES = {
-  kenya: {
-    name: "Kenya", office: "the Ministry of Lands (Ardhisasa / eCitizen) or the county land registry",
-    title: "title deed", search: "an official search on Ardhisasa (or at the land registry) using the title number",
-    steps: [
-      ["Get a copy of the title deed and the seller's ID and KRA PIN", "The title number on the deed is what you search with. Check the seller's name matches the ID exactly."],
-      ["Do an official search yourself", "Search on Ardhisasa (ardhisasa.lands.go.ke) or at the land registry. The certificate of official search shows the registered owner and any charges, cautions or restrictions. Pay the fee shown at payment: guides quote KES 500 to 1,000. Don't rely on a search the seller gives you."],
-      ["Check the map and the ground", "Ask a licensed surveyor to compare the registry index map (RIM) or deed plan with the beacons on site, and to confirm the parcel isn't on a road reserve, riparian land or public land."],
-      ["Get the right consents", "Agricultural land needs Land Control Board consent. If the seller is married, ask for spousal consent. Family or inherited land needs the succession papers."],
-      ["Use an advocate and a written sale agreement", "Pay through the advocate or in stages tied to the transfer, never in cash to an agent. The advocate lodges the transfer at the registry."],
-      ["Pay stamp duty and register the transfer", "The Ministry's service charter lists stamp duty at 2% or 4% of the property value (rural or urban) and a registration fee. The land is yours only once the transfer is registered and a new search shows your name."]
-    ],
-    sources: [["Ministry of Lands service charter", "https://www.lands.go.ke/sites/default/files/2025-04/SDLPP%20English%20Service%20Charter.pdf"], ["KELIN: step-by-step guide to a valid title", "https://kelinkenya.org/wp-content/uploads/2024/09/Step-By-Step-Guide-on-How-to-Obtain-a-Valid-Title.pdf"], ["Ardhisasa", "https://ardhisasa.lands.go.ke/"]]
-  },
-  nigeria: {
-    name: "Nigeria", office: "the state Lands Registry where the land is", title: "Certificate of Occupancy (C of O) or a registered deed with Governor's Consent",
-    search: "a search at the state Lands Registry, and a survey search, through your lawyer and surveyor",
-    steps: [
-      ["Ask for the title documents and the survey plan", "Common titles are a Certificate of Occupancy, a registered Deed of Assignment with Governor's Consent, a gazette or excision, or a court judgment. Get copies of all of them and the survey plan."],
-      ["Search at the state Lands Registry", "Your lawyer searches the registry in the state where the land is to confirm the title is genuine and who holds it. Fees vary by state."],
-      ["Chart the survey plan", "A surveyor charts the plan at the Surveyor-General's office to check the land is not under government acquisition, a road setback or another person's plot."],
-      ["Check the seller's right to sell", "For family land, all the principal members must sign. For a company, ask for its CAC records and a board resolution. Visit the land and speak to neighbours."],
-      ["Sign a Deed of Assignment and apply for Governor's Consent", "Under Section 22 of the Land Use Act, transferring a statutory right of occupancy needs the Governor's Consent. Without it, the transfer is not valid."],
-      ["Stamp and register", "Pay stamp duty and register the deed at the Lands Registry, so your interest is on the record."]
-    ],
-    sources: [["Mondaq: buying property in Nigeria (Land Use Act s.22)", "https://www.mondaq.com/nigeria/real-estate/1794016/buying-property-in-nigeria-as-a-foreigner-legal-requirements-procedure-and-practical-guide"], ["Mondaq: due diligence before buying land in Lagos", "https://www.mondaq.com/nigeria/real-estate/1793414/complete-guide-to-buying-land-in-lagos-state-a-practical-faq-guide-for-first-time-buyers-investors-diaspora-buyers-and-families"], ["Vanguard: legal due diligence when buying property", "https://www.vanguardngr.com/2024/06/buying-property-in-nigeria-legal-due-diligence-considerations/"]]
-  },
-  ghana: {
-    name: "Ghana", office: "the Lands Commission", title: "land title certificate or a registered deed (indenture)",
-    search: "an official search at the Lands Commission with the site plan",
-    steps: [
-      ["Get the site plan and the seller's documents", "Ask for the indenture or land title certificate and a site plan. The Lands Commission needs the site plan (usually two copies) to run a search."],
-      ["Do an official search at the Lands Commission", "The search shows registered interests, earlier deeds and any state acquisition. Under the Land Act, 2020 (Act 1036) the Commission must answer within 14 days of the fee being paid."],
-      ["Find the true owner", "Much land in Ghana is family or stool land. Confirm who has authority to sell (the head of family or the chief with the elders), and check the Customary Land Secretariat where there is one."],
-      ["Visit and check the boundaries", "Walk the land with a licensed surveyor, check the pillars match the site plan, and ask neighbours about disputes or other buyers."],
-      ["Use a lawyer for the indenture", "The lawyer prepares the indenture, has it signed and stamped, and lodges it for registration. Pay in stages tied to these steps."],
-      ["Register the deed or title", "Registration under Act 1036 is compulsory. The land is secure only once your deed or title is registered at the Lands Commission."]
-    ],
-    sources: [["Lands Commission client service charter", "https://www.lc.gov.gh/storage/2023/12/CLIENT-SERVICE-CHARTER.pdf"], ["Graphic Online: Lands Commission urges buyers to search", "https://www.graphic.com.gh/news/general-news/lands-commission-may-block-registration-of-land-sales-by-unregistered-customary-owners.html"], ["Land Act, 2020 (Act 1036), FAOLEX", "https://faolex.fao.org/en/documents/LEX-FAOC208918/land-act-2020-gha-2020"]]
-  }
-};
+const LAND_GUIDES = read("data/land-guides.json");
 function writeLandGuides() {
   const hubRel = "guides/buying-land/";
   for (const [id, g] of Object.entries(LAND_GUIDES)) {
@@ -1676,7 +1636,7 @@ ${faqBlock(faqs)}
 }
 
 // Paying school fees from abroad: what the best service charges to land a fee amount.
-const SCHOOL_FEES = { kenya: [20000, 50000, 100000], nigeria: [150000, 400000, 1000000], ghana: [1500, 4000, 10000], uganda: [500000, 1500000, 3000000] };
+const SCHOOL_FEES = read("data/school-fees.json");
 function writeSchoolFees() {
   const hub = "school-fees/";
   const made = [];
@@ -1812,13 +1772,7 @@ ${faqBlock(faqs)}
 
 // Free download: "Building back home from abroad" checklist, offered for an email (Buttondown tag
 // "checklist"). The printable page itself is noindex; the offer page is indexed.
-const CHECKLIST = [
-  ["Before you buy land", ["Do an official search yourself (not one the seller hands you)", "Have a licensed surveyor confirm the beacons and that the plot isn't on a road reserve or public land", "Use your own lawyer, and pay through them or in stages tied to the transfer", "The land is yours only when the transfer is registered in your name"]],
-  ["Before the first brick", ["Get architectural drawings and a bill of quantities", "Do a soil test before the foundation is designed", "Get the building permit and plan approval from the county or state", "Get at least 3 written quotes and check them line by line against local prices", "Sign a contract that lists the stages, the amount for each, and what 'done' means"]],
-  ["Paying from abroad", ["Pay in stages against work done and seen, never far ahead", "Pay the contractor's business account or a lawyer's client account, not cash to agents", "Compare transfer services on the day you send: the best one changes often", "Send a few days before a stage is due; set a rate alert", "Keep every receipt, invoice and transfer reference in one folder"]],
-  ["While it's being built", ["Ask for dated photos or a video call at the end of each stage", "Have someone you trust visit the site, ideally an engineer or clerk of works at key stages", "Check that the bags, blocks, steel and days on site match what you paid for", "Keep a simple log: date, stage, amount paid, evidence received"]],
-  ["Finishing and handover", ["Walk through with a list of defects (snag list) before the last payment", "Hold back a small retention until the defects are fixed", "Get the final certificates (occupation certificate where required) and all warranties", "Update your insurance and keep the drawings and receipts safe"]]
-];
+const CHECKLIST = read("data/checklist.json");
 function writeChecklist() {
   const rel = "downloads/building-from-abroad-checklist/", prefix = "../../";
   const nl = config.newsletterFormAction || "";
@@ -2272,13 +2226,7 @@ ${faqs.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("\n")}
 // "Pay your builder in stages": split a build budget into stages, see when each payment is due, what
 // it is in the currency you earn, and open the comparison for exactly that amount. Planning split only:
 // the contract's payment schedule comes first.
-const BUILD_STAGES = [
-  ["Site, setting out and foundation", 15, 1],
-  ["Walls up to the ring beam", 25, 2],
-  ["Roof", 15, 1],
-  ["Plaster, floors, ceilings, doors and windows", 30, 2],
-  ["Plumbing, wiring, septic tank and boundary", 15, 1]
-];
+const BUILD_STAGES = read("data/build-stages.json");
 function writeStagePlanner() {
   const rates = midmarket.rates || {};
   const rel = "cost-to-build/stage-payments/", prefix = "../../";

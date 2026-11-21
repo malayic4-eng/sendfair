@@ -30,8 +30,8 @@ async function renderPng(svg) {
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 // The series name (plan.reel.series, set in social-content.mjs) labels the first frame; these are only
 // for plans built before series existed.
-const TAG = { route: "Rate of the day", "best-vs-average": "Best vs average", house: "What it costs to build", material: "Build back home", tip: "Sender's tip", "rate-move": "Rate alert" };
-const BUILDING = new Set(["house", "material"]);
+const TAG = { route: "Rate of the day", "best-vs-average": "Best vs average", house: "What it costs to build", material: "Build back home", tip: "Sender's tip", "rate-move": "Rate alert", wallet: "Mobile money check", "school-fees": "School fees", "quote-check": "Is your quote fair?" };
+const BUILDING = new Set(["house", "material", "quote-check"]);
 const prettyDate = (d) => { const x = new Date(String(d || "") + "T00:00:00Z"); return isNaN(x.getTime()) ? String(d || "") : x.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); };
 const numPrefix = (value) => { const m = String(value).match(/^([A-Z]{3})\s/); return m ? m[1] + " " : ""; };
 function countValue(row, k) {
@@ -86,7 +86,8 @@ async function main() {
   const recv = read("data/corridors.json").receivers.find((r) => r.id === cid);
   const photos = photosFor(cid, plan.date);
   const ctx = { cid, country: recv ? recv.name : "", pal: D.palette(cid), photoA: photos.a, photoB: photos.b, date: prettyDate(reel.checkDate), providers: read("data/providers.json").providers, building: BUILDING.has(reel.template),
-    ...(reel.template === "material" ? { noBadge: true, lastNote: "the highest of these four, in dollars" } : {}) };
+    ...(reel.template === "material" ? { noBadge: true, lastNote: "the highest of these four, in dollars" } : {}),
+    ...({ wallet: { lastNote: "more in the wallet than the lowest" }, "school-fees": { lastNote: "to send, fee included, best service today" }, "quote-check": { lastNote: "listed price, not a quote" } }[reel.template] || {}) };
   // Hook: slow zoom over the photo (or the gradient), 2.4 s.
   // Hook: headline readable from the first frame, slow zoom, 1.8 s.
   const hookStep = String(reel.hook).length > 60 ? 0.16 : String(reel.hook).length > 40 ? 0.12 : 0.1; // ~1.8–2.9 s, longer for long headlines

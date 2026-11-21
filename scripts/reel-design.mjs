@@ -203,7 +203,7 @@ function providerLogo(ctx, label) {
 const CW = 1080, CH = 1350;
 const svg45 = (defs, body) => `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${CW}" height="${CH}" viewBox="0 0 ${CW} ${CH}"><defs>${defs}</defs>${body}</svg>`;
 function footer45(ctx) {
-  return `${t(M, CH - 104, 26, "#fff", `Checked ${esc(ctx.date)} · ${ctx.building ? "prices" : "rates and fees"} from sendfair.africa`, { opacity: 0.75 })}<rect x="${M}" y="${CH - 82}" width="140" height="8" rx="4" fill="${ctx.pal.accent}"/>`;
+  return `${t(M, CH - 104, 26, "#fff", ctx.footText ? esc(ctx.footText) : `Checked ${esc(ctx.date)} · ${ctx.building ? "prices" : "rates and fees"} from sendfair.africa`, { opacity: 0.75 })}<rect x="${M}" y="${CH - 82}" width="140" height="8" rx="4" fill="${ctx.pal.accent}"/>`;
 }
 function progress45(ctx, n, total) {
   const dots = Array.from({ length: total }, (_, i) => `<rect x="${CW - M - (total - i) * 34 + 10}" y="${CH - 90}" width="${i === n - 1 ? 24 : 12}" height="12" rx="6" fill="${i === n - 1 ? ctx.pal.accent : "#ffffff"}" fill-opacity="${i === n - 1 ? 1 : 0.4}"/>`).join("");
@@ -216,7 +216,8 @@ export function carouselCover(ctx, hook, tag, total) {
   const f = fit(hook, [{ chars: 18, max: 3, size: 96, lh: 106 }, { chars: 22, max: 4, size: 80, lh: 90 }, { chars: 26, max: 5, size: 68, lh: 78 }]);
   const y0 = 1060 - (f.lines.length - 1) * f.lh;
   const lines = f.lines.map((l, i) => `<text x="${M}" y="${y0 + i * f.lh}" font-family="${FONT}" font-size="${f.size}" font-weight="700">${lineSpans(l, ctx.pal.accent)}</text>`).join("");
-  const pill = `<g transform="translate(${M},${y0 - f.size - 64})"><rect width="360" height="62" rx="31" fill="${ctx.pal.accent}"/>${t(180, 42, 28, "#111", "TODAY'S CHECK", { bold: true, anchor: "middle", ls: 2 })}</g>`;
+  const pillText = ctx.pill || "TODAY'S CHECK", pillW = Math.max(300, pillText.length * 20 + 70);
+  const pill = `<g transform="translate(${M},${y0 - f.size - 64})"><rect width="${pillW}" height="62" rx="31" fill="${ctx.pal.accent}"/>${t(pillW / 2, 42, 28, "#111", esc(pillText), { bold: true, anchor: "middle", ls: 2 })}</g>`;
   // Arrow drawn as a shape: the brand font has no arrow glyph.
   const swipe = `<g transform="translate(${CW - M - 230},${CH - 200})"><rect width="230" height="70" rx="35" fill="#ffffff"/>${t(92, 47, 32, darken(ctx.pal.top), "Swipe", { bold: true, anchor: "middle" })}<path d="M160 35 H196 M182 21 L196 35 L182 49" fill="none" stroke="${darken(ctx.pal.top)}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>`;
   return svg45(bg.defs, bg.body + header(ctx, tag) + pill + lines + `<rect x="${M}" y="${y0 + (f.lines.length - 1) * f.lh + 44}" width="200" height="10" rx="5" fill="${ctx.pal.accent}"/>` + swipe + footer45(ctx) + progress45(ctx, 1, total));
@@ -257,8 +258,28 @@ export function carouselCta(ctx, n, total) {
   const bg = background(ctx.pal, ctx.photoB || ctx.photoA, 1, "bottom", CW, CH);
   const pw = CW - 2 * M;
   return svg45(bg.defs, bg.body + header(ctx, "") +
-    t(M, 720, 84, "#fff", "Save this for your", { bold: true }) + t(M, 820, 84, ctx.pal.accent, ctx.building ? "build back home" : "next transfer", { bold: true }) +
-    t(M, 900, 38, "#fff", ctx.building ? "Price your whole house in seconds." : "Compare your own amount in seconds.", { opacity: 0.92 }) +
-    `<g transform="translate(${M},950)"><rect width="${pw}" height="116" rx="58" fill="#ffffff"/>${t(pw / 2, 77, 52, darken(ctx.pal.top), "sendfair.africa", { bold: true, anchor: "middle" })}</g>` +
-    t(M, 1130, 30, "#fff", "Share with someone who sends money home", { opacity: 0.85 }) + footer45(ctx) + progress45(ctx, n, total));
+    t(M, 720, 84, "#fff", esc((ctx.cta && ctx.cta.l1) || "Save this for your"), { bold: true }) + t(M, 820, 84, ctx.pal.accent, esc((ctx.cta && ctx.cta.l2) || (ctx.building ? "build back home" : "next transfer")), { bold: true }) +
+    t(M, 900, 38, "#fff", esc((ctx.cta && ctx.cta.sub) || (ctx.building ? "Price your whole house in seconds." : "Compare your own amount in seconds.")), { opacity: 0.92 }) +
+    `<g transform="translate(${M},950)"><rect width="${pw}" height="116" rx="58" fill="#ffffff"/>${t(pw / 2, 77, (ctx.cta && ctx.cta.url && ctx.cta.url.length > 22) ? 40 : 52, darken(ctx.pal.top), esc((ctx.cta && ctx.cta.url) || "sendfair.africa"), { bold: true, anchor: "middle" })}</g>` +
+    t(M, 1130, 30, "#fff", esc((ctx.cta && ctx.cta.share) || "Share with someone who sends money home"), { opacity: 0.85 }) + footer45(ctx) + progress45(ctx, n, total));
+}
+
+// A point or step: a white card with the step number, a bold title and a short plain explanation.
+// Used by the service carousels (land, flying home, checklists) where there is no single figure.
+export function carouselPoint(ctx, title, text, idx, count, n, total) {
+  const bg = background(ctx.pal, ctx.photoA, 1, "dim", CW, CH);
+  const ink = darken(ctx.pal.top);
+  const ft = fit(title, [{ chars: 24, max: 2, size: 56, lh: 66 }, { chars: 30, max: 3, size: 46, lh: 56 }, { chars: 36, max: 4, size: 40, lh: 48 }]);
+  const fb = fit(text, [{ chars: 40, max: 7, size: 36, lh: 50 }, { chars: 46, max: 9, size: 31, lh: 44 }, { chars: 52, max: 12, size: 27, lh: 38 }]);
+  const cardY = 300, inner = M + 60;
+  const titleY = cardY + 200;
+  const bodyY = titleY + (ft.lines.length - 1) * ft.lh + 76;
+  const cardH = Math.min(CH - cardY - 170, bodyY - cardY + fb.lines.length * fb.lh + 30);
+  const badge = `<g transform="translate(${inner},${cardY + 50})"><rect width="96" height="96" rx="28" fill="${ctx.pal.accent}"/>${t(48, 66, 50, "#111", String(idx + 1), { bold: true, anchor: "middle" })}</g>${t(inner + 120, cardY + 112, 30, "#6b7088", `${idx + 1} of ${count}`, { bold: true })}`;
+  const titleSvg = ft.lines.map((l, i) => t(inner, titleY + i * ft.lh, ft.size, ink, esc(l), { bold: true })).join("");
+  const bodySvg = fb.lines.map((l, i) => t(inner, bodyY + i * fb.lh, fb.size, "#3a3f55", esc(l))).join("");
+  const card = `<rect x="${M - 6}" y="${cardY + 18}" width="${CW - 2 * M + 12}" height="${cardH}" rx="56" fill="#000" opacity="0.28"/>
+<rect x="${M}" y="${cardY}" width="${CW - 2 * M}" height="${cardH}" rx="52" fill="#ffffff"/>
+<rect x="${M}" y="${cardY}" width="18" height="${cardH}" rx="9" fill="${ctx.pal.accent}"/>`;
+  return svg45(bg.defs, bg.body + header(ctx, "") + card + badge + titleSvg + bodySvg + footer45(ctx) + progress45(ctx, n, total));
 }

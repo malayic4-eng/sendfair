@@ -60,11 +60,11 @@ export const FB_LINK_TEXT = "link in the first comment 👇";
 const withRef = (url, ref) => `${url}?ref=${ref}`;
 const linksFor = (url) => ({ instagram: withRef(url, "ig"), facebook: withRef(url, "fb"), tiktok: withRef(url, "tt"), youtube: withRef(url, "yt") });
 
-function rowsFor(route, amount) {
+function rowsFor(route, amount, payout = "all") {
   const p = routeParts(route);
   if (!p) return null;
   const mid = R.midRate(midmarket, p.s.currency, p.r.currency);
-  const rows = R.rank({ list: (quotes.quotes || {})[route] || [], feed: (feed.routes || {})[route] || null, providers: pmap, amount, payout: "all", mid, now: Date.now(), staleH: config.staleAfterHours || 36, hideH: config.hideAfterHours || 72 }).filter((x) => !x.stale);
+  const rows = R.rank({ list: (quotes.quotes || {})[route] || [], feed: (feed.routes || {})[route] || null, providers: pmap, amount, payout, mid, now: Date.now(), staleH: config.staleAfterHours || 36, hideH: config.hideAfterHours || 72 }).filter((x) => !x.stale);
   return rows.length ? { p, mid, rows } : null;
 }
 
@@ -243,6 +243,9 @@ function buildReel(template, dateStr, index) {
       hashtags: tagsM
     };
   }
+  if (template === "school-fees") return schoolFeesReel(Math.floor(index / 7));
+  if (template === "quote-check") return quoteCheckReel(Math.floor(index / 7));
+  if (template === "wallet") return walletReel();
   const route = reelRoute(index);
   const p = routeParts(route);
   if (!p) return null;
@@ -382,6 +385,154 @@ function buildReel(template, dateStr, index) {
   };
 }
 
+// ---- More services (21 Nov 2026): school fees, mobile money, quote checks. Same data as the site.
+const SCHOOL_FEES = read("data/school-fees.json");
+const SCHOOL_ORDER = ["kenya", "nigeria", "ghana", "uganda"];
+const walletsOf = (r) => String((r.payout || {}).mobile || "").replace(/^Wallets such as /, "").split(/,| and /).map((x) => x.trim()).filter((w) => w && !/linked/i.test(w));
+function schoolFeesReel(visit) {
+  for (let k = 0; k < SCHOOL_ORDER.length; k++) {
+    const cid = SCHOOL_ORDER[(visit + k) % SCHOOL_ORDER.length];
+    const r = corridors.receivers.find((x) => x.id === cid);
+    const fees = SCHOOL_FEES[cid];
+    if (!r || !fees) continue;
+    const fee = fees[1];
+    const lines = [];
+    for (const s of corridors.senders) {
+      const route = `${s.id}-${cid}`;
+      const d = rowsFor(route, config.defaultAmounts[s.currency] || 250);
+      if (!d) continue;
+      const top = d.rows[0];
+      if (!top || !top.ev || !(top.ev.rate > 0)) continue;
+      const need = fee / top.ev.rate + (top.ev.fee || 0);
+      lines.push({ s, top, need });
+    }
+    if (lines.length < 2) continue;
+    const use = lines.sort((a, b) => (b.s.id === "uk") - (a.s.id === "uk") || (b.s.id === "us") - (a.s.id === "us")).slice(0, 3);
+    const url = `${site}/school-fees/${cid}/`;
+    const feeStr = money(fee, r.currency);
+    const list = use.map((x) => `from ${x.s.short} about ${sendMoney(Math.ceil(x.need), x.s.currency)} with ${x.top.p.name}`).join(", ");
+    const tagsS = hashtagsFor(r);
+    const fb = (link) => `School fees in ${r.name}: to cover ${feeStr} today you'd send ${list}, fee included. Pay the school's own account with the admission number as the reference. Every amount: ${link}\n\n${tagsS}`;
+    const checkDate = (quotes.updatedAt || "").slice(0, 10);
+    return {
+      template: "school-fees", route: `${cid}-school-fees`, from: r.name, to: r.name, amount: fee, currency: r.currency, receiveCurrency: r.currency,
+      hook: `How much to send for ${feeStr} school fees?`,
+      ytHook: `School fees in ${r.name}: what to send for ${feeStr}`,
+      numbers: [
+        { label: "Fee to cover", value: feeStr, final: fee },
+        ...use.map((x) => ({ label: `From ${x.s.short}: ${x.top.p.name}`, value: sendMoney(Math.ceil(x.need), x.s.currency), final: Math.ceil(x.need) }))
+      ],
+      checkedAt: quotes.updatedAt || new Date().toISOString(), checkDate,
+      links: linksFor(url),
+      captions: {
+        instagram: `School fees in ${r.name}: to cover ${feeStr} today you'd send ${list}, fee included. Pay the school directly, with the admission number as the reference. Every amount: ${IG_LINK_TEXT}\n\n${tagsS}`,
+        facebook: fb(FB_LINK_TEXT),
+        tiktok: `${feeStr} school fees in ${r.name}: send ${list}. ${url}?ref=tt\n\n${tagsS}`,
+        youtube: fb(`${url}?ref=yt`)
+      },
+      hashtags: tagsS
+    };
+  }
+  return null;
+}
+// "Is your builder's quote fair?": the listed prices a quote is most often checked against, for one
+// country's main city. Leads to the Quote Check waiting list.
+const QUOTE_ITEMS = [["cement", "Cement, 50kg bag"], ["steel", "Steel bar, per kg"], ["blocks", "Building block, each"], ["mason", "Mason, per day"]];
+const QUOTE_ORDER = ["kenya", "nigeria", "ghana"];
+function quoteCheckReel(visit) {
+  const rates = midmarket.rates || {};
+  for (let k = 0; k < QUOTE_ORDER.length; k++) {
+    const cid = QUOTE_ORDER[(visit + k) % QUOTE_ORDER.length];
+    const c = (buildCosts.countries || {})[cid];
+    const r = corridors.receivers.find((x) => x.id === cid);
+    if (!c || !r) continue;
+    const rows = QUOTE_ITEMS.map(([key, label]) => { const pr = BC.priceOf(buildCosts, cid, key, rates); return pr && pr.quoted && pr.price > 0 ? { label, value: priceStr(pr.price, c.currency), final: pr.price } : null; }).filter(Boolean);
+    if (rows.length < 3) continue;
+    const city = (HOUSE_MAIN_CITY[cid] || [null, r.name])[1];
+    const url = `${site}/cost-to-build/${cid}/`;
+    const list = rows.map((x) => `${x.label.toLowerCase()} ${x.value}`).join(", ");
+    const tagsQ = hashtagsFor({ id: "house" });
+    const fb = (link) => `Is your builder's quote fair? Check it against listed prices in ${city}: ${list}. A line far above these deserves a question. Prices with sources, and the Quote Check waiting list: ${link}\n\n${tagsQ}`;
+    return {
+      template: "quote-check", route: `${cid}-quote-check`, from: city, to: r.name, amount: 0, currency: c.currency, receiveCurrency: c.currency,
+      hook: `Is your builder's quote fair? Check these ${city} prices`,
+      ytHook: `Is your builder's quote fair? ${city} prices`,
+      numbers: rows,
+      checkedAt: buildCosts.updated + "T00:00:00Z", checkDate: buildCosts.updated,
+      links: linksFor(url),
+      captions: {
+        instagram: `Is your builder's quote fair? Check it against listed prices in ${city}: ${list}. A line far above these deserves a question. Prices with sources: ${IG_LINK_TEXT}\n\n${tagsQ}`,
+        facebook: fb(FB_LINK_TEXT),
+        tiktok: `Check your builder's quote: ${list} (${city}). ${url}?ref=tt\n\n${tagsQ}`,
+        youtube: fb(`${url}?ref=yt`)
+      },
+      hashtags: tagsQ
+    };
+  }
+  return null;
+}
+// Mobile money: the services that pay the most into a wallet, for the next country due in the rotation
+// that has at least three mobile-money quotes.
+function walletReel() {
+  // Only countries still due this cycle, so the no-repeat rotation holds.
+  const { order, done } = rotationState();
+  for (const cid of order.filter((c) => !done.includes(c))) {
+    const r = corridors.receivers.find((x) => x.id === cid);
+    const wallets = r ? walletsOf(r) : [];
+    if (!wallets.length) continue;
+    const prefs = [...new Set([...(REEL_SENDERS[cid] || []), ...corridors.senders.map((x) => x.id)])];
+    for (const sid of prefs) {
+      const route = `${sid}-${cid}`;
+      const p = routeParts(route);
+      if (!p) continue;
+      const amount = config.defaultAmounts[p.s.currency] || 250;
+      const d = rowsFor(route, amount, "mobile");
+      if (!d || d.rows.length < 2) continue;
+      const [a, b, c] = d.rows;
+      const low = d.rows[d.rows.length - 1];
+      const wName = wallets.slice(0, 2).join(" or ");
+      const url = `${site}/send-money-to/${cid}/${wallets[0].toLowerCase().replace(/\([^)]*\)/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}/`;
+      const tagsW = hashtagsFor(p.r);
+      const fb = (link) => `Sending ${sendMoney(amount, p.s.currency)} to ${wName} in ${p.r.name}? ${a.p.name} pays the most into the wallet today: ${money(a.gets, p.r.currency)}, then ${b.p.name} ${money(b.gets, p.r.currency)}. Compare yours: ${link}\n\n${tagsW}`;
+      return {
+        template: "wallet", route, from: p.s.short, to: p.r.name, amount, currency: p.s.currency, receiveCurrency: p.r.currency,
+        hook: `Sending ${sendMoney(amount, p.s.currency)} to ${wName}?`,
+        ytHook: `Sending ${sendMoney(amount, p.s.currency)} to ${wallets[0]} in ${p.r.name}`,
+        numbers: [
+          { label: `Best: ${a.p.name}`, value: money(a.gets, p.r.currency), final: a.gets },
+          { label: `Second: ${b.p.name}`, value: money(b.gets, p.r.currency), final: b.gets },
+          ...(c ? [{ label: `Third: ${c.p.name}`, value: money(c.gets, p.r.currency), final: c.gets }] : []),
+          { label: `Extra with ${a.p.name}`, value: money(a.gets - low.gets, p.r.currency), final: a.gets - low.gets }
+        ],
+        checkedAt: quotes.updatedAt || new Date().toISOString(), checkDate: (quotes.updatedAt || "").slice(0, 10),
+        links: linksFor(url),
+        captions: {
+          instagram: `Sending ${sendMoney(amount, p.s.currency)} to ${wName} in ${p.r.name}? ${a.p.name} pays the most into the wallet today: ${money(a.gets, p.r.currency)}. Compare yours: ${IG_LINK_TEXT}\n\n${tagsW}`,
+          facebook: fb(FB_LINK_TEXT),
+          tiktok: `${wallets[0]}: ${a.p.name} pays ${money(a.gets, p.r.currency)} for ${sendMoney(amount, p.s.currency)} today. ${url}?ref=tt\n\n${tagsW}`,
+          youtube: fb(`${url}?ref=yt`)
+        },
+        hashtags: tagsW
+      };
+    }
+  }
+  return null;
+}
+
+// Weekly calendar (owner's plan, 21 Nov 2026): each day of the week has a service. The options for a
+// day are tried in order (weights from the weekly report can reorder options of the same service);
+// the first that has live data wins, and "route" is the last resort.
+export const WEEK_PLAN = { mon: ["route"], tue: ["house"], wed: ["wallet", "route"], thu: ["material", "house"], fri: ["school-fees", "route"], sat: ["rate-move", "best-vs-average", "route"], sun: ["quote-check", "house"] };
+function dayOptions(date) {
+  const plan = schedule.week || WEEK_PLAN;
+  const opts = [...(plan[weekdayKey(date)] || ["route"])];
+  const tw = (weights && weights.templates) || {};
+  // rate-move stays first when it applies (a real move); the others follow the weights.
+  const head = opts[0] === "rate-move" ? [opts.shift()] : [];
+  opts.sort((a, b) => (tw[b] || 1) - (tw[a] || 1));
+  return [...head, ...opts, "route"].filter((x, i, a) => a.indexOf(x) === i);
+}
+
 function buildImage(reel) {
   if (!reel) return null;
   const rows = reel.numbers.slice(0, 4).map((n) => ({ label: n.label, value: n.value }));
@@ -402,11 +553,14 @@ export const SERIES = {
   house: { name: "What it costs to build", emoji: "🏠" },
   material: { name: "Build back home", emoji: "🧱" },
   tip: { name: "Sender's tip", emoji: "💡" },
-  "rate-move": { name: "Rate alert", emoji: "📈" }
+  "rate-move": { name: "Rate alert", emoji: "📈" },
+  wallet: { name: "Mobile money check", emoji: "📱" },
+  "school-fees": { name: "School fees", emoji: "🎒" },
+  "quote-check": { name: "Is your quote fair?", emoji: "🧾" }
 };
 // Building content (house costs, material prices) has its own wording on the Reel's last frame and
 // the carousel's save line.
-export const BUILDING = new Set(["house", "material"]);
+export const BUILDING = new Set(["house", "material", "quote-check"]);
 let QUESTIONS = {};
 try { QUESTIONS = read("data/social/questions.json"); } catch {}
 // One comment prompt per caption, rotating by date (the day of the year, so it moves through the whole
@@ -436,9 +590,15 @@ export function buildPlan(now = new Date(), forceTemplate = null) {
   const index = dayIndex(date);
   PLAN_DATE = date;
   const templates = schedule.templates || ["route"];
-  let template = forceTemplate || pickTemplate(date, templates, weights);
-  if (template === "rate-move" && !buildReel("rate-move", date, index)) { if (forceTemplate) return null; template = "route"; }
-  const reel = buildReel(template, date, index);
+  let template = forceTemplate, reel = null;
+  if (forceTemplate) reel = buildReel(forceTemplate, date, index);
+  else if (schedule.week !== false) {
+    for (const t of dayOptions(date)) { reel = buildReel(t, date, index); if (reel) { template = t; break; } }
+  } else {
+    template = pickTemplate(date, templates, weights);
+    if (template === "rate-move" && !buildReel("rate-move", date, index)) template = "route";
+    reel = buildReel(template, date, index);
+  }
   if (!reel) return null;
   const wd = weekdayKey(date);
   const imageDay = (schedule.imagePostDays || []).includes(wd);
@@ -466,7 +626,7 @@ export function buildPlan(now = new Date(), forceTemplate = null) {
   reel.captions = captions;
   // First comments, posted by social-publish.mjs right after each post: the link on Facebook, a
   // question on Instagram (comments there can't hold a clickable link either).
-  const lead = template === "house" ? "See every line of the receipt 👉" : template === "material" ? "Every price with its source 👉" : "Compare your own amount 👉";
+  const lead = template === "house" ? "See every line of the receipt 👉" : template === "material" || template === "quote-check" ? "Every price with its source 👉" : template === "school-fees" ? "Every amount, from every country 👉" : "Compare your own amount 👉";
   reel.comments = { facebook: `${lead} ${reel.links.facebook}\n\n${q.comment}`.trim(), instagram: q.comment };
   // FORCE_REEL=1 (manual test runs only): build the Reel even on a carousel day.
   const carousel = (schedule.carouselDays || []).includes(wd) && process.env.FORCE_REEL !== "1" ? buildCarousel(reel, (k) => compose(k, [`Swipe for the full numbers 👉 Save this for your ${BUILDING.has(template) ? "build" : "next transfer"} 📌`])) : null;
