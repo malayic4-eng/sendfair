@@ -75,7 +75,10 @@ function background(pal, photo, zoom = 1, shade = "bottom", W = 1080, H = 1920) 
 <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#fff" opacity="0.07"/></pattern>`;
   if (photo) {
     const pw = W * zoom, ph = H * zoom;
-    return { defs, body: `<rect width="${W}" height="${H}" fill="${pal.bottom}"/><image href="${photo}" x="${(W - pw) / 2}" y="${(H - ph) / 2}" width="${pw}" height="${ph}" preserveAspectRatio="xMidYMid slice"/><rect width="${W}" height="${H}" fill="url(#tint)"/><rect width="${W}" height="${H}" fill="url(#shade)"/>` };
+    const img = `<rect width="${W}" height="${H}" fill="${pal.bottom}"/><image href="${photo}" x="${(W - pw) / 2}" y="${(H - ph) / 2}" width="${pw}" height="${ph}" preserveAspectRatio="xMidYMid slice"/>`;
+    // "dim": the photo stays visible behind cards and text, under an even country-colour wash.
+    if (shade === "dim") return { defs, body: img + `<rect width="${W}" height="${H}" fill="${pal.bottom}" opacity="0.62"/><rect width="${W}" height="${H}" fill="url(#glowA)"/>` };
+    return { defs, body: img + `<rect width="${W}" height="${H}" fill="url(#tint)"/><rect width="${W}" height="${H}" fill="url(#shade)"/>` };
   }
   return { defs, body: `<rect width="${W}" height="${H}" fill="url(#bg)"/><rect width="${W}" height="${H}" fill="url(#glowA)"/><rect width="${W}" height="${H}" fill="url(#glowB)"/><rect width="${W}" height="${H}" fill="url(#dots)"/>
 <circle cx="${W + 60}" cy="${H * 0.46}" r="300" fill="none" stroke="${pal.accent}" stroke-width="40" opacity="0.18"/><circle cx="-80" cy="${H * 0.2}" r="190" fill="none" stroke="#fff" stroke-width="26" opacity="0.08"/>` };
@@ -116,7 +119,7 @@ export function hookFrame(ctx, hook, tag, k = 1) {
 // Number: white card sliding up, big figure in the country colour, logo when the row names a provider,
 // and every number of the story as chips underneath with the current one highlighted.
 export function rowFrame(ctx, hook, rows, activeIndex, shownValue, enter = 1) {
-  const bg = background(ctx.pal, null);
+  const bg = background(ctx.pal, ctx.photoA, 1.06, "dim");
   const row = rows[activeIndex];
   const ease = 1 - Math.pow(1 - enter, 3);
   const dy = (1 - ease) * 120, op = 0.25 + 0.75 * ease;
@@ -161,7 +164,7 @@ export function ctaFrame(ctx, k = 1) {
     t(M, 1660, 34, "#fff", ctx.building ? "Share with someone building back home" : "Share with someone who sends money home", { bold: true, opacity: 0.95 }) + footer(ctx));
 }
 export function endFrame(ctx) {
-  const bg = background(ctx.pal, null);
+  const bg = background(ctx.pal, ctx.photoB || ctx.photoA, 1.06, "dim");
   return svg(bg.defs, bg.body + `<g transform="translate(${W / 2 - 110},660)"><rect width="220" height="220" rx="60" fill="#fff"/>${t(110, 146, 110, ctx.pal.bottom, "SF", { bold: true, anchor: "middle" })}</g>` +
     t(W / 2, 1020, 76, "#fff", "SendFair", { bold: true, anchor: "middle" }) + t(W / 2, 1100, 44, ctx.pal.accent, "sendfair.africa", { bold: true, anchor: "middle" }) +
     t(W / 2, 1200, 38, "#fff", "Follow for a daily rate and build-cost check", { anchor: "middle", opacity: 0.9 }) +
@@ -221,7 +224,7 @@ export function carouselCover(ctx, hook, tag, total) {
 
 // One number per slide: the same white card as the Reel's number frames, with the provider logo.
 export function carouselRow(ctx, hook, rows, idx, n, total) {
-  const bg = background(ctx.pal, null, 1, "bottom", CW, CH);
+  const bg = background(ctx.pal, ctx.photoA, 1, "dim", CW, CH);
   const row = rows[idx];
   const f = fit(hook, [{ chars: 32, max: 2, size: 46, lh: 56 }, { chars: 40, max: 3, size: 38, lh: 48 }]);
   const head = f.lines.map((l, i) => `<text x="${M}" y="${300 + i * f.lh}" font-family="${FONT}" font-size="${f.size}" font-weight="700">${lineSpans(l, ctx.pal.accent)}</text>`).join("");
@@ -242,7 +245,7 @@ ${t(M + 70, cardY + 450, 30, "#6b7088", esc(idx === rows.length - 1 ? (ctx.lastN
 
 // What the numbers mean, in one or two plain sentences, figures in the accent colour.
 export function carouselInsight(ctx, text, n, total) {
-  const bg = background(ctx.pal, null, 1, "bottom", CW, CH);
+  const bg = background(ctx.pal, ctx.photoA, 1, "dim", CW, CH);
   const f = fit(text, [{ chars: 22, max: 5, size: 74, lh: 88 }, { chars: 26, max: 6, size: 64, lh: 78 }, { chars: 30, max: 8, size: 54, lh: 66 }]);
   const lines = f.lines.map((l, i) => `<text x="${M}" y="${470 + i * f.lh}" font-family="${FONT}" font-size="${f.size}" font-weight="700">${lineSpans(l, ctx.pal.accent)}</text>`).join("");
   const label = `<g transform="translate(${M},300)"><rect width="380" height="62" rx="31" fill="${ctx.pal.accent}"/>${t(190, 42, 28, "#111", "WHAT THIS MEANS", { bold: true, anchor: "middle", ls: 2 })}</g>`;

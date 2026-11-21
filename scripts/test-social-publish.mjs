@@ -151,8 +151,16 @@ const URL_RE = /https?:\/\//;
   ok(log2.filter((a) => a.type === "comment" && a.status === "posted").length === 2, "retried comments logged as posted");
 }
 
+// Owner's rule (21 Nov 2026): a Reel every day, so carouselDays is empty. Carousel cases run only if
+// carousel days are switched back on.
+const CAROUSEL_ON = (JSON.parse(fs.readFileSync(path.join(REPO, "data/social/schedule.json"), "utf8")).carouselDays || []).length > 0;
+if (!CAROUSEL_ON) {
+  const p = buildPlan(new Date("2026-11-17T12:00:00Z"));
+  ok(p && !p.carousel, "with no carousel days, Tuesday is a Reel day too");
+}
+
 // 3. Carousel day: Instagram carousel + comment, Facebook Reel + comment.
-{
+if (CAROUSEL_ON) {
   const { dir, plan } = setup("2026-11-17T12:00:00Z", { carousel: true });
   const g = fakeGraph();
   const log = await run(dir, g);
@@ -168,7 +176,7 @@ const URL_RE = /https?:\/\//;
 }
 
 // 4. FORCE_REEL: Instagram Reel (and its comment) only, on a carousel day.
-{
+if (CAROUSEL_ON) {
   const { dir } = setup("2026-11-17T12:00:00Z", { carousel: true });
   // The plan is rebuilt with FORCE_REEL=1 by the workflow; emulate by dropping the carousel.
   const p = JSON.parse(fs.readFileSync(path.join(dir, "data/social/plan.json"), "utf8"));
