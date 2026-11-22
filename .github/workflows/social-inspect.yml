@@ -1,0 +1,28 @@
+name: Social check (read-only)
+
+# Lists what was published on Facebook and Instagram on one date, to spot duplicates. Changes nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: Date (YYYY-MM-DD)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: List posts for the date
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          DATE: ${{ inputs.date }}
+        run: node scripts/social-inspect.mjs
