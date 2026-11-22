@@ -1784,6 +1784,53 @@ ${faqBlock(faqs)}
 // Free download: "Building back home from abroad" checklist, offered for an email (Buttondown tag
 // "checklist"). The printable page itself is noindex; the offer page is indexed.
 const CHECKLIST = read("data/checklist.json");
+// "What did your build cost?" survey (22 Nov 2026): answers go to /api/build-survey (KV), listed at
+// /admin/build-survey. Used to check the estimates against real builds; nothing personal is required.
+function writeBuildSurvey() {
+  const rel = "cost-to-build/survey/", prefix = "../../";
+  const ids = Object.keys(buildCosts.countries || {});
+  const name = (id) => (corridors.receivers.find((r) => r.id === id) || {}).name || (buildCosts.countries[id] || {}).name || id;
+  const cur = (id) => (buildCosts.countries[id] || {}).currency || "";
+  const opts = ids.sort((a, b) => name(a).localeCompare(name(b))).map((id) => `<option value="${esc(id)}" data-cur="${esc(cur(id))}">${esc(name(id))}</option>`).join("");
+  const year = new Date().getUTCFullYear();
+  write(rel + "index.html", page({ prefix, canonical: rel, rank: false, og: "home",
+    title: `What did your build cost? A 2-minute survey · ${config.siteName}`,
+    description: "Built or building a house back home? Tell us what it really cost. Answers are anonymous and help everyone check their own quotes.",
+    jsonld: [crumbs([[config.siteName, ""], ["Cost to build a house", "cost-to-build/"], ["Build cost survey", rel]])],
+    body: `<section class="block page"><div class="wrap"><article class="prose wide">
+${crumbNav(prefix, [[config.siteName, ""], ["Cost to build a house", "cost-to-build/"], ["Build cost survey", rel]])}
+<h1>What did your build cost?</h1>
+<p class="lede">If you've built, or are building, a house back home, tell us what it really cost. It takes 2 minutes. Your answers are anonymous and help other people check their quotes against real builds, not just price lists.</p>
+<form id="bs-form" class="sp-form survey-form" novalidate>
+<label class="label" for="bs-country">Country you built in</label><select id="bs-country" name="country" required><option value="">Choose…</option>${opts}</select>
+<label class="label" for="bs-town">Town or county (optional)</label><input id="bs-town" name="town" maxlength="60" placeholder="e.g. Kiambu">
+<fieldset><legend class="label">How far is the build?</legend>
+<label><input type="radio" name="stage" value="planning"> Still planning (quotes only)</label>
+<label><input type="radio" name="stage" value="building"> Building now</label>
+<label><input type="radio" name="stage" value="finished"> Finished</label></fieldset>
+<label class="label" for="bs-amount">Total spent (or quoted) so far</label>
+<div class="row2"><input id="bs-amount" name="amount" inputmode="numeric" required placeholder="e.g. 4,500,000"><select id="bs-cur" name="currency" aria-label="Currency"><option>GBP</option><option>USD</option><option>EUR</option><option>CAD</option></select></div>
+<fieldset><legend class="label">What does that total include?</legend>
+${[["land", "Land"], ["materials", "Materials"], ["labour", "Labour"], ["finishes", "Finishes (tiles, kitchen, paint)"], ["fees", "Fees (architect, approvals)"]].map(([v, l]) => `<label><input type="checkbox" name="includes" value="${v}"> ${l}</label>`).join("")}</fieldset>
+<div class="row2"><div><label class="label" for="bs-bed">Bedrooms</label><input id="bs-bed" name="bedrooms" type="number" min="1" max="12" placeholder="3"></div>
+<div><label class="label" for="bs-size">Floor size in m² (if you know it)</label><input id="bs-size" name="size" type="number" min="10" max="4999" placeholder="110"></div></div>
+<label class="label" for="bs-year">Year finished (or expected)</label><input id="bs-year" name="year" type="number" min="2000" max="2035" placeholder="${year}">
+<label class="label" for="bs-surprise">What cost more than you expected? (optional)</label><textarea id="bs-surprise" name="surprise" maxlength="300" rows="3"></textarea>
+<label class="label" for="bs-email">Email, only if you'd like the results (optional)</label><input id="bs-email" name="email" type="email" autocomplete="email">
+<input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+<p><button class="btn" type="submit">Send my answers</button></p>
+<p id="bs-msg" role="status"></p>
+</form>
+<p class="note">We only publish totals and averages, never single answers. No names are asked. An email, if you give one, is used only to send you the results.</p>
+<p>While you're here: <a href="${link(prefix, "cost-to-build/")}">house cost calculator</a> · <a href="${link(prefix, "downloads/building-from-abroad-checklist/")}">free building checklist</a></p>
+</article></div></section>
+<script>(function(){var f=document.getElementById("bs-form"),m=document.getElementById("bs-msg"),c=document.getElementById("bs-country"),cu=document.getElementById("bs-cur");
+c.addEventListener("change",function(){var o=c.options[c.selectedIndex],k=o&&o.getAttribute("data-cur");if(!k)return;for(var i=cu.options.length-1;i>=0;i--)if(cu.options[i].dataset.local)cu.remove(i);var n=document.createElement("option");n.textContent=k;n.dataset.local="1";cu.insertBefore(n,cu.firstChild);cu.value=k;});
+f.addEventListener("submit",function(e){e.preventDefault();var d=new FormData(f),b={};d.forEach(function(v,k){if(k==="includes"){(b.includes=b.includes||[]).push(v)}else b[k]=v});m.textContent="Sending…";
+fetch("/api/build-survey",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(j){if(j.ok){f.reset();m.textContent="Thank you! Your answers are in.";if(window.sfEvent)sfEvent("build_survey",{country:b.country})}else m.textContent=j.error||"Something went wrong. Please try again."}).catch(function(){m.textContent="Couldn't send. Check your connection and try again."})});})();</script>` }));
+  urls.push(rel);
+}
+
 function writeChecklist() {
   const rel = "downloads/building-from-abroad-checklist/", prefix = "../../";
   const nl = config.newsletterFormAction || "";
@@ -1983,6 +2030,7 @@ ${id ? sponsorBox(id, prefix) : ""}
 ${id && ["senegal", "ivorycoast", "mali", "cameroon", "drc", "rwanda"].includes(id) ? `<p><a href="${link(prefix, `fr/cost-to-build/${id}/`)}">Lire cette page en français</a></p>` : ""}
 ${id ? `<h2>By size</h2><ul class="route-links">${[2, 3, 4].map((n) => `<li><a href="${link(prefix, `cost-to-build/${id}/${n}-bedroom/`)}">${n}-bedroom house</a></li>`).join("")}</ul>` : ""}
 ${id && MATERIAL_PAGE_COUNTRIES.includes(id) ? `<h2>Material prices in ${esc(buildCosts.countries[id].name)}</h2><ul class="route-links">${MATERIAL_PAGES.filter((m) => BC.priceOf(buildCosts, id, m.key, midmarket.rates || {})).map((m) => `<li><a href="${link(prefix, `cost-to-build/${id}/${m.slug}/`)}">${esc(capFirst(m.name))}</a></li>`).join("")}</ul>` : ""}
+<p><a href="${link(prefix, "cost-to-build/survey/")}">Built back home? Tell us what it cost (2-minute survey)</a></p>
 <p><a href="${link(prefix, "downloads/building-from-abroad-checklist/")}"><strong>Free checklist: building back home from abroad</strong></a> · <a href="${link(prefix, "cost-to-build/stage-payments/")}">Plan payments to your builder, stage by stage</a>${id && LAND_GUIDES[id] ? ` · <a href="${link(prefix, `guides/buying-land/${id}/`)}">Buying land in ${esc(LAND_GUIDES[id].name)} safely</a>` : ""}</p>
 ${id ? (() => { const rc = regionalFactors.countries[id]; const filled = rc ? Object.entries(rc.cities || {}).filter(([, city]) => city.factor > 0) : []; return filled.length ? `<h2>By city</h2><ul class="route-links">${filled.map(([slug, city]) => `<li><a href="${link(prefix, `cost-to-build/${id}/${slug}/`)}">${esc(city.name)}</a></li>`).join("")}</ul>` : ""; })() : ""}
 ${id ? peopleAlsoAsk({ prefix, country: id, topic: "build" }) : ""}
@@ -2390,6 +2438,19 @@ ${groups.map((g) => !g.list.some((s) => corridors.receivers.some((r) => (quotes[
 </div></section>`;
 }
 
+// Seasonal campaign strip (22 Nov 2026), under the header on English pages. The site rebuilds every
+// hour, so it switches on and off by itself. SEASON_DATE=YYYY-MM-DD overrides the date for tests.
+//   1–24 Dec: sending money home for Christmas · 26 Dec–20 Jan: January school fees
+function seasonStrip(prefix, canonical) {
+  const d = process.env.SEASON_DATE || new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
+  const md = d.slice(5);
+  let msg = null;
+  if (md >= "12-01" && md <= "12-24") msg = ["send-money-home-for-christmas/", "🎄 Sending money home for Christmas?", "Send by about 18 December and compare first"];
+  else if (md >= "12-26" || md <= "01-20") msg = ["school-fees/", "🎒 Paying January school fees from abroad?", "See what to send today, fee included"];
+  if (!msg || (canonical || "").startsWith(msg[0])) return "";
+  return `<div class="season-strip"><div class="wrap"><a href="${link(prefix, msg[0])}"><strong>${msg[1]}</strong> <span>${msg[2]} →</span></a></div></div>\n`;
+}
+
 function page({ prefix, title, description, canonical, body, jsonld, noindex, init, bodyOnly, og, ogType, buildPage, lang = "en", alternates = [], rank = true, extraCss = [], extraJs = "" }) {
   if (alternates.length && canonical) sitemapAlts[canonical] = alternates;
   const sf = {
@@ -2416,7 +2477,7 @@ var m=document.cookie.match(/googtrans=.en.([a-zA-Z-]+)/);if(m&&m[1]!=="en")load
     (extraJs ? `<script src="${prefix}assets/${extraJs}?v=${V[extraJs === "quote-check.js" ? "qcjs" : extraJs.replace(".js", "")] || ""}" defer></script>` : "") +
     (PREVIEW || DEMO ? "" : `<script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});addEventListener("beforeinstallprompt",function(e){e.preventDefault();var b=document.getElementById("sf-install");if(!b)return;b.hidden=false;b.onclick=function(){b.hidden=true;e.prompt();};});</script>`);
   const headStr = head({ title, description, canonical, prefix, jsonld, noindex, og, ogType, alternates, extraCss });
-  const bodyStr = `<a class="skip" href="#content">${lang === "fr" ? "Aller au contenu" : "Skip to content"}</a>\n${header(prefix, lang, alternates)}\n<main id="content" tabindex="-1">${body}</main>\n${footer(prefix, lang)}\n${scripts}`;
+  const bodyStr = `<a class="skip" href="#content">${lang === "fr" ? "Aller au contenu" : "Skip to content"}</a>\n${header(prefix, lang, alternates)}\n${lang === "fr" || noindex ? "" : seasonStrip(prefix, canonical)}<main id="content" tabindex="-1">${body}</main>\n${footer(prefix, lang)}\n${scripts}`;
   if (bodyOnly) return `${headStr}\n${bodyStr}`;
   return `<!doctype html>\n<html lang="${lang === "fr" ? "fr" : "en"}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n${headStr}\n</head>\n<body>\n${bodyStr}\n</body>\n</html>\n`;
 }
@@ -3683,6 +3744,7 @@ writeSchoolFees();
 writeCommunities();
 writeWhatsappWeekly();
 writeChecklist();
+writeBuildSurvey();
 writeAdvertisePage();
 writeFollowPage();
 writeEmbedPage();

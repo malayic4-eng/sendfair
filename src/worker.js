@@ -6,6 +6,8 @@ import * as reports from "../functions/api/reports.js";
 import * as stats from "../functions/api/stats.js";
 import * as go from "../functions/go/[provider].js";
 import * as alert from "../functions/api/alert.js";
+import * as buildSurvey from "../functions/api/build-survey.js";
+import buildCostsData from "../data/build-costs.json";
 import * as ask from "../functions/api/ask.js";
 import * as plan from "../functions/api/plan.js";
 import * as whatsapp from "../functions/api/whatsapp.js";
@@ -218,6 +220,7 @@ export default {
     }
     // ---- Social comment replies (admin; the admin gate above has already run) ----
     if (path === "/admin/comments" || path.startsWith("/admin/comments/")) return socialComments.handle(context);
+    if (path === "/admin/build-survey") return buildSurvey.adminList(context);
 
     const qa = path.match(/^\/admin\/quote-checks\/api\/([a-z]+)$/);
     if (qa) {
@@ -229,6 +232,7 @@ export default {
     if (path === "/api/report") return request.method === "POST" ? report.onRequestPost(context) : report.onRequest(context);
     if (path === "/api/reports") return request.method === "POST" ? reports.onRequestPost(context) : reports.onRequestGet(context);
     if (path === "/api/stats" && request.method === "GET") return stats.onRequestGet(context);
+    if (path === "/api/build-survey") return request.method === "POST" ? buildSurvey.onRequestPost(context, Object.keys(buildCostsData.countries || {})) : new Response("Use POST.", { status: 405 });
     if (path === "/api/alert") return request.method === "POST" ? alert.onRequestPost(context) : new Response("Use POST.", { status: 405 });
     if (path === "/api/ask" && request.method === "POST") return ask.onRequestPost(context);
     if (path === "/api/alert/confirm") return alert.onConfirm(context);
