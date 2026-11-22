@@ -29,6 +29,8 @@ import { json } from "../functions/_lib.js";
 // Social comment reply drafts (admin only; see functions/social/comments-admin.js).
 import * as socialComments from "../functions/social/comments-admin.js";
 import config from "../config.json";
+import sitePhotos from "../data/site-photos.json";
+import { parseImgPath, sourceUrl } from "./site-photos.mjs";
 import { handleSocialAdmin, callbackBounce } from "../functions/social/admin.js";
 import { runSocialCron, SOCIAL_CRON } from "../functions/social/post.js";
 
@@ -63,6 +65,29 @@ async function logo(id, request, ctx) {
     "Content-Type": res.headers.get("Content-Type") || "image/png",
     "Cache-Control": "public, max-age=604800, s-maxage=2592000",
     "X-Robots-Tag": "noindex"
+  } });
+  ctx.waitUntil(cache.put(key, out.clone()));
+  return out;
+}
+
+// ---- Website photos: /img/<id>-<shape>-<width>.webp (list in data/site-photos.json, see src/site-photos.mjs) ----
+// Each size is fetched once from Unsplash's image service and then served from Cloudflare's cache.
+async function sitePhoto(request, ctx) {
+  const url = new URL(request.url);
+  const hit = parseImgPath(url.pathname, sitePhotos);
+  if (!hit) return new Response("Not found", { status: 404, headers: { "Cache-Control": "public, max-age=3600" } });
+  const cache = caches.default;
+  const key = new Request(url.origin + url.pathname);
+  const cached = await cache.match(key);
+  if (cached) return cached;
+  let r;
+  try { r = await fetch(sourceUrl(hit.photo, hit.shape, hit.w), { cf: { cacheTtl: 31536000, cacheEverything: true } }); } catch (e) { r = null; }
+  const type = (r && r.headers.get("Content-Type")) || "";
+  if (!r || !r.ok || !type.startsWith("image/")) return new Response("Photo unavailable", { status: 502, headers: { "Cache-Control": "no-store" } });
+  const out = new Response(r.body, { headers: {
+    "Content-Type": type,
+    "Cache-Control": "public, max-age=31536000, immutable",
+    "X-Content-Type-Options": "nosniff"
   } });
   ctx.waitUntil(cache.put(key, out.clone()));
   return out;
@@ -162,6 +187,7 @@ export default {
     if (social) return social;
     const lm = path.match(/^\/logos\/([a-z]+)\.png$/);
     if (lm) return logo(lm[1], request, ctx);
+    if (url.pathname.startsWith("/img/")) return request.method === "GET" || request.method === "HEAD" ? sitePhoto(request, ctx) : new Response("Method not allowed.", { status: 405 });
 
     // ---- Quote Check (paid quote review) ----
     if (path === "/api/quote-check/upload") return request.method === "POST" ? quoteUpload.onRequestPost(context) : quoteUpload.onRequest();
