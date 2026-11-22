@@ -104,13 +104,13 @@ const REEL_SENDERS = {
 // can't use a country never breaks the cycle. Kenya, Nigeria and Ghana lead each new cycle.
 let PLAN_DATE = "";
 const CORE_COUNTRIES = new Set(["kenya", "nigeria", "ghana", "uganda", "zimbabwe"]); // material reels lead with two of these
-function countryOfRoute(route) {
+export function countryOfRoute(route) {
   const parts = String(route || "").split("-");
   if (parts[1] === "material") return null; // material reels compare four countries; they don't use a turn
   const cid = parts[1] === "country" || !parts[1] ? parts[0] : parts[1];
   return REEL_ORDER.includes(cid) ? cid : null;
 }
-function rotationState() {
+export function rotationState() {
   let log = { attempts: [] };
   try { log = read("data/social/log.json"); } catch {}
   const byDate = new Map();
@@ -243,8 +243,8 @@ function buildReel(template, dateStr, index) {
       hashtags: tagsM
     };
   }
-  if (template === "school-fees") return schoolFeesReel(Math.floor(index / 7));
-  if (template === "quote-check") return quoteCheckReel(Math.floor(index / 7));
+  if (template === "school-fees") return schoolFeesReel();
+  if (template === "quote-check") return quoteCheckReel();
   if (template === "wallet") return walletReel();
   const route = reelRoute(index);
   const p = routeParts(route);
@@ -389,9 +389,11 @@ function buildReel(template, dateStr, index) {
 const SCHOOL_FEES = read("data/school-fees.json");
 const SCHOOL_ORDER = ["kenya", "nigeria", "ghana", "uganda"];
 const walletsOf = (r) => String((r.payout || {}).mobile || "").replace(/^Wallets such as /, "").split(/,| and /).map((x) => x.trim()).filter((w) => w && !/linked/i.test(w));
-function schoolFeesReel(visit) {
-  for (let k = 0; k < SCHOOL_ORDER.length; k++) {
-    const cid = SCHOOL_ORDER[(visit + k) % SCHOOL_ORDER.length];
+// Owner's rule (22 Nov 2026): these Reels follow the country rotation too, so they only use a country
+// still due this cycle and they use its turn. If no due country has the data, the day falls back.
+function dueCountries() { const { order, done } = rotationState(); return order.filter((c) => !done.includes(c)); }
+function schoolFeesReel() {
+  for (const cid of dueCountries().filter((c) => SCHOOL_ORDER.includes(c))) {
     const r = corridors.receivers.find((x) => x.id === cid);
     const fees = SCHOOL_FEES[cid];
     if (!r || !fees) continue;
@@ -415,7 +417,7 @@ function schoolFeesReel(visit) {
     const fb = (link) => `School fees in ${r.name}: to cover ${feeStr} today you'd send ${list}, fee included. Pay the school's own account with the admission number as the reference. Every amount: ${link}\n\n${tagsS}`;
     const checkDate = (quotes.updatedAt || "").slice(0, 10);
     return {
-      template: "school-fees", route: `${cid}-school-fees`, from: r.name, to: r.name, amount: fee, currency: r.currency, receiveCurrency: r.currency,
+      template: "school-fees", route: `${cid}-country-school-fees`, from: r.name, to: r.name, amount: fee, currency: r.currency, receiveCurrency: r.currency,
       hook: `How much to send for ${feeStr} school fees?`,
       ytHook: `School fees in ${r.name}: what to send for ${feeStr}`,
       numbers: [
@@ -438,23 +440,21 @@ function schoolFeesReel(visit) {
 // "Is your builder's quote fair?": the listed prices a quote is most often checked against, for one
 // country's main city. Leads to the Quote Check waiting list.
 const QUOTE_ITEMS = [["cement", "Cement, 50kg bag"], ["steel", "Steel bar, per kg"], ["blocks", "Building block, each"], ["mason", "Mason, per day"]];
-const QUOTE_ORDER = ["kenya", "nigeria", "ghana"];
-function quoteCheckReel(visit) {
+function quoteCheckReel() {
   const rates = midmarket.rates || {};
-  for (let k = 0; k < QUOTE_ORDER.length; k++) {
-    const cid = QUOTE_ORDER[(visit + k) % QUOTE_ORDER.length];
+  for (const cid of dueCountries()) {
     const c = (buildCosts.countries || {})[cid];
     const r = corridors.receivers.find((x) => x.id === cid);
     if (!c || !r) continue;
     const rows = QUOTE_ITEMS.map(([key, label]) => { const pr = BC.priceOf(buildCosts, cid, key, rates); return pr && pr.quoted && pr.price > 0 ? { label, value: priceStr(pr.price, c.currency), final: pr.price } : null; }).filter(Boolean);
     if (rows.length < 3) continue;
-    const city = (HOUSE_MAIN_CITY[cid] || [null, r.name])[1];
+    const city = (HOUSE_MAIN_CITY[cid] || [null, c.city && !/national|^$/i.test(c.city) ? c.city : r.name])[1];
     const url = `${site}/cost-to-build/${cid}/`;
     const list = rows.map((x) => `${x.label.toLowerCase()} ${x.value}`).join(", ");
     const tagsQ = hashtagsFor({ id: "house" });
     const fb = (link) => `Is your builder's quote fair? Check it against listed prices in ${city}: ${list}. A line far above these deserves a question. Prices with sources, and the Quote Check waiting list: ${link}\n\n${tagsQ}`;
     return {
-      template: "quote-check", route: `${cid}-quote-check`, from: city, to: r.name, amount: 0, currency: c.currency, receiveCurrency: c.currency,
+      template: "quote-check", route: `${cid}-country-quote-check`, from: city, to: r.name, amount: 0, currency: c.currency, receiveCurrency: c.currency,
       hook: `Is your builder's quote fair? Check these ${city} prices`,
       ytHook: `Is your builder's quote fair? ${city} prices`,
       numbers: rows,

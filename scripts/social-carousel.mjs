@@ -14,7 +14,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
-import { nairobiDate } from "./social-content.mjs";
+import { nairobiDate, rotationState, countryOfRoute } from "./social-content.mjs";
 
 const require = createRequire(import.meta.url);
 const R = require("../src/rank.js");
@@ -63,6 +63,14 @@ function topicFor(date) {
   return opts[wk % opts.length];
 }
 
+// The carousel follows the day's Reel country (owner's rule: countries take turns), so it never
+// repeats a country out of turn. Before the Reel is logged, the next country due in the rotation.
+function dayCountry(date) {
+  let log = { attempts: [] };
+  try { log = read("data/social/log.json"); } catch {}
+  const today = (log.attempts || []).find((a) => a.date === date && a.type === "reel" && a.status === "posted" && countryOfRoute(a.route));
+  return today ? countryOfRoute(today.route) : rotationState().order[0];
+}
 function bestToday(sid, cid) {
   const s = corridors.senders.find((x) => x.id === sid), r = corridors.receivers.find((x) => x.id === cid);
   if (!s || !r) return null;
@@ -76,7 +84,9 @@ function bestToday(sid, cid) {
 function buildTopic(topic, date) {
   const wk = weekNo(date);
   if (topic === "land") {
-    const cid = ROT3[wk % 3];
+    // Land guides exist for Kenya, Nigeria and Ghana: today's country if it has one, else in turn.
+    const dc = dayCountry(date);
+    const cid = LAND[dc] ? dc : ROT3[wk % 3];
     const g = LAND[cid];
     if (!g) return null;
     return {
@@ -89,7 +99,7 @@ function buildTopic(topic, date) {
     };
   }
   if (topic === "fly-home") {
-    const cid = ROT3[wk % 3];
+    const cid = dayCountry(date);
     const r = corridors.receivers.find((x) => x.id === cid);
     if (!r) return null;
     return {
@@ -124,7 +134,7 @@ function buildTopic(topic, date) {
     };
   }
   if (topic === "stage-payments") {
-    const cid = ROT3[wk % 3];
+    const cid = dayCountry(date);
     const c = (buildCosts.countries || {})[cid];
     const est = c && BC.estimate(buildCosts, cid, 110, 1, midmarket.rates || {});
     if (!est || !(est.total > 0)) return null;
@@ -143,7 +153,7 @@ function buildTopic(topic, date) {
   if (topic === "checklist") {
     const n = CHECKLIST.reduce((a, [, i]) => a + i.length, 0);
     return {
-      cid: ROT3[wk % 3], hook: `Building back home from abroad? ${n} checks, free`, pill: "FREE DOWNLOAD",
+      cid: dayCountry(date), hook: `Building back home from abroad? ${n} checks, free`, pill: "FREE DOWNLOAD",
       slides: CHECKLIST.map(([h, items]) => ({ kind: "point", title: h, text: items.slice(0, 3).join(". ") + "." })),
       cta: { l1: "Get the full", l2: "free checklist", sub: "Printable, from land to handover.", url: "sendfair.africa/downloads", share: "Share with someone building back home" },
       body: `Building a house back home from abroad? Our free checklist has ${n} checks in 5 stages, from buying land to the handover, so you never pay for work you haven't seen.`,
