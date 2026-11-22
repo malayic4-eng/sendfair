@@ -31,6 +31,7 @@ const tags = read("data/social/hashtags.json");
 const LAND = read("data/land-guides.json");
 const CHECKLIST = read("data/checklist.json");
 const STAGES = read("data/build-stages.json");
+const FEES = read("data/school-fees.json");
 let feed = { routes: {} };
 try { feed = read("data/wise-feed.json"); } catch {}
 const site = (config.siteUrl || "https://sendfair.africa").replace(/\/$/, "");
@@ -44,7 +45,8 @@ export const TOPIC_SERIES = {
   "fly-home": { name: "Flying home", emoji: "✈️" },
   christmas: { name: "Home for Christmas", emoji: "🎄" },
   "stage-payments": { name: "Pay your builder in stages", emoji: "🧱" },
-  checklist: { name: "Free checklist", emoji: "✅" }
+  checklist: { name: "Free checklist", emoji: "✅" },
+  "school-fees": { name: "January school fees", emoji: "🎒" }
 };
 const ROT3 = ["kenya", "nigeria", "ghana"];
 const money = (v, cur) => `${cur} ${Math.round(v).toLocaleString("en")}`;
@@ -59,6 +61,8 @@ function topicFor(date) {
   const opts = (schedule.carouselWeek || CAROUSEL_WEEK)[wd];
   if (!opts || !opts.length) return null;
   const wk = weekNo(date);
+  // January campaign (22 Nov 2026): 1–20 January, Saturday's carousel is school fees.
+  if (wd === "sat" && date.slice(5) >= "01-01" && date.slice(5) <= "01-20") return "school-fees";
   if (wd === "thu") { const [, m, d] = date.split("-").map(Number); return m === 12 && d <= 24 && wk % 2 ? "christmas" : "fly-home"; }
   return opts[wk % opts.length];
 }
@@ -148,6 +152,30 @@ function buildTopic(topic, date) {
       cta: { l1: "Plan your", l2: "stage payments", sub: "Change the split and your budget, free.", url: "sendfair.africa/cost-to-build", share: "Share with someone building back home" },
       body: `Building a 3-bedroom house in ${c.name} from abroad? On SendFair's guide budget of ${money(total, est.currency)} (no land or contractor fee), a common 5-stage split is: ${STAGES.map(([n, p]) => `${n.toLowerCase()} ${p}%`).join(", ")}. Your contract's schedule comes first.`,
       path: "cost-to-build/stage-payments/", question: "How do you check the work before paying your builder? 👇", foot: `Guide budget, checked ${buildCosts.updated} · sendfair.africa`, building: true
+    };
+  }
+  if (topic === "school-fees") {
+    const order = ["kenya", "uganda", "nigeria", "ghana"];
+    const dc = dayCountry(date);
+    const cid = FEES[dc] ? dc : order[wk % order.length];
+    const r = corridors.receivers.find((x) => x.id === cid);
+    const fee = (FEES[cid] || [])[1];
+    if (!r || !fee) return null;
+    const rows = [{ kind: "row", label: "Fee to cover", value: money(fee, r.currency), final: fee }];
+    for (const sid of ["uk", "us", "canada", "europe"]) {
+      const b = bestToday(sid, cid);
+      if (!b || !(b.top.ev && b.top.ev.rate > 0)) continue;
+      const need = Math.ceil(fee / b.top.ev.rate + (b.top.ev.fee || 0));
+      rows.push({ kind: "row", label: `From ${b.s.short}: ${b.top.p.name}`, value: sendMoney(need, b.s.currency), final: need });
+    }
+    if (rows.length < 3) return null;
+    return {
+      cid, hook: `Paying ${money(fee, r.currency)} school fees in ${r.name}? Send this today`, pill: "SCHOOL FEES",
+      slides: [...rows, { kind: "point", title: "Pay the school directly", text: "Pay into the school's own bank or mobile money account, with the student's name and admission number as the reference. Keep the receipt." }],
+      lastNote: "to send, fee included, best service today",
+      cta: { l1: "Check your", l2: "own fee amount", sub: "Every amount, from every country.", url: `sendfair.africa/school-fees`, share: "Share with a parent paying fees from abroad" },
+      body: `Paying ${money(fee, r.currency)} school fees in ${r.name} this January? With today's best service you'd send ${rows.slice(1).map((x) => `${x.value} from ${x.label.replace(/^From /, "").replace(/:.*/, "")}`).join(", ")}, fee included. Pay the school directly with the admission number as the reference.`,
+      path: `school-fees/${cid}/`, question: "Which school fees are you paying this term? 👇", foot: `Checked ${date} · sendfair.africa`, building: false
     };
   }
   if (topic === "checklist") {
