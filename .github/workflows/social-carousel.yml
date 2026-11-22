@@ -2,10 +2,11 @@ name: Service carousel
 
 on:
   schedule:
-    # 12:30 Africa/Nairobi (09:30 UTC) on Tuesday, Thursday and Saturday: morning in the UK, early
-    # morning on the US East Coast. A swipe-through post about a service other than money transfers
-    # (land, flying home, stage payments, checklist), on top of the daily Reel at 20:30.
-    - cron: "30 9 * * 2,4,6"
+    # Owner's choice (22 Nov 2026): 11:00 Africa/Nairobi, Tuesday, Thursday and Saturday, with the
+    # daily Reel. A swipe-through post about a service other than money transfers (land, flying home,
+    # stage payments, checklist). Shares the Reel's concurrency group, so the two run one after the
+    # other and never fight over data/social/log.json.
+    - cron: "45 7 * * 2,4,6"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -21,7 +22,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: social-carousel
+  group: social-reels
   cancel-in-progress: false
 
 jobs:

@@ -1,6 +1,6 @@
-// Service carousels (owner's plan, 21 Nov 2026): on Tuesday, Thursday and Saturday at 12:30 Nairobi,
-// Instagram and Facebook get a swipe-through post about a service other than money transfers, on top
-// of the daily Reel at 20:30.
+// Service carousels (owner's plan, 21 Nov 2026): on Tuesday, Thursday and Saturday at about 11:00
+// Nairobi, Instagram and Facebook get a swipe-through post about a service other than money
+// transfers, on top of the daily Reel (also about 11:00).
 //   Tue  buying land safely (Kenya, Nigeria, Ghana in turn)
 //   Thu  flying home (from 1 to 24 December, every other week: sending money home for Christmas)
 //   Sat  paying your builder in stages, every other week the free building-from-abroad checklist
