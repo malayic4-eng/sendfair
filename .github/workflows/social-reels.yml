@@ -2,9 +2,9 @@ name: Daily Reel
 
 on:
   schedule:
-    # 20:30 Africa/Nairobi (17:30 UTC): evening in East Africa, 17:30 in the UK, 12:30 on the US
-    # East Coast (an hour later in the summer). GitHub can start scheduled runs late; that's fine.
-    - cron: "30 17 * * *"
+    # Owner's choice (22 Nov 2026): 11:00 Africa/Nairobi every day. Scheduled at 07:45 UTC because
+    # GitHub often starts scheduled runs 10–30 minutes late, so posts land around 11:00 Nairobi.
+    - cron: "45 7 * * *"
   workflow_dispatch:
     inputs:
       dry_run:

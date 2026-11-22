@@ -12,7 +12,7 @@ The daily social post is **one short vertical Reel on four days and an Instagram
 | `carouselDays` | `["tue","thu","sat"]` | Days that post a 4-slide carousel instead of a Reel on Instagram and Facebook |
 | `imagePostDays` | `[]` | Days a single image is posted. Empty now; a single image is still the fallback if a Reel or carousel fails |
 | `maxPerDay` | 2 | Never more than two automated posts per platform per day |
-| `postTimeNairobi` | `17:00` | UK lunchtime, US East Coast morning |
+| `postTimeNairobi` | `11:00` | owner's choice (22 Nov 2026) |
 | `templates` | route, best-vs-average, house, tip, rate-move | Rotated, no two days in a row the same |
 | `rateMoveThresholdPct` | 1 | A rate-move Reel only when the week moved at least 1% |
 | `tiktok` | false | TikTok Direct Post is off until the app is audited |
@@ -68,7 +68,7 @@ stop trial posting.
    text clear of the bottom 300 px) and encodes them with ffmpeg (`libx264`, `-preset veryfast`,
    `-an`, 30 fps, 12–20 s). It also writes the 1080×1920 cover, the 1080×1350 image post, the three
    captions and a manifest.
-3. `.github/workflows/social-reels.yml` runs every day at 14:00 UTC (17:00 Nairobi), uploads the
+3. `.github/workflows/social-reels.yml` runs every day at 07:45 UTC (about 11:00 Nairobi), uploads the
    Reel to R2, publishes, uploads the Reel + cover + image + captions as a 30-day artifact, and
    commits `data/social/log.json`.
 
@@ -174,7 +174,7 @@ The Worker posts the day's Reel itself, so no GitHub or Worker secrets are neede
 `https://sendfair.africa/admin/social/` (Rate Desk sign-in), saves the TikTok and Google app
 credentials, presses **Connect**, and the page holds step-by-step setup instructions.
 
-- Cron `*/20 17-21 * * *` (UTC) reads `<socialMediaBase>/social/<Nairobi date>/manifest.json`; when it
+- Cron `*/20 8-12 * * *` (UTC) reads `<socialMediaBase>/social/<Nairobi date>/manifest.json`; when it
   exists, it streams `reel.mp4` straight into TikTok (Direct Post, `FILE_UPLOAD`, one chunk) and
   YouTube (resumable upload, `#Shorts` title from `manifest.captions.youtube`).
 - Credentials, tokens, OAuth state and results live in `SENDFAIR_KV` (`social:*`, `posted:<platform>:<date>`).

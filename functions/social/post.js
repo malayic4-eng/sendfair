@@ -7,7 +7,7 @@ import {
   cleanError, LABEL, PLATFORMS, MAX_AUTO_ATTEMPTS, STALE_MS
 } from "./store.js";
 
-export const SOCIAL_CRON = "*/20 17-21 * * *";
+export const SOCIAL_CRON = "*/20 8-12 * * *";
 const TT = "https://open.tiktokapis.com";
 const MAX_SINGLE_CHUNK = 64 * 1024 * 1024;
 const sleepDefault = (ms) => new Promise((r) => setTimeout(r, ms));
