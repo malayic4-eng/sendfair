@@ -855,3 +855,23 @@ details p { margin-top: 10px; color: var(--muted); }
 .check-list li { position: relative; padding: 6px 0 6px 34px; border-bottom: 1px solid var(--line); }
 .check-list li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 18px; height: 18px; border: 2px solid var(--ink); border-radius: 4px; }
 @media print { .checklist-print h2 { break-before: auto; } .checklist-print .btn { display: none; } }
+
+/* ---- Website photos (data/site-photos.json, served from /img/) ---- */
+.photo-banner { position: relative; margin: 4px 0 6px; border-radius: 20px; overflow: hidden; background: var(--paper); box-shadow: var(--shadow); }
+.photo-banner img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+@media (min-width: 700px) { .photo-banner img { aspect-ratio: 21 / 9; } }
+.photo-banner figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 14px 9px; font-size: .74rem; font-weight: 600; color: #fff; background: linear-gradient(to top, rgba(10, 14, 36, .72), rgba(10, 14, 36, 0)); text-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
+.photo-banner figcaption a { color: #fff; }
+.place-cards { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.place-cards a { position: relative; display: block; border-radius: 18px; overflow: hidden; background: var(--paper); color: #fff; text-decoration: none; box-shadow: var(--shadow); }
+.place-cards img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .4s ease; }
+.place-cards a:hover img, .place-cards a:focus-visible img { transform: scale(1.04); }
+.place-cards a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 14, 36, .78) 0%, rgba(10, 14, 36, 0) 55%); }
+.place-name, .place-city { position: absolute; left: 14px; z-index: 1; text-shadow: 0 1px 3px rgba(0, 0, 0, .5); }
+.place-name { bottom: 28px; font: 760 1.25rem/1.1 var(--font-display); letter-spacing: -0.01em; }
+.place-city { bottom: 11px; font-size: .76rem; font-weight: 600; opacity: .92; }
+@media (max-width: 699px) { .place-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .place-name { font-size: 1.05rem; } }
+.build-card.has-photo { padding-top: 0; overflow: hidden; }
+.build-card.has-photo img { display: block; width: calc(100% + 32px); max-width: none; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: 0 -16px 8px; background: var(--paper); }
+@media (prefers-reduced-motion: reduce) { .place-cards img { transition: none; } .place-cards a:hover img { transform: none; } }
+@media print { .photo-banner, .place-cards, .build-card.has-photo img { display: none !important; } }

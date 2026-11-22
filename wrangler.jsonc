@@ -17,8 +17,8 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    // Run the Worker for admin, API, redirect, logo, result-image, saved house-plan and embed-widget routes (the www redirect is a Cloudflare rule).
-    "run_worker_first": ["/admin*", "/api/*", "/go/*", "/logos/*", "/og/*", "/cost-to-build/*/plan/*", "/embed/widget*", "/quote-check/report/*", "/quote-check/pay/*"]
+    // Run the Worker for admin, API, redirect, logo, website photo (/img/), result-image, saved house-plan and embed-widget routes (the www redirect is a Cloudflare rule).
+    "run_worker_first": ["/admin*", "/api/*", "/go/*", "/logos/*", "/img/*", "/og/*", "/cost-to-build/*/plan/*", "/embed/widget*", "/quote-check/report/*", "/quote-check/pay/*"]
   },
   // The site's own address. www is forwarded to the main address.
   "routes": [

@@ -14,6 +14,7 @@ import { historySummary } from "./rate-summary.mjs";
 import { applyOverrides, sharedCurrencies } from "./feed-lib.mjs";
 import { loadQuestions, questionPage, questionsIndex, relatedQuestions } from "./questions.mjs";
 import { minifyJs, MINIFIED_JS } from "./minify-assets.mjs";
+import { imgTag } from "../src/site-photos.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
@@ -24,6 +25,15 @@ const DEMO = args.includes("--demo");
 const PREVIEW = args.includes("--preview");
 const OUT = path.resolve(ROOT, args.includes("--out") ? args[args.indexOf("--out") + 1] : "dist");
 const NOW = Date.now();
+// Website photos (data/site-photos.json, served by the Worker at /img/; see src/site-photos.mjs).
+const SITE_PHOTOS = JSON.parse(fs.readFileSync(path.join(ROOT, "data/site-photos.json"), "utf8"));
+const photoOf = (cid, kind) => ((SITE_PHOTOS.countries || {})[cid] || {})[kind] || null;
+// A full-width photo at the top of a country page, with the place and the Unsplash credit.
+function photoBanner(cid, kind) {
+  const c = photoOf(cid, kind), p = c && SITE_PHOTOS.photos[c.id];
+  if (!p) return "";
+  return `<figure class="photo-banner">${imgTag(c.id, "wide", { alt: c.alt, sizes: "(min-width: 1040px) 960px, calc(100vw - 36px)", eager: true })}<figcaption>${esc(c.place)} · Photo: <a href="${esc(p.page)}" target="_blank" rel="noopener">Unsplash</a></figcaption></figure>`;
+}
 const rateText = (v) => Number(v).toLocaleString("en", { maximumFractionDigits: 4 });
 
 function read(p) {
@@ -960,7 +970,8 @@ function buildTeaser(prefix) {
   const cards = picks.map((id) => {
     const est = BC.estimate(buildCosts, id, 110, 1, rates);
     if (!est) return "";
-    return `<a class="build-card" href="${link(prefix, `cost-to-build/${id}/`)}"><span class="k">3-bedroom bungalow, about 110 m² · ${esc(est.country.name)}</span><strong class="num">${esc(plain(R.money(est.total, est.currency)))}</strong><span class="s">Walls, roof, finishes, services, a septic tank and a boundary wall, in local currency. Land and the contractor's fee are not included.</span></a>`;
+    const ph = photoOf(id, "build");
+    return `<a class="build-card${ph ? " has-photo" : ""}" href="${link(prefix, `cost-to-build/${id}/`)}">${ph ? imgTag(ph.id, "wide", { alt: "", sizes: "(min-width: 1120px) 360px, (min-width: 860px) 31vw, calc(100vw - 36px)" }) : ""}<span class="k">3-bedroom bungalow, about 110 m² · ${esc(est.country.name)}</span><strong class="num">${esc(plain(R.money(est.total, est.currency)))}</strong><span class="s">Walls, roof, finishes, services, a septic tank and a boundary wall, in local currency. Land and the contractor's fee are not included.</span></a>`;
   }).join("");
   return `<section class="block" id="build-home"><div class="wrap">
 <div class="section-head"><h2>Build a house back home</h2><p class="lede">Building is one of the main reasons people send money — and a round sum is where quotes get inflated. Price the walls, roof, finishes, trade days and the building permit before you send a lump sum. Pick the country, then switch the roof sheet, windows, doors, tiles, ceiling and paint. Land and the contractor's fee are not in the figure. Prices checked ${esc(buildCosts.updated)}.</p></div>
@@ -1962,6 +1973,7 @@ function writeBuildPages() {
   ];
   const bodyFor = (id, prefix) => `<section class="block page"><div class="wrap"><div class="prose wide">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="${link(prefix, "")}">SendFair</a></li><li><a href="${link(prefix, "cost-to-build/")}">Build a house</a></li>${id ? `<li aria-current="page">${esc(buildCosts.countries[id].name)}</li>` : `<li aria-current="page">Calculator</li>`}</ol></nav>
+${id ? photoBanner(id, "build") : ""}
 <h1>${id ? `Cost to build a house in ${esc(buildCosts.countries[id].name)}` : "House cost calculator"}</h1>
 <p class="lede">${esc(intro)}</p>
 ${buildWidget(prefix, id || "kenya")}
@@ -2340,11 +2352,19 @@ function writeSameHouse() {
 
 // Homepage: one compact "Where are you sending?" block in place of the long route lists. Every route
 // stays one click away through the country hubs and the all-routes page (send-money-to/).
+// Photo cards for the most-used countries (SITE_PHOTOS.home). The country name is the link text, so the photo has empty alt text.
+function placeCards(prefix) {
+  const list = (SITE_PHOTOS.home || []).map((id) => [receiverById[id], photoOf(id, "hub")]).filter(([r, c]) => r && c);
+  if (!list.length) return "";
+  return `<ul class="place-cards">${list.map(([r, c]) => `<li><a href="${link(prefix, hubPath(r))}">${imgTag(c.id, "card", { alt: "", sizes: "(min-width: 1120px) 350px, (min-width: 700px) 31vw, calc(50vw - 24px)" })}<span class="place-name">${esc(r.name)}</span><span class="place-city">${esc(c.place)}</span></a></li>`).join("")}</ul>`;
+}
+
 function whereSending(prefix) {
   const prio = (config.priorityRoutes || []).map((k) => { const [a, b] = k.split("-"); return [senderById[a], receiverById[b]]; }).filter(([a, b]) => a && b).slice(0, 8);
   const n = corridors.senders.length * corridors.receivers.length;
   return `<section class="block where" id="corridors"><div class="wrap">
 <div class="section-head"><h2>Where are you sending?</h2><p class="lede">Pick the country to compare every service from ${esc(allSendersText)}, or jump to a busy route.</p></div>
+${placeCards(prefix)}
 <ul class="route-links big">${corridors.receivers.map((r) => `<li><a href="${link(prefix, hubPath(r))}">${esc(r.name)}</a></li>`).join("")}</ul>
 ${prio.length ? `<h3 class="route-from">Most-used routes</h3><ul class="route-links">${prio.map(([a, b]) => `<li><a href="${link(prefix, corridorPath(a, b))}">${esc(a.label)} to ${esc(b.name)}</a></li>`).join("")}</ul>` : ""}
 <p><a class="btn btn-ghost" href="${link(prefix, "send-money-to/")}">All ${n} routes, with today's best</a></p>
@@ -2977,6 +2997,7 @@ for (const r of corridors.receivers) {
   const trail = [[config.siteName, ""], [`Send money to ${r.name}`, rel]];
   const body = `<section class="block page"><div class="wrap"><div class="prose wide">
 ${crumbNav(prefix, trail)}
+${photoBanner(r.id, "hub")}
 <h1>Send money to ${esc(r.name)}</h1>
 <p class="lede">Compare what arrives in ${esc(r.name)} from the UK, the US, Europe, Canada, Australia and the Gulf states, in ${esc(rCur)}${nets.length ? ` by ${esc(joinList(nets))}, bank or cash pickup` : ""}. Ranked by the amount your family receives, rates checked ${esc(dateLong)}. If the money is for a house, the calculator further down prices the build in ${esc(r.name)}.</p>
 <div class="table-wrap"><table class="rates-table">

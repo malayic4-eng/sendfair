@@ -18,6 +18,8 @@ https://sendfair.africa. Two halves:
 
 Also: `/send-money-to/`, country pages, `/follow/` (one link to all socials, with QR).
 
+**Website photos (22 Nov 2026):** high-resolution Unsplash photos (all ≥3,900 px, from `data/social/photos.json`) listed in `data/site-photos.json`: a banner on each `/send-money-to/<country>/` (`hub`) and `/cost-to-build/<country>/` (`build`) page, photo cards for six countries in the homepage "Where are you sending?" block (`home`), and a photo on the three homepage build cards. The Worker serves them from our own address, `/img/<id>-<wide|card>-<width>.webp` (`src/site-photos.mjs`, widths 480–2560, WebP q82, cached a year), so visitors never connect to Unsplash; only listed photos and widths are served. Owner's rules: real photos only (no AI images of houses), very high quality, no photos on comparison tables or calculators. Mali has no landscape photo yet, so its pages show none.
+
 Brand images: `brand/` (HD logo PNG/SVG, YouTube profile, banner, watermark), rendered by `node scripts/brand-assets.mjs`.
 
 ## Tech
