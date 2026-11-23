@@ -337,7 +337,7 @@ test("YouTube posting: resumable upload with metadata; private result flagged; e
 
 test("YouTube extras: captions, playlists (created once) and the question comment; old connections skip; failures retried by cron", async () => {
   const FORCE = "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.force-ssl";
-  const manifest = { captions: { tiktok: "x", youtube: { title: "Send money from the UK to Kenya #Shorts", description: "d", tags: ["send money to Kenya"], playlists: ["Rate of the day", "Sending money to Kenya"], comment: "Who do you send to? 👇", language: "en" } } };
+  const manifest = { captions: { tiktok: "x", youtube: { title: "Send money from the UK to Kenya #Shorts", description: "d", tags: ["send money to Kenya"], playlists: ["Rate of the day", "Sending money to Kenya"], comment: "Who do you send to? 👇", language: "en", localizations: { fr: { title: "Envoyer de l'argent au Sénégal <x>", description: "Bonjour" } } } } };
   const extraRoutes = (commentStatus = 200) => [
     [`${BASE}/social/${DATE}/captions.en_US.srt`, () => new Response("1\n00:00:00,000 --> 00:00:02,000\nHello\n")],
     ["https://www.googleapis.com/upload/youtube/v3/captions", () => jsonRes({ id: "cap1" })],
@@ -351,6 +351,8 @@ test("YouTube extras: captions, playlists (created once) and the question commen
   assert.equal(r.status, "posted", r.message);
   const start = JSON.parse(f.calls.find((c) => c.url.includes("uploadType=resumable")).init.body);
   assert.equal(start.snippet.defaultLanguage, "en"); assert.deepEqual(start.snippet.tags, ["send money to Kenya"]);
+  assert.deepEqual(start.localizations, { fr: { title: "Envoyer de l'argent au Sénégal x", description: "Bonjour" } });
+  assert.match(f.calls.find((c) => c.url.includes("uploadType=resumable")).url, /part=snippet,status,localizations/);
   const rec = J(e.SENDFAIR_KV, `posted:youtube:${DATE}`);
   assert.deepEqual(rec.extras, { captions: "ok", playlists: "ok", comment: "ok" });
   const cap = f.calls.find((c) => c.url.includes("/upload/youtube/v3/captions"));

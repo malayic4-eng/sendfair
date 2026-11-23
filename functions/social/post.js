@@ -122,12 +122,18 @@ async function postYouTube(env, ctx) {
   if (!title) title = "Cheapest way to send money home today #Shorts";
   const tags = Array.isArray(cap.tags) ? cap.tags.slice(0, 15) : ["SendFair", "remittance", "send money", "Africa", "Shorts"];
   const { res: video, size } = await fetchVideo(base, date, fetchImpl, dir, ctx.videoNames);
-  const start = await fetchImpl("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", {
+  // French-speaking countries: a French title and description as a localization (YouTube shows it to
+  // viewers whose language is French).
+  const loc = cap.localizations && typeof cap.localizations === "object" ? Object.fromEntries(Object.entries(cap.localizations)
+    .filter(([, v]) => v && v.title).map(([k, v]) => [k, { title: ytClean(v.title, 100).trim(), description: ytClean(v.description, 4900) }])) : null;
+  const hasLoc = loc && Object.keys(loc).length > 0;
+  const start = await fetchImpl(`https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status${hasLoc ? ",localizations" : ""}`, {
     method: "POST",
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": String(size) },
     body: JSON.stringify({
       snippet: { title, description: ytClean(cap.description, 4900), categoryId: "22", tags, defaultLanguage: cap.language || "en", defaultAudioLanguage: cap.language || "en" },
-      status: { privacyStatus: "public", selfDeclaredMadeForKids: false }
+      status: { privacyStatus: "public", selfDeclaredMadeForKids: false },
+      ...(hasLoc ? { localizations: loc } : {})
     })
   });
   const location = start.headers.get("location");

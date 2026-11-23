@@ -548,7 +548,7 @@ function walletReel() {
 // Weekly calendar (owner's plan, 21 Nov 2026): each day of the week has a service. The options for a
 // day are tried in order (weights from the weekly report can reorder options of the same service);
 // the first that has live data wins, and "route" is the last resort.
-export const WEEK_PLAN = { mon: ["route"], tue: ["house"], wed: ["wallet", "route"], thu: ["material", "house"], fri: ["school-fees", "route"], sat: ["rate-move", "best-vs-average", "route"], sun: ["quote-check", "house"] };
+export const WEEK_PLAN = { mon: ["route"], tue: ["house"], wed: ["house"], thu: ["material", "house"], fri: ["house", "school-fees"], sat: ["rate-move", "best-vs-average", "wallet", "route"], sun: ["quote-check", "house"] };
 function dayOptions(date) {
   const plan = schedule.week || WEEK_PLAN;
   const opts = [...(plan[weekdayKey(date)] || ["route"])];
@@ -650,6 +650,47 @@ export function ytExtras(template, reel, series) {
   if (cid && country) playlists.push(building ? `Building in ${country}` : `Sending money to ${country}`);
   return { hashtags, tags, playlists, cid };
 }
+// French for French-speaking countries (owner's choice, 23 Nov 2026): captions open with a French
+// version (same figures, French labels, link to the French page where there is one), then the English;
+// YouTube gets a French title and description as a localization.
+const FR_COUNTRIES = { senegal: "au Sénégal", ivorycoast: "en Côte d'Ivoire", cameroon: "au Cameroun", mali: "au Mali", drc: "en RD Congo", morocco: "au Maroc", rwanda: "au Rwanda" };
+const FR_BUILD_PAGES = new Set(["senegal", "ivorycoast", "cameroon", "mali", "drc", "rwanda"]);
+const FR_LABELS = [[/^Best: /, "Meilleur : "], [/^Second: /, "Deuxième : "], [/^Third: /, "Troisième : "], [/^Lowest: /, "Le plus bas : "], [/^Extra with /, "En plus avec "], [/^Extra vs average$/, "En plus par rapport à la moyenne"], [/^Average cost$/, "Coût moyen"], [/^Economy$/, "Économique"], [/^Standard$/, "Standard"], [/^Luxury$/, "Haut de gamme"]];
+const frLabel = (l) => { for (const [re, to] of FR_LABELS) if (re.test(l)) return l.replace(re, to); return l; };
+export function frenchFor(template, reel) {
+  const cid = countryOfRoute(reel.route);
+  const au = cid && FR_COUNTRIES[cid];
+  if (!au) return null;
+  const send = reel.amount && reel.currency ? sendMoney(reel.amount, reel.currency) : "";
+  const building = BUILDING.has(template);
+  const hook = {
+    route: `Vous envoyez ${send} ${au} ? Voici qui donne le plus aujourd'hui.`,
+    "best-vs-average": `Combien coûte vraiment un envoi de ${send} ${au} ?`,
+    tip: `Astuce d'envoi ${au} : comparez le montant que votre famille reçoit, pas seulement les frais. Un service « sans frais » peut coûter plus cher, car la marge est cachée dans le taux.`,
+    "rate-move": `Alerte taux ${au} : le taux a bougé cette semaine (${String(reel.hook).replace(/^.*?([+-]?\d+(\.\d+)?%).*$/, "$1")}).`,
+    wallet: `Envoyer de l'argent sur un compte mobile ${au} : qui donne le plus ?`,
+    house: `Combien coûte la construction d'une maison de 3 chambres ${au} ?`,
+    "quote-check": `Le devis de votre constructeur est-il juste ? Prix de référence ${au}.`
+  }[template];
+  if (!hook) return null;
+  const lines = template === "tip" ? [] : (reel.numbers || []).map((n) => `${frLabel(n.label)} → ${n.value}`);
+  const [sid, rid] = String(reel.route).split("-");
+  const page = building
+    ? (FR_BUILD_PAGES.has(cid) ? `${site}/fr/cost-to-build/${cid}/` : `${site}/cost-to-build/${cid}/`)
+    : `${site}/fr/send-money/${sid}-to-${rid}/`;
+  const link = (ref) => `${page}?ref=${ref}`;
+  const body = (cta) => [hook, ...lines].join("\n") + `\n${cta}`;
+  const titleCore = building
+    ? (template === "house" ? `Coût de construction d'une maison ${au}` : `Devis de construction ${au} : est-il juste ?`)
+    : `Envoyer de l'argent ${au} : qui donne le plus ?`;
+  return {
+    instagram: body(building ? "Tous les détails : lien en bio 🔗" : "Comparez votre montant : lien en bio 🔗"),
+    facebook: body(`${building ? "Calculez le coût de votre maison" : "Comparez votre montant"} 👉 ${link("fb")}`),
+    tiktok: body(`👉 ${link("tt")}`),
+    youtube: { title: `${titleCore} ${YT_FLAGS[cid] || ""} #Shorts`.replace(/\s+/g, " ").slice(0, 100), description: body(`${building ? "Calculez le coût de votre maison" : "Comparez votre montant"} : ${link("yt")}\n🔔 Abonnez-vous : taux et coûts de construction chaque jour.`).slice(0, 4900) }
+  };
+}
+
 export function buildPlan(now = new Date(), forceTemplate = null) {
   const date = nairobiDate(now);
   const index = dayIndex(date);
@@ -690,6 +731,13 @@ export function buildPlan(now = new Date(), forceTemplate = null) {
   const yx = ytExtras(template, reel, series);
   const ytDesc = [split(compose("youtube")).body, "🔔 Subscribe for a daily rate and build-cost check.", yx.hashtags.join(" ")].join("\n\n");
   captions.youtube = { title: ytTitle(template, reel), description: ytDesc.slice(0, 5000).replace(/[<>]/g, ""), tags: yx.tags, playlists: yx.playlists, comment: `${q.comment || "Where do you send money to? 👇"}\n\nCompare any amount 👉 ${site}/?ref=yt`.trim(), language: "en" };
+  const fr = frenchFor(template, reel);
+  if (fr) {
+    for (const k of ["instagram", "facebook", "tiktok"]) captions[k] = `🇫🇷 ${fr[k]}\n\n🇬🇧 ${captions[k]}`;
+    if (captions.tiktok.length > TIKTOK_MAX) captions.tiktok = captions.tiktok.slice(0, TIKTOK_MAX);
+    captions.youtube.localizations = { fr: { title: fr.youtube.title.replace(/[<>]/g, ""), description: fr.youtube.description.replace(/[<>]/g, "") } };
+    reel.lang = "fr";
+  }
   reel.captions = captions;
   // First comments, posted by social-publish.mjs right after each post: the link on Facebook, a
   // question on Instagram (comments there can't hold a clickable link either).
