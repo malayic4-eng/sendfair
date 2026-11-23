@@ -1,0 +1,164 @@
+// Reads Remitly's and Sendwave's standard prices from their public calculators, so their quotes
+// stop going stale when the daily hand check can't run (it needs the owner's computer online).
+// Writes data/direct-quotes.json, which the build merges per route and per provider: a provider
+// that could not be read on a route keeps its previous quote there.
+//
+// Which routes: every route where data/quotes.json has a Remitly or Sendwave quote that does NOT
+// come from the Wise feed (the feed already refreshes those hourly), plus EXTRA below.
+// How: a headless browser opens the provider's public converter page, then asks the same price
+// endpoint that page uses, at SendFair's reference amount. Standard rates only: Remitly's
+// "promotional_exchange_rate" and Sendwave's "Intro Rate Discount" are ignored.
+// Run hourly by .github/workflows/update-midmarket.yml; any failure leaves the old quote in place.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { applyOverrides } from "./feed-lib.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8"));
+const readOpt = (f, d) => { try { return read(f); } catch { return d; } };
+
+export const SEND = {
+  uk: { iso3: "GBR", iso2: "gb", cur: "GBP", swLocale: "en-gb", rmLocale: "gb/en" },
+  us: { iso3: "USA", iso2: "us", cur: "USD", swLocale: "en-us", rmLocale: "us/en" },
+  canada: { iso3: "CAN", iso2: "ca", cur: "CAD", swLocale: "en-ca", rmLocale: "ca/en" },
+  australia: { iso3: "AUS", iso2: "au", cur: "AUD", swLocale: null, rmLocale: "au/en" },
+};
+export const RECV = {
+  nigeria: ["NGA", "ng", "NGN"], ghana: ["GHA", "gh", "GHS"], kenya: ["KEN", "ke", "KES"], uganda: ["UGA", "ug", "UGX"],
+  zambia: ["ZMB", "zm", "ZMW"], zimbabwe: ["ZWE", "zw", "USD"], egypt: ["EGY", "eg", "EGP"], morocco: ["MAR", "ma", "MAD"],
+  senegal: ["SEN", "sn", "XOF"], ivorycoast: ["CIV", "ci", "XOF"], mali: ["MLI", "ml", "XOF"], cameroon: ["CMR", "cm", "XAF"],
+  ethiopia: ["ETH", "et", "ETB"], southafrica: ["ZAF", "za", "ZAR"], tanzania: ["TZA", "tz", "TZS"], rwanda: ["RWA", "rw", "RWF"],
+};
+// Routes worth reading even without an existing hand-checked quote (found offered on 23 Nov 2026).
+const EXTRA = [["remitly", "us-zambia"]];
+
+const isFeed = (q) => q.source === "wise-feed" || q.feed === true;
+const num = (v) => (v === null || v === undefined || v === "" ? NaN : Number(v));
+
+export function pickJobs(quotesFile, defaultAmounts) {
+  const seen = new Set(), jobs = [];
+  const add = (provider, route) => {
+    const key = provider + "|" + route;
+    const [sid, rid] = route.split("-");
+    const s = SEND[sid], r = RECV[rid];
+    if (seen.has(key) || !s || !r) return;
+    if (provider === "sendwave" && !s.swLocale) return;
+    seen.add(key);
+    jobs.push({ provider, route, s, r: { iso3: r[0], iso2: r[1], cur: r[2] }, amount: (defaultAmounts && defaultAmounts[s.cur]) || 250 });
+  };
+  for (const [route, list] of Object.entries(quotesFile.quotes || {})) {
+    for (const q of list || []) if ((q.provider === "remitly" || q.provider === "sendwave") && !isFeed(q)) add(q.provider, route);
+  }
+  for (const [p, r] of EXTRA) add(p, r);
+  return jobs;
+}
+
+// Remitly calculator estimate -> { rate, fee } at the standard rate, or null.
+export function parseRemitly(json) {
+  const e = json && json.estimate;
+  if (!e || !e.exchange_rate) return null;
+  const rate = num(e.exchange_rate.base_rate);
+  // Fee before any first-transfer discount, so returning customers aren't shown a waived fee.
+  const fee = (num(e.fee && e.fee.total_fee_amount) || 0) + (num(e.discount && e.discount.fee_discount_amount) || 0);
+  if (!(rate > 0) || !(fee >= 0)) return null;
+  return { rate, fee: Math.round(fee * 100) / 100, payIn: e.pay_in_method || "" };
+}
+
+// Sendwave public pricing -> { rate, fee } at the standard (base) rate, or null.
+export function parseSendwave(json) {
+  if (!json || json.code) return null;
+  const rate = num(json.baseExchangeRate), fee = num(json.baseFeeAmount);
+  if (!(rate > 0) || !(fee >= 0)) return null;
+  return { rate, fee: Math.round(fee * 100) / 100 };
+}
+
+// Reject a rate more than 2% above or 12% below mid-market (same rule as the hand check).
+export function sane(rate, mid) {
+  if (!(mid > 0)) return true;
+  return rate <= mid * 1.02 && rate >= mid * 0.88;
+}
+
+export function midFor(midmarket, s, r) {
+  const rates = (midmarket && midmarket.rates) || {};
+  return rates[r.cur] && rates[s.cur] ? rates[r.cur] / rates[s.cur] : NaN;
+}
+
+export function buildQuote(job, parsed, prev, now) {
+  const name = job.provider === "remitly" ? "Remitly" : "Sendwave";
+  const q = {
+    provider: job.provider, rate: parsed.rate, feeFixed: parsed.fee, feePct: 0,
+    payout: (prev && prev.payout && prev.payout.length) ? prev.payout : ["bank"],
+    speed: (prev && prev.speed) || "",
+    note: `Updated automatically from ${name}'s website (standard rate; new-customer offers not included); confirm on the provider's site`,
+    refAmount: job.amount, checkedAt: now, source: "scrape",
+  };
+  if (prev && prev.country) q.country = prev.country;
+  if (prev && prev.variant) q.variant = prev.variant;
+  return q;
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function main() {
+  const { chromium } = await import("playwright");
+  const quotesFile = read("data/quotes.json");
+  const config = read("config.json");
+  // Same mid-market reference the site shows: the free feed corrected with Wise's own rates.
+  const midmarket = readOpt("data/midmarket.json", {});
+  try { applyOverrides(midmarket, read("data/mid-overrides.json")); } catch {}
+  const jobs = pickJobs(quotesFile, config.defaultAmounts);
+  const prevOf = (job) => ((quotesFile.quotes || {})[job.route] || []).find((q) => q.provider === job.provider && !isFeed(q));
+
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ locale: "en-GB" });
+  const out = { updatedAt: new Date().toISOString(), quotes: {} };
+  let ok = 0; const failed = [];
+  try {
+    const pages = {};
+    const pageFor = async (provider) => {
+      if (pages[provider]) return pages[provider];
+      const page = await ctx.newPage();
+      const url = provider === "remitly" ? "https://www.remitly.com/gb/en/currency-converter/gbp-to-ngn-rate" : "https://www.sendwave.com/en-gb";
+      await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
+      await page.waitForTimeout(4000);
+      pages[provider] = page;
+      return page;
+    };
+    for (const job of jobs) {
+      let parsed = null, why = "";
+      try {
+        const page = await pageFor(job.provider);
+        const url = job.provider === "remitly"
+          ? `https://api.remitly.com/v3/calculator/estimate?conduit=${job.s.iso3}%3A${job.s.cur}-${job.r.iso3}%3A${job.r.cur}&anchor=SEND&amount=${job.amount}&purpose=OTHER&customer_segment=STANDARD&customer_recognition=UNRECOGNIZED&strict_promo=false`
+          : `/api/pricing/public?amountType=SEND&receiveCurrency=${job.r.cur}&amount=${job.amount}&sendCurrency=${job.s.cur}&sendCountryIso2=${job.s.iso2}&receiveCountryIso2=${job.r.iso2}&locale=${job.s.swLocale}`;
+        for (let attempt = 0; attempt < 4 && !parsed; attempt++) {
+          if (attempt) await sleep(6000 * attempt);
+          const json = await page.evaluate(async (u) => { try { const r = await fetch(u); return await r.json(); } catch (e) { return { error: String(e) }; } }, url);
+          parsed = job.provider === "remitly" ? parseRemitly(json) : parseSendwave(json);
+          if (!parsed) why = JSON.stringify(json).slice(0, 120);
+          // Remitly says "unsupported corridor" for routes it doesn't serve: don't retry those.
+          if (!parsed && /unsupported corridor/i.test(why)) break;
+        }
+        await sleep(2500);
+      } catch (e) { why = e && e.message; }
+      const mid = midFor(midmarket, job.s, job.r);
+      if (parsed && !sane(parsed.rate, mid)) { why = `rate ${parsed.rate} outside 2%/12% of mid ${mid.toFixed(4)}`; parsed = null; }
+      if (!parsed) { failed.push(`${job.provider} ${job.route}: ${why}`); continue; }
+      (out.quotes[job.route] = out.quotes[job.route] || []).push(buildQuote(job, parsed, prevOf(job), new Date().toISOString()));
+      ok++;
+    }
+  } finally {
+    await browser.close();
+  }
+  for (const f of failed) console.log("skipped " + f);
+  if (!ok) {
+    console.error("Remitly/Sendwave: nothing read. Leaving data/direct-quotes.json unchanged.");
+    process.exitCode = 1;
+    return;
+  }
+  fs.writeFileSync(path.join(ROOT, "data/direct-quotes.json"), JSON.stringify(out, null, 1) + "\n");
+  console.log(`Remitly/Sendwave: ${ok} of ${jobs.length} quotes read, ${failed.length} skipped.`);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
