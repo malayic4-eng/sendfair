@@ -216,6 +216,22 @@ for (const [file, providers] of [
     quotesFile.quotes[k] = [...(list || []), ...(quotesFile.quotes[k] || []).filter((q) => !providers.has(q.provider))];
   }
 }
+// Remitly/Sendwave read automatically from their own calculators (scripts/fetch-remitly-sendwave.mjs).
+// Replaced per route AND per provider, and only the non-feed quote: a provider that couldn't be
+// read on a route keeps its earlier quote, and Wise-feed quotes are never touched. A direct quote
+// older than the quote it would replace is ignored.
+{
+  const direct = readOptional("data/direct-quotes.json", { quotes: {} });
+  const fromFeed = (q) => q.source === "wise-feed" || q.feed === true;
+  for (const [k, list] of Object.entries(direct.quotes || {})) {
+    const cur = quotesFile.quotes[k] || [];
+    const fresh = (list || []).filter((d) => !cur.some((q) => q.provider === d.provider && !fromFeed(q) && (q.checkedAt || "") > (d.checkedAt || "")));
+    const ids = new Set(fresh.map((q) => q.provider));
+    if (!ids.size) continue;
+    quotesFile.quotes[k] = [...fresh, ...cur.filter((q) => !(ids.has(q.provider) && !fromFeed(q)))];
+    if (quotesFile.coverage && quotesFile.coverage[k]) for (const id of ids) if (!quotesFile.coverage[k].includes(id)) quotesFile.coverage[k].push(id);
+  }
+}
 const quotes = quotesFile.quotes || {};
 const isAutoQ = (q) => q.source === "wise-feed" || q.source === "partner-feed" || q.source === "worldremit" || q.source === "scrape" || q.feed === true || /^Updated automatically|^From .+ partner feed/.test(q.note || "");
 const handCheckedRoutes = Object.entries(quotes).filter(([, list]) => (list || []).some((q) => !isAutoQ(q))).length;
@@ -1415,13 +1431,13 @@ const flightsTracked = !!(partners.travel || {}).flightsWrap;
 const esimTracked = !!(partners.travel || {}).esimWrap;
 const relFor = (tracked) => tracked ? "sponsored nofollow noopener" : "nofollow noopener";
 const extraHref = (prefix, r, x) => TRACK_PARTNERS ? `${prefix}go/${x.id}?r=fly-${r.id}` : extraTarget(partners, x.id, r.id);
-const EXTRA_KINDS = [["transfer", "Airport pickup"], ["car", "Car hire"], ["esim", "Other travel eSIMs"], ["flights", "Another flight search"], ["claim", "Flight delayed or cancelled?"], ["activity", "Things to do while you're home"]];
+const EXTRA_KINDS = [["hotel", "Where to stay"], ["transfer", "Airport pickup"], ["car", "Car hire"], ["esim", "Other travel eSIMs"], ["flights", "Another flight search"], ["claim", "Flight delayed or cancelled?"], ["activity", "Things to do while you're home"]];
 function extrasBlock(r, prefix) {
   const xs = extrasFor(partners, r.id);
   if (!xs.length) return "";
   const groups = EXTRA_KINDS.map(([k, label]) => [label, xs.filter((x) => x.kind === k)]).filter(([, l]) => l.length);
   return `<h2>Plan the rest of the trip</h2>
-<p>Booked the flight? These cover the airport run, a car, data and what to do if the flight goes wrong.</p>
+<p>Booked the flight? These cover where to stay, the airport run, a car, data and what to do if the flight goes wrong.</p>
 <div class="trip-extras">${groups.map(([label, l]) => `<div class="trip-group"><h3>${esc(label)}</h3>${l.map((x) => `<a class="trip-card" href="${esc(extraHref(prefix, r, x))}" target="_blank" rel="${x.wrap ? "sponsored nofollow noopener" : "nofollow noopener"}"><strong>${esc(x.name)}</strong><span>${esc(x.blurb)}</span></a>`).join("")}</div>`).join("")}</div>`;
 }
 const hasFlyPage = (r) => ((partners.airports || {})[r.id] || []).length > 0;
@@ -1862,7 +1878,7 @@ function writeFlyingHome() {
   if (!rs.length) return;
   const senders = corridors.senders.filter((s) => ((partners.origins || {})[s.id] || []).length);
   const travelDisclosure = (flightsTracked || esimTracked)
-    ? `Some flight, eSIM, airport pickup, car hire, claim and activity links are affiliate links: if you book, we may earn a commission at no extra cost to you. It never changes the advice on this page.`
+    ? `Some flight, hotel, eSIM, airport pickup, car hire, claim and activity links are affiliate links: if you book, we may earn a commission at no extra cost to you. It never changes the advice on this page.`
     : `Flight and eSIM links open the search sites directly. SendFair earns nothing from them.`;
   for (const r of rs) {
     const rel = flyPath(r), prefix = "../../";
@@ -3671,7 +3687,7 @@ const trust = {
 <p>SendFair is free to use. We earn money in two ways:</p>
 <ul><li><strong>Referral commissions.</strong> ${hasAffiliate ? 'Some "Go to" buttons are affiliate links. If you open an account and make your first transfer, the provider may pay us a fee. You pay the same either way.' : 'We intend to earn a referral commission from some providers when you sign up through us. Those affiliate links are being added as each provider approves us, and you never pay more.'}</li>${hasAds ? `<li><strong>Advertising.</strong> Some pages show ads served by Google. Ads are labelled as ads, are never placed inside the ranking, and advertisers cannot choose or influence where a service ranks.</li>` : `<li><strong>Advertising.</strong> We don't show ads at the moment. If we ever do, they will be labelled, kept out of the ranking, and this page will say so.</li>`}</ul>
 <p>Neither affects the ranking. Results are sorted only by how much your recipient receives. Providers that pay us nothing appear and rank on the same terms.</p>
-<ul><li><strong>Sponsored listings.</strong> Builders, suppliers, SACCOs and banks can pay for a listing under the house calculator for a country. Each one is labelled Sponsored, sits outside the receipt and never changes a price, a quantity or the total. Sponsors never appear in the transfer rankings. See <a href="${link("../", "advertise/")}">advertise on SendFair</a>.</li><li><strong>Travel links.</strong> ${(partners.travel || {}).flightsWrap || (partners.travel || {}).esimWrap ? "Flight, eSIM, airport pickup, car hire, flight-delay claim and activity links on the flying-home pages are affiliate links (through Travelpayouts). If you book, we may earn a commission at no extra cost to you." : "The flight and eSIM links on the flying-home pages open the search sites directly and earn us nothing at the moment. If that changes, the links will be marked and this page will say so."}</li></ul>
+<ul><li><strong>Sponsored listings.</strong> Builders, suppliers, SACCOs and banks can pay for a listing under the house calculator for a country. Each one is labelled Sponsored, sits outside the receipt and never changes a price, a quantity or the total. Sponsors never appear in the transfer rankings. See <a href="${link("../", "advertise/")}">advertise on SendFair</a>.</li><li><strong>Travel links.</strong> ${(partners.travel || {}).flightsWrap || (partners.travel || {}).esimWrap ? "Flight, hotel, eSIM, airport pickup, car hire, flight-delay claim and activity links on the flying-home pages are affiliate links (through Travelpayouts). If you book, we may earn a commission at no extra cost to you." : "The flight and eSIM links on the flying-home pages open the search sites directly and earn us nothing at the moment. If that changes, the links will be marked and this page will say so."}</li></ul>
 <p>The receipt itself is not paid for by a supplier or a contractor. Choosing a roof sheet, a door or a tile does not earn us a fee.</p>`],
   "privacy/": ["Privacy policy", "How SendFair handles personal data: the little it collects, mostly an email if you set a rate alert, your rights, and how to contact us.", `
 <h1>Privacy policy</h1>

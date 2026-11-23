@@ -49,6 +49,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 20
         run: node scripts/fetch-worldremit.mjs
+      - name: Read Remitly and Sendwave standard prices
+        id: remitlysendwave
+        if: ${{ steps.chromium.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 15
+        run: node scripts/fetch-remitly-sendwave.mjs
 
       # ---- Rates and the Wise feed (order matters) ----
       - name: Fetch mid-market rates
@@ -111,7 +117,7 @@ jobs:
           git config user.name "sendfair-bot"
           git config user.email "actions@users.noreply.github.com"
           for f in data/midmarket.json data/mid-overrides.json data/wise-feed.json data/quotes.json data/history.json data/payout-methods.json \
-                   data/worldremit-quotes.json data/adapters/state.json data/adapters/log.jsonl data/adapters/alerts.jsonl; do
+                   data/worldremit-quotes.json data/direct-quotes.json data/adapters/state.json data/adapters/log.jsonl data/adapters/alerts.jsonl; do
             [ -f "$f" ] && git add "$f"
           done
           if git diff --cached --quiet; then
@@ -134,6 +140,7 @@ jobs:
           [ "${{ steps.playwright.outcome }}" = "failure" ] && failed="$failed playwright-install"
           [ "${{ steps.chromium.outcome }}" = "failure" ] && failed="$failed chromium-install"
           [ "${{ steps.worldremit.outcome }}" = "failure" ] && failed="$failed worldremit"
+          [ "${{ steps.remitlysendwave.outcome }}" = "failure" ] && failed="$failed remitly-sendwave"
           [ "${{ steps.midmarket.outcome }}" = "failure" ] && failed="$failed fetch-midmarket"
           [ "${{ steps.wisefeed.outcome }}" = "failure" ] && failed="$failed fetch-wise-feed"
           [ "${{ steps.midfromwise.outcome }}" = "failure" ] && failed="$failed mid-from-wise"
