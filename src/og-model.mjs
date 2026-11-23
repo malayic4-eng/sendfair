@@ -12,7 +12,7 @@ export function resultModel(data, route, amount, now) {
   const pmap = Object.fromEntries((((providers && providers.providers) || []).map((p) => [p.id, p])));
   const rows = R.rank({
     list,
-    feed: (feed && feed.routes && feed.routes[route]) || null,
+    ...R.routeOpts(corridors, feed, route),
     providers: pmap,
     amount,
     payout: "all",

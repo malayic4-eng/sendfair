@@ -21,9 +21,14 @@ const qf = { quotes: {
   "europe-ghana": [{ provider: "remitly" }],
 } };
 const jobs = pickJobs(qf, { GBP: 250, USD: 300 }).map((j) => j.provider + " " + j.route + " " + j.amount);
-assert.deepEqual(jobs.sort(), ["remitly uk-nigeria 250", "remitly us-zambia 300", "sendwave uk-kenya 250", "sendwave uk-nigeria 250"]);
+for (const j of ["remitly uk-nigeria 250", "remitly us-zambia 300", "sendwave uk-kenya 250", "sendwave uk-nigeria 250", "sendwave uk-zimbabwe 250", "remitly canada-cameroon 250"]) assert.ok(jobs.includes(j), j);
+assert.ok(!jobs.includes("remitly uk-kenya 250"), "feed-covered Remitly is not re-read");
+assert.ok(!jobs.some((j) => j.startsWith("sendwave australia-")), "Sendwave doesn't send from Australia");
+assert.equal(new Set(jobs).size, jobs.length, "no duplicate jobs");
 assert.equal(SEND.australia.swLocale, null);
 // Quote keeps the previous payout and country, and is marked automatic.
 const q = buildQuote({ provider: "remitly", amount: 250 }, { rate: 766.63, fee: 0 }, { payout: ["mobile", "bank"], country: "SN" }, "2026-11-24T10:00:00Z");
-assert.equal(q.source, "scrape"); assert.deepEqual(q.payout, ["mobile", "bank"]); assert.equal(q.country, "SN"); assert.equal(q.refAmount, 250);
+assert.equal(q.source, "scrape");
+const q2 = buildQuote({ provider: "sendwave", amount: 250, r: { iso2: "ci" } }, { rate: 760, fee: 0 }, null, "2026-11-24T10:00:00Z");
+assert.equal(q2.country, "CI"); assert.deepEqual(q2.payout, []); assert.deepEqual(q.payout, ["mobile", "bank"]); assert.equal(q.country, "SN"); assert.equal(q.refAmount, 250);
 console.log("fetch-remitly-sendwave: all tests passed");

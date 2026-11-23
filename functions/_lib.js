@@ -25,7 +25,24 @@ export async function siteData(context) {
   const [corridors, providers] = await Promise.all([get("/data/corridors.json"), get("/data/providers.json")]);
   const routes = new Set(corridors.senders.flatMap((s) => corridors.receivers.map((r) => `${s.id}-${r.id}`)));
   const pmap = Object.fromEntries(providers.providers.map((p) => [p.id, p]));
-  return { routes, pmap };
+  return { routes, pmap, corridors };
+}
+
+// Fills a provider's routeUrl for one route, so "Go" opens that provider's page for the corridor
+// (not its homepage). Placeholders: {scur} {rcur} (lower-case currencies), {scc} {rcc} (lower-case
+// country codes; Europe uses de), {route}. Returns "" when the route or a placeholder is unknown.
+export function fillRouteUrl(tpl, corridors, route) {
+  if (!tpl || !corridors) return "";
+  const [sid, ...rest] = String(route || "").split("-");
+  const s = (corridors.senders || []).find((x) => x.id === sid);
+  const r = (corridors.receivers || []).find((x) => x.id === rest.join("-"));
+  if (!s || !r) return "";
+  const scc = s.iso2 === "EU" ? "de" : String(s.iso2 || "").toLowerCase();
+  const out = String(tpl)
+    .replace(/\{scur\}/g, String(s.currency).toLowerCase()).replace(/\{rcur\}/g, String(r.currency).toLowerCase())
+    .replace(/\{scc\}/g, scc).replace(/\{rcc\}/g, String(r.iso2 || "").toLowerCase())
+    .replace(/\{route\}/g, encodeURIComponent(route));
+  return /^https:\/\//.test(out) && !/[{}]/.test(out) ? out : "";
 }
 
 export function month(offset = 0, now = new Date()) {
@@ -36,4 +53,12 @@ export function month(offset = 0, now = new Date()) {
 export async function sha256(text) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// Constant-time string compare for passwords and keys (no early exit on the first wrong character).
+export function safeEqual(a, b) {
+  const x = String(a || ""), y = String(b || "");
+  let out = x.length ^ y.length;
+  for (let i = 0; i < Math.max(x.length, y.length); i++) out |= (x.charCodeAt(i) || 0) ^ (y.charCodeAt(i) || 0);
+  return out === 0;
 }

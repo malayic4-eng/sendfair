@@ -312,15 +312,17 @@
       var hands = mine.filter(function (q) { return !isAuto(q); });
       var newestHand = hands.sort(function (a, b) { return ageHours(a.checkedAt, now) - ageHours(b.checkedAt, now); })[0];
       if (newestHand && ageHours(newestHand.checkedAt, now) <= lockH) return;
+      // Payout only from hand-checked quotes (the feed doesn't say); unknown stays empty ("Not stated"), never "Bank".
       var payout = [];
-      mine.forEach(function (q) { (q.payout || []).forEach(function (m) { if (payout.indexOf(m) < 0) payout.push(m); }); });
+      hands.forEach(function (q) { (q.payout || []).forEach(function (m) { if (payout.indexOf(m) < 0) payout.push(m); }); });
+      if (!payout.length) mine.forEach(function (q) { (q.payout || []).forEach(function (m) { if (payout.indexOf(m) < 0) payout.push(m); }); });
       var speed = f.speed || (hands.filter(function (q) { return q.speed; })[0] || {}).speed || "";
       // Tiers: passed in, on the feed row, or kept from the published quote of the same collection.
       var same = mine.filter(function (q) { return isAuto(q) && q.checkedAt === f.collected && q.tiers; })[0];
       var tiers = (o.feedTiers && o.feedTiers[id]) || f.tiers || (same && same.tiers) || null;
       var nq = {
         provider: id, variant: "", rate: Number(f.rate), feeFixed: Number(f.fee) || 0, feePct: 0,
-        payout: payout.length ? payout : ["bank"], speed: speed,
+        payout: payout, speed: speed,
         note: "Updated automatically from " + sourceLabel({ source: "wise-feed" }) + "; confirm on the provider's site",
         refAmount: amount, checkedAt: f.collected, source: "wise-feed"
       };
@@ -602,7 +604,23 @@
     return "Compare what actually arrives when you send money from " + c.s.short + " to " + c.r.name + ": " + url;
   }
 
-  var api = { LABEL: LABEL, esc: esc, money: money, rateStr: rateStr, midRate: midRate, ageHours: ageHours, ago: ago, absTime: absTime,
+  // The route-specific options every caller must pass so its ranking matches the route page:
+  // the Wise feed rows and their amount tiers, the receiving country, and whether that country
+  // shares its currency with another (Zimbabwe and DR Congo both pay USD; XOF is shared).
+  function routeOpts(corridors, feedFile, route) {
+    var rid = String(route || "").split("-").slice(1).join("-");
+    var receivers = (corridors && corridors.receivers) || [];
+    var r = receivers.filter(function (x) { return x.id === rid; })[0];
+    var shared = !!r && receivers.filter(function (x) { return x.currency === r.currency; }).length > 1;
+    return {
+      feed: ((feedFile && feedFile.routes) || {})[route] || null,
+      feedTiers: ((feedFile && feedFile.tiers) || {})[route] || null,
+      country: r ? r.iso2 : undefined,
+      sharedCurrency: shared
+    };
+  }
+
+  var api = { routeOpts: routeOpts, LABEL: LABEL, esc: esc, money: money, rateStr: rateStr, midRate: midRate, ageHours: ageHours, ago: ago, absTime: absTime,
     evaluate: evaluate, payFor: payFor, tierAt: tierAt, midAt: midAt, midSuspect: midSuspect, feeStr: feeStr, rank: rank, renderResults: renderResults, metaLine: metaLine, shareText: shareText, notice: notice, moneyHtml: moneyHtml, homeTime: homeTime, leaders: leaders, names: names, picks: picks, spark: spark, badge: badge, mergeFeed: mergeFeed, promoRate: promoRate, SSA: SSA };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.SFRank = api;
 })(typeof window !== "undefined" ? window : this);

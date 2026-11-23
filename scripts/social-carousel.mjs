@@ -10,6 +10,7 @@
 //   node scripts/social-carousel.mjs --publish   post the rendered carousel (DRY_RUN=1: log only)
 // FORCE_TOPIC=land|fly-home|christmas|stage-payments|checklist renders that topic on any day.
 import fs from "node:fs";
+import { mergeScraped } from "./merge-scraped.mjs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
@@ -24,7 +25,7 @@ const config = read("config.json");
 const corridors = read("data/corridors.json");
 const buildCosts = read("data/build-costs.json");
 const midmarket = read("data/midmarket.json");
-const quotes = read("data/quotes.json");
+const quotes = mergeScraped(read("data/quotes.json"), process.cwd());
 const providers = read("data/providers.json").providers;
 const schedule = read("data/social/schedule.json");
 const tags = read("data/social/hashtags.json");
@@ -79,7 +80,7 @@ function bestToday(sid, cid) {
   const s = corridors.senders.find((x) => x.id === sid), r = corridors.receivers.find((x) => x.id === cid);
   if (!s || !r) return null;
   const route = `${sid}-${cid}`, amount = config.defaultAmounts[s.currency] || 250;
-  const rows = R.rank({ list: (quotes.quotes || {})[route] || [], feed: (feed.routes || {})[route] || null, providers: pmap, amount, payout: "all", mid: R.midRate(midmarket, s.currency, r.currency), now: Date.now(), staleH: config.staleAfterHours || 36, hideH: config.hideAfterHours || 72 }).filter((x) => !x.stale);
+  const rows = R.rank({ ...R.routeOpts(corridors, feed, route), list: (quotes.quotes || {})[route] || [], providers: pmap, amount, payout: "all", mid: R.midRate(midmarket, s.currency, r.currency), now: Date.now(), staleH: config.staleAfterHours || 36, hideH: config.hideAfterHours || 72 }).filter((x) => !x.stale);
   return rows.length ? { s, r, amount, top: rows[0] } : null;
 }
 

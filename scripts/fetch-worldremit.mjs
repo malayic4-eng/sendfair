@@ -58,7 +58,7 @@ async function scrape(browser, job) {
     const promo = /First Transfer Rate/i.test(text);
     if (!rate || rate <= 0 || promo) return { quote: null, text };
     const fee = parseFee(text);
-    const quote = { provider: "worldremit", rate, feeFixed: fee, feePct: 0, payout: ["bank"], speed: "", note: "Updated automatically from WorldRemit; confirm on the provider's site", refAmount: job.amount, checkedAt: new Date().toISOString(), source: "worldremit" };
+    const quote = { provider: "worldremit", rate, feeFixed: fee, feePct: 0, payout: [], speed: "", note: "Updated automatically from WorldRemit; confirm on the provider's site", refAmount: job.amount, checkedAt: new Date().toISOString(), source: "worldremit" };
     return { quote, text };
   } catch (e) {
     console.log(`${job.route}: ${e && e.message}`);

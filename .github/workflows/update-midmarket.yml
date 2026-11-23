@@ -53,7 +53,7 @@ jobs:
         id: remitlysendwave
         if: ${{ steps.chromium.outcome == 'success' }}
         continue-on-error: true
-        timeout-minutes: 15
+        timeout-minutes: 25
         run: node scripts/fetch-remitly-sendwave.mjs
 
       # ---- Rates and the Wise feed (order matters) ----

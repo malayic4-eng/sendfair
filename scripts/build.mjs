@@ -3,6 +3,7 @@
 //   --demo     fills the site with clearly labelled example quotes (previews only, never deploy)
 //   --preview  writes links as .../index.html and uses hosted fonts so the site works inside a file preview
 import fs from "node:fs";
+import { mergeScraped } from "./merge-scraped.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -205,33 +206,8 @@ if (DEMO) {
   quotesFile = { updatedAt: new Date(NOW - 2 * 3600000).toISOString(), coverage, quotes: out };
   demoReports = { routes: reps };
 }
-// Merge quotes scraped directly from operators' own sites (separate files) so those providers
-// appear on more routes than the Wise feed alone provides.
-for (const [file, providers] of [
-  ["worldremit-quotes.json", new Set(["worldremit"])],
-  ["extra-quotes.json", new Set(["ria", "mukuru", "transfergo", "paysend", "xe", "smallworld", "ace", "sigue", "ofx"])],
-]) {
-  const scraped = readOptional(`data/${file}`, { quotes: {} });
-  for (const [k, list] of Object.entries(scraped.quotes || {})) {
-    quotesFile.quotes[k] = [...(list || []), ...(quotesFile.quotes[k] || []).filter((q) => !providers.has(q.provider))];
-  }
-}
-// Remitly/Sendwave read automatically from their own calculators (scripts/fetch-remitly-sendwave.mjs).
-// Replaced per route AND per provider, and only the non-feed quote: a provider that couldn't be
-// read on a route keeps its earlier quote, and Wise-feed quotes are never touched. A direct quote
-// older than the quote it would replace is ignored.
-{
-  const direct = readOptional("data/direct-quotes.json", { quotes: {} });
-  const fromFeed = (q) => q.source === "wise-feed" || q.feed === true;
-  for (const [k, list] of Object.entries(direct.quotes || {})) {
-    const cur = quotesFile.quotes[k] || [];
-    const fresh = (list || []).filter((d) => !cur.some((q) => q.provider === d.provider && !fromFeed(q) && (q.checkedAt || "") > (d.checkedAt || "")));
-    const ids = new Set(fresh.map((q) => q.provider));
-    if (!ids.size) continue;
-    quotesFile.quotes[k] = [...fresh, ...cur.filter((q) => !(ids.has(q.provider) && !fromFeed(q)))];
-    if (quotesFile.coverage && quotesFile.coverage[k]) for (const id of ids) if (!quotesFile.coverage[k].includes(id)) quotesFile.coverage[k].push(id);
-  }
-}
+// Quotes read straight from providers' own sites (WorldRemit, extra providers, Remitly/Sendwave).
+mergeScraped(quotesFile, ROOT);
 const quotes = quotesFile.quotes || {};
 const isAutoQ = (q) => q.source === "wise-feed" || q.source === "partner-feed" || q.source === "worldremit" || q.source === "scrape" || q.feed === true || /^Updated automatically|^From .+ partner feed/.test(q.note || "");
 const handCheckedRoutes = Object.entries(quotes).filter(([, list]) => (list || []).some((q) => !isAutoQ(q))).length;
@@ -355,7 +331,7 @@ function routeContext(s, r, prefix, amount) {
   return {
     s, r, key: k, amount, payout: "all", mid, rows, allRows: rows, hist: histFor(k), now: NOW, midPrev: midmarket.previous ? R.midRate(midmarket.previous, s.currency, r.currency) : null, midPrevAt: midmarket.previous && midmarket.previous.updatedAt, timeStyle: "absolute", anyQuotes: list.length > 0, reports: demoReports ? demoReports.routes[k] : {},
     hrefFor: hrefFor(prefix), disclosureHref: link(prefix, "disclosure/"), checkList: cov.map((id) => providers[id]).filter(Boolean),
-    avgPct: config.regionalAverageCost.percent, avgLabel: config.regionalAverageCost.label,
+    avgPct: config.regionalAverageCost.percent, avgLabel: config.regionalAverageCost.label, ssa: !!(R.SSA && R.SSA[r.id]),
     midUpdated: R.midAt(midmarket, s.currency, r.currency), quotesUpdated: quotesFile.updatedAt,
     feed: wiseFeedData.routes[k], feedTiers: (wiseFeedData.tiers || {})[k], country: r.iso2, sharedCurrency: SHARED_CUR.has(r.currency), refAmount: config.defaultAmounts[s.currency]
   };
@@ -677,14 +653,23 @@ function quoteCheckCurrencyOptions(selected) {
   ["USD", "GBP", "EUR"].forEach((c) => set.add(c));
   return [...set].sort().map((c) => `<option value="${esc(c)}"${c === selected ? " selected" : ""}>${esc(c)}</option>`).join("");
 }
+// Only show prices in a currency the payment account can actually charge (a Kenyan Paystack account
+// charges KES), so a visitor is never shown NGN 12,000 and then charged KES 1,500.
+function quoteCheckShownPrices() {
+  const allowed = !QC_TEST && QC.payment && Array.isArray(QC.payment.currencies) && QC.payment.currencies.length ? QC.payment.currencies.map((c) => String(c).toUpperCase()) : null;
+  if (!allowed) return { prices: QC.prices, def: QC.defaultPriceCurrency };
+  const prices = Object.fromEntries(Object.entries(QC.prices).filter(([c]) => allowed.includes(c)));
+  if (!Object.keys(prices).length) return { prices: QC.prices, def: QC.defaultPriceCurrency };
+  return { prices, def: prices[QC.defaultPriceCurrency] ? QC.defaultPriceCurrency : Object.keys(prices)[0] };
+}
 function quoteCheckPriceString() {
-  return Object.entries(QC.prices).map(([cur, amount]) => `${cur} ${Number(amount).toLocaleString("en")}`).join(" · ");
+  return Object.entries(quoteCheckShownPrices().prices).map(([cur, amount]) => `${cur} ${Number(amount).toLocaleString("en")}`).join(" · ");
 }
 function quoteCheckClientConfig() {
   return {
     enabled: QC_ON,
-    prices: QC.prices,
-    defaultPriceCurrency: QC.defaultPriceCurrency,
+    prices: quoteCheckShownPrices().prices,
+    defaultPriceCurrency: quoteCheckShownPrices().def,
     maxFiles: QC.limits.maxFiles,
     maxFileMb: QC.limits.maxFileMb,
     maxTotalMb: QC.limits.maxTotalMb,
@@ -926,7 +911,7 @@ const QUESTION_HAS_DATA = new Map();
 const questionHasData = (q) => {
   if (!QUESTION_HAS_DATA.has(q.slug)) {
     let ok = false;
-    try { ok = !!questionPage(q, { config, corridors, buildCosts, midmarket, quotes: quotesFile, providers, feed: wiseFeedData.routes, now: NOW, site, questions }); } catch { ok = false; }
+    try { ok = !!questionPage(q, { config, corridors, buildCosts, midmarket, quotes: quotesFile, providers, feed: wiseFeedData.routes, feedFile: wiseFeedData, now: NOW, site, questions }); } catch { ok = false; }
     QUESTION_HAS_DATA.set(q.slug, ok);
   }
   return QUESTION_HAS_DATA.get(q.slug);
@@ -1258,7 +1243,7 @@ const frPair = (s, r) => capFirst(frGrammar(`de ${frSender(s)} vers ${frReceiver
 const frPayoutText = (r, k, v) => t(`names.payout.${r.id}.${k}`) || v;
 
 // French interactive comparer: re-ranks with rank.js (window.SFRank) and the same data files as app.js.
-const FR_CMP_JS = "(function(){\nvar C=window.SF_FR_CMP,H=\"hr\"+\"ef\",R,S={},box=document.getElementById(\"sf-fr-cmp\"),inp=document.getElementById(\"sf-fr-amount\"),tb=document.getElementById(\"sf-fr-rows\"),forEl=document.getElementById(\"sf-fr-for\"),msg=document.getElementById(\"sf-fr-msg\"),loading=null,tm;\nif(!C||!box||!inp||!tb)return;\nfunction esc(s){return String(s==null?\"\":s).replace(/[&<>\"']/g,function(c){return{\"&\":\"&amp;\",\"<\":\"&lt;\",\">\":\"&gt;\",'\"':\"&quot;\",\"'\":\"&#39;\"}[c]})}\nfunction num(v,d){return Number(v).toLocaleString(\"fr-FR\",{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/[\u202f\u00a0]/g,\" \")}\nfunction money(v,cur,d){if(d==null)d=Math.abs(v)>=1000?0:2;return num(v,d)+\" \"+(C.symbols[cur]||cur)}\nfunction rate(v){return Number(v).toLocaleString(\"fr-FR\",{maximumFractionDigits:4}).replace(/[\u202f\u00a0]/g,\" \")}\nfunction when(iso){var d=new Date(iso);return isNaN(d)?\"\":d.toLocaleDateString(\"fr-FR\",{day:\"numeric\",month:\"short\",hour:\"2-digit\",minute:\"2-digit\",timeZone:\"UTC\"})}\nfunction go(p){return C.track?C.root+\"go/\"+encodeURIComponent(p.id)+\"?r=\"+encodeURIComponent(C.route):String(p.affiliateUrl||p.website||\"\").replace(\"{route}\",C.route)}\nfunction get(p){return fetch(C.root+p,{cache:\"no-cache\"}).then(function(r){if(!r.ok)throw new Error(p);return r.json()})}\nfunction load(){\n  if(loading)return loading;\n  R=window.SFRank;\n  loading=Promise.all([get(\"data/quotes.json\"),get(\"data/wise-feed.json\").catch(function(){return{routes:{}}}),get(\"data/providers.json\"),get(\"data/midmarket.json\")]).then(function(a){\n    S.list=(a[0].quotes||{})[C.route]||[];S.feed=((a[1]||{}).routes||{})[C.route]||null;S.prov={};(a[2].providers||[]).forEach(function(p){S.prov[p.id]=p});S.mid=a[3];\n  });\n  return loading;\n}\nfunction render(amount){\n  var cfg=(window.SF&&SF.config)||{},p=C.route.split(\"-\");\n  var rows=R.rank({list:S.list,feed:S.feed,providers:S.prov,amount:amount,payout:\"all\",payIn:\"all\",promo:false,mid:R.midRate(S.mid,C.sc,C.rc),now:Date.now(),staleH:cfg.staleAfterHours||36,hideH:cfg.hideAfterHours||72,handLockH:cfg.preferAutoAfterHours||cfg.handLockHours||6,refAmount:(cfg.defaultAmounts||{})[C.sc]});\n  var top=null;for(var i=0;i<rows.length;i++)if(!rows[i].stale){top=rows[i];break}\n  tb.innerHTML=rows.map(function(x){return '<tr><th scope=\"row\">'+esc(x.p.name)+'</th><td class=\"num'+(x===top?\" top\":\"\")+'\">'+esc(money(x.gets,C.rc))+'</td><td>'+(x.ev.fee<0.005?esc(C.txt.sansFrais):esc(money(x.ev.fee,C.sc,2)))+'</td><td class=\"num\">'+esc(rate(x.ev.rate))+'</td><td>'+esc(x.stale?C.txt.notRechecked:when(x.q.checkedAt))+'</td><td><a class=\"go\" '+H+'=\"'+esc(go(x.p))+'\" target=\"_blank\" rel=\"sponsored nofollow noopener\" aria-label=\"'+esc(C.txt.goAria.replace(\"{name}\",x.p.name))+'\">'+esc(C.txt.goLabel)+'</a></td></tr>'}).join(\"\");\n  forEl.textContent=C.txt.tableFor.replace(\"{amount}\",money(amount,C.sc,amount%1?2:0));\n}\nfunction update(){\n  var v=parseFloat(String(inp.value).replace(\",\",\".\"));\n  if(!(v>=1&&v<=1000000)){msg.textContent=C.txt.invalid;return}\n  msg.textContent=C.txt.updating;\n  load().then(function(){render(v);msg.textContent=\"\";try{var u=new URL(location.href);if(v===C.amount)u.searchParams.delete(\"montant\");else u.searchParams.set(\"montant\",String(v));history.replaceState(null,\"\",u)}catch(e){}}).catch(function(){msg.textContent=\"\"});\n}\ninp.addEventListener(\"input\",function(){clearTimeout(tm);tm=setTimeout(update,300)});\nbox.addEventListener(\"click\",function(e){var b=e.target.closest(\"[data-amt]\");if(!b)return;inp.value=b.getAttribute(\"data-amt\");update()});\nfunction start(){var q=new URLSearchParams(location.search).get(\"montant\")||new URLSearchParams(location.search).get(\"amount\");if(q&&parseFloat(q)>0&&parseFloat(q)!==C.amount){inp.value=q;update()}}\nif(document.readyState===\"loading\")document.addEventListener(\"DOMContentLoaded\",start);else start();\n})();";
+const FR_CMP_JS = "(function(){\nvar C=window.SF_FR_CMP,H=\"hr\"+\"ef\",R,S={},box=document.getElementById(\"sf-fr-cmp\"),inp=document.getElementById(\"sf-fr-amount\"),tb=document.getElementById(\"sf-fr-rows\"),forEl=document.getElementById(\"sf-fr-for\"),msg=document.getElementById(\"sf-fr-msg\"),loading=null,tm;\nif(!C||!box||!inp||!tb)return;\nfunction esc(s){return String(s==null?\"\":s).replace(/[&<>\"']/g,function(c){return{\"&\":\"&amp;\",\"<\":\"&lt;\",\">\":\"&gt;\",'\"':\"&quot;\",\"'\":\"&#39;\"}[c]})}\nfunction num(v,d){return Number(v).toLocaleString(\"fr-FR\",{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/[\u202f\u00a0]/g,\" \")}\nfunction money(v,cur,d){if(d==null)d=Math.abs(v)>=1000?0:2;return num(v,d)+\" \"+(C.symbols[cur]||cur)}\nfunction rate(v){return Number(v).toLocaleString(\"fr-FR\",{maximumFractionDigits:4}).replace(/[\u202f\u00a0]/g,\" \")}\nfunction when(iso){var d=new Date(iso);return isNaN(d)?\"\":d.toLocaleDateString(\"fr-FR\",{day:\"numeric\",month:\"short\",hour:\"2-digit\",minute:\"2-digit\",timeZone:\"UTC\"})}\nfunction go(p){return C.track?C.root+\"go/\"+encodeURIComponent(p.id)+\"?r=\"+encodeURIComponent(C.route):String(p.affiliateUrl||p.website||\"\").replace(\"{route}\",C.route)}\nfunction get(p){return fetch(C.root+p,{cache:\"no-cache\"}).then(function(r){if(!r.ok)throw new Error(p);return r.json()})}\nfunction load(){\n  if(loading)return loading;\n  R=window.SFRank;\n  loading=Promise.all([get(\"data/quotes.json\"),get(\"data/wise-feed.json\").catch(function(){return{routes:{}}}),get(\"data/providers.json\"),get(\"data/midmarket.json\")]).then(function(a){\n    S.list=(a[0].quotes||{})[C.route]||[];S.feed=((a[1]||{}).routes||{})[C.route]||null;S.tiers=((a[1]||{}).tiers||{})[C.route]||null;S.prov={};(a[2].providers||[]).forEach(function(p){S.prov[p.id]=p});S.mid=a[3];\n  });\n  return loading;\n}\nfunction render(amount){\n  var cfg=(window.SF&&SF.config)||{},p=C.route.split(\"-\");\n  var rows=R.rank({list:S.list,feed:S.feed,feedTiers:S.tiers,country:C.iso2,sharedCurrency:!!C.shared,providers:S.prov,amount:amount,payout:\"all\",payIn:\"all\",promo:false,mid:R.midRate(S.mid,C.sc,C.rc),now:Date.now(),staleH:cfg.staleAfterHours||36,hideH:cfg.hideAfterHours||72,handLockH:cfg.preferAutoAfterHours||cfg.handLockHours||6,refAmount:(cfg.defaultAmounts||{})[C.sc]});\n  var top=null;for(var i=0;i<rows.length;i++)if(!rows[i].stale){top=rows[i];break}\n  tb.innerHTML=rows.map(function(x){return '<tr><th scope=\"row\">'+esc(x.p.name)+'</th><td class=\"num'+(x===top?\" top\":\"\")+'\">'+esc(money(x.gets,C.rc))+'</td><td>'+(x.ev.fee<0.005?esc(C.txt.sansFrais):esc(money(x.ev.fee,C.sc,2)))+'</td><td class=\"num\">'+esc(rate(x.ev.rate))+'</td><td>'+esc(x.stale?C.txt.notRechecked:when(x.q.checkedAt))+'</td><td><a class=\"go\" '+H+'=\"'+esc(go(x.p))+'\" target=\"_blank\" rel=\"sponsored nofollow noopener\" aria-label=\"'+esc(C.txt.goAria.replace(\"{name}\",x.p.name))+'\">'+esc(C.txt.goLabel)+'</a></td></tr>'}).join(\"\");\n  forEl.textContent=C.txt.tableFor.replace(\"{amount}\",money(amount,C.sc,amount%1?2:0));\n}\nfunction update(){\n  var v=parseFloat(String(inp.value).replace(\",\",\".\"));\n  if(!(v>=1&&v<=1000000)){msg.textContent=C.txt.invalid;return}\n  msg.textContent=C.txt.updating;\n  load().then(function(){render(v);msg.textContent=\"\";try{var u=new URL(location.href);if(v===C.amount)u.searchParams.delete(\"montant\");else u.searchParams.set(\"montant\",String(v));history.replaceState(null,\"\",u)}catch(e){}}).catch(function(){msg.textContent=\"\"});\n}\ninp.addEventListener(\"input\",function(){clearTimeout(tm);tm=setTimeout(update,300)});\nbox.addEventListener(\"click\",function(e){var b=e.target.closest(\"[data-amt]\");if(!b)return;inp.value=b.getAttribute(\"data-amt\");update()});\nfunction start(){var q=new URLSearchParams(location.search).get(\"montant\")||new URLSearchParams(location.search).get(\"amount\");if(q&&parseFloat(q)>0&&parseFloat(q)!==C.amount){inp.value=q;update()}}\nif(document.readyState===\"loading\")document.addEventListener(\"DOMContentLoaded\",start);else start();\n})();";
 function frRoutePage(s, r, rel) {
   const prefix = "../".repeat(rel.split("/").filter(Boolean).length);
   const ctx = routeContext(s, r, prefix, config.defaultAmounts[s.currency]);
@@ -1278,7 +1263,7 @@ function frRoutePage(s, r, rel) {
   const rows = ctx.rows.map((x) => `<tr><th scope="row">${esc(x.p.name)}</th><td class="num${x === top ? " top" : ""}">${esc(moneyFr(x.gets, r.currency))}</td><td>${x.ev.fee < 0.005 ? t("route.sansFrais") : esc(moneyFr(x.ev.fee, s.currency, 2))}</td><td class="num">${esc(rateFr(x.ev.rate))}</td><td>${esc(checkedFr(x))}</td><td><a class="go" href="${esc(goHref(x.p))}" target="_blank" rel="sponsored nofollow noopener" aria-label="${esc(t("route.goAria", { name: x.p.name }))}">${t("route.goLabel")}</a></td></tr>`).join("");
   const quick = ((config.quickAmounts || {})[s.currency] || []);
   const frCmpConf = {
-    route: routeKey, sc: s.currency, rc: r.currency, amount: ctx.amount, root: prefix, track: !!(config.trackClicks && !DEMO),
+    route: routeKey, sc: s.currency, rc: r.currency, iso2: r.iso2, shared: SHARED_CUR.has(r.currency), amount: ctx.amount, root: prefix, track: !!(config.trackClicks && !DEMO),
     symbols: FR.money, from: "depuis " + frSender(s),
     txt: { sansFrais: t("route.sansFrais"), notRechecked: t("route.notRechecked"), goLabel: t("route.goLabel"), goAria: t("route.goAria", { name: "{name}" }), tableFor: t("route.tableForLive", { amount: "{amount}", from: "depuis " + frSender(s) }), invalid: t("route.amountInvalid"), updating: t("route.updating") }
   };
@@ -1638,7 +1623,7 @@ function writeChristmasHub() {
 ${crumbNav(prefix, [[config.siteName, ""], ["Christmas", rel]])}
 <h1>Sending money home for Christmas ${y}</h1>
 <p class="lede"><strong>Send by about 18 to 19 December</strong> so the money arrives before the holidays, and compare first: on the busiest routes the best service gives noticeably more than the worst. Rates checked ${esc(dateLong)}.</p>
-<div class="table-wrap"><table class="rates-table"><caption>Best service today on the busiest routes</caption><thead><tr><th scope="col">Route</th><th scope="col">Best today</th><th scope="col" class="num">You send</th><th scope="col" class="num">Arrives</th></tr></thead><tbody>${rows.map(({ s, r, top }) => `<tr><th scope="row"><a href="${link(prefix, corridorPath(s, r))}">${esc(capFirst(s.short))} to ${esc(r.name)}</a></th><td>${esc(top.p.name)}</td><td class="num">${esc(plain(R.money(config.defaultAmounts[s.currency], s.currency, 0)))}</td><td class="num top">${esc(plain(R.money(top.gets, r.currency)))}</td></tr>`).join("")}</tbody></table></div>
+<div class="table-wrap"><table class="rates-table"><caption>Best service today on the busiest routes</caption><thead><tr><th scope="col">Route</th><th scope="col">Best today</th><th scope="col" class="num">You pay in total</th><th scope="col" class="num">Arrives</th></tr></thead><tbody>${rows.map(({ s, r, top }) => `<tr><th scope="row"><a href="${link(prefix, corridorPath(s, r))}">${esc(capFirst(s.short))} to ${esc(r.name)}</a></th><td>${esc(top.p.name)}</td><td class="num">${esc(plain(R.money(config.defaultAmounts[s.currency], s.currency, 0)))}</td><td class="num top">${esc(plain(R.money(top.gets, r.currency)))}</td></tr>`).join("")}</tbody></table></div>
 <p><a class="btn" href="${link(prefix, "")}#corridors">Compare your own route</a> <a class="btn btn-ghost" href="${link(prefix, "")}#alerts">Free rate alert</a></p>
 ${waChannel()}
 <h2>Flying home for Christmas?</h2>
@@ -3334,7 +3319,7 @@ ${crumbNav(prefix, trail)}
 <h2 id="by-amount">Who wins by amount</h2>
 <div class="table-wrap"><table class="rates-table">
 <caption>What arrives in ${esc(r.name)}, ${esc(dateLong)}</caption>
-<thead><tr><th scope="col">You send</th><th scope="col" class="num">${esc(A.name)}</th><th scope="col" class="num">${esc(B.name)}</th><th scope="col">Winner</th></tr></thead>
+<thead><tr><th scope="col">You pay in total</th><th scope="col" class="num">${esc(A.name)}</th><th scope="col" class="num">${esc(B.name)}</th><th scope="col">Winner</th></tr></thead>
 <tbody>${amtRows}</tbody>
 </table></div>
 <h2>Fees, rates and delivery</h2>
@@ -3421,7 +3406,7 @@ ${historyBlock}
 </div>
 <h2>What arrives in ${esc(r.name)} today</h2>
 <div class="table-wrap"><table class="rates-table">
-<thead><tr><th scope="col">You send</th><th scope="col" class="num">At mid-market</th><th scope="col" class="num">Best service gives</th><th scope="col">Service</th></tr></thead>
+<thead><tr><th scope="col">You pay in total</th><th scope="col" class="num">At mid-market</th><th scope="col" class="num">Best service gives</th><th scope="col">Service</th></tr></thead>
 <tbody>${amts.map((a) => { const b = bestAt(a); return `<tr><th scope="row">${esc(plain(R.money(a, s.currency, a < 10 ? 2 : 0)))}</th><td class="num">${esc(plain(R.money(a * ctx.mid, r.currency)))}</td><td class="num top">${b ? esc(plain(R.money(b.gets, r.currency))) : "–"}</td><td>${b ? esc(b.p.name) : "No online prices"}</td></tr>`; }).join("")}</tbody>
 </table></div>
 <p class="note">"Best service gives" is for sending from ${esc(s.short)}, after fees and margins, using rates checked for ${esc(plain(R.money(ctx.amount, s.currency, 0)))}. For 1 ${esc(s.currency)}, a fixed fee can outweigh the transfer.</p>
@@ -3537,7 +3522,7 @@ ${crumbNav("../../", [[config.siteName, ""], ["Guides", "guides/"], ["Best way t
 
 // Question pages from data/questions.json: only live entries with data at build time.
 const questionsWithData = questions.filter((q) => q.status !== "live" || questionHasData(q));
-const questionDeps = { config, corridors, buildCosts, midmarket, quotes: quotesFile, providers, feed: wiseFeedData.routes, now: NOW, site, questions: questionsWithData };
+const questionDeps = { config, corridors, buildCosts, midmarket, quotes: quotesFile, providers, feed: wiseFeedData.routes, feedFile: wiseFeedData, now: NOW, site, questions: questionsWithData };
 for (const q of questions) {
   if (q.status !== "live") continue;
   const data = questionPage(q, questionDeps);

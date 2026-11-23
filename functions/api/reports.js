@@ -2,19 +2,40 @@
 // plus the latest approved comments for the route.
 // GET /api/reports?pending=1       -> unapproved comments across routes (x-admin-password required).
 // POST /api/reports { route, id, approve } -> approve or hide a comment (x-admin-password required).
-import { BUCKETS, json, month, siteData } from "../_lib.js";
+import { BUCKETS, json, month, siteData, safeEqual } from "../_lib.js";
 
-// Constant-time string compare for the admin password.
-export function safeEqual(a, b) {
-  const x = String(a || ""), y = String(b || "");
-  if (x.length !== y.length) return false;
-  let out = 0;
-  for (let i = 0; i < x.length; i++) out |= x.charCodeAt(i) ^ y.charCodeAt(i);
-  return out === 0;
+export { safeEqual };
+
+// Comment ids for a route: listed from their own keys (no shared index to overwrite), plus any ids
+// still in the older cmtidx index.
+async function commentIds(kv, route) {
+  const ids = new Set(JSON.parse((await kv.get(`cmtidx:${route}`)) || "[]"));
+  let cursor;
+  do {
+    const page = await kv.list({ prefix: `cmt:${route}:`, cursor });
+    for (const k of page.keys) ids.add(k.name.slice(`cmt:${route}:`.length));
+    cursor = page.list_complete ? null : page.cursor;
+  } while (cursor);
+  return [...ids];
+}
+
+// Adds up per-report keys repe:<month>:<route>:<provider>:<bucket>:<id> into counts.
+async function eventCounts(kv, mon, route, into) {
+  let cursor;
+  do {
+    const page = await kv.list({ prefix: `repe:${mon}:${route}:`, cursor });
+    for (const k of page.keys) {
+      const [, , , prov, bucket] = k.name.split(":");
+      if (!BUCKETS[bucket]) continue;
+      into[prov] = into[prov] || {};
+      into[prov][bucket] = (into[prov][bucket] || 0) + 1;
+    }
+    cursor = page.list_complete ? null : page.cursor;
+  } while (cursor);
 }
 
 async function approvedComments(kv, route) {
-  const ids = JSON.parse((await kv.get(`cmtidx:${route}`)) || "[]");
+  const ids = await commentIds(kv, route);
   const list = await Promise.all(ids.slice(0, 60).map(async (id) => {
     const raw = await kv.get(`cmt:${route}:${id}`);
     try { return raw ? JSON.parse(raw) : null; } catch { return null; }
@@ -27,7 +48,7 @@ async function pendingComments(context, kv) {
   try { data = await siteData(context); } catch { return null; }
   const out = [];
   for (const route of data.routes) {
-    const ids = JSON.parse((await kv.get(`cmtidx:${route}`)) || "[]");
+    const ids = await commentIds(kv, route);
     for (const id of ids) {
       const raw = await kv.get(`cmt:${route}:${id}`);
       if (!raw) continue;
@@ -66,6 +87,7 @@ export async function onRequestGet(context) {
       for (const [k, n] of Object.entries(counts)) if (BUCKETS[k]) merged[prov][k] = (merged[prov][k] || 0) + n;
     }
   }
+  await Promise.all([eventCounts(kv, month(), route, merged), eventCounts(kv, month(-1), route, merged)]).catch(() => {});
   const providers = {};
   for (const [prov, counts] of Object.entries(merged)) {
     const n = Object.values(counts).reduce((x, y) => x + y, 0);

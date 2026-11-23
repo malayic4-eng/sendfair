@@ -20,8 +20,8 @@ function midRate(mid, a, b) {
   return ra && rb ? rb / ra : null;
 }
 
-function rankRoute(list, feed, providers, amount, midr, now, hideH) {
-  const rows = R.rank({ list, feed, providers, amount, payout: "all", mid: midr || null, now, staleH: 36, hideH });
+function rankRoute(list, extra, providers, amount, midr, now, hideH, refAmount) {
+  const rows = R.rank({ ...extra, list, providers, amount, payout: "all", mid: midr || null, now, staleH: 36, hideH, refAmount });
   return rows.slice(0, 5).map((x) => ({
     name: x.p.name, rate: x.ev.rate, fee: x.ev.fee, gets: x.gets, payout: (x.q.payout || []).join(", ")
   }));
@@ -62,7 +62,7 @@ function grounding(corridors, quotes, mid, buildCosts, config, det, providers, f
     const amount = det.amount || (config.defaultAmounts && config.defaultAmounts[s.currency]) || 250;
     const route = `${s.id}-${r.id}`;
     const midr = midRate(mid, s.currency, r.currency);
-    const top = rankRoute((quotes.quotes || {})[route] || [], (feed || {})[route] || null, providers, amount, midr, now, hideH);
+    const top = rankRoute((quotes.quotes || {})[route] || [], R.routeOpts(corridors, feed, route), providers, amount, midr, now, hideH, (config.defaultAmounts || {})[s.currency]);
     lines.push(`Route: ${s.label} to ${r.name} for ${amount} ${s.currency}.`);
     if (midr && s.currency !== r.currency) lines.push(`Mid-market rate: 1 ${s.currency} = ${midr.toFixed(4)} ${r.currency}.`);
     if (top.length) {
@@ -122,7 +122,7 @@ export async function onRequestPost(context) {
     load(env, origin, "/data/wise-feed.json"),
   ]);
   const providers = Object.fromEntries(((providersFile || {}).providers || []).map((p) => [p.id, p]));
-  const feed = (wiseFeed || {}).routes || {};
+  const feed = wiseFeed || { routes: {} };
   const hideH = (config || {}).hideAfterHours || 72;
   const det = detect(question);
   const g = grounding(corridors || { senders: [], receivers: [] }, quotes || { quotes: {} }, mid, buildCosts, config || {}, det, providers, feed, Date.now(), hideH, question);
