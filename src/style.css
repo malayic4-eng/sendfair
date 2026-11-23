@@ -34,39 +34,7 @@
   --wrap: 1120px;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --page: #101428;
-    --paper: #1a2148;
-    --band: #101428;
-    --band-deep: #0b0f22;
-    --on-band: #f4f5fb;
-    --on-band-muted: #c5cae6;
-    --band-line: #2e3560;
-    --surface: #171d3c;
-    --ink: #f4f5fb;
-    --muted: #c5cae6;
-    --line: #2e3560;
-    --line-strong: #4a5388;
-    --on-indigo: #f4f5fb;
-    --on-indigo-muted: #c5cae6;
-    --marigold: #f6b52b;
-    --marigold-ink: #2b1d00;
-    --marigold-soft: #3d3214;
-    --leaf: #6ee7b0;
-    --leaf-soft: #123528;
-    --warn: #ffc48a;
-    --warn-soft: #3a2410;
-    --focus: #f6b52b;
-    --link: #c4cbff;
-    --btn: #3a46c4;
-    --btn-ink: #ffffff;
-    --shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 30px 60px -36px rgba(0, 0, 0, .7);
-  }
-  .brand svg > rect:first-of-type { fill: #2c3a8c; }
-  .notif-icon { color: #06281a; }
-}
+/* Light only (owner's choice, 24 Nov 2026): white background on every device, also in dark mode. */
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -119,7 +87,7 @@ body { top: 0 !important; }
 
 /* Hero: one short band, so the full ranking is in view on arrival */
 .hero { background: var(--band); color: var(--on-band); padding-block: 0 46px; }
-.hero-grid { padding-top: 2px; }
+.hero-grid { padding-top: clamp(12px, 2vw, 24px); }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 430px); gap: 12px 36px; align-items: center; }
 .hero-copy { display: grid; gap: 8px; min-width: 0; }
 .hero h1 { font-size: clamp(1.75rem, 3.3vw, 2.55rem); line-height: 1.05; }
@@ -236,9 +204,9 @@ body { top: 0 !important; }
 .more dt { font-size: .72rem; font-weight: 650; color: var(--muted); }
 .more dd { margin: 0; font-size: .84rem; font-variant-numeric: tabular-nums; }
 /* Quick picks in the header band */
-.picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 6px; }
+.picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .picks:empty { display: none; }
-.pick { display: grid; gap: 0; text-align: left; font: inherit; color: var(--on-band); background: var(--paper); border: 1px solid var(--band-line); border-radius: 12px; padding: 5px 10px; cursor: pointer; min-width: 0; }
+.pick { display: grid; gap: 0; text-align: left; font: inherit; color: var(--on-band); background: var(--paper); border: 1px solid var(--band-line); border-radius: 12px; padding: 8px 12px; cursor: pointer; min-width: 0; }
 button.pick:hover { border-color: var(--line-strong); }
 .pick-k { font-size: .68rem; color: var(--on-band-muted); font-weight: 650; }
 .pick-v { font-size: .8rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -472,6 +440,7 @@ details p { margin-top: 10px; color: var(--muted); }
 .guide-card { display: grid; gap: 4px; text-decoration: none; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
 .guide-card:hover { border-color: var(--line-strong); }
 .guide-card strong { font-size: 1.05rem; }
+.guide-card .k { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .ad-slot { min-height: 280px; margin: 12px 0; display: grid; align-content: start; gap: 6px; }
 .ad-slot .ad-label { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .ad-slot.is-sticky { display: none; min-height: 100px; }
@@ -822,7 +791,7 @@ details p { margin-top: 10px; color: var(--muted); }
 .trip-card:hover { border-color: var(--line-strong); }
 .trip-card span { font-size: .9rem; color: var(--muted, #555); }
 .svc-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
-.svc-door { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); text-decoration: none; min-height: 44px; transition: border-color .15s, box-shadow .15s; }
+.svc-door { display: grid; align-content: start; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); text-decoration: none; min-height: 44px; transition: border-color .15s, box-shadow .15s; }
 .svc-door:hover, .svc-door:focus-visible { border-color: var(--line-strong); box-shadow: var(--shadow); }
 .svc-door strong { font-size: .98rem; }
 .svc-door span { font-size: .82rem; color: var(--muted); }
@@ -837,8 +806,14 @@ details p { margin-top: 10px; color: var(--muted); }
 .fly-form label { min-width: 0; display: grid; gap: 6px; font-size: .85rem; font-weight: 700; color: var(--on-indigo); }
 .fly-form select, .fly-form input { width: 100%; min-width: 0; box-sizing: border-box; min-height: 48px; padding: 8px 12px; border: 2px solid transparent; border-radius: 12px; font: 650 1rem var(--font-body); color: #151b45; background: #ffffff; color-scheme: light; }
 .fly-form select:focus, .fly-form input:focus { outline: none; border-color: var(--marigold); box-shadow: 0 0 0 4px rgba(246, 181, 43, .35); }
-.fly-form .btn { min-height: 48px; background: var(--marigold); color: var(--marigold-ink); border: 0; font-weight: 800; }
+.fly-form .btn { min-height: 48px; white-space: nowrap; padding-inline: 18px; background: var(--marigold); color: var(--marigold-ink); border: 0; font-weight: 800; }
 .fly-form .btn:hover { filter: brightness(1.05); }
+/* Wide screens: the five fields on one row, both search buttons on the row below. */
+@media (min-width: 900px) {
+  .fly-form { grid-template-columns: 1.3fr 1.3fr 1fr 1fr .7fr; }
+  .fly-form .btn { grid-column: span 1; justify-self: stretch; }
+  .fly-form .btn:not(.btn-alt) { grid-column: 1 / 2; }
+}
 .fly-form-note { grid-column: 1 / -1; margin: 0; font-size: .85rem; color: var(--on-indigo-muted); }
 .sp-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; padding: 16px; margin: 8px 0 8px; border-radius: 16px; background: var(--paper); border: 1px solid var(--line); }
 .sp-form label { display: grid; gap: 4px; font-size: .85rem; font-weight: 700; color: var(--muted); min-width: 0; }
