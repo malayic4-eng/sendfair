@@ -3,7 +3,7 @@
 //   POST /api/whatsapp   X-Hub-Signature-256 (HMAC of the raw body with the app secret) -> reply
 // Secrets live in Cloudflare: WHATSAPP_TOKEN, WHATSAPP_PHONE_NUMBER_ID, WHATSAPP_APP_SECRET,
 // WHATSAPP_VERIFY_TOKEN, WHATSAPP_HASH_SALT (optional: WHATSAPP_ALERT_TEMPLATE, WHATSAPP_TEMPLATE_LANG).
-import { json } from "../_lib.js";
+import { json, safeEqual } from "../_lib.js";
 import { parseMessage, formatReply, askFor, hashPhone, verifySignature, routeKey, routeUrl } from "../../src/whatsapp.mjs";
 import { loadData, routeName, rankRoute } from "./alert.js";
 import { sendText } from "../whatsapp-lib.js";
@@ -14,7 +14,7 @@ const money = (v, cur) => `${cur} ${Number(v).toLocaleString("en", { maximumFrac
 export function onVerify(context) {
   const u = new URL(context.request.url);
   const mode = u.searchParams.get("hub.mode"), token = u.searchParams.get("hub.verify_token"), challenge = u.searchParams.get("hub.challenge");
-  if (mode === "subscribe" && token && token === context.env.WHATSAPP_VERIFY_TOKEN) return new Response(challenge || "", { status: 200 });
+  if (mode === "subscribe" && token && context.env.WHATSAPP_VERIFY_TOKEN && safeEqual(token, context.env.WHATSAPP_VERIFY_TOKEN)) return new Response(challenge || "", { status: 200 });
   return new Response("Forbidden", { status: 403 });
 }
 

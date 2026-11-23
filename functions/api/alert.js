@@ -6,7 +6,7 @@
 // An alert fires once: when the best service on the route delivers at least `target` for `amount`.
 // Emails are sent through Cloudflare Email Service (binding EMAIL). Without it, the sign-up fails
 // honestly with a 503 so the visitor is never left waiting for a confirmation that can't be sent.
-import { json, siteData, sha256 } from "../_lib.js";
+import { json, siteData, sha256, safeEqual } from "../_lib.js";
 import R from "../../src/rank.js";
 import { sendTemplate } from "../whatsapp-lib.js";
 
@@ -36,7 +36,7 @@ export async function loadData(env, origin) {
     get("/data/midmarket.json"), get("/data/wise-feed.json").catch(() => ({ routes: {} })), get("/data/site.json").catch(() => ({}))
   ]);
   const providers = Object.fromEntries(((providersFile || {}).providers || []).map((p) => [p.id, p]));
-  return { corridors, quotes, providers, midmarket, feed: (wiseFeed || {}).routes || {}, site: site || {} };
+  return { corridors, quotes, providers, midmarket, feed: (wiseFeed || {}).routes || {}, feedFile: wiseFeed || { routes: {} }, site: site || {} };
 }
 
 // The same ranking options as the route pages (src/app.js), so alerts and the WhatsApp bot agree with the site.
@@ -44,7 +44,8 @@ export function rankRoute(data, route, amount, now = Date.now()) {
   const rn = routeName(route, data);
   const site = data.site || {};
   return R.rank({
-    list: (data.quotes.quotes || {})[route] || [], feed: (data.feed || {})[route] || null, providers: data.providers,
+    ...R.routeOpts(data.corridors, data.feedFile || { routes: data.feed || {} }, route),
+    list: (data.quotes.quotes || {})[route] || [], providers: data.providers,
     amount, payout: "all", payIn: "all", promo: false, mid: R.midRate(data.midmarket, rn.s.currency, rn.r.currency) || null, now,
     staleH: site.staleAfterHours || 36, hideH: site.hideAfterHours || 72,
     handLockH: site.preferAutoAfterHours || site.handLockHours || 6, refAmount: (site.defaultAmounts || {})[rn.s.currency]
@@ -157,7 +158,7 @@ export async function onStats(context) {
   const { env, request } = context;
   const auth = request.headers.get("Authorization") || "";
   const key = auth.startsWith("Bearer ") ? auth.slice(7) : "";
-  if (!env.STATS_KEY || key !== env.STATS_KEY) return json({ error: "Not allowed." }, 403);
+  if (!env.STATS_KEY || !safeEqual(key, env.STATS_KEY)) return json({ error: "Not allowed." }, 403);
   if (!env.SENDFAIR_KV) return json({ error: "Storage is not switched on." }, 503);
   const byRoute = {};
   let confirmed = 0, total = 0, cursor;

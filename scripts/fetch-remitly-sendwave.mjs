@@ -29,9 +29,13 @@ export const RECV = {
   zambia: ["ZMB", "zm", "ZMW"], zimbabwe: ["ZWE", "zw", "USD"], egypt: ["EGY", "eg", "EGP"], morocco: ["MAR", "ma", "MAD"],
   senegal: ["SEN", "sn", "XOF"], ivorycoast: ["CIV", "ci", "XOF"], mali: ["MLI", "ml", "XOF"], cameroon: ["CMR", "cm", "XAF"],
   ethiopia: ["ETH", "et", "ETB"], southafrica: ["ZAF", "za", "ZAR"], tanzania: ["TZA", "tz", "TZS"], rwanda: ["RWA", "rw", "RWF"],
+  drc: ["COD", "cd", "USD"],
 };
 // Routes worth reading even without an existing hand-checked quote (found offered on 23 Nov 2026).
-const EXTRA = [["remitly", "us-zambia"]];
+// Plus the thin routes (no fresh quote, or only one service, on 24 Nov 2026): every sender for these
+// receivers is tried; a provider that doesn't serve a corridor answers "unsupported" and is skipped.
+const THIN = ["zimbabwe", "ivorycoast", "mali", "drc", "cameroon", "zambia", "senegal"];
+const EXTRA = [["remitly", "us-zambia"], ...["remitly", "sendwave"].flatMap((p) => ["us", "uk", "canada", "australia"].flatMap((s) => THIN.map((r) => [p, `${s}-${r}`])))];
 
 const isFeed = (q) => q.source === "wise-feed" || q.feed === true;
 const num = (v) => (v === null || v === undefined || v === "" ? NaN : Number(v));
@@ -88,19 +92,29 @@ export function buildQuote(job, parsed, prev, now) {
   const name = job.provider === "remitly" ? "Remitly" : "Sendwave";
   const q = {
     provider: job.provider, rate: parsed.rate, feeFixed: parsed.fee, feePct: 0,
-    payout: (prev && prev.payout && prev.payout.length) ? prev.payout : ["bank"],
+    payout: (prev && prev.payout && prev.payout.length) ? prev.payout : [],
     speed: (prev && prev.speed) || "",
     note: `Updated automatically from ${name}'s website (standard rate; new-customer offers not included); confirm on the provider's site`,
     refAmount: job.amount, checkedAt: now, source: "scrape",
   };
-  if (prev && prev.country) q.country = prev.country;
+  // Always name the receiving country: XOF (Senegal, Côte d'Ivoire, Mali) and USD (Zimbabwe, DR Congo) are shared.
+  q.country = (prev && prev.country) || String(job.r.iso2).toUpperCase();
   if (prev && prev.variant) q.variant = prev.variant;
   return q;
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Twice a day is enough (quotes go stale after 36 h) and keeps the load on the providers' sites to
+// about the level of the old hand check. The hourly workflow calls this every hour; it only reads at
+// 06:xx and 18:xx UTC, or whenever RS_FORCE=1 is set (manual runs).
+export const RUN_HOURS = [6, 18];
+
 async function main() {
+  if (process.env.RS_FORCE !== "1" && !RUN_HOURS.includes(new Date().getUTCHours())) {
+    console.log("Remitly/Sendwave: not a reading hour (" + RUN_HOURS.join(", ") + " UTC); nothing to do.");
+    return;
+  }
   const { chromium } = await import("playwright");
   const quotesFile = read("data/quotes.json");
   const config = read("config.json");
@@ -125,7 +139,9 @@ async function main() {
       pages[provider] = page;
       return page;
     };
+    const deadline = Date.now() + 18 * 60 * 1000; // stop in time to save what was read
     for (const job of jobs) {
+      if (Date.now() > deadline) { failed.push(`${job.provider} ${job.route}: out of time this run`); continue; }
       let parsed = null, why = "";
       try {
         const page = await pageFor(job.provider);
@@ -137,8 +153,9 @@ async function main() {
           const json = await page.evaluate(async (u) => { try { const r = await fetch(u); return await r.json(); } catch (e) { return { error: String(e) }; } }, url);
           parsed = job.provider === "remitly" ? parseRemitly(json) : parseSendwave(json);
           if (!parsed) why = JSON.stringify(json).slice(0, 120);
-          // Remitly says "unsupported corridor" for routes it doesn't serve: don't retry those.
-          if (!parsed && /unsupported corridor/i.test(why)) break;
+          // Retry only when the provider is slowing us down or the request failed; any other answer
+          // (e.g. Remitly's "unsupported corridor", or no price for a route) won't change on a retry.
+          if (!parsed && !/NOT_ALLOWED|rate-limited|Too many|"error"/i.test(why)) break;
         }
         await sleep(2500);
       } catch (e) { why = e && e.message; }

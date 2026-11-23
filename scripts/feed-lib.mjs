@@ -214,11 +214,12 @@ export function applyWiseFeed({ feed, quotesFile, config, corridors, provList, m
       if (mine.some((q) => isFeedQuote(q) && q.checkedAt === f.collected && (!hasTiers || q.tiers))) continue; // nothing new
       const handPay = [...new Set(mine.filter((q) => !isFeedQuote(q)).flatMap((q) => q.payout || []))];
       const known = ((payoutMethods || {})[id] || {})[route.split("-").slice(1).join("-")] || [];
-      const prevPay = [...new Set(mine.flatMap((q) => q.payout || []))];
-      const payout = handPay.length ? handPay : known.length ? [...known] : prevPay;
+      // Payout comes only from hand checks (this route, or learned for the provider and country).
+      // The feed doesn't say, so unknown stays empty and the page shows "Not stated", never "Bank".
+      const payout = handPay.length ? handPay : known.length ? [...known] : [];
       const q = {
         provider: id, rate: +f.rate, feeFixed: +(f.fee || 0), feePct: 0,
-        payout: payout.length ? payout : ["bank"], speed: f.speed || "",
+        payout, speed: f.speed || "",
         note: "Updated automatically from Wise's comparison data; confirm on the provider's site",
         refAmount: config.defaultAmounts[cur[s]], checkedAt: f.collected, source: "wise-feed"
       };

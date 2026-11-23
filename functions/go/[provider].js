@@ -2,7 +2,7 @@
 // An affiliateUrl may contain {route}, which is replaced with the route so networks can report earnings per route.
 // Non-transfer partners (flights, eSIMs, house-calculator sponsors) come from data/partners.json:
 //   /go/flights?o=LON&d=NBO&r=fly-kenya   /go/esim?r=fly-kenya   /go/<sponsor-id>?r=build-kenya
-import { siteData, CLICK_PREFIX } from "../_lib.js";
+import { siteData, CLICK_PREFIX, fillRouteUrl } from "../_lib.js";
 import { TRAVEL_IDS, flightTarget, esimTarget, sponsorTarget, extrasFor, extraTarget } from "../../src/partner-links.mjs";
 
 async function partnerRedirect(context, id, route) {
@@ -49,7 +49,10 @@ export async function onRequestGet(context) {
   let target, safeRoute;
   if (p) {
     safeRoute = data.routes.has(route) ? route : "unknown";
-    target = (p.affiliateUrl || p.website).replace("{route}", encodeURIComponent(safeRoute));
+    // Affiliate link first (it carries the commission tracking); otherwise the provider's own page for
+    // this corridor when we know its address pattern; otherwise its homepage.
+    target = p.affiliateUrl ? p.affiliateUrl.replace("{route}", encodeURIComponent(safeRoute))
+      : (safeRoute !== "unknown" && fillRouteUrl(p.routeUrl, data.corridors, safeRoute)) || p.website;
   } else {
     const partner = await partnerRedirect(context, id, route);
     if (!partner) return Response.redirect(new URL("/", context.request.url).toString(), 302);

@@ -2,6 +2,7 @@
 // for the route's typical amount (and which services delivered it). Run after each rate check.
 // Usage: node scripts/record-history.mjs [--quotes file] [--mid file] [--date YYYY-MM-DD]
 import fs from "node:fs";
+import { mergeScraped } from "./merge-scraped.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -14,7 +15,7 @@ const read = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
 const config = read(path.join(ROOT, "config.json"));
 const corridors = read(path.join(ROOT, "data/corridors.json"));
 const providers = Object.fromEntries(read(path.join(ROOT, "data/providers.json")).providers.map((p) => [p.id, p]));
-const quotes = read(arg("--quotes", path.join(ROOT, "data/quotes.json")));
+const quotes = mergeScraped(read(arg("--quotes", path.join(ROOT, "data/quotes.json"))), ROOT);
 let mid = { rates: {} };
 try { mid = read(arg("--midmarket", path.join(ROOT, "data/midmarket.json"))); } catch {}
 const ovFile = arg("--mid", path.join(ROOT, "data/mid-overrides.json"));

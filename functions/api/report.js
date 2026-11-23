@@ -26,18 +26,17 @@ export async function onRequestPost(context) {
   if (!data.pmap[provider]) return json({ error: "Unknown service." }, 400);
   if (!BUCKETS[bucket]) return json({ error: "Choose how long it took." }, 400);
 
-  // One report per visitor, route and service per day. Only a one-way hash is stored, never the IP.
+  // One report per visitor, route and service per day. The IP itself is never stored: only a
+  // SHA-256 of IP+route+service+day (not a secret salt), which is deleted after two days.
   const ip = context.request.headers.get("CF-Connecting-IP") || "unknown";
   const day = new Date().toISOString().slice(0, 10);
   const limitKey = "rl:" + (await sha256(`${ip}|${route}|${provider}|${day}`));
   if (await kv.get(limitKey)) return json({ error: "You already reported this service today. Thank you." }, 429);
   await kv.put(limitKey, "1", { expirationTtl: 172800 });
 
-  const key = `rep:${month()}:${route}`;
-  const agg = JSON.parse((await kv.get(key)) || "{}");
-  agg[provider] = agg[provider] || {};
-  agg[provider][bucket] = (agg[provider][bucket] || 0) + 1;
-  await kv.put(key, JSON.stringify(agg), { expirationTtl: 60 * 60 * 24 * 120 });
+  // Each report is its own key (like the click counter), so two reports arriving at the same moment
+  // are both counted. /api/reports adds them up by listing the prefix.
+  await kv.put(`repe:${month()}:${route}:${provider}:${bucket}:${crypto.randomUUID()}`, "1", { expirationTtl: 60 * 60 * 24 * 120 });
 
   // Optional rating/comment. Stored unapproved; /api/reports only returns approved comments.
   const rating = Math.round(Number(body.rating));
@@ -46,9 +45,6 @@ export async function onRequestPost(context) {
     const id = crypto.randomUUID();
     const item = { id, route, provider, rating: rating >= 1 && rating <= 5 ? rating : null, text: comment, at: new Date().toISOString(), approved: false };
     await kv.put(`cmt:${route}:${id}`, JSON.stringify(item), { expirationTtl: 60 * 60 * 24 * 365 });
-    const idx = JSON.parse((await kv.get(`cmtidx:${route}`)) || "[]");
-    idx.unshift(id);
-    await kv.put(`cmtidx:${route}`, JSON.stringify(idx.slice(0, 200)), { expirationTtl: 60 * 60 * 24 * 365 });
   }
 
   return json({ ok: true, pending: !!comment });

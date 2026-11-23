@@ -2,6 +2,7 @@
 // One Reel every day; an image post only on the configured weekdays and only when there is a reason.
 // Every number here is the exact figure the route page shows.
 import fs from "node:fs";
+import { mergeScraped } from "./merge-scraped.mjs";
 import { createRequire } from "node:module";
 import { pickTemplate } from "./social-weights.mjs";
 const require = createRequire(import.meta.url);
@@ -11,7 +12,7 @@ const BC = require("../src/build-cost.js");
 const read = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const config = read("config.json");
 const corridors = read("data/corridors.json");
-const quotes = read("data/quotes.json");
+const quotes = mergeScraped(read("data/quotes.json"), process.cwd());
 const history = read("data/history.json");
 const providers = read("data/providers.json").providers;
 const buildCosts = read("data/build-costs.json");
@@ -64,7 +65,7 @@ function rowsFor(route, amount, payout = "all") {
   const p = routeParts(route);
   if (!p) return null;
   const mid = R.midRate(midmarket, p.s.currency, p.r.currency);
-  const rows = R.rank({ list: (quotes.quotes || {})[route] || [], feed: (feed.routes || {})[route] || null, providers: pmap, amount, payout, mid, now: Date.now(), staleH: config.staleAfterHours || 36, hideH: config.hideAfterHours || 72 }).filter((x) => !x.stale);
+  const rows = R.rank({ ...R.routeOpts(corridors, feed, route), list: (quotes.quotes || {})[route] || [], providers: pmap, amount, payout, mid, now: Date.now(), staleH: config.staleAfterHours || 36, hideH: config.hideAfterHours || 72 }).filter((x) => !x.stale);
   return rows.length ? { p, mid, rows } : null;
 }
 

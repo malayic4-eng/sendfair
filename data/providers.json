@@ -1,5 +1,5 @@
 {
- "_howto": "Paste your affiliate link into affiliateUrl once a program approves you. Leave it empty to link to the provider's homepage. sendsFrom lists the sending countries each service works from and type is the kind of service (app, exchange, bank, wallet, network).",
+ "_howto": "Paste your affiliate link into affiliateUrl once a program approves you. Leave it empty to link to the provider's homepage. sendsFrom lists the sending countries each service works from and type is the kind of service (app, exchange, bank, wallet, network). routeUrl (optional): the provider's own page for one corridor, used by Go when there is no affiliateUrl yet. Placeholders: {scur} {rcur} lower-case currencies, {scc} {rcc} lower-case country codes (Europe = de), {route}. An affiliateUrl always wins.",
  "providers": [
   {
    "id": "wise",
@@ -19,7 +19,8 @@
     "canada",
     "australia"
    ],
-   "type": "app"
+   "type": "app",
+   "routeUrl": "https://wise.com/currency-converter/{scur}-to-{rcur}-rate"
   },
   {
    "id": "worldremit",
@@ -38,7 +39,8 @@
     "canada",
     "australia"
    ],
-   "type": "app"
+   "type": "app",
+   "routeUrl": "https://www.worldremit.com/en?selectfrom={scc}&selectto={rcc}&currencyfrom={scur}&currencyto={rcur}"
   },
   {
    "id": "remitly",
@@ -57,7 +59,8 @@
     "canada",
     "australia"
    ],
-   "type": "app"
+   "type": "app",
+   "routeUrl": "https://www.remitly.com/{scc}/en/currency-converter/{scur}-to-{rcur}-rate"
   },
   {
    "id": "sendwave",
@@ -179,7 +182,8 @@
     "canada",
     "australia"
    ],
-   "type": "network"
+   "type": "network",
+   "routeUrl": "https://www.westernunion.com/{scc}/en/currency-converter/{scur}-to-{rcur}-rate.html"
   },
   {
    "id": "moneygram",

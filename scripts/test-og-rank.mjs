@@ -28,9 +28,10 @@ for (const s of data.corridors.senders) {
   for (const r of data.corridors.receivers) {
     const route = `${s.id}-${r.id}`;
     const amount = config.defaultAmounts[s.currency];
+    // Same options as the route page: feed rows, their amount tiers, country and shared currency.
     const opts = {
+      ...R.routeOpts(data.corridors, data.feed, route),
       list: data.quotes.quotes[route] || [],
-      feed: (data.feed.routes || {})[route] || null,
       providers: pmap,
       amount,
       payout: "all",

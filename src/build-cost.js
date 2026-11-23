@@ -358,8 +358,10 @@
       low: c.finished.low * m2, high: c.finished.high * m2, perLow: c.finished.low, perHigh: c.finished.high,
       label: c.finished.label, source: c.finished.source, url: c.finished.url || ""
     } : null;
+    // The contractor's margin applies to the works, not to the council's permit fee.
+    var works = lines.reduce(function (s, l) { return s + (l.cost > 0 && l.group !== "Permits" ? l.cost : 0); }, 0);
     var contractor = c.contractor && c.contractor.rate > 0 ? {
-      rate: c.contractor.rate, amount: total * c.contractor.rate, source: c.contractor.source, url: c.contractor.url || ""
+      rate: c.contractor.rate, amount: works * c.contractor.rate, source: c.contractor.source, url: c.contractor.url || ""
     } : { rate: null, amount: null, source: "No published contractor margin for this country in this check.", url: "" };
     return {
       country: c, id: id, m2: m2, storeys: storeys, beds: q.beds, lines: lines, total: total, currency: c.currency,
@@ -388,7 +390,7 @@
     return Object.assign({}, est, {
       lines: lines, total: total, stages: stages,
       contingency: Object.assign({}, est.contingency, { amount: total * est.contingency.rate }),
-      contractor: est.contractor.amount > 0 ? Object.assign({}, est.contractor, { amount: total * est.contractor.rate }) : est.contractor,
+      contractor: est.contractor.amount > 0 ? Object.assign({}, est.contractor, { amount: lines.reduce(function (s, l) { return s + (l.cost > 0 && l.group !== "Permits" ? l.cost : 0); }, 0) * est.contractor.rate }) : est.contractor,
       region: { factor: factor }
     });
   }

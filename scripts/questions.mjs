@@ -52,7 +52,7 @@ function contextFor(s, r, amount, deps) {
   const mid = R.midRate(deps.midmarket, s.currency, r.currency);
   const rows = R.rank({
     list: (deps.quotes.quotes || {})[key] || [],
-    feed: (deps.feed || {})[key] || null,
+    ...R.routeOpts(deps.corridors, deps.feedFile || { routes: deps.feed || {} }, key),
     providers: deps.providers,
     amount,
     payout: "all",
