@@ -6,7 +6,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { handleSocialAdmin, callbackBounce, esc } from "../functions/social/admin.js";
-import { postPlatform, runSocialCron, SOCIAL_CRON } from "../functions/social/post.js";
+import { postPlatform, runSocialCron, SOCIAL_CRON, postYouTubeWeekly } from "../functions/social/post.js";
 import { accessToken } from "../functions/social/oauth.js";
 import { nairobiDate } from "../functions/social/store.js";
 
@@ -380,6 +380,40 @@ test("YouTube extras: captions, playlists (created once) and the question commen
   assert.equal(rec3.extras.comment, "ok"); assert.equal(rec3.extras.playlists, "ok"); assert.equal(rec3.extraRetries, 1);
   assert.ok(!f3.calls.some((c) => c.url.includes("/playlist")));
   assert.ok(!f3.calls.some((c) => c.url.includes("uploadType=resumable")));
+});
+
+test("weekly long video: uploaded once from social/weekly/<date>/ with chapters text, thumbnail and playlist; quiet without one", async () => {
+  const FORCE = "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.force-ssl";
+  const e = env(); await connect(e, "youtube", { scope: FORCE });
+  const wm = { kind: "weekly", youtube: { title: "Best rates to send money to Africa this week: 10 countries compared", description: "Chapters:\n0:00 Intro", tags: ["send money to Africa"], playlists: ["Weekly rate check"], comment: "Which country? 👇", thumbnail: "thumb.png", shorts: false } };
+  const W = `${BASE}/social/weekly/${DATE}`;
+  const routes = [
+    [`${W}/manifest.json`, () => jsonRes(wm)],
+    [`${W}/video.mp4`, () => new Response(VIDEO, { headers: { "content-length": String(VIDEO.length) } })],
+    [`${W}/captions.en_US.srt`, () => new Response("1\n00:00:00,000 --> 00:00:05,000\nHi\n")],
+    [`${W}/thumb.png`, () => new Response(new Uint8Array(50))],
+    ["https://www.googleapis.com/upload/youtube/v3/thumbnails/set", () => jsonRes({ items: [] })],
+    ["https://www.googleapis.com/upload/youtube/v3/captions", () => jsonRes({ id: "cap1" })],
+    ["https://www.googleapis.com/youtube/v3/playlists", () => jsonRes({ id: "PLw" })],
+    ["https://www.googleapis.com/youtube/v3/playlistItems", () => jsonRes({ id: "pi" })],
+    ["https://www.googleapis.com/youtube/v3/commentThreads", () => jsonRes({ id: "c1" })],
+    ...youtubeRoutes()
+  ];
+  const f = stub(routes);
+  const r = await postYouTubeWeekly(e, { base: BASE, now: NOW, fetchImpl: f });
+  assert.equal(r.status, "posted", r.message);
+  const meta = JSON.parse(f.calls.find((c) => c.url.includes("uploadType=resumable")).init.body);
+  assert.match(meta.snippet.title, /this week/);
+  assert.ok(f.calls.some((c) => c.url === `${W}/video.mp4`));
+  const rec = J(e.SENDFAIR_KV, `posted:youtube-weekly:${DATE}`);
+  assert.equal(rec.url, "https://youtube.com/watch?v=yt123");
+  assert.deepEqual(rec.extras, { captions: "ok", playlists: "ok", comment: "ok", thumbnail: "ok" });
+  assert.equal((await postYouTubeWeekly(e, { base: BASE, now: NOW + 20 * 60e3, fetchImpl: f })).status, "skipped");
+  assert.equal(f.calls.filter((c) => c.url.includes("uploadType=resumable")).length, 1);
+  // No weekly video that day: quiet, nothing recorded.
+  const e2 = env(); await connect(e2, "youtube", { scope: FORCE });
+  assert.equal((await postYouTubeWeekly(e2, { base: BASE, now: NOW, fetchImpl: stub([]) })).status, "skipped");
+  assert.equal(e2.SENDFAIR_KV.map.get(`posted:youtube-weekly:${DATE}`), undefined);
 });
 
 test("manual Post-now button runs through the admin route and shows the result", async () => {

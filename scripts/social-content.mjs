@@ -147,6 +147,32 @@ function reelRoute(index, needRows = 3) {
   }
   return (config.priorityRoutes || [])[0];
 }
+// Weekly long video: for each of the 17 countries, the first sender (in REEL_SENDERS order, then any)
+// with at least three ranked services at the default amount, and its top three, lowest and the gap.
+export function weeklyData() {
+  const out = [];
+  for (const cid of REEL_ORDER) {
+    const senders = [...new Set([...(REEL_SENDERS[cid] || []), ...corridors.senders.map((x) => x.id)])];
+    const pick = (need) => { for (const sid of senders) { const route = `${sid}-${cid}`; const p = routeParts(route); if (!p) continue; const d = rowsFor(route, (config.defaultAmounts || {})[p.s.currency] || 250); if (d && d.rows.length >= need) return route; } return null; };
+    const chosen = pick(3) || pick(2);
+    for (const sid of chosen ? [chosen.split("-")[0]] : []) {
+      const route = `${sid}-${cid}`;
+      const p = routeParts(route);
+      const amount = (config.defaultAmounts || {})[p.s.currency] || 250;
+      const data = rowsFor(route, amount);
+      const { rows } = data;
+      const top = rows[0], lowest = rows[rows.length - 1];
+      const row = (x) => ({ id: x.p.id, name: x.p.name, gets: x.gets, value: money(x.gets, p.r.currency) });
+      out.push({
+        cid, route, from: p.s.short, fromLabel: p.s.label, to: p.r.name, amount, send: sendMoney(amount, p.s.currency), currency: p.s.currency, receiveCurrency: p.r.currency,
+        top: rows.slice(0, 3).map(row), lowest: row(lowest), count: rows.length, gap: money(top.gets - lowest.gets, p.r.currency),
+        link: `${routePage(route)}?ref=yt`, providers: rows.map((x) => ({ id: x.p.id, name: x.p.name }))
+      });
+      break;
+    }
+  }
+  return { checkDate: (quotes.updatedAt || new Date().toISOString()).slice(0, 10), countries: out };
+}
 // House reels follow the same country order: the main city where we have city factors, else the country.
 const HOUSE_MAIN_CITY = { kenya: ["nairobi", "Nairobi"], nigeria: ["lagos", "Lagos"], ghana: ["accra", "Accra"], uganda: ["kampala", "Kampala"] };
 function houseCity(index) {

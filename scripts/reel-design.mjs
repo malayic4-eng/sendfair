@@ -38,6 +38,7 @@ const FLAGS = {
   senegal: (w, h) => `<rect width="${w / 3}" height="${h}" fill="#00853f"/><rect x="${w / 3}" width="${w / 3}" height="${h}" fill="#fdef42"/><rect x="${(2 * w) / 3}" width="${w / 3}" height="${h}" fill="#e31b23"/>${star(w / 2, h / 2, h / 6, "#00853f")}`,
   cameroon: (w, h) => `<rect width="${w / 3}" height="${h}" fill="#007a5e"/><rect x="${w / 3}" width="${w / 3}" height="${h}" fill="#ce1126"/><rect x="${(2 * w) / 3}" width="${w / 3}" height="${h}" fill="#fcd116"/>${star(w / 2, h / 2, h / 6, "#fcd116")}`
 };
+export { FLAGS };
 function star(cx, cy, r, fill) {
   const pts = [];
   for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? r * 0.4 : r; pts.push(`${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)}`); }

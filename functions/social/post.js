@@ -29,10 +29,10 @@ async function readJson(res) {
   try { return await res.json(); } catch { return {}; }
 }
 
-async function fetchVideo(base, date, fetchImpl) {
+async function fetchVideo(base, date, fetchImpl, dir = `social/${date}`, names = ["reel-music.mp4", "reel.mp4"]) {
   // Prefer the version with a music bed (YouTube and TikTok can't add library music via the API).
-  let res = await fetchImpl(`${base}/social/${date}/reel-music.mp4`);
-  if (!res.ok) res = await fetchImpl(`${base}/social/${date}/reel.mp4`);
+  let res = await fetchImpl(`${base}/${dir}/${names[0]}`);
+  for (const n of names.slice(1)) { if (res.ok) break; res = await fetchImpl(`${base}/${dir}/${n}`); }
   if (!res.ok) throw new Error(`The Reel video for ${date} could not be downloaded (${res.status}).`);
   const size = Number(res.headers.get("content-length") || 0);
   if (!size) throw new Error("The Reel video has no size (Content-Length missing).");
@@ -116,11 +116,12 @@ const ytClean = (s, n) => Array.from(String(s || "").replace(/[<>]/g, "")).slice
 async function postYouTube(env, ctx) {
   const { token, manifest, base, date, fetchImpl } = ctx;
   const kv = env.SENDFAIR_KV;
-  const cap = manifest.captions.youtube || {};
+  const dir = ctx.dir || `social/${date}`;
+  const cap = ctx.cap || manifest.captions.youtube || {};
   let title = ytClean(cap.title, 100).trim();
   if (!title) title = "Cheapest way to send money home today #Shorts";
   const tags = Array.isArray(cap.tags) ? cap.tags.slice(0, 15) : ["SendFair", "remittance", "send money", "Africa", "Shorts"];
-  const { res: video, size } = await fetchVideo(base, date, fetchImpl);
+  const { res: video, size } = await fetchVideo(base, date, fetchImpl, dir, ctx.videoNames);
   const start = await fetchImpl("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", {
     method: "POST",
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": String(size) },
@@ -145,9 +146,9 @@ async function postYouTube(env, ctx) {
     if (tok && tok.name !== channel) { tok.name = channel; await putTokens(kv, "youtube", tok); }
   }
   const privacy = (j.status && j.status.privacyStatus) || "public";
-  const extras = await youtubeExtras(env, { token, cap, base, date, fetchImpl, videoId: j.id });
+  const extras = await youtubeExtras(env, { token, cap, base, date, fetchImpl, videoId: j.id, dir });
   return {
-    id: j.id, url: `https://youtube.com/shorts/${j.id}`, privacy, extras,
+    id: j.id, url: cap.shorts === false ? `https://youtube.com/watch?v=${j.id}` : `https://youtube.com/shorts/${j.id}`, privacy, extras,
     note: privacy === "public" ? "" : `YouTube set the video to ${privacy}. Unverified Google Cloud projects may only upload private videos until the project passes YouTube's API audit.`
   };
 }
@@ -158,7 +159,7 @@ async function postYouTube(env, ctx) {
 // Needs the youtube.force-ssl scope; connections made before it was added skip these steps.
 const YT = "https://www.googleapis.com/youtube/v3";
 const PLAYLISTS_KEY = "social:yt:playlists";
-const EXTRA_STEPS = ["captions", "playlists", "comment"];
+const EXTRA_STEPS = ["captions", "playlists", "comment", "thumbnail"];
 async function ytCall(fetchImpl, token, url, body, method = "POST") {
   const res = await fetchImpl(url, { method, headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json; charset=UTF-8" }, body: body ? JSON.stringify(body) : undefined });
   const j = await readJson(res);
@@ -178,7 +179,7 @@ async function ytPlaylistId(kv, fetchImpl, token, name) {
   await putJSON(kv, PLAYLISTS_KEY, map);
   return j.id;
 }
-export async function youtubeExtras(env, { token, cap, base, date, fetchImpl, videoId, only = EXTRA_STEPS }) {
+export async function youtubeExtras(env, { token, cap, base, date, fetchImpl, videoId, dir = `social/${date}`, only = EXTRA_STEPS }) {
   const kv = env.SENDFAIR_KV;
   const tok = await getTokens(kv, "youtube");
   if (!tok || !String(tok.scope || "").includes(YOUTUBE_EXTRAS_SCOPE)) {
@@ -188,7 +189,7 @@ export async function youtubeExtras(env, { token, cap, base, date, fetchImpl, vi
   for (const step of only) {
     try {
       if (step === "captions") {
-        const r = await fetchImpl(`${base}/social/${date}/captions.en_US.srt`);
+        const r = await fetchImpl(`${base}/${dir}/captions.en_US.srt`);
         if (!r.ok) { out.captions = "none"; continue; }
         const srt = await r.text();
         const b = "sfcap" + Date.now().toString(36);
@@ -209,6 +210,16 @@ export async function youtubeExtras(env, { token, cap, base, date, fetchImpl, vi
         if (!cap.comment) { out.comment = "none"; continue; }
         await ytCall(fetchImpl, token, `${YT}/commentThreads?part=snippet`, { snippet: { videoId, topLevelComment: { snippet: { textOriginal: String(cap.comment).slice(0, 9000) } } } });
         out.comment = "ok";
+      } else if (step === "thumbnail") {
+        // Long videos only (Shorts can't take a custom thumbnail). Needs a phone-verified channel.
+        if (!cap.thumbnail) continue;
+        const img = await fetchImpl(`${base}/${dir}/${cap.thumbnail}`);
+        if (!img.ok) { out.thumbnail = "none"; continue; }
+        const buf = await img.arrayBuffer();
+        const res = await fetchImpl(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${encodeURIComponent(videoId)}&uploadType=media`, { method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "image/png", "Content-Length": String(buf.byteLength) }, body: buf });
+        const j = await readJson(res);
+        if (!res.ok) throw new Error(`HTTP ${res.status}: ${(j.error && j.error.message) || "no details"}`);
+        out.thumbnail = "ok";
       }
     } catch (e) {
       out[step] = "failed: " + cleanError(e);
@@ -288,6 +299,36 @@ export async function postPlatform(env, p, { manual = false, base, now = Date.no
   }
 }
 
+// Weekly long video (scripts/weekly-video.mjs, rendered on Sundays into social/weekly/<date>/):
+// uploaded once, the same evening window as the Shorts. Quiet when there is no video that day.
+export async function postYouTubeWeekly(env, { manual = false, base, now = Date.now(), fetchImpl = fetch, sleep = sleepDefault } = {}) {
+  const kv = env.SENDFAIR_KV;
+  const date = nairobiDate(now);
+  const rec = await getPosted(kv, "youtube-weekly", date);
+  if (rec && (rec.status === "posted" || rec.status === "in-progress" || (!manual && (rec.attempts || 0) >= MAX_AUTO_ATTEMPTS))) return { status: "skipped", message: "Weekly video already handled today." };
+  let manifest;
+  try {
+    const res = await fetchImpl(`${base}/social/weekly/${date}/manifest.json?t=${now}`);
+    if (!res.ok) return { status: "skipped", message: "No weekly video today." };
+    manifest = await res.json();
+  } catch { return { status: "skipped", message: "No weekly video today." }; }
+  const cap = (manifest && manifest.youtube) || null;
+  if (!cap || !cap.title) return { status: "skipped", message: "The weekly video has no title." };
+  const token = await accessToken(kv, "youtube", { now, fetchImpl });
+  if (!token) return { status: "skipped", message: "YouTube is not connected." };
+  const attempts = ((rec && rec.attempts) || 0) + 1;
+  await putPosted(kv, "youtube-weekly", date, { status: "in-progress", attempts, startedAt: now, manual });
+  try {
+    const out = await postYouTube(env, { token, manifest, cap, base, date, fetchImpl, sleep, dir: `social/weekly/${date}`, videoNames: ["video.mp4"] });
+    await putPosted(kv, "youtube-weekly", date, { status: "posted", attempts, manual, postedAt: Date.now(), ...out });
+    return { status: "posted", message: `Weekly video posted to YouTube${out.note ? ". " + out.note : "."}` };
+  } catch (e) {
+    const error = cleanError(e);
+    await putPosted(kv, "youtube-weekly", date, { status: "failed", attempts, manual, error, failedAt: Date.now() });
+    return { status: "failed", message: error };
+  }
+}
+
 // Cron entry: each switched-on platform, one after the other. Quiet when the Reel isn't rendered yet.
 export async function runSocialCron(env, opts = {}) {
   const out = {};
@@ -299,6 +340,9 @@ export async function runSocialCron(env, opts = {}) {
     if (!tok) { out[p] = "not connected"; continue; }
     const r = await postPlatform(env, p, opts);
     out[p] = r.status === "skipped" ? "skipped: " + r.message : r.status;
+    if (p === "youtube") {
+      try { const w = await postYouTubeWeekly(env, opts); if (w.status !== "skipped") out["youtube-weekly"] = w.status + (w.status === "failed" ? ": " + w.message : ""); } catch (e) { out["youtube-weekly"] = "failed: " + cleanError(e); }
+    }
     if (p === "youtube" && r.status === "skipped") {
       try { const x = await retryYouTubeExtras(env, { base: opts.base, now: opts.now || Date.now(), fetchImpl: opts.fetchImpl || fetch }); if (x) out[p] += "; " + x; } catch (e) { out[p] += "; extras retry failed: " + cleanError(e); }
     }

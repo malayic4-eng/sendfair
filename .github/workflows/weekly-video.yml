@@ -1,0 +1,72 @@
+name: Weekly YouTube video
+
+# Sundays: renders "Best rates to send money to Africa this week" (1920x1080, about 3 minutes, one
+# chapter per country) with scripts/weekly-video.mjs and uploads it to R2 at social/weekly/<date>/.
+# The Worker cron (functions/social/post.js → postYouTubeWeekly) posts it to YouTube the same evening
+# (20:00–22:59 Nairobi) with captions, thumbnail, chapters, the "Weekly rate check" playlist and a
+# question comment.
+on:
+  schedule:
+    - cron: "10 9 * * 0" # 12:10 Nairobi, Sunday
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: Upload to R2 (the Worker then posts it to YouTube this evening if today is the date)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-video
+  cancel-in-progress: false
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm ci
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Download landscape photos (Unsplash)
+        run: node scripts/fetch-reel-photos.mjs --wide
+      - name: Download music beds
+        continue-on-error: true
+        run: |
+          mkdir -p assets/music
+          node -e 'for (const t of require("./data/social/music.json").tracks) console.log(t.file + " " + t.url)' | while read f u; do
+            curl -sSfL --retry 2 -o "assets/music/$f" "$u" && echo "music: $f" || echo "music: could not download $f"
+          done
+      - name: Render the weekly video
+        run: node scripts/weekly-video.mjs
+      - name: Upload to Cloudflare R2
+        if: ${{ vars.R2_PUBLIC_BASE != '' && (github.event_name == 'schedule' || inputs.upload) }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: |
+          set -e
+          for dir in data/social/weekly/*/; do
+            D=$(basename "$dir")
+            [ -f "$dir/video.mp4" ] || { echo "no video for $D"; continue; }
+            npx --yes wrangler@4 r2 object put "$R2_BUCKET/social/weekly/$D/video.mp4" --file "$dir/video.mp4" --content-type video/mp4 --remote
+            npx --yes wrangler@4 r2 object put "$R2_BUCKET/social/weekly/$D/thumb.png" --file "$dir/thumb.png" --content-type image/png --remote
+            npx --yes wrangler@4 r2 object put "$R2_BUCKET/social/weekly/$D/captions.en_US.srt" --file "$dir/captions.en_US.srt" --content-type "text/plain; charset=utf-8" --remote
+            # The manifest last: the Worker only posts once it exists.
+            npx --yes wrangler@4 r2 object put "$R2_BUCKET/social/weekly/$D/manifest.json" --file "$dir/manifest.json" --content-type application/json --remote
+            curl -sfI "${{ vars.R2_PUBLIC_BASE }}/social/weekly/$D/video.mp4" | grep -i -E "^(HTTP|content-length)"
+          done
+      - name: Keep the video for 7 days
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-video
+          path: data/social/weekly/
+          retention-days: 7
