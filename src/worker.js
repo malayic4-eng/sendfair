@@ -39,6 +39,25 @@ import { runSocialCron, SOCIAL_CRON } from "../functions/social/post.js";
 // Automatic Reel posting to TikTok and YouTube Shorts (see /admin/social).
 const SOCIAL_OPTS = { base: (config.socialMediaBase || "").replace(/\/+$/, ""), site: config.siteUrl, tiktokAudited: !!config.tiktokAudited };
 
+// The newest public YouTube Short we posted (from the Worker's own posting record), for the
+// "Today's Short" card on /follow/. Public data only: video id, date and the Reel cover on R2.
+async function latestShort(env) {
+  const head = { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=600" };
+  const kv = env.SENDFAIR_KV;
+  if (kv) {
+    const now = Date.now();
+    for (let i = 0; i < 7; i++) {
+      const date = new Date(now + 3 * 3600e3 - i * 86400e3).toISOString().slice(0, 10);
+      let rec = null;
+      try { rec = JSON.parse((await kv.get(`posted:youtube:${date}`)) || "null"); } catch {}
+      if (rec && rec.status === "posted" && rec.id && (rec.privacy || "public") === "public") {
+        return new Response(JSON.stringify({ id: rec.id, date, url: `https://www.youtube.com/shorts/${rec.id}`, cover: SOCIAL_OPTS.base ? `${SOCIAL_OPTS.base}/social/${date}/cover.png` : "" }), { headers: head });
+      }
+    }
+  }
+  return new Response(JSON.stringify({ id: null }), { headers: head });
+}
+
 // Each service's own icon, as published on its website, fetched once by this Worker (via Google's
 // favicon service) and cached at Cloudflare. Visitors' browsers only ever talk to sendfair.africa.
 const LOGO_DOMAINS = {
@@ -232,6 +251,7 @@ export default {
     if (path === "/api/report") return request.method === "POST" ? report.onRequestPost(context) : report.onRequest(context);
     if (path === "/api/reports") return request.method === "POST" ? reports.onRequestPost(context) : reports.onRequestGet(context);
     if (path === "/api/stats" && request.method === "GET") return stats.onRequestGet(context);
+    if (path === "/api/latest-short" && request.method === "GET") return latestShort(env);
     if (path === "/api/build-survey") return request.method === "POST" ? buildSurvey.onRequestPost(context, Object.keys(buildCostsData.countries || {})) : new Response("Use POST.", { status: 405 });
     if (path === "/api/alert") return request.method === "POST" ? alert.onRequestPost(context) : new Response("Use POST.", { status: 405 });
     if (path === "/api/ask" && request.method === "POST") return ask.onRequestPost(context);

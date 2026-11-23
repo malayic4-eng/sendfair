@@ -1983,6 +1983,8 @@ function writeFollowPage() {
 <div class="follow-logo">${tile("#111853", 1.1, 64)}</div>
 <h1>Follow SendFair</h1>
 <p class="lede">Daily rates to send money home, tips to make every transfer count, and the cost to build back home. Tap a button to follow.</p>
+<a class="latest-short" id="sf-latest-short" href="https://www.youtube.com/@sendfair/shorts" target="_blank" rel="noopener" data-follow="latest-short" hidden><span class="ls-img"></span><span class="ls-tx"><small>Today's Short on YouTube</small><strong>Watch the latest rate check</strong><span>Then tap Subscribe 🔔</span></span></a>
+<script>(function(){var el=document.getElementById("sf-latest-short");if(!el||!window.fetch)return;fetch("/api/latest-short").then(function(r){return r.json()}).then(function(j){if(!j||!j.id)return;el.href=j.url;if(j.cover){var i=new Image();i.alt="";i.loading="lazy";i.width=90;i.height=160;i.src=j.cover;el.querySelector(".ls-img").appendChild(i);}el.hidden=false;}).catch(function(){});})();</script>
 <ul class="follow-list">
 ${accounts.map((a) => `<li><a class="follow-btn follow-${a.id}" href="${esc(a.url)}" target="_blank" rel="noopener me" data-follow="${a.id}"><span class="follow-ic">${a.icon}</span><span class="follow-tx"><strong>${esc(a.name)}</strong><small>${esc(a.note)}</small></span><span class="follow-go" aria-hidden="true">Follow</span></a></li>`).join("\n")}
 </ul>

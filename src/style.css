@@ -885,3 +885,13 @@ details p { margin-top: 10px; color: var(--muted); }
 .season-strip { background: #fff4d6; border-bottom: 1px solid #f0d78a; }
 .season-strip a { display: block; padding: 9px 0; color: #3b2a00; text-decoration: none; font-size: 15px; }
 .season-strip a span { text-decoration: underline; }
+
+/* /follow/: newest YouTube Short card (filled by /api/latest-short) */
+.latest-short{display:flex;gap:14px;align-items:center;margin:0 0 18px;padding:12px;border-radius:16px;background:#fff1f0;border:1px solid #ffd0cc;color:inherit;text-decoration:none}
+.latest-short[hidden]{display:none}
+.latest-short .ls-img{flex:0 0 auto;width:68px;height:120px;border-radius:10px;overflow:hidden;background:#c00}
+.latest-short .ls-img img{width:100%;height:100%;object-fit:cover;display:block}
+.latest-short .ls-tx{display:flex;flex-direction:column;gap:2px}
+.latest-short small{color:#b42318;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.latest-short strong{font-size:1.1rem}
+.latest-short:hover{border-color:#c00}
