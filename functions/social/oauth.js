@@ -4,7 +4,9 @@
 import { getCreds, getTokens, putTokens, getJSON, putJSON, cleanError, LABEL } from "./store.js";
 
 export const TIKTOK_SCOPES = "user.info.basic,video.publish";
-export const YOUTUBE_SCOPE = "https://www.googleapis.com/auth/youtube.upload";
+// upload: post Shorts. force-ssl: captions, playlists and the question comment on each Short.
+export const YOUTUBE_SCOPE = "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.force-ssl";
+export const YOUTUBE_EXTRAS_SCOPE = "https://www.googleapis.com/auth/youtube.force-ssl";
 const TIKTOK_TOKEN = "https://open.tiktokapis.com/v2/oauth/token/";
 const GOOGLE_TOKEN = "https://oauth2.googleapis.com/token";
 

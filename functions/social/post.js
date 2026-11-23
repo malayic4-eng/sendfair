@@ -1,13 +1,15 @@
 // Posts today's Reel to TikTok and YouTube Shorts from the Worker (cron or the admin "Post now" button).
 // The video is streamed from the public R2 bucket straight into the upload request: the Worker never
 // decodes or buffers it, so CPU time stays tiny (network waiting is not counted on the free plan).
-import { accessToken } from "./oauth.js";
+import { accessToken, YOUTUBE_EXTRAS_SCOPE } from "./oauth.js";
 import {
-  nairobiDate, getPosted, putPosted, getSettings, getTokens, putTokens, putJSON,
+  nairobiDate, getPosted, putPosted, getSettings, getTokens, putTokens, putJSON, getJSON,
   cleanError, LABEL, PLATFORMS, MAX_AUTO_ATTEMPTS, STALE_MS
 } from "./store.js";
 
-export const SOCIAL_CRON = "*/20 8-12 * * *";
+// 20:00–22:40 Nairobi (17–19 UTC): evening in the UK and Europe, afternoon in the US, when most of
+// the diaspora audience is online.
+export const SOCIAL_CRON = "*/20 17-19 * * *";
 const TT = "https://open.tiktokapis.com";
 const MAX_SINGLE_CHUNK = 64 * 1024 * 1024;
 const sleepDefault = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -123,7 +125,7 @@ async function postYouTube(env, ctx) {
     method: "POST",
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": String(size) },
     body: JSON.stringify({
-      snippet: { title, description: ytClean(cap.description, 4900), categoryId: "22", tags },
+      snippet: { title, description: ytClean(cap.description, 4900), categoryId: "22", tags, defaultLanguage: cap.language || "en", defaultAudioLanguage: cap.language || "en" },
       status: { privacyStatus: "public", selfDeclaredMadeForKids: false }
     })
   });
@@ -143,10 +145,92 @@ async function postYouTube(env, ctx) {
     if (tok && tok.name !== channel) { tok.name = channel; await putTokens(kv, "youtube", tok); }
   }
   const privacy = (j.status && j.status.privacyStatus) || "public";
+  const extras = await youtubeExtras(env, { token, cap, base, date, fetchImpl, videoId: j.id });
   return {
-    id: j.id, url: `https://youtube.com/shorts/${j.id}`, privacy,
+    id: j.id, url: `https://youtube.com/shorts/${j.id}`, privacy, extras,
     note: privacy === "public" ? "" : `YouTube set the video to ${privacy}. Unverified Google Cloud projects may only upload private videos until the project passes YouTube's API audit.`
   };
+}
+
+// After the upload: English captions (from the Reel's timeline), the Short added to its series and
+// country playlists (created on first use), and a question comment to start the conversation.
+// Each step is best effort and recorded; a step that fails is retried by the next cron run.
+// Needs the youtube.force-ssl scope; connections made before it was added skip these steps.
+const YT = "https://www.googleapis.com/youtube/v3";
+const PLAYLISTS_KEY = "social:yt:playlists";
+const EXTRA_STEPS = ["captions", "playlists", "comment"];
+async function ytCall(fetchImpl, token, url, body, method = "POST") {
+  const res = await fetchImpl(url, { method, headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json; charset=UTF-8" }, body: body ? JSON.stringify(body) : undefined });
+  const j = await readJson(res);
+  if (!res.ok) throw new Error(`HTTP ${res.status}: ${(j.error && j.error.message) || "no details"}`);
+  return j;
+}
+async function ytPlaylistId(kv, fetchImpl, token, name) {
+  const map = (await getJSON(kv, PLAYLISTS_KEY)) || {};
+  if (map[name]) return map[name];
+  const desc = /^Sending money to /.test(name)
+    ? `${name}: daily checks of which service gives the most, from the UK, US, Europe and beyond. Compare any amount at sendfair.africa`
+    : /^Building in /.test(name)
+      ? `${name}: what a house really costs, material prices and builder's quotes. Price your own build at sendfair.africa`
+      : `SendFair's ${name} series: send money home for less, and know what it costs to build back home. sendfair.africa`;
+  const j = await ytCall(fetchImpl, token, `${YT}/playlists?part=snippet,status`, { snippet: { title: name.slice(0, 150), description: desc, defaultLanguage: "en" }, status: { privacyStatus: "public" } });
+  map[name] = j.id;
+  await putJSON(kv, PLAYLISTS_KEY, map);
+  return j.id;
+}
+export async function youtubeExtras(env, { token, cap, base, date, fetchImpl, videoId, only = EXTRA_STEPS }) {
+  const kv = env.SENDFAIR_KV;
+  const tok = await getTokens(kv, "youtube");
+  if (!tok || !String(tok.scope || "").includes(YOUTUBE_EXTRAS_SCOPE)) {
+    return { skipped: "Reconnect YouTube on /admin/social to turn on captions, playlists and the question comment." };
+  }
+  const out = {};
+  for (const step of only) {
+    try {
+      if (step === "captions") {
+        const r = await fetchImpl(`${base}/social/${date}/captions.en_US.srt`);
+        if (!r.ok) { out.captions = "none"; continue; }
+        const srt = await r.text();
+        const b = "sfcap" + Date.now().toString(36);
+        const meta = { snippet: { videoId, language: "en", name: "English", isDraft: false } };
+        const body = `--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: application/octet-stream\r\n\r\n${srt}\r\n--${b}--\r\n`;
+        const res = await fetchImpl("https://www.googleapis.com/upload/youtube/v3/captions?uploadType=multipart&part=snippet", { method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": `multipart/related; boundary=${b}` }, body });
+        const j = await readJson(res);
+        if (!res.ok) throw new Error(`HTTP ${res.status}: ${(j.error && j.error.message) || "no details"}`);
+        out.captions = "ok";
+      } else if (step === "playlists") {
+        const names = Array.isArray(cap.playlists) ? cap.playlists.slice(0, 3) : [];
+        for (const name of names) {
+          const playlistId = await ytPlaylistId(kv, fetchImpl, token, name);
+          await ytCall(fetchImpl, token, `${YT}/playlistItems?part=snippet`, { snippet: { playlistId, resourceId: { kind: "youtube#video", videoId }, position: 0 } });
+        }
+        out.playlists = names.length ? "ok" : "none";
+      } else if (step === "comment") {
+        if (!cap.comment) { out.comment = "none"; continue; }
+        await ytCall(fetchImpl, token, `${YT}/commentThreads?part=snippet`, { snippet: { videoId, topLevelComment: { snippet: { textOriginal: String(cap.comment).slice(0, 9000) } } } });
+        out.comment = "ok";
+      }
+    } catch (e) {
+      out[step] = "failed: " + cleanError(e);
+    }
+  }
+  return out;
+}
+// Steps from an earlier run that failed (for example the comment, while YouTube was still processing).
+async function retryYouTubeExtras(env, { base, now, fetchImpl }) {
+  const kv = env.SENDFAIR_KV;
+  const date = nairobiDate(now);
+  const rec = await getPosted(kv, "youtube", date);
+  if (!rec || rec.status !== "posted" || !rec.id || !rec.extras || rec.extras.skipped) return "";
+  const failed = EXTRA_STEPS.filter((s) => String(rec.extras[s] || "").startsWith("failed"));
+  if (!failed.length || (rec.extraRetries || 0) >= 3) return "";
+  let manifest;
+  try { manifest = await (await fetchImpl(`${base}/social/${date}/manifest.json?t=${now}`)).json(); } catch { return ""; }
+  const token = await accessToken(kv, "youtube", { now, fetchImpl });
+  if (!token) return "";
+  const again = await youtubeExtras(env, { token, cap: (manifest.captions && manifest.captions.youtube) || {}, base, date, fetchImpl, videoId: rec.id, only: failed });
+  await putPosted(kv, "youtube", date, { ...rec, extras: { ...rec.extras, ...again }, extraRetries: (rec.extraRetries || 0) + 1 });
+  return "extras retried: " + JSON.stringify(again);
 }
 
 // Runs one platform for today's Nairobi date. Returns {status, message}; status is one of
@@ -215,6 +299,9 @@ export async function runSocialCron(env, opts = {}) {
     if (!tok) { out[p] = "not connected"; continue; }
     const r = await postPlatform(env, p, opts);
     out[p] = r.status === "skipped" ? "skipped: " + r.message : r.status;
+    if (p === "youtube" && r.status === "skipped") {
+      try { const x = await retryYouTubeExtras(env, { base: opts.base, now: opts.now || Date.now(), fetchImpl: opts.fetchImpl || fetch }); if (x) out[p] += "; " + x; } catch (e) { out[p] += "; extras retry failed: " + cleanError(e); }
+    }
   }
   return out;
 }

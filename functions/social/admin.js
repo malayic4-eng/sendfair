@@ -136,7 +136,7 @@ ${note ? `<p class="${note.ok ? "ok" : "bad"}">${esc(note.msg)} <span class="mut
 <table class="facts">
 <tr><th>App credentials</th><td>${creds ? `saved ✓ <span class="muted">${esc(when(creds.savedAt))}</span>` : `<span class="bad">not saved</span>`}</td></tr>
 <tr><th>Account</th><td>${connected ? `connected ✓ ${tok.name ? "· " + esc(tok.name) : ""} <span class="muted">since ${esc(when(tok.connectedAt))}</span>` : `<span class="bad">not connected</span>`}${tok && tok.error ? `<br><span class="bad">${esc(tok.error)}</span>` : ""}</td></tr>
-<tr><th>Daily auto-post</th><td>${settings[p] ? "<b>ON</b>" : "OFF"} <span class="muted">(checks every 20 min, 20:00–00:59 Nairobi time, until today's Reel is posted)</span></td></tr>
+<tr><th>Daily auto-post</th><td>${settings[p] ? "<b>ON</b>" : "OFF"} <span class="muted">(checks every 20 min, 20:00–22:59 Nairobi time, until today's Reel is posted)</span></td></tr>
 </table>
 ${audit}
 <div class="actions">
@@ -173,7 +173,7 @@ button{padding:.55rem .9rem;font-size:.95rem;border:0;border-radius:8px;backgrou
 code{background:#f0f0ec;padding:.1rem .3rem;border-radius:4px;word-break:break-all}ol li{margin:.35rem 0}details{margin:.5rem 0}summary{cursor:pointer;font-weight:600}</style></head><body><main>
 <p><a href="/admin/">← Rate Desk</a></p>
 <h1>Daily Reel → TikTok and YouTube Shorts</h1>
-<p>Every evening the Reel is made and uploaded automatically. Once a platform below is <b>connected</b> and <b>auto-post is ON</b>, SendFair posts that day's Reel there by itself (it checks every 20 minutes between 20:00 and 00:59 Nairobi time and never posts twice on the same day). Today in Nairobi: <b>${esc(nairobiDate(now))}</b>.</p>
+<p>Every evening the Reel is made and uploaded automatically. Once a platform below is <b>connected</b> and <b>auto-post is ON</b>, SendFair posts that day's Reel there by itself (it checks every 20 minutes between 20:00 and 22:59 Nairobi time and never posts twice on the same day). Today in Nairobi: <b>${esc(nairobiDate(now))}</b>.</p>
 ${cards.join("\n")}
 <section class="card"><h2>One-time setup: TikTok</h2>
 <ol>

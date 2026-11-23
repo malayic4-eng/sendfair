@@ -575,16 +575,55 @@ function questionsFor(template, reel, visit) {
   return { caption: fill(list[i]), comment: fill(list[(i + 1) % list.length]) };
 }
 const TIKTOK_MAX = 2200; // TikTok caption limit (characters)
-const YT_TITLE_MAX = 90; // our cap; YouTube allows 100
-function ytTitle(series, hook) {
-  const tail = " #Shorts";
-  const clean = (x) => String(x).replace(/[<>]/g, "").replace(/\s+/g, " ").trim();
-  let head = `${series.name}: ${clean(hook)}`;
+const YT_TITLE_MAX = 95; // YouTube allows 100
+const YT_FLAGS = { kenya: "🇰🇪", nigeria: "🇳🇬", ghana: "🇬🇭", southafrica: "🇿🇦", senegal: "🇸🇳", uganda: "🇺🇬", zimbabwe: "🇿🇼", morocco: "🇲🇦", ethiopia: "🇪🇹", cameroon: "🇨🇲", tanzania: "🇹🇿", ivorycoast: "🇨🇮", zambia: "🇿🇲", egypt: "🇪🇬", rwanda: "🇷🇼", mali: "🇲🇱", drc: "🇨🇩" };
+const ytSlug = (name) => String(name || "").toLowerCase().replace(/[^a-z]/g, "").replace(/^the/, "");
+const ytCid = (reel) => { const c = countryOfRoute(reel.route); return YT_FLAGS[c] ? c : (Object.keys(YT_FLAGS).find((k) => k === ytSlug(reel.to)) || ""); };
+// Titles lead with what people type into search ("send money from the UK to Uganda", "cost to build a
+// house in Senegal"), then the hook, then the country flag. Our series name stays in the description.
+export function ytTitle(template, reel) {
+  const clean = (x) => String(x || "").replace(/[<>]/g, "").replace(/\s+/g, " ").trim();
+  const flag = template === "material" ? "" : YT_FLAGS[ytCid(reel)] || "";
+  const hook = clean(reel.ytHook || reel.hook);
+  const lane = reel.from && reel.to && reel.from !== reel.to ? `from ${reel.from} to ${reel.to}` : `to ${reel.to || "Africa"}`;
+  let head;
+  switch (template) {
+    case "route": head = `Send money ${lane}: who gives the most today?`; break;
+    case "best-vs-average": head = `Send money ${lane}: best rate vs average`; break;
+    case "tip": head = `Send money ${lane}: ${clean(hook.replace(/\s*\([^)]*\)\s*$/, ""))}`; break;
+    case "rate-move": head = `${clean(String(reel.from).replace(/^the /, ""))} to ${reel.to} exchange rate: ${clean(reel.hook).replace(/^The rate /, "")}`; break;
+    case "wallet": head = `Send money ${lane}: ${hook}`; break;
+    case "house": head = `Cost to build ${/3-bedroom/.test(hook) ? "a 3-bedroom house" : "a house"} in ${hook.replace(/^.* in /, "") || reel.to}`; break;
+    case "material": head = `${hook.replace(/:.*/, "")} prices in Africa: ${hook.replace(/^[^:]*:\s*/, "")}`; break;
+    case "school-fees": head = `Paying school fees in ${reel.to} from abroad: ${hook.replace(/^.*?:\s*/, "")}`; break;
+    case "quote-check": head = `Building in ${reel.from}${reel.to && reel.to !== reel.from ? ", " + reel.to : ""}: is your builder's quote fair?`; break;
+    default: head = hook;
+  }
+  const tail = (flag ? " " + flag : "") + " #Shorts";
   const room = YT_TITLE_MAX - tail.length;
-  if (head.length > room) { head = head.slice(0, room - 1); head = head.slice(0, Math.max(head.lastIndexOf(" "), series.name.length + 2)).replace(/[\s,.:;—-]+$/, "") + "…"; }
+  head = clean(head);
+  if (head.length > room) { head = head.slice(0, room - 1); head = head.slice(0, head.lastIndexOf(" ")).replace(/[\s,.:;—-]+$/, "") + "…"; }
   return head + tail;
 }
-
+// Three focused hashtags (YouTube shows the first three above the title), search tags, and the
+// playlists each Short joins (one per series, one per country).
+export function ytExtras(template, reel, series) {
+  const multi = template === "material"; // one material across several countries
+  const cid = multi ? "" : ytCid(reel);
+  const country = multi ? "Africa" : reel.to && reel.to !== "Africa" ? reel.to : "";
+  const tagName = ytSlug(country) || "africa";
+  const building = BUILDING.has(template);
+  const hashtags = building ? ["#buildinginafrica", `#${tagName}diaspora`, "#diaspora"] : ["#sendmoney", `#${tagName}diaspora`, "#remittance"];
+  const from = reel.from && reel.from !== reel.to ? String(reel.from).replace(/^the /, "") : "";
+  const tags = (building
+    ? [`cost to build a house in ${country}`, `building in ${country}`, `${country} construction prices`, "diaspora building", "build back home", `${country} diaspora`, "SendFair"]
+    : [`send money to ${country}`, ...(from ? [`send money from ${from} to ${country}`, `${from} to ${country} exchange rate`] : [`${country} exchange rate`]), "cheapest way to send money", "money transfer", "remittance", `${country} diaspora`, "Wise vs Remitly", "SendFair"]
+  ).filter((t) => !/\bto\s*$|from\s+to|^\s/.test(t) && t.trim()).slice(0, 15);
+  const playlists = [];
+  if (series && series.name) playlists.push(series.name);
+  if (cid && country) playlists.push(building ? `Building in ${country}` : `Sending money to ${country}`);
+  return { hashtags, tags, playlists, cid };
+}
 export function buildPlan(now = new Date(), forceTemplate = null) {
   const date = nairobiDate(now);
   const index = dayIndex(date);
@@ -622,7 +661,9 @@ export function buildPlan(now = new Date(), forceTemplate = null) {
   const captions = {};
   for (const k of ["instagram", "facebook", "tiktok"]) captions[k] = compose(k);
   if (captions.tiktok.length > TIKTOK_MAX) captions.tiktok = captions.tiktok.slice(0, TIKTOK_MAX);
-  captions.youtube = { title: ytTitle(series, reel.ytHook || reel.hook), description: compose("youtube").slice(0, 5000).replace(/[<>]/g, "") };
+  const yx = ytExtras(template, reel, series);
+  const ytDesc = [split(compose("youtube")).body, "🔔 Subscribe for a daily rate and build-cost check.", yx.hashtags.join(" ")].join("\n\n");
+  captions.youtube = { title: ytTitle(template, reel), description: ytDesc.slice(0, 5000).replace(/[<>]/g, ""), tags: yx.tags, playlists: yx.playlists, comment: `${q.comment || "Where do you send money to? 👇"}\n\nCompare any amount 👉 ${site}/?ref=yt`.trim(), language: "en" };
   reel.captions = captions;
   // First comments, posted by social-publish.mjs right after each post: the link on Facebook, a
   // question on Instagram (comments there can't hold a clickable link either).

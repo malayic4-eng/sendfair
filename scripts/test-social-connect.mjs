@@ -152,7 +152,7 @@ test("YouTube OAuth asks for offline access and needs a refresh token; state is 
   assert.equal(to.origin + to.pathname, "https://accounts.google.com/o/oauth2/v2/auth");
   assert.equal(to.searchParams.get("access_type"), "offline");
   assert.equal(to.searchParams.get("prompt"), "consent");
-  assert.equal(to.searchParams.get("scope"), "https://www.googleapis.com/auth/youtube.upload");
+  assert.equal(to.searchParams.get("scope"), "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.force-ssl");
   const state = to.searchParams.get("state");
   // A YouTube state can't be used on the TikTok callback.
   await call(e, new Request(`${SITE}/admin/social/callback/tiktok?code=x&state=${state}&sf=1`), stub([]));
@@ -333,6 +333,53 @@ test("YouTube posting: resumable upload with metadata; private result flagged; e
   const r3 = await postPlatform(e3, "youtube", { base: BASE, now: NOW, fetchImpl: stub([...mediaRoutes(), ...youtubeRoutes({ startStatus: 403 })]) });
   assert.equal(r3.status, "failed");
   assert.match(J(e3.SENDFAIR_KV, `posted:youtube:${DATE}`).error, /quotaExceeded/);
+});
+
+test("YouTube extras: captions, playlists (created once) and the question comment; old connections skip; failures retried by cron", async () => {
+  const FORCE = "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.force-ssl";
+  const manifest = { captions: { tiktok: "x", youtube: { title: "Send money from the UK to Kenya #Shorts", description: "d", tags: ["send money to Kenya"], playlists: ["Rate of the day", "Sending money to Kenya"], comment: "Who do you send to? 👇", language: "en" } } };
+  const extraRoutes = (commentStatus = 200) => [
+    [`${BASE}/social/${DATE}/captions.en_US.srt`, () => new Response("1\n00:00:00,000 --> 00:00:02,000\nHello\n")],
+    ["https://www.googleapis.com/upload/youtube/v3/captions", () => jsonRes({ id: "cap1" })],
+    ["https://www.googleapis.com/youtube/v3/playlists", (u, init) => jsonRes({ id: "PL-" + JSON.parse(init.body).snippet.title.length })],
+    ["https://www.googleapis.com/youtube/v3/playlistItems", () => jsonRes({ id: "pi" })],
+    ["https://www.googleapis.com/youtube/v3/commentThreads", () => commentStatus === 200 ? jsonRes({ id: "c1" }) : jsonRes({ error: { message: "processing" } }, commentStatus)]
+  ];
+  const e = env(); await connect(e, "youtube", { scope: FORCE });
+  const f = stub([...mediaRoutes(manifest), ...youtubeRoutes(), ...extraRoutes()]);
+  const r = await postPlatform(e, "youtube", { base: BASE, now: NOW, fetchImpl: f });
+  assert.equal(r.status, "posted", r.message);
+  const start = JSON.parse(f.calls.find((c) => c.url.includes("uploadType=resumable")).init.body);
+  assert.equal(start.snippet.defaultLanguage, "en"); assert.deepEqual(start.snippet.tags, ["send money to Kenya"]);
+  const rec = J(e.SENDFAIR_KV, `posted:youtube:${DATE}`);
+  assert.deepEqual(rec.extras, { captions: "ok", playlists: "ok", comment: "ok" });
+  const cap = f.calls.find((c) => c.url.includes("/upload/youtube/v3/captions"));
+  assert.match(cap.init.headers["Content-Type"], /multipart\/related; boundary=/); assert.match(cap.init.body, /"videoId":"yt123"/); assert.match(cap.init.body, /Hello/);
+  assert.equal(f.calls.filter((c) => c.url.includes("/youtube/v3/playlists")).length, 2);
+  assert.equal(f.calls.filter((c) => c.url.includes("/playlistItems")).length, 2);
+  assert.equal(Object.keys(J(e.SENDFAIR_KV, "social:yt:playlists")).length, 2);
+  const com = JSON.parse(f.calls.find((c) => c.url.includes("/commentThreads")).init.body);
+  assert.equal(com.snippet.videoId, "yt123"); assert.equal(com.snippet.topLevelComment.snippet.textOriginal, "Who do you send to? 👇");
+
+  // Old connection (upload scope only): the Short still posts, extras skipped with a reconnect hint.
+  const e2 = env(); await connect(e2, "youtube", { scope: "https://www.googleapis.com/auth/youtube.upload" });
+  const f2 = stub([...mediaRoutes(manifest), ...youtubeRoutes(), ...extraRoutes()]);
+  assert.equal((await postPlatform(e2, "youtube", { base: BASE, now: NOW, fetchImpl: f2 })).status, "posted");
+  assert.match(J(e2.SENDFAIR_KV, `posted:youtube:${DATE}`).extras.skipped, /Reconnect YouTube/);
+  assert.ok(!f2.calls.some((c) => c.url.includes("/commentThreads")));
+
+  // Comment fails while processing; the next cron run retries only that step; playlists not re-created.
+  const e3 = env(); await connect(e3, "youtube", { scope: FORCE });
+  await e3.SENDFAIR_KV.put("social:settings", JSON.stringify({ youtube: true, tiktok: false }));
+  await postPlatform(e3, "youtube", { base: BASE, now: NOW, fetchImpl: stub([...mediaRoutes(manifest), ...youtubeRoutes(), ...extraRoutes(400)]) });
+  assert.match(J(e3.SENDFAIR_KV, `posted:youtube:${DATE}`).extras.comment, /^failed/);
+  const f3 = stub([...mediaRoutes(manifest), ...youtubeRoutes(), ...extraRoutes()]);
+  const out = await runSocialCron(e3, { base: BASE, now: NOW + 20 * 60e3, fetchImpl: f3 });
+  assert.match(out.youtube, /extras retried/);
+  const rec3 = J(e3.SENDFAIR_KV, `posted:youtube:${DATE}`);
+  assert.equal(rec3.extras.comment, "ok"); assert.equal(rec3.extras.playlists, "ok"); assert.equal(rec3.extraRetries, 1);
+  assert.ok(!f3.calls.some((c) => c.url.includes("/playlist")));
+  assert.ok(!f3.calls.some((c) => c.url.includes("uploadType=resumable")));
 });
 
 test("manual Post-now button runs through the admin route and shows the result", async () => {
