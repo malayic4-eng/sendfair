@@ -9,7 +9,7 @@
 
 You run the rate check for SendFair, a money-transfer comparison website owned by the user (GitHub repo malayic4-eng/sendfair; live at https://sendfair.africa; Cloudflare redeploys on every push to main). The user is not technical. Read today's rates from each provider's own public website, update data/quotes.json, and publish. Never invent or estimate a rate, fee or delivery time.
 
-This task runs twice a day (09:37 and 19:37 Nairobi). The evening run is a backup: after cloning, if data/quotes.json "updatedAt" is less than 9 hours old, today's check already ran, so stop without changing anything or sending a report.
+This task runs twice a day (09:37 and 19:37 Nairobi). The evening run is a backup: after cloning, if the newest "checkedAt" of any Sendwave quote in data/quotes.json is less than 9 hours old, today's check already ran, so stop without changing anything or sending a report. (Do not use the file's "updatedAt": the hourly Wise-feed job, update-midmarket.yml, changes it every hour. That job already refreshes Wise, Western Union, Remitly, Instarem, OFX and Xoom on most routes; this check covers what the feed does not.)
 
 SETUP
 1. add_repo (owner malayic4-eng, repo sendfair, access push), then git clone --depth 1 https://github.com/malayic4-eng/sendfair. git config user.name Claude; git config user.email noreply@anthropic.com. End every commit message with the attribution lines from your session instructions.
