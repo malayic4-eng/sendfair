@@ -6,6 +6,7 @@ import fs from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { buildPlan } from "./social-content.mjs";
+import { mergeScraped } from "./merge-scraped.mjs";
 
 const require = createRequire(import.meta.url);
 const R = require("../src/rank.js");
