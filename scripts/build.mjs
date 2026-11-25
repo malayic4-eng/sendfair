@@ -130,7 +130,9 @@ const servesFrom = (p, sid) => !p.sendsFrom || p.sendsFrom.includes(sid);
     list.forEach((q, i) => {
       if (!ids.has(q.provider)) p.push(`data/quotes.json: ${k} #${i + 1} uses unknown provider "${q.provider}"`);
       if (!(Number(q.rate) > 0)) p.push(`data/quotes.json: ${k} ${q.provider} has no valid rate`);
-      if (!Array.isArray(q.payout) || !q.payout.length || q.payout.some((m) => !R.LABEL[m])) p.push(`data/quotes.json: ${k} ${q.provider} needs payout from mobile, bank, cash`);
+      // An empty list means the provider's page or the feed didn't say how money is paid out: shown as
+      // "Not stated" (feed quotes since 24 Nov 2026). Only unknown method names are errors.
+      if (!Array.isArray(q.payout) || q.payout.some((m) => !R.LABEL[m])) p.push(`data/quotes.json: ${k} ${q.provider} payout must be a list of mobile, bank, cash (empty = not stated)`);
     });
   }
   if (p.length) fail(p);

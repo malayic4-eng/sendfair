@@ -110,6 +110,11 @@ jobs:
         run: node scripts/fetch-provider-quotes.mjs --only=partner
 
       # ---- One commit for everything that changed ----
+      - name: Check the website still builds with the new data
+        # Cloudflare builds the site from every push and stops on a data error, leaving the live site
+        # frozen without telling anyone (23-25 Nov 2026). Failing here keeps bad data off GitHub and
+        # makes the run red, so GitHub emails the owner.
+        run: node scripts/build.mjs > /tmp/build.log 2>&1 || { tail -30 /tmp/build.log; exit 1; }
       - name: Commit if changed
         id: commit
         if: ${{ !cancelled() }}
