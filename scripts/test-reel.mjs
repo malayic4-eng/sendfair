@@ -14,7 +14,7 @@ const read = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const config = read("config.json");
 const corridors = read("data/corridors.json");
 const schedule = read("data/social/schedule.json");
-const quotes = read("data/quotes.json");
+const quotes = mergeScraped(read("data/quotes.json"), process.cwd()); // the same merge as the Reels
 const providers = read("data/providers.json").providers;
 const buildCosts = read("data/build-costs.json");
 const regional = read("data/regional-factors.json");
@@ -33,7 +33,7 @@ function rowsFor(route, amount) {
   const [sid, rid] = route.split("-");
   const s = corridors.senders.find((x) => x.id === sid), r = corridors.receivers.find((x) => x.id === rid);
   const mid = R.midRate(midmarket, s.currency, r.currency);
-  return R.rank({ list: (quotes.quotes || {})[route] || [], feed: (feed.routes || {})[route] || null, providers: pmap, amount, payout: "all", mid, now: Date.now(), staleH: config.staleAfterHours || 36, hideH: config.hideAfterHours || 72 }).filter((x) => !x.stale);
+  return R.rank({ ...R.routeOpts(corridors, feed, route), list: (quotes.quotes || {})[route] || [], providers: pmap, amount, payout: "all", mid, now: Date.now(), staleH: config.staleAfterHours || 36, hideH: config.hideAfterHours || 72 }).filter((x) => !x.stale);
 }
 function trend(route, days) {
   const d = read("data/history.json").days || {};
