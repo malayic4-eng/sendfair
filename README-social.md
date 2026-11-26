@@ -182,3 +182,18 @@ credentials, presses **Connect**, and the page holds step-by-step setup instruct
   interrupted upload is not retried automatically (use **Post today's Reel now**).
 - Keep `schedule.tiktok` false for the GitHub TikTok path while the Worker posts to TikTok, or TikTok gets the Reel twice.
 - Code: `functions/social/`; test: `node scripts/test-social-connect.mjs`.
+
+## Sample report (500 views per post)
+
+For testing the weekly email and the template thresholds without touching production analytics:
+
+```sh
+node scripts/social-weekly.mjs --sample
+```
+
+- Reads `data/social/log.sample.json`: 50 clearly labelled test posts over 14 days (Instagram, Facebook and TikTok; reels and a few images), every one with **500 views** and 500 reach.
+- Makes no Graph API calls; it does not write `log.json`, `performance.json` or `weights.json`, and sends nothing even if a Buttondown key is set.
+- Prints a `[SAMPLE]` report and writes `data/social/sample-weekly.html` for a browser preview.
+- Regenerate the sample log with `node scripts/gen-sample-social-log.mjs` (every post gets 500 views).
+
+The production weekly workflow runs without `--sample`, so real analytics are unchanged.

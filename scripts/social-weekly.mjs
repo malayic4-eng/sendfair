@@ -6,6 +6,8 @@
 // Sends as before: a Buttondown DRAFT with a preview copy to SOCIAL_REPORT_EMAIL. If Buttondown is not
 // set up (or fails), the text goes to the owner via notifyOwner (Resend or webhook) instead.
 // Every Graph call is non-fatal; missing permissions are listed in the report.
+// --sample reads data/social/log.sample.json (500 views per post), makes no Graph calls, writes no
+// production files and sends nothing; it prints the report and writes data/social/sample-weekly.html.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -18,61 +20,75 @@ const ROOT_DEFAULT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 
 const day = (now, n) => new Date(now.getTime() - n * 86400000).toISOString().slice(0, 10);
 const readJson = (p, fallback) => { try { return JSON.parse(fs.readFileSync(p, "utf8")); } catch { return fallback; } };
 
-export async function run({ env = process.env, fetchImpl = fetch, now = new Date(), root = ROOT_DEFAULT, send = true, log: say = console.log } = {}) {
+export async function run({ env = process.env, fetchImpl = fetch, now = new Date(), root = ROOT_DEFAULT, send = true, sample = false, log: say = console.log } = {}) {
   const P = (f) => path.join(root, "data/social", f);
-  const log = readJson(P("log.json"), { attempts: [] });
+  const log = readJson(P(sample ? "log.sample.json" : "log.json"), { attempts: [] });
   const version = env.FB_GRAPH_VERSION || "v22.0";
   const runUrl = env.RUN_URL || "";
   const cutoff7 = day(now, 7), cutoff28 = day(now, 28);
   const rows = (log.attempts || []).filter((a) => a.date >= cutoff7 && a.status !== "dry-run");
 
   // ---- Metrics ----
-  const perf = readJson(P("performance.json"), { posts: {} });
+  const perf = sample ? { posts: {} } : readJson(P("performance.json"), { posts: {} });
   perf.posts = perf.posts || {};
   const issues = [];
   let pageToken = "";
-  if (env.FB_PAGE_TOKEN) {
-    pageToken = (await resolvePage({ token: env.FB_PAGE_TOKEN, pageId: env.FB_PAGE_ID, version, fetchImpl })).pageToken || env.FB_PAGE_TOKEN;
+  if (sample) {
+    // Sample data: 500 views per post, built from data/social/log.sample.json. No Graph calls.
+    for (const a of log.attempts || []) {
+      if (a.status !== "posted" || !a.postId || !["instagram", "facebook"].includes(a.platform)) continue;
+      perf.posts[perfKey(a)] = {
+        date: a.date, platform: a.platform, type: a.type, template: a.template, route: a.route, postId: String(a.postId),
+        permalink: a.link || "", fetchedAt: now.toISOString(),
+        metrics: { views: a.plays ?? 500, reach: a.reach ?? 500 }
+      };
+    }
   } else {
-    issues.push({ kind: "token", where: "all", message: "FB_PAGE_TOKEN is not set, so no metrics were fetched" });
-  }
-  const g = graphClient({ token: pageToken, version, fetchImpl, issues });
-  const seen = new Set();
-  for (const a of measurable(log.attempts, cutoff28)) {
-    const k = perfKey(a);
-    if (seen.has(k)) continue;
-    seen.add(k);
-    if (!pageToken) continue;
-    const { metrics, permalink } = await fetchPostMetrics(g, a);
-    const prev = perf.posts[k] || {};
-    perf.posts[k] = {
-      date: a.date, platform: a.platform, type: a.type, template: a.template, route: a.route, postId: String(a.postId),
-      permalink: permalink || prev.permalink || "", fetchedAt: now.toISOString(),
-      metrics: Object.keys(metrics).length ? metrics : prev.metrics || {}
-    };
+    if (env.FB_PAGE_TOKEN) {
+      pageToken = (await resolvePage({ token: env.FB_PAGE_TOKEN, pageId: env.FB_PAGE_ID, version, fetchImpl })).pageToken || env.FB_PAGE_TOKEN;
+    } else {
+      issues.push({ kind: "token", where: "all", message: "FB_PAGE_TOKEN is not set, so no metrics were fetched" });
+    }
+    const g = graphClient({ token: pageToken, version, fetchImpl, issues });
+    const seen = new Set();
+    for (const a of measurable(log.attempts, cutoff28)) {
+      const k = perfKey(a);
+      if (seen.has(k)) continue;
+      seen.add(k);
+      if (!pageToken) continue;
+      const { metrics, permalink } = await fetchPostMetrics(g, a);
+      const prev = perf.posts[k] || {};
+      perf.posts[k] = {
+        date: a.date, platform: a.platform, type: a.type, template: a.template, route: a.route, postId: String(a.postId),
+        permalink: permalink || prev.permalink || "", fetchedAt: now.toISOString(),
+        metrics: Object.keys(metrics).length ? metrics : prev.metrics || {}
+      };
+    }
   }
   // Keep six months of history.
   const keepFrom = day(now, 183);
   for (const [k, p] of Object.entries(perf.posts)) if (p.date < keepFrom) delete perf.posts[k];
-  const issueLines = summarizeIssues(issues);
+  const issueLines = sample ? [] : summarizeIssues(issues);
   perf.updatedAt = now.toISOString();
   perf.issues = issueLines;
-  fs.writeFileSync(P("performance.json"), JSON.stringify(perf, null, 1) + "\n");
+  if (!sample) fs.writeFileSync(P("performance.json"), JSON.stringify(perf, null, 1) + "\n");
 
   const all = Object.values(perf.posts);
   const posts7 = all.filter((p) => p.date >= cutoff7), posts28 = all.filter((p) => p.date >= cutoff28);
   const weights = computeWeights(all, { now, days: 28 });
-  fs.writeFileSync(P("weights.json"), JSON.stringify(weights, null, 1) + "\n");
+  if (!sample) fs.writeFileSync(P("weights.json"), JSON.stringify(weights, null, 1) + "\n");
 
   // Keep the old log fields (plays/reach) for anything that reads them.
-  for (const a of log.attempts || []) {
-    const p = a.postId && perf.posts[perfKey(a)];
-    if (p && a.date >= cutoff7 && p.metrics) {
-      if (p.metrics.views != null) a.plays = p.metrics.views;
-      if (p.metrics.reach != null) a.reach = p.metrics.reach;
+  if (!sample) {
+    for (const a of log.attempts || []) {
+      const p = a.postId && perf.posts[perfKey(a)];
+      if (p && a.date >= cutoff7 && p.metrics) {
+        if (p.metrics.views != null) a.plays = p.metrics.views;
+        if (p.metrics.reach != null) a.reach = p.metrics.reach;
+      }
     }
+    fs.writeFileSync(P("log.json"), JSON.stringify(log, null, 1) + "\n");
   }
-  fs.writeFileSync(P("log.json"), JSON.stringify(log, null, 1) + "\n");
 
   // ---- Existing summary (unchanged in spirit) ----
   const enriched = rows.map((a) => ({ ...a, ...(a.postId && perf.posts[perfKey(a)] ? { plays: perf.posts[perfKey(a)].metrics.views, reach: perf.posts[perfKey(a)].metrics.reach, permalink: perf.posts[perfKey(a)].permalink } : {}) }));
@@ -90,23 +106,25 @@ export async function run({ env = process.env, fetchImpl = fetch, now = new Date
   const trends = fs.existsSync(P("trends.json")) ? readJson(P("trends.json"), null) : null;
   const perfSec = performanceSection({ posts7, posts28, issues: issueLines, weights, trends });
 
-  const subject = `SendFair social, week ending ${now.toISOString().slice(0, 10)}`;
+  const subject = `${sample ? "[SAMPLE] " : ""}SendFair social, week ending ${now.toISOString().slice(0, 10)}`;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const body = perfSec.html
+  const sampleBanner = sample ? `<p><strong>Sample data</strong> — 500 views per post. The production log, performance and weights were not read, changed or emailed.</p>` : "";
+  const body = sampleBanner + perfSec.html
     + `<p>Posts in the last 7 days:</p><ul>${lines.map((l) => `<li>${esc(l.replace(/^- /, ""))}</li>`).join("") || "<li>No posts.</li>"}</ul>`
     + (weak.length ? `<p><strong>Templates under half the average for two weeks:</strong> ${esc(weak.join(", "))}</p>` : "")
     + `<p>Download the last 14 days' Reels (MP4, cover, captions) from the workflow artifacts:</p><ul>${downloads.map((l) => `<li>${esc(l.replace(/^- /, ""))}</li>`).join("")}</ul>`
     + `<p>SendFair, sendfair.africa</p>`;
-  const text = `${subject}\n${perfSec.text}\nPosts in the last 7 days:\n${lines.join("\n") || "No posts."}\n\n${weak.length ? `Under half the average: ${weak.join(", ")}\n` : ""}${downloads.join("\n")}`;
+  const sampleText = sample ? "SAMPLE DATA — 500 views per post; production files untouched.\n" : "";
+  const text = `${subject}\n${sampleText}${perfSec.text}\nPosts in the last 7 days:\n${lines.join("\n") || "No posts."}\n\n${weak.length ? `Under half the average: ${weak.join(", ")}\n` : ""}${downloads.join("\n")}`;
 
-  if (env.GITHUB_STEP_SUMMARY) fs.appendFileSync(env.GITHUB_STEP_SUMMARY, `## ${subject}\n\n${text}\n`);
+  if (!sample && env.GITHUB_STEP_SUMMARY) fs.appendFileSync(env.GITHUB_STEP_SUMMARY, `## ${subject}\n\n${text}\n`);
   say(text);
 
   // This is an internal report for the owner, never a newsletter. It is saved as a Buttondown DRAFT
   // (drafts never go to subscribers) and, if SOCIAL_REPORT_EMAIL is set, a preview copy is sent to that
   // address only (send-draft delivers to the listed recipients, not the list).
   let delivered = false;
-  if (send) {
+  if (send && !sample) {
     const key = env.BUTTONDOWN_API_KEY, to = (env.SOCIAL_REPORT_EMAIL || "").trim();
     if (key) {
       try {
@@ -131,5 +149,11 @@ export async function run({ env = process.env, fetchImpl = fetch, now = new Date
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  await run();
+  const sample = process.argv.includes("--sample");
+  const out = await run({ sample, send: !sample });
+  if (sample) {
+    const file = path.join(ROOT_DEFAULT, "data/social/sample-weekly.html");
+    fs.writeFileSync(file, out.html);
+    console.log(`Sample report written to ${file}`);
+  }
 }
