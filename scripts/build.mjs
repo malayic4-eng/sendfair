@@ -354,7 +354,9 @@ function jsonldGraph(items) {
   return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>`;
 }
 function head({ title, description, canonical, prefix, jsonld = [], noindex = false, og = "home", ogType = "website", alternates = [], extraCss = [] }) {
-  const ads = ""; // AdSense now loads only after the visitor accepts optional cookies (see src/app.js).
+  // AdSense's ad script loads only after the visitor accepts optional cookies (see src/app.js), so the
+  // reviewer can't see it. This meta tag (no script, no cookies) lets AdSense verify the site is ours.
+  const ads = config.adsenseClient && !DEMO ? `<meta name="google-adsense-account" content="${esc(config.adsenseClient)}">` : "";
   const cfa = config.cfAnalyticsToken && !DEMO ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${esc(config.cfAnalyticsToken)}"}'></script>` : "";
   // Impact (affiliate network, used by Remitly and others): site verification and link tracking.
   const impact = ""; // Impact now loads only after the visitor accepts optional cookies (see src/app.js).
