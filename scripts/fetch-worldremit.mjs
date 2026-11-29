@@ -56,13 +56,12 @@ async function scrape(browser, job) {
     const text = await page.evaluate(() => (document.body ? document.body.innerText : ""));
     const rate = parseRate(text, job.from.cur, job.to.cur);
     const promo = /First Transfer Rate/i.test(text);
-    if (!rate || rate <= 0 || promo) return { quote: null, text };
+    if (!rate || rate <= 0 || promo) return { quote: null, text, why: promo ? "first-transfer promo shown" : "no rate on page: " + (await page.title()).slice(0, 60) + " | " + text.replace(/\s+/g, " ").slice(0, 100) };
     const fee = parseFee(text);
     const quote = { provider: "worldremit", rate, feeFixed: fee, feePct: 0, payout: [], speed: "", note: "Updated automatically from WorldRemit; confirm on the provider's site", refAmount: job.amount, checkedAt: new Date().toISOString(), source: "worldremit" };
     return { quote, text };
   } catch (e) {
-    console.log(`${job.route}: ${e && e.message}`);
-    return { quote: null, text: "" };
+    return { quote: null, text: "", why: "error: " + String(e && e.message).split("\n")[0].slice(0, 120) };
   } finally {
     await page.close();
   }
@@ -89,11 +88,12 @@ const browser = await chromium.launch();
 
 const out = { updatedAt: new Date().toISOString(), quotes: {} };
 let ok = 0, failed = 0;
+const reasons = {};
 try {
   const results = await pool(jobs, 6, (job) => scrape(browser, job));
   for (let i = 0; i < jobs.length; i++) {
     if (results[i] && results[i].quote) { out.quotes[jobs[i].route] = [results[i].quote]; ok++; }
-    else failed++;
+    else { failed++; const w = (results[i] && results[i].why) || "unknown"; const k = w.split(":")[0]; reasons[k] = reasons[k] || { n: 0, example: `${jobs[i].route}: ${w}` }; reasons[k].n++; }
   }
 } finally {
   await browser.close();
@@ -106,3 +106,5 @@ if (!ok) {
   fs.writeFileSync(path.join(ROOT, "data/worldremit-quotes.json"), JSON.stringify(out, null, 1) + "\n");
   console.log(`WorldRemit: ${ok} quotes scraped, ${failed} failed.`);
 }
+// Why routes failed, one line per reason with an example, so a broken scrape is diagnosable from the log.
+for (const [k, v] of Object.entries(reasons)) console.log(`WorldRemit failed (${v.n}x) ${k} e.g. ${v.example}`);

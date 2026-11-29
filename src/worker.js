@@ -191,6 +191,29 @@ async function adminGate(request, env, url) {
   return loginPage("");
 }
 
+// A provider-vs-provider page or a French rate page exists only while there is data for it, so
+// Google kept finding pages that had since gone (30 "Not found (404)" in Search Console, Nov 2026).
+// When one of those is missing, send visitors and Google to the closest page that does exist.
+export function goneTarget(path) {
+  let m = path.match(/^\/compare\/[^/]+\/([a-z]+-to-[a-z]+)\/?$/);
+  if (m) return [`/send-money/${m[1]}/`];
+  m = path.match(/^\/fr\/rates\/([a-z]{3}-to-[a-z]{3})\/?$/);
+  if (m) return [`/rates/${m[1]}/`, "/fr/"];
+  return null;
+}
+async function goneRedirect(request, env, url, path) {
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+  const targets = goneTarget(path);
+  if (!targets) return null;
+  const res = await env.ASSETS.fetch(request);
+  if (res.status !== 404) return res;
+  for (const t of targets) {
+    const probe = await env.ASSETS.fetch(new Request(url.origin + t, { method: "HEAD" }));
+    if (probe.ok) return new Response(null, { status: 301, headers: { Location: url.origin + t, "Cache-Control": "public, max-age=3600" } });
+  }
+  return res;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -270,6 +293,8 @@ export default {
     if (path === "/og/result.png" && request.method === "GET") return resultImage(request, env, ctx);
     if (path === "/embed/widget" && request.method === "GET") return embedWidget(request, env, ctx);
     if (path === "/api/embeds" && request.method === "GET") return embedStats(request, env, reports.safeEqual, json);
+    const gone = await goneRedirect(request, env, url, path);
+    if (gone) return gone;
     return env.ASSETS.fetch(request);
   },
   // Daily, after the morning and evening rate checks: confirmation emails and rate alerts.
