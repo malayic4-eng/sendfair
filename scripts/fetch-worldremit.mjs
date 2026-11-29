@@ -52,7 +52,10 @@ async function scrape(browser, job) {
   const page = await browser.newPage();
   try {
     await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
-    await page.waitForTimeout(6000);
+    // The calculator renders its rate with JavaScript, sometimes well after load. A fixed 6 s wait
+    // read only 2-3 of 85 routes from 24 Nov 2026; wait for the rate itself (up to 25 s) instead.
+    await page.waitForFunction(() => /1\s*[A-Z]{3}\s*=\s*[\d,.]+\s*[A-Z]{3}/.test(document.body ? document.body.innerText : ""), null, { timeout: 25000 }).catch(() => {});
+    await page.waitForTimeout(1500);
     const text = await page.evaluate(() => (document.body ? document.body.innerText : ""));
     const rate = parseRate(text, job.from.cur, job.to.cur);
     const promo = /First Transfer Rate/i.test(text);
