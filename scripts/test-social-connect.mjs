@@ -135,9 +135,10 @@ test("TikTok OAuth: start stores a 10-minute state; callback checks it and store
   assert.equal(tok.access, "act.1"); assert.equal(tok.refresh, "rft.1"); assert.equal(tok.name, "SendFair");
   assert.equal(tok.expiresAt, NOW + 86400e3);
   assert.equal(e.SENDFAIR_KV.map.has("social:state:" + state), false);
-  // Replaying the same state fails (single use) and keeps the stored tokens.
+  // A second load of the same callback right after connecting (prefetch or reload) does not exchange
+  // the code again and reports the fresh connection instead of a failure; the tokens stay.
   await call(e, new Request(`${SITE}/admin/social/callback/tiktok?code=abc&state=${state}&sf=1`), f);
-  assert.match(J(e.SENDFAIR_KV, "social:note:tiktok").msg, /Connect failed/);
+  assert.doesNotMatch(J(e.SENDFAIR_KV, "social:note:tiktok").msg, /Connect failed/);
   assert.equal(J(e.SENDFAIR_KV, "social:tok:tiktok").access, "act.1");
   // Tokens never show on the page.
   const html = await (await call(e, new Request(SITE + "/admin/social"))).text();
