@@ -106,13 +106,20 @@ export function buildQuote(job, parsed, prev, now) {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Twice a day is enough (quotes go stale after 36 h) and keeps the load on the providers' sites to
-// about the level of the old hand check. The hourly workflow calls this every hour; it only reads at
-// 06:xx and 18:xx UTC, or whenever RS_FORCE=1 is set (manual runs).
-export const RUN_HOURS = [6, 18];
+// about the level of the old hand check. The hourly workflow calls this every hour. It used to read
+// only when the run STARTED at 06:xx or 18:xx UTC, but GitHub often starts scheduled runs late, so
+// the run landed at 05:xx or 07:xx and nothing was read for days (27-29 Nov 2026). Now it reads
+// whenever the last saved reading is at least READ_EVERY_H hours old, or RS_FORCE=1 (manual runs).
+export const READ_EVERY_H = 11;
+export function isDue(lastIso, now = new Date()) {
+  const t = Date.parse(lastIso || "");
+  return !Number.isFinite(t) || (now.getTime() - t) / 3600000 >= READ_EVERY_H;
+}
 
 async function main() {
-  if (process.env.RS_FORCE !== "1" && !RUN_HOURS.includes(new Date().getUTCHours())) {
-    console.log("Remitly/Sendwave: not a reading hour (" + RUN_HOURS.join(", ") + " UTC); nothing to do.");
+  const last = readOpt("data/direct-quotes.json", {}).updatedAt;
+  if (process.env.RS_FORCE !== "1" && !isDue(last)) {
+    console.log(`Remitly/Sendwave: last reading ${last} is under ${READ_EVERY_H} h old; nothing to do.`);
     return;
   }
   const { chromium } = await import("playwright");

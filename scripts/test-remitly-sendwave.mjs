@@ -1,6 +1,6 @@
 // Tests for scripts/fetch-remitly-sendwave.mjs (parsing, route choice, sanity check).
 import assert from "node:assert/strict";
-import { parseRemitly, parseSendwave, pickJobs, sane, buildQuote, SEND } from "./fetch-remitly-sendwave.mjs";
+import { parseRemitly, parseSendwave, pickJobs, sane, buildQuote, SEND, isDue } from "./fetch-remitly-sendwave.mjs";
 
 // Remitly: standard base_rate, never the promotional rate; fee before a first-transfer discount.
 const rm = { estimate: { exchange_rate: { base_rate: "1874.35", promotional_exchange_rate: "1906.21" }, fee: { total_fee_amount: "0.00" }, discount: { fee_discount_amount: "1.99" }, pay_in_method: "DEBIT" } };
@@ -32,3 +32,7 @@ assert.equal(q.source, "scrape");
 const q2 = buildQuote({ provider: "sendwave", amount: 250, r: { iso2: "ci" } }, { rate: 760, fee: 0 }, null, "2026-11-24T10:00:00Z");
 assert.equal(q2.country, "CI"); assert.deepEqual(q2.payout, []); assert.deepEqual(q.payout, ["mobile", "bank"]); assert.equal(q.country, "SN"); assert.equal(q.refAmount, 250);
 console.log("fetch-remitly-sendwave: all tests passed");
+// Reading is due by age of the last reading, not by the hour a (possibly late) run starts.
+assert.equal(isDue("2026-11-29T06:10:00Z", new Date("2026-11-29T16:00:00Z")), false);
+assert.equal(isDue("2026-11-29T06:10:00Z", new Date("2026-11-29T17:20:00Z")), true);
+assert.equal(isDue(undefined, new Date()), true);

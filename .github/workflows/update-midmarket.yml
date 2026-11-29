@@ -130,9 +130,17 @@ jobs:
             exit 0
           fi
           git commit -m "Update rates and quotes (automatic)"
+          # If someone else changed the same data lines meanwhile (a hand rate check, another run), a
+          # plain rebase stops on a conflict and this run's readings were lost (28 Nov 2026). Then
+          # retry keeping this run's lines where they clash ("-X theirs" = our commit during a
+          # rebase), and only push if every data file is still valid JSON.
+          valid() { for f in data/*.json; do node -e 'JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"))' "$f" || return 1; done; }
+          mine=$(git rev-parse HEAD)
           for i in 1 2 3; do
-            if git pull --rebase && git push; then exit 0; fi
-            git rebase --abort 2>/dev/null || true
+            if git pull --rebase && valid && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true; git reset -q --hard "$mine"
+            if git pull --rebase -X theirs && valid && git push; then echo "Pushed after resolving a data conflict"; exit 0; fi
+            git rebase --abort 2>/dev/null || true; git reset -q --hard "$mine"
             sleep $((i * 10))
           done
           echo "Push failed after 3 attempts"
