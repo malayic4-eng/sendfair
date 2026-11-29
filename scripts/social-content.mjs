@@ -256,7 +256,8 @@ function buildReel(template, dateStr, index) {
     return {
       template, route: `${lead}-material-${mat.key}`, from: mat.name, to: cheap.country, amount: 0, currency: "USD", receiveCurrency: "USD",
       material: mat.name, countries: rows.map((x) => x.cid),
-      hook: `What does ${mat.what} cost?`,
+      // Lead with the numbers (a gap between countries stops the scroll); a plain question only when all cost the same.
+      hook: usdStr(cheap.usd) === usdStr(dear.usd) ? `What does ${mat.what} cost?` : `${mat.what[0].toUpperCase() + mat.what.slice(1)}: ${usdStr(cheap.usd)} in ${cheap.country}, ${usdStr(dear.usd)} in ${dear.country}`,
       ytHook: `${mat.name[0].toUpperCase() + mat.name.slice(1)}: ${rows.map((x) => x.country).join(" vs ")}`,
       numbers: rows.map((x) => ({ label: x.currency === "USD" ? x.country : `${x.country} · about ${usdStr(x.usd)}`, value: priceStr(x.price, x.currency), final: x.price, usd: x.usd, cid: x.cid })),
       checkedAt: buildCosts.updated + "T00:00:00Z", checkDate: buildCosts.updated,
@@ -342,7 +343,8 @@ function buildReel(template, dateStr, index) {
     const fb = (link) => `A 3-bedroom house in ${city.label}: economy ${money(h.eco.total, h.eco.currency)}, standard ${money(h.std.total, h.std.currency)}, luxury ${money(h.lux.total, h.lux.currency)}. See every line: ${link}\n\n${hashtagsFor({ id: "house" })}`;
     return {
       template, route: `${city.cid}-${city.city}`, from: city.label, to: city.country, amount: 0, currency: "XOF", receiveCurrency: h.std.currency,
-      hook: `What does a 3-bedroom house cost in ${city.label}?`,
+      // A real number in the first second, then a question aimed at the viewer's own build.
+      hook: `3-bedroom in ${city.label} from ${h.eco.total >= 1e6 ? `${h.eco.currency} ${(h.eco.total / 1e6).toFixed(1).replace(/\.0$/, "")}M` : money(h.eco.total, h.eco.currency)}. Is yours costing more?`,
       ytHook: `A 3-bedroom house in ${city.label}`,
       numbers: [
         { label: "Economy", value: money(h.eco.total, h.eco.currency), final: h.eco.total },
@@ -482,7 +484,7 @@ function quoteCheckReel() {
     const fb = (link) => `Is your builder's quote fair? Check it against listed prices in ${city}: ${list}. A line far above these deserves a question. Prices with sources, and the Quote Check waiting list: ${link}\n\n${tagsQ}`;
     return {
       template: "quote-check", route: `${cid}-country-quote-check`, from: city, to: r.name, amount: 0, currency: c.currency, receiveCurrency: c.currency,
-      hook: `Is your builder's quote fair? Check these ${city} prices`,
+      hook: `${rows[0].label} in ${city}: ${rows[0].value}. Is your builder charging more?`,
       ytHook: `Is your builder's quote fair? ${city} prices`,
       numbers: rows,
       checkedAt: buildCosts.updated + "T00:00:00Z", checkDate: buildCosts.updated,
@@ -549,7 +551,7 @@ function walletReel() {
 // Weekly calendar (owner's plan, 21 Nov 2026): each day of the week has a service. The options for a
 // day are tried in order (weights from the weekly report can reorder options of the same service);
 // the first that has live data wins, and "route" is the last resort.
-export const WEEK_PLAN = { mon: ["route"], tue: ["house"], wed: ["house"], thu: ["material", "house"], fri: ["house", "school-fees"], sat: ["rate-move", "best-vs-average", "wallet", "route"], sun: ["quote-check", "house"] };
+export const WEEK_PLAN = { mon: ["house", "material", "route"], tue: ["house"], wed: ["house"], thu: ["material", "house"], fri: ["house", "school-fees"], sat: ["rate-move", "best-vs-average", "wallet", "route"], sun: ["quote-check", "house"] };
 function dayOptions(date) {
   const plan = schedule.week || WEEK_PLAN;
   const opts = [...(plan[weekdayKey(date)] || ["route"])];
