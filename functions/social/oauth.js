@@ -44,7 +44,14 @@ export async function finishAuth(kv, p, params, site, { now = Date.now(), fetchI
   const state = params.get("state") || "";
   const saved = /^[0-9a-f]{16,64}$/.test(state) ? await getJSON(kv, `social:state:${state}`) : null;
   if (saved) await kv.delete(`social:state:${state}`);
-  if (!saved || saved.platform !== p || now - saved.at > 600000) throw new Error("This sign-in link expired or did not start here. Press Connect again.");
+  if (!saved || saved.platform !== p || now - saved.at > 600000) {
+    // The browser can load the callback twice (a prefetch or a quick reload). The first load connects
+    // and uses up the one-time state, so the second must not report a failure over a fresh success
+    // (seen 29 Nov 2026: "connected since 14:47" under a "Connect failed" message).
+    const t = saved ? null : await getTokens(kv, p);
+    if (t && t.connectedAt && now - t.connectedAt < 180000) return `${LABEL[p]} connected${t.name ? ` as ${t.name}` : ""}.`;
+    throw new Error("This sign-in link expired or did not start here. Press Connect again.");
+  }
   if (params.get("error")) throw new Error(`${LABEL[p]} said: ${params.get("error_description") || params.get("error")}`.slice(0, 300));
   const code = params.get("code");
   if (!code) throw new Error(`${LABEL[p]} did not send a sign-in code. Press Connect again.`);
