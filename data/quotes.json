@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-30T09:47:28.360Z",
+ "updatedAt": "2026-11-30T09:48:38.859Z",
  "coverage": {
   "us-nigeria": [
    "wise",
@@ -311,45 +311,53 @@
   ],
   "uk-tanzania": [
    "remitly",
-   "sendwave"
+   "sendwave",
+   "wise"
   ],
   "uk-rwanda": [
    "remitly",
-   "sendwave"
+   "sendwave",
+   "wise"
   ],
   "uk-senegal": [
    "remitly",
    "sendwave"
   ],
   "uk-ethiopia": [
-   "remitly"
+   "remitly",
+   "wise"
   ],
   "us-tanzania": [
    "remitly",
-   "sendwave"
+   "sendwave",
+   "wise"
   ],
   "us-rwanda": [
    "remitly",
-   "sendwave"
+   "sendwave",
+   "wise"
   ],
   "us-senegal": [
    "remitly",
    "sendwave"
   ],
   "us-ethiopia": [
-   "remitly"
+   "remitly",
+   "wise"
   ],
   "uk-ivorycoast": [
    "sendwave"
   ],
   "uk-cameroon": [
-   "sendwave"
+   "sendwave",
+   "remitly"
   ],
   "us-ivorycoast": [
    "sendwave"
   ],
   "us-cameroon": [
-   "sendwave"
+   "sendwave",
+   "remitly"
   ],
   "canada-zimbabwe": [
    "sendwave"
@@ -357,6 +365,49 @@
  },
  "quotes": {
   "us-nigeria": [
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "wise",
+    "rate": 1441,
+    "feeFixed": 1.01,
+    "feePct": 0.68,
+    "payout": [
+     "bank"
+    ],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 300
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 1415.24,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 300,
+    "country": "NG"
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "sendwave",
+    "rate": 1413.49,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "bank"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 300,
+    "country": "NG"
+   },
    {
     "provider": "wise",
     "rate": 1442,
@@ -495,34 +546,6 @@
     ]
    },
    {
-    "provider": "sendwave",
-    "rate": 1416.056,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "bank"
-    ],
-    "speed": "",
-    "note": "Standard rate; intro offers not included",
-    "refAmount": 300,
-    "checkedAt": "2026-11-29T10:25:00Z"
-   },
-   {
-    "provider": "remitly",
-    "rate": 1414.66,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Standard rate; new-customer offers not included",
-    "refAmount": 1000,
-    "checkedAt": "2026-11-29T10:25:00Z"
-   },
-   {
     "provider": "taptapsend",
     "rate": 1427,
     "feeFixed": 0,
@@ -539,6 +562,50 @@
    }
   ],
   "us-ghana": [
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "wise",
+    "rate": 11.875,
+    "feeFixed": 2.79,
+    "feePct": 1.18,
+    "payout": [
+     "mobile",
+     "bank"
+    ],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 300
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 11.7038,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "country": "GH"
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "sendwave",
+    "rate": 11.87,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "mobile"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 300,
+    "country": "GH"
+   },
    {
     "provider": "instarem",
     "rate": 11.7639656384,
@@ -644,34 +711,6 @@
     ]
    },
    {
-    "provider": "sendwave",
-    "rate": 11.8,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile"
-    ],
-    "speed": "",
-    "note": "Standard rate; intro offers not included",
-    "refAmount": 300,
-    "checkedAt": "2026-11-29T10:25:00Z"
-   },
-   {
-    "provider": "remitly",
-    "rate": 11.6348,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Standard rate; new-customer offers not included",
-    "refAmount": 1000,
-    "checkedAt": "2026-11-29T10:25:00Z"
-   },
-   {
     "provider": "taptapsend",
     "rate": 11.8,
     "feeFixed": 0,
@@ -687,6 +726,51 @@
    }
   ],
   "us-kenya": [
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "wise",
+    "rate": 130.22,
+    "feeFixed": 2.52,
+    "feePct": 1.09,
+    "payout": [
+     "mobile",
+     "bank"
+    ],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 300
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 128.21,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "country": "KE"
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "sendwave",
+    "rate": 128.42,
+    "feeFixed": 0.49,
+    "feePct": 0,
+    "payout": [
+     "mobile",
+     "bank"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 300,
+    "country": "KE"
+   },
    {
     "provider": "instarem",
     "rate": 129.1893,
@@ -861,20 +945,6 @@
     ]
    },
    {
-    "provider": "sendwave",
-    "rate": 128.42,
-    "feeFixed": 0.49,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank"
-    ],
-    "speed": "",
-    "note": "Standard rate; intro offers not included",
-    "refAmount": 300,
-    "checkedAt": "2026-11-29T10:25:00Z"
-   },
-   {
     "provider": "taptapsend",
     "rate": 129.12,
     "feeFixed": 0,
@@ -890,6 +960,50 @@
    }
   ],
   "us-uganda": [
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "wise",
+    "rate": 4324,
+    "feeFixed": 1.6,
+    "feePct": 1.61,
+    "payout": [
+     "bank"
+    ],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 300
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 4216.62,
+    "feeFixed": 2.99,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "country": "UG"
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "sendwave",
+    "rate": 4280.029,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "mobile",
+     "bank"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 300,
+    "country": "UG"
+   },
    {
     "provider": "remitly",
     "rate": 4215.8140901812,
@@ -1034,20 +1148,6 @@
     ]
    },
    {
-    "provider": "sendwave",
-    "rate": 4280.029,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank"
-    ],
-    "speed": "",
-    "note": "Standard rate; intro offers not included",
-    "refAmount": 300,
-    "checkedAt": "2026-11-29T10:25:00Z"
-   },
-   {
     "provider": "westernunion",
     "rate": 4202.4074,
     "feeFixed": 0,
@@ -1076,6 +1176,36 @@
    }
   ],
   "uk-nigeria": [
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 1870.88,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 250,
+    "country": "NG"
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "sendwave",
+    "rate": 1838.908,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "bank"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 250,
+    "country": "NG"
+   },
    {
     "provider": "wise",
     "rate": 1886.06,
@@ -1179,34 +1309,6 @@
     ]
    },
    {
-    "provider": "sendwave",
-    "rate": 1844.782,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "bank"
-    ],
-    "speed": "",
-    "note": "Standard rate; intro offers not included",
-    "refAmount": 250,
-    "checkedAt": "2026-11-29T10:25:00Z"
-   },
-   {
-    "provider": "remitly",
-    "rate": 1875.94,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Standard rate; new-customer offers not included",
-    "refAmount": 1000,
-    "checkedAt": "2026-11-29T10:25:00Z"
-   },
-   {
     "provider": "worldremit",
     "variant": "Bank Transfer",
     "rate": 1844.7828,
@@ -1237,6 +1339,50 @@
    }
   ],
   "uk-ghana": [
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "wise",
+    "rate": 15.5384,
+    "feeFixed": 1.6,
+    "feePct": 1.01,
+    "payout": [
+     "mobile",
+     "bank"
+    ],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 250
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 15.4792,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "country": "GH"
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "sendwave",
+    "rate": 15.557,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "mobile"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 250,
+    "country": "GH"
+   },
    {
     "provider": "instarem",
     "rate": 15.4214637361,
@@ -1356,34 +1502,6 @@
     "checkedAt": "2026-11-28T18:26:00Z"
    },
    {
-    "provider": "sendwave",
-    "rate": 15.549,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile"
-    ],
-    "speed": "",
-    "note": "Standard rate; intro offers not included",
-    "refAmount": 250,
-    "checkedAt": "2026-11-29T10:25:00Z"
-   },
-   {
-    "provider": "remitly",
-    "rate": 15.5497,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Standard rate; new-customer offers not included",
-    "refAmount": 1000,
-    "checkedAt": "2026-11-29T10:25:00Z"
-   },
-   {
     "provider": "taptapsend",
     "rate": 15.55,
     "feeFixed": 0,
@@ -1399,6 +1517,51 @@
    }
   ],
   "uk-kenya": [
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "wise",
+    "rate": 170.393,
+    "feeFixed": 1.88,
+    "feePct": 0.96,
+    "payout": [
+     "mobile",
+     "bank"
+    ],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 250
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 167.18,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "country": "KE"
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "sendwave",
+    "rate": 168.227,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "mobile",
+     "bank"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 250,
+    "country": "KE"
+   },
    {
     "provider": "instarem",
     "rate": 169.1114864079,
@@ -1603,20 +1766,6 @@
     ]
    },
    {
-    "provider": "sendwave",
-    "rate": 168.458,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank"
-    ],
-    "speed": "",
-    "note": "Standard rate; intro offers not included",
-    "refAmount": 250,
-    "checkedAt": "2026-11-29T10:25:00Z"
-   },
-   {
     "provider": "worldremit",
     "variant": "Debit Card Deposit",
     "rate": 166.2603,
@@ -1646,6 +1795,50 @@
    }
   ],
   "uk-uganda": [
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "wise",
+    "rate": 5657.89,
+    "feeFixed": 1.05,
+    "feePct": 1.49,
+    "payout": [
+     "bank"
+    ],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 250
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 5450.55,
+    "feeFixed": 0.99,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "country": "UG"
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "sendwave",
+    "rate": 5513.997,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "mobile",
+     "bank"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 250,
+    "country": "UG"
+   },
    {
     "provider": "wise",
     "rate": 5657.07,
@@ -1828,20 +2021,6 @@
     ]
    },
    {
-    "provider": "sendwave",
-    "rate": 5521.586,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank"
-    ],
-    "speed": "",
-    "note": "Standard rate; intro offers not included",
-    "refAmount": 250,
-    "checkedAt": "2026-11-29T10:25:00Z"
-   },
-   {
     "provider": "taptapsend",
     "rate": 5525,
     "feeFixed": 0,
@@ -1856,6 +2035,49 @@
    }
   ],
   "canada-nigeria": [
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "wise",
+    "rate": 1009.63,
+    "feeFixed": 2.01,
+    "feePct": 0.68,
+    "payout": [
+     "bank"
+    ],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 400
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 997.6,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "country": "NG"
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "sendwave",
+    "rate": 985.937,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "bank"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 400,
+    "country": "NG"
+   },
    {
     "provider": "wise",
     "rate": 1010.44,
@@ -1994,34 +2216,6 @@
     ]
    },
    {
-    "provider": "sendwave",
-    "rate": 988.107,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "bank"
-    ],
-    "speed": "",
-    "note": "Standard rate; intro offers not included",
-    "refAmount": 400,
-    "checkedAt": "2026-11-29T10:25:00Z"
-   },
-   {
-    "provider": "remitly",
-    "rate": 989.38,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Standard rate; new-customer offers not included",
-    "refAmount": 1000,
-    "checkedAt": "2026-11-28T18:40:00Z"
-   },
-   {
     "provider": "worldremit",
     "variant": "Bank Transfer",
     "rate": 988.1075,
@@ -2052,6 +2246,50 @@
    }
   ],
   "canada-ghana": [
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "wise",
+    "rate": 8.3202,
+    "feeFixed": 3.44,
+    "feePct": 1.19,
+    "payout": [
+     "mobile",
+     "bank"
+    ],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 400
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 8.2436,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 400,
+    "country": "GH"
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "sendwave",
+    "rate": 8.295,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "mobile"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 400,
+    "country": "GH"
+   },
    {
     "provider": "instarem",
     "rate": 8.2723253765,
@@ -2157,34 +2395,6 @@
     ]
    },
    {
-    "provider": "sendwave",
-    "rate": 8.249,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile"
-    ],
-    "speed": "",
-    "note": "Standard rate; intro offers not included",
-    "refAmount": 400,
-    "checkedAt": "2026-11-29T10:25:00Z"
-   },
-   {
-    "provider": "remitly",
-    "rate": 8.2149,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Standard rate; new-customer offers not included",
-    "refAmount": 1000,
-    "checkedAt": "2026-11-28T18:40:00Z"
-   },
-   {
     "provider": "worldremit",
     "variant": "Bank Transfer",
     "rate": 8.2494,
@@ -2214,6 +2424,51 @@
    }
   ],
   "canada-kenya": [
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "wise",
+    "rate": 91.2384,
+    "feeFixed": 4.06,
+    "feePct": 1.06,
+    "payout": [
+     "mobile",
+     "bank"
+    ],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 400
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 89.99,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "country": "KE"
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "sendwave",
+    "rate": 90.096,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "mobile",
+     "bank"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 400,
+    "country": "KE"
+   },
    {
     "provider": "remitly",
     "rate": 90.0227438643,
@@ -2383,20 +2638,6 @@
     ]
    },
    {
-    "provider": "sendwave",
-    "rate": 90.131,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank"
-    ],
-    "speed": "",
-    "note": "Standard rate; intro offers not included",
-    "refAmount": 400,
-    "checkedAt": "2026-11-29T10:25:00Z"
-   },
-   {
     "provider": "worldremit",
     "variant": "Mobile Money",
     "rate": 90.1314,
@@ -2426,6 +2667,50 @@
    }
   ],
   "canada-uganda": [
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "wise",
+    "rate": 3031.04,
+    "feeFixed": 2.8,
+    "feePct": 1.6,
+    "payout": [
+     "bank"
+    ],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 400
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 2981.49,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "country": "UG"
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "sendwave",
+    "rate": 2988.822,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "mobile",
+     "bank"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 400,
+    "country": "UG"
+   },
    {
     "provider": "remitly",
     "rate": 2987.967899112,
@@ -2608,20 +2893,6 @@
     ]
    },
    {
-    "provider": "sendwave",
-    "rate": 2989.971,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank"
-    ],
-    "speed": "",
-    "note": "Standard rate; intro offers not included",
-    "refAmount": 400,
-    "checkedAt": "2026-11-29T10:25:00Z"
-   },
-   {
     "provider": "taptapsend",
     "rate": 2990,
     "feeFixed": 0,
@@ -2636,6 +2907,35 @@
    }
   ],
   "australia-nigeria": [
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "wise",
+    "rate": 953.438,
+    "feeFixed": 0.51,
+    "feePct": 0.56,
+    "payout": [
+     "bank"
+    ],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 450
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 927.61,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "country": "NG"
+   },
    {
     "provider": "wise",
     "rate": 953.883,
@@ -2744,21 +3044,6 @@
     ]
    },
    {
-    "provider": "remitly",
-    "rate": 924.5,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Standard rate; new-customer offers not included",
-    "refAmount": 1000,
-    "checkedAt": "2026-11-28T18:40:00Z"
-   },
-   {
     "provider": "taptapsend",
     "rate": 956,
     "feeFixed": 0,
@@ -2775,6 +3060,36 @@
    }
   ],
   "australia-ghana": [
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "wise",
+    "rate": 7.8589,
+    "feeFixed": 2.51,
+    "feePct": 1.04,
+    "payout": [
+     "mobile",
+     "bank"
+    ],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 450
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 7.7955,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 450,
+    "country": "GH"
+   },
    {
     "provider": "instarem",
     "rate": 7.8727207946,
@@ -2880,21 +3195,6 @@
     ]
    },
    {
-    "provider": "remitly",
-    "rate": 7.7986,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Standard rate; new-customer offers not included",
-    "refAmount": 1000,
-    "checkedAt": "2026-11-28T18:40:00Z"
-   },
-   {
     "provider": "worldremit",
     "variant": "Bank Transfer",
     "rate": 7.8436,
@@ -2924,6 +3224,36 @@
    }
   ],
   "australia-kenya": [
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "wise",
+    "rate": 86.1796,
+    "feeFixed": 3.2,
+    "feePct": 0.94,
+    "payout": [
+     "mobile",
+     "bank"
+    ],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 450
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 85.7,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "country": "KE"
+   },
    {
     "provider": "remitly",
     "rate": 85.667886943,
@@ -3083,6 +3413,35 @@
    }
   ],
   "australia-uganda": [
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "wise",
+    "rate": 2862.38,
+    "feeFixed": 1.79,
+    "feePct": 1.47,
+    "payout": [
+     "bank"
+    ],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 450
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 2817.27,
+    "feeFixed": 1.99,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "country": "UG"
+   },
    {
     "provider": "wise",
     "rate": 2861.08,
@@ -3245,6 +3604,36 @@
   ],
   "uk-zambia": [
    {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 27.12,
+    "feeFixed": 1.99,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "country": "ZM"
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "sendwave",
+    "rate": 26.542,
+    "feeFixed": 0.99,
+    "feePct": 0,
+    "payout": [
+     "mobile"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 250,
+    "country": "ZM"
+   },
+   {
     "provider": "wise",
     "rate": 27.565,
     "feeFixed": 9.41,
@@ -3279,34 +3668,6 @@
     ]
    },
    {
-    "provider": "sendwave",
-    "rate": 26.578,
-    "feeFixed": 0.99,
-    "feePct": 0,
-    "payout": [
-     "mobile"
-    ],
-    "speed": "",
-    "note": "Standard rate; intro offers not included",
-    "refAmount": 250,
-    "checkedAt": "2026-11-29T10:25:00Z"
-   },
-   {
-    "provider": "remitly",
-    "rate": 27.11,
-    "feeFixed": 1.99,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Standard rate; new-customer offers not included",
-    "refAmount": 1000,
-    "checkedAt": "2026-11-29T10:25:00Z"
-   },
-   {
     "provider": "westernunion",
     "rate": 27.941,
     "feeFixed": 2.99,
@@ -3335,6 +3696,36 @@
    }
   ],
   "canada-zambia": [
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 14.43,
+    "feeFixed": 4.99,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "country": "ZM"
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "sendwave",
+    "rate": 14.209,
+    "feeFixed": 0.99,
+    "feePct": 0,
+    "payout": [
+     "mobile"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 400,
+    "country": "ZM"
+   },
    {
     "provider": "wise",
     "rate": 14.7682,
@@ -3370,34 +3761,6 @@
     ]
    },
    {
-    "provider": "sendwave",
-    "rate": 14.214,
-    "feeFixed": 0.99,
-    "feePct": 0,
-    "payout": [
-     "mobile"
-    ],
-    "speed": "",
-    "note": "Standard rate; intro offers not included",
-    "refAmount": 400,
-    "checkedAt": "2026-11-29T10:25:00Z"
-   },
-   {
-    "provider": "remitly",
-    "rate": 14.63,
-    "feeFixed": 6.99,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Standard rate; new-customer offers not included",
-    "refAmount": 1000,
-    "checkedAt": "2026-11-28T18:40:00Z"
-   },
-   {
     "provider": "westernunion",
     "rate": 14.468,
     "feeFixed": 0,
@@ -3426,6 +3789,22 @@
    }
   ],
   "australia-zambia": [
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 13.63,
+    "feeFixed": 2.99,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "country": "ZM"
+   },
    {
     "provider": "wise",
     "rate": 13.9411,
@@ -3461,21 +3840,6 @@
     ]
    },
    {
-    "provider": "remitly",
-    "rate": 13.67,
-    "feeFixed": 2.99,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Standard rate; new-customer offers not included",
-    "refAmount": 1000,
-    "checkedAt": "2026-11-28T18:40:00Z"
-   },
-   {
     "provider": "taptapsend",
     "rate": 13,
     "feeFixed": 0,
@@ -3490,6 +3854,20 @@
    }
   ],
   "us-zambia": [
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "sendwave",
+    "rate": 20.265,
+    "feeFixed": 1.99,
+    "feePct": 0,
+    "payout": [
+     "mobile"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 300,
+    "country": "ZM"
+   },
    {
     "provider": "wise",
     "rate": 21.075,
@@ -3525,19 +3903,6 @@
     ]
    },
    {
-    "provider": "sendwave",
-    "rate": 20.265,
-    "feeFixed": 1.99,
-    "feePct": 0,
-    "payout": [
-     "mobile"
-    ],
-    "speed": "",
-    "note": "Standard rate; intro offers not included",
-    "refAmount": 300,
-    "checkedAt": "2026-11-29T10:25:00Z"
-   },
-   {
     "provider": "westernunion",
     "rate": 20.4363,
     "feeFixed": 0,
@@ -3567,8 +3932,9 @@
   ],
   "uk-zimbabwe": [
    {
+    "checkedAt": "2026-11-30T09:47:57Z",
     "provider": "sendwave",
-    "rate": 1.296,
+    "rate": 1.294,
     "feeFixed": 1.99,
     "feePct": 0,
     "payout": [
@@ -3577,13 +3943,14 @@
     "speed": "",
     "note": "Standard rate; intro offers not included",
     "refAmount": 250,
-    "checkedAt": "2026-11-29T10:25:00Z"
+    "country": "ZW"
    }
   ],
   "canada-zimbabwe": [
    {
+    "checkedAt": "2026-11-30T09:47:57Z",
     "provider": "sendwave",
-    "rate": 0.687,
+    "rate": 0.686,
     "feeFixed": 1.99,
     "feePct": 0,
     "payout": [
@@ -3592,7 +3959,7 @@
     "speed": "",
     "note": "Standard rate; intro offers not included",
     "refAmount": 400,
-    "checkedAt": "2026-11-29T10:25:00Z"
+    "country": "ZW"
    }
   ],
   "australia-zimbabwe": [],
@@ -3938,6 +4305,34 @@
   ],
   "us-ethiopia": [
    {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "wise",
+    "rate": 161.456,
+    "feeFixed": 7.24,
+    "feePct": 0.97,
+    "payout": [],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 300,
+    "country": "ET"
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 162.28,
+    "feeFixed": 1.99,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "country": "ET"
+   },
+   {
     "provider": "wise",
     "rate": 161.456,
     "feeFixed": 15.72,
@@ -4040,21 +4435,6 @@
       "fee": 2.99
      }
     ]
-   },
-   {
-    "provider": "remitly",
-    "rate": 161.21,
-    "feeFixed": 1.99,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Standard rate; new-customer offers not included",
-    "refAmount": 1000,
-    "checkedAt": "2026-11-28T18:40:00Z"
    }
   ],
   "us-southafrica": [
@@ -4229,6 +4609,46 @@
   ],
   "us-tanzania": [
    {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "wise",
+    "rate": 2680.88,
+    "feeFixed": 1.7,
+    "feePct": 1.75,
+    "payout": [],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 300,
+    "country": "TZ"
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 2628.46,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "country": "TZ"
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "sendwave",
+    "rate": 2645.079,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 300,
+    "country": "TZ"
+   },
+   {
     "provider": "remitly",
     "rate": 2597.77,
     "feeFixed": 0,
@@ -4399,21 +4819,49 @@
       "fee": 4.99
      }
     ]
+   }
+  ],
+  "us-rwanda": [
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "wise",
+    "rate": 1477.34,
+    "feeFixed": 7.17,
+    "feePct": 1.97,
+    "payout": [],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 300,
+    "country": "RW"
    },
    {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 1445.63,
+    "feeFixed": 2.99,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "country": "RW"
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
     "provider": "sendwave",
-    "rate": 2645.079,
-    "feeFixed": 0,
+    "rate": 1466.618,
+    "feeFixed": 0.99,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "Standard rate; intro offers not included",
     "refAmount": 300,
-    "checkedAt": "2026-11-29T10:25:00Z",
-    "country": "TZ"
-   }
-  ],
-  "us-rwanda": [
+    "country": "RW"
+   },
    {
     "provider": "wise",
     "rate": 1477.34,
@@ -4517,33 +4965,6 @@
       "fee": 2.99
      }
     ]
-   },
-   {
-    "provider": "sendwave",
-    "rate": 1466.618,
-    "feeFixed": 0.99,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Standard rate; intro offers not included",
-    "refAmount": 300,
-    "checkedAt": "2026-11-29T10:25:00Z",
-    "country": "RW"
-   },
-   {
-    "provider": "remitly",
-    "rate": 1445.86,
-    "feeFixed": 2.99,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Standard rate; new-customer offers not included",
-    "refAmount": 1000,
-    "checkedAt": "2026-11-28T18:40:00Z"
    }
   ],
   "uk-egypt": [
@@ -4888,6 +5309,22 @@
   ],
   "uk-senegal": [
    {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 772.76,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "country": "SN"
+   },
+   {
     "provider": "westernunion",
     "rate": 774.2729624232,
     "feeFixed": 1.99,
@@ -4935,28 +5372,13 @@
     "refAmount": 250,
     "checkedAt": "2026-11-29T10:25:00Z",
     "country": "SN"
-   },
-   {
-    "provider": "remitly",
-    "rate": 771.99,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Standard rate; new-customer offers not included",
-    "refAmount": 1000,
-    "checkedAt": "2026-11-28T18:40:00Z",
-    "country": "SN"
    }
   ],
   "uk-ivorycoast": [
    {
+    "checkedAt": "2026-11-30T09:47:57Z",
     "provider": "sendwave",
-    "rate": 769.981,
+    "rate": 770.17,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -4965,12 +5387,39 @@
     "speed": "",
     "note": "Standard rate; intro offers not included",
     "refAmount": 250,
-    "checkedAt": "2026-11-29T10:25:00Z",
     "country": "CI"
    }
   ],
   "uk-mali": [],
   "uk-ethiopia": [
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "wise",
+    "rate": 211.289,
+    "feeFixed": 6.57,
+    "feePct": 1.15,
+    "payout": [],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 250,
+    "country": "ET"
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 209.66,
+    "feeFixed": 1.99,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "country": "ET"
+   },
    {
     "provider": "wise",
     "rate": 211.176,
@@ -5074,21 +5523,6 @@
       "fee": 2.99
      }
     ]
-   },
-   {
-    "provider": "remitly",
-    "rate": 208.58,
-    "feeFixed": 1.99,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Standard rate; new-customer offers not included",
-    "refAmount": 1000,
-    "checkedAt": "2026-11-28T18:40:00Z"
    }
   ],
   "uk-southafrica": [
@@ -5263,6 +5697,46 @@
   ],
   "uk-tanzania": [
    {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "wise",
+    "rate": 3508.07,
+    "feeFixed": 1.09,
+    "feePct": 1.63,
+    "payout": [],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 250,
+    "country": "TZ"
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 3438.84,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "country": "TZ"
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "sendwave",
+    "rate": 3462.82,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 250,
+    "country": "TZ"
+   },
+   {
     "provider": "ofx",
     "rate": 3346.8153396185,
     "feeFixed": 7,
@@ -5433,22 +5907,50 @@
       "fee": 2.99
      }
     ]
+   }
+  ],
+  "uk-drc": [],
+  "uk-rwanda": [
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "wise",
+    "rate": 1933.17,
+    "feeFixed": 6.45,
+    "feePct": 2.15,
+    "payout": [],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 250,
+    "country": "RW"
    },
    {
-    "provider": "sendwave",
-    "rate": 3467.585,
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 1887.4,
     "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "country": "RW"
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "sendwave",
+    "rate": 1915.23,
+    "feeFixed": 0.99,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "Standard rate; intro offers not included",
     "refAmount": 250,
-    "checkedAt": "2026-11-29T10:25:00Z",
-    "country": "TZ"
-   }
-  ],
-  "uk-drc": [],
-  "uk-rwanda": [
+    "country": "RW"
+   },
    {
     "provider": "westernunion",
     "rate": 1899.3488160775,
@@ -5552,33 +6054,6 @@
       "fee": 2.99
      }
     ]
-   },
-   {
-    "provider": "sendwave",
-    "rate": 1917.866,
-    "feeFixed": 0.99,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Standard rate; intro offers not included",
-    "refAmount": 250,
-    "checkedAt": "2026-11-29T10:25:00Z",
-    "country": "RW"
-   },
-   {
-    "provider": "remitly",
-    "rate": 1891.17,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Standard rate; new-customer offers not included",
-    "refAmount": 1000,
-    "checkedAt": "2026-11-28T18:40:00Z"
    }
   ],
   "canada-egypt": [
@@ -9113,19 +9588,19 @@
   ],
   "us-senegal": [
    {
+    "checkedAt": "2026-11-30T09:47:57Z",
     "provider": "remitly",
-    "rate": 592.84,
+    "rate": 594,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
-     "mobile",
      "bank",
+     "mobile",
      "cash"
     ],
     "speed": "",
     "note": "Standard rate; new-customer offers not included",
     "refAmount": 1000,
-    "checkedAt": "2026-11-28T18:40:00Z",
     "country": "SN"
    },
    {
@@ -9162,6 +9637,7 @@
   "us-mali": [],
   "us-zimbabwe": [
    {
+    "checkedAt": "2026-11-30T09:47:57Z",
     "provider": "sendwave",
     "rate": 1,
     "feeFixed": 2.99,
@@ -9172,13 +9648,30 @@
     "speed": "",
     "note": "Standard rate; intro offers not included",
     "refAmount": 300,
-    "checkedAt": "2026-11-29T10:25:00Z"
+    "country": "ZW"
    }
   ],
   "uk-cameroon": [
    {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 744.09,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "country": "CM"
+   },
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
     "provider": "sendwave",
-    "rate": 767.624,
+    "rate": 767.816,
     "feeFixed": 0.99,
     "feePct": 0,
     "payout": [
@@ -9187,11 +9680,26 @@
     "speed": "",
     "note": "Standard rate; intro offers not included",
     "refAmount": 250,
-    "checkedAt": "2026-11-29T10:25:00Z",
     "country": "CM"
    }
   ],
   "us-cameroon": [
+   {
+    "checkedAt": "2026-11-30T09:47:57Z",
+    "provider": "remitly",
+    "rate": 599.12,
+    "feeFixed": 2.99,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "country": "CM"
+   },
    {
     "provider": "sendwave",
     "rate": 587.869,
