@@ -82,7 +82,7 @@ Times are UTC unless marked Nairobi (Nairobi = UTC+3).
 **Claude scheduled tasks** (tied to the Claude account that created them; they do NOT move with the repo). The full prompts are in `docs/scheduled-tasks/` so they can be recreated word for word on another account:
 | Task | When | What | Prompt |
 |---|---|---|---|
-| SendFair daily rate check (**paused 21 Nov 2026: "device_absent", needs the owner's computer + Claude desktop app online**) | 09:37 and 19:37 Nairobi daily (evening = backup) | Reads provider rates in the owner's built-in browser, updates `data/quotes.json`, `mid-overrides.json`, Monday Trustpilot ratings, history; pushes; sends a WhatsApp-ready summary. Needs the owner's computer + Claude desktop app on. | `docs/scheduled-tasks/daily-rate-check.md` |
+| SendFair daily rate check (**paused 21 Nov 2026: "device_absent", needs the owner's computer + Claude desktop app online**) | 09:37 and 19:37 Nairobi daily (evening = backup: runs unless today has a complete "Daily rate check <date>" commit; a cut-short run commits "(partial)". Fixed 3 Dec 2026: it used to check the file's update time, which the hourly jobs change, so it skipped wrongly) | Reads provider rates in the owner's built-in browser, updates `data/quotes.json`, `mid-overrides.json`, Monday Trustpilot ratings, history; pushes; sends a WhatsApp-ready summary. Needs the owner's computer + Claude desktop app on. | `docs/scheduled-tasks/daily-rate-check.md` |
 | SendFair weekly social trends | Mondays 09:13 Nairobi | vidIQ scan of trending Shorts/Reels/TikToks (≥3 building, 2 transfers, 1 other), writes `data/social/trends.json`. | `docs/scheduled-tasks/weekly-social-trends.md` |
 
 **GitHub Actions** (in `.github/workflows/`, move with the repo):
