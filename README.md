@@ -6,7 +6,8 @@ What the site offers (the homepage "Everything SendFair does" tiles):
 
 - **Send money:** compare transfers on every route, today's exchange rates (`/rates/`), and the monthly Remittance Cost Index (`/reports/`).
 - **Build a house:** the house cost calculator (`/cost-to-build/`) and Quote Check, the paid builder-quote review (`/quote-check/`, off until switched on).
-- **Stay updated:** rate alerts (email and the WhatsApp rate bot) and the flying-home pages (`/flying-home/`).
+- **Book a flight:** search any city at `/flying-home/` (the address stays the same; the section is named Book a flight), with airport pickup, car hire and an eSIM on each country page.
+- **Stay updated:** rate alerts, by email and the WhatsApp rate bot.
 - Also: a short AI helper that answers from the site's own data, the embeddable rate widget (`/embed/widget`), question pages (`/questions/`) and French route pages (`/fr/`).
 
 Transfer services in `data/providers.json` (26): Wise, WorldRemit, Remitly, Sendwave, LemFi, Taptap Send, Afriex, NALA, Africhange, Mukuru, Western Union, MoneyGram, Ria Money Transfer, Instarem, XE Money Transfer, Skrill, Boss Money (US only), Xoom (PayPal), TransferGo, Paysend, Small World, Moneytrans, Mama Money, ACE Money Transfer, Sigue and OFX. Each one's `sendsFrom` lists which of the 5 sending regions it serves.
@@ -95,8 +96,8 @@ How the site treats age: older than 36 hours shows "Not rechecked today", ranks 
 ### Affiliate links
 When a program approves you, open `data/providers.json` on GitHub (pencil icon), paste the link into that provider's `affiliateUrl`, commit. If the network supports a tracking or sub-ID parameter, put `{route}` there (for example `...&subid={route}`) and each route's earnings show separately in the network's reports.
 
-### Flying-home pages and travel links (`data/partners.json` → `travel`)
-`/flying-home/` and one page per country compare flights home, recommend a travel eSIM, and link back to the transfer routes. The buttons are Travelpayouts tracked links (partner ID 807652, project "Sendfair" 602820), approved 19 Nov 2026:
+### Book a flight (`/flying-home/`) and travel links (`data/partners.json` → `travel`)
+The section is named Book a flight. The address stays `/flying-home/` so links already shared keep working. The search box takes any city, or a 3-letter airport code (`data/flight-places.json`, refreshed with `node scripts/build-flight-places.mjs`). Each country page still adds airport pickup, car hire, a travel eSIM and a link back to the transfer routes, and prefills that country's airport. The buttons are Travelpayouts tracked links (partner ID 807652, project "Sendfair" 602820), approved 19 Nov 2026:
 - **Flights:** Aviasales (program 100). `flightsUrl` opens the route pre-filled (`?params=LONNBO1`), and `flightsWrap` is the Travelpayouts link with the destination as `{url}`.
 - **eSIM:** Airalo (program 541), same pattern in `esimUrl` and `esimWrap`.
 - Travelpayouts Drive (`travelpayoutsDriveSrc` in `config.json`) runs on the flying-home pages only.

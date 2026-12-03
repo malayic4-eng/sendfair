@@ -5,6 +5,17 @@
 import { siteData, CLICK_PREFIX, fillRouteUrl } from "../_lib.js";
 import { TRAVEL_IDS, flightTarget, esimTarget, sponsorTarget, extrasFor, extraTarget } from "../../src/partner-links.mjs";
 
+let flightPlaces;
+async function loadFlightPlaces(context) {
+  if (flightPlaces) return flightPlaces;
+  try {
+    const res = await context.env.ASSETS.fetch(new URL("/data/flight-places.json", context.request.url));
+    const data = res.ok ? await res.json() : [];
+    flightPlaces = Array.isArray(data) ? data : [];
+  } catch { flightPlaces = []; }
+  return flightPlaces;
+}
+
 async function partnerRedirect(context, id, route) {
   const home = new URL("/", context.request.url).toString();
   let partners, receivers;
@@ -21,9 +32,13 @@ async function partnerRedirect(context, id, route) {
   const m = /^(fly|build)-([a-z]+)$/.exec(route);
   const receiver = m && receivers.find((r) => r.id === m[2]);
   let target = null, safeRoute = "unknown";
-  if (id === "flights" && m && m[1] === "fly" && receiver) {
-    target = flightTarget(partners, { origin: q.get("o") || "", dest: q.get("d") || "", receiver: receiver.id, route, depart: q.get("dep") || undefined, ret: q.has("ret") ? q.get("ret") : undefined, adults: q.get("pax") || "1", via: q.get("via") === "kiwi" ? "kiwi" : undefined });
-    safeRoute = route;
+  if (id === "flights") {
+    // A country page counts the click as fly-<country>. Any other search, including a city that
+    // is not one of the countries on the site, counts as "fly". The link still only opens Aviasales or Kiwi.
+    const onCountry = m && m[1] === "fly" && receiver;
+    const places = await loadFlightPlaces(context);
+    target = flightTarget(partners, { origin: q.get("o") || "", dest: q.get("d") || "", route: onCountry ? route : "fly", depart: q.get("dep") || undefined, ret: q.has("ret") ? q.get("ret") : undefined, adults: q.get("pax") || "1", via: q.get("via") === "kiwi" ? "kiwi" : undefined, places });
+    safeRoute = onCountry ? route : "fly";
   } else if (id === "esim" && m && m[1] === "fly" && receiver) {
     target = esimTarget(partners, { countryName: receiver.name, route, receiver: receiver.id });
     safeRoute = route;
