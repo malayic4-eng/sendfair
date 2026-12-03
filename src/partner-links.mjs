@@ -20,8 +20,35 @@ export function sponsorsFor(partners, countryId, now = Date.now()) {
 const fill = (tpl, vals) => String(tpl).replace(/\{(\w+)\}/g, (m, k) => (k in vals ? vals[k] : m));
 const wrap = (w, url) => (w ? fill(w, { url: encodeURIComponent(url) }) : url);
 
-// Flight search from an origin city code to a destination airport code.
-// Returns null if either code is not one we list, so the redirect can't be pointed anywhere else.
+// A city or airport the visitor typed. Accepts a 3-letter IATA code (any code, so a destination
+// does not have to be a country on the site), "Nairobi (NBO)", "Nairobi, Kenya", or a bare city
+// name. Anything else is refused, so the redirect can only fill Aviasales or Kiwi, never an
+// address the visitor typed. `places` is data/flight-places.json: [code, name, country, airports, preferred].
+const IATA = /^[A-Z]{3}$/;
+export function placeCode(raw, places) {
+  const s = String(raw || "").replace(/\s+/g, " ").trim();
+  if (!s || s.length > 80) return null;
+  const paren = /\(([A-Za-z]{3})\)\s*$/.exec(s);
+  if (paren) return paren[1].toUpperCase();
+  if (/^[A-Za-z]{3}$/.test(s)) return s.toUpperCase();
+  const list = Array.isArray(places) ? places : [];
+  const low = s.toLowerCase();
+  const labelled = list.find((p) => IATA.test(p[0]) && `${p[1]}, ${p[2]}`.toLowerCase() === low);
+  if (labelled) return labelled[0];
+  const named = list.filter((p) => IATA.test(p[0]) && String(p[1] || "").toLowerCase() === low);
+  if (!named.length) return null;
+  if (named.length === 1) return named[0][0];
+  named.sort((a, b) => (b[3] || 0) - (a[3] || 0));
+  if ((named[0][3] || 0) > (named[1][3] || 0)) return named[0][0];
+  const tops = named.filter((p) => (p[3] || 0) === (named[0][3] || 0) && p[4]);
+  return tops.length === 1 ? tops[0][0] : null;
+}
+const placeName = (code, places) => {
+  const list = Array.isArray(places) ? places : [];
+  const hit = list.find((p) => p[0] === code && (p[3] || 0) > 0) || list.find((p) => p[0] === code);
+  return hit ? hit[1] : code;
+};
+
 // Travel dates for a flight search. Aviasales needs them in the link (DDMM, no year): without a
 // date it cannot run the search. Bad, past or missing dates fall back to "in 3 weeks, back 2 weeks
 // later"; a bad return date becomes 2 weeks after departure; an empty return means one-way.
@@ -42,16 +69,16 @@ export function tripDates({ depart, ret, now = Date.now() } = {}) {
 }
 const ddmm = (iso) => iso ? iso.slice(8, 10) + iso.slice(5, 7) : "";
 
-export function flightTarget(partners, { origin, dest, receiver, route, depart, ret, adults, now, via }) {
+export function flightTarget(partners, { origin, dest, route, depart, ret, adults, now, via, places }) {
   const t0 = (partners && partners.travel) || {};
   const t = via === "kiwi" && t0.kiwiUrl ? { ...t0, flightsUrl: t0.kiwiUrl, flightsWrap: t0.kiwiWrap } : t0;
-  const o = Object.values(partners.origins || {}).flat().find(([code]) => code === origin);
-  const d = ((partners.airports || {})[receiver] || []).find(([code]) => code === dest);
-  if (!o || !d || !t.flightsUrl) return null;
+  const o = placeCode(origin, places);
+  const d = placeCode(dest, places);
+  if (!o || !d || o === d || !t.flightsUrl) return null;
   const dates = tripDates({ depart, ret, now });
   const pax = Math.min(9, Math.max(1, parseInt(adults, 10) || 1));
   const url = fill(t.flightsUrl, {
-    from: o[0], to: d[0], fromCity: encodeURIComponent(o[1]), toCity: encodeURIComponent(d[1]), route: encodeURIComponent(route || ""),
+    from: o, to: d, fromCity: encodeURIComponent(placeName(o, places)), toCity: encodeURIComponent(placeName(d, places)), route: encodeURIComponent(route || ""),
     dep: ddmm(dates.depart), ret: ddmm(dates.ret), adults: String(pax), depart: dates.depart, return: dates.ret
   });
   return wrap(t.flightsWrap, url);

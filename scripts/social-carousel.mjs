@@ -43,7 +43,7 @@ const FOLLOW = "Follow us everywhere: sendfair.africa/follow";
 export const CAROUSEL_WEEK = { tue: ["land"], thu: ["fly-home", "christmas"], sat: ["stage-payments", "checklist"] };
 export const TOPIC_SERIES = {
   land: { name: "Buying land safely", emoji: "🗺️" },
-  "fly-home": { name: "Flying home", emoji: "✈️" },
+  "fly-home": { name: "Book a flight", emoji: "✈️" },
   christmas: { name: "Home for Christmas", emoji: "🎄" },
   "stage-payments": { name: "Pay your builder in stages", emoji: "🧱" },
   checklist: { name: "Free checklist", emoji: "✅" },
@@ -110,7 +110,7 @@ function buildTopic(topic, date) {
     return {
       cid, hook: `Flying home to ${r.name}? 5 things to sort before you go`, pill: "TRIP CHECKLIST",
       slides: [
-        { kind: "point", title: "Search flights with your dates", text: "Pick your dates on SendFair's flying-home page and the search opens with real fares for those days. Compare more than one airline before you book." },
+        { kind: "point", title: "Search flights with your dates", text: "Pick your dates on SendFair's Book a flight page. Any city works, and the search opens with real fares for those days. Compare more than one airline before you book." },
         { kind: "point", title: "Get an eSIM before you land", text: "An eSIM gives you data the moment you land, without hunting for a SIM card at the airport. Buy it before you fly and install it at home." },
         { kind: "point", title: "Book your airport pickup", text: "A pre-booked transfer meets you at arrivals at a price agreed in advance, so there's no haggling after a long flight." },
         { kind: "point", title: "Flight delayed or cancelled?", text: "On flights covered by UK or EU passenger rules, a long delay or a cancellation can mean compensation. Claim services can check it for you." },
@@ -128,7 +128,7 @@ function buildTopic(topic, date) {
       { kind: "point", title: "Compare on the day", text: "The service that pays the most changes often. Check before every transfer, not just once a year." },
       ...(b ? [{ kind: "row", label: `Best today: ${b.top.p.name}`, value: money(b.top.gets, b.r.currency), final: b.top.gets }] : []),
       { kind: "point", title: "Mobile money for speed", text: "Mobile money often arrives in minutes; a bank deposit can take a day or more over the holidays." },
-      { kind: "point", title: "Flying home too?", text: "Dated flight search, eSIMs and airport pickup are on SendFair's flying-home pages." }
+      { kind: "point", title: "Need a flight too?", text: "Search any city on SendFair's Book a flight page, then sort the eSIM and airport pickup." }
     ];
     return {
       cid: b ? b.r.id : "kenya", hook: "Sending money home for Christmas? 4 tips", pill: "CHRISTMAS", lastNote: b ? `for ${sendMoney(b.amount, b.s.currency)} to ${b.r.name}, after fees and margin` : "",
