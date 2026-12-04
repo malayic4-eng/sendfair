@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-04T10:40:21.000Z",
+ "updatedAt": "2026-12-04T10:42:13.000Z",
  "coverage": {
   "us-nigeria": [
    "wise",
@@ -830,22 +830,6 @@
     ]
    },
    {
-    "provider": "remitly",
-    "rate": 1872.94,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "bank",
-     "mobile",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Standard rate; new-customer offers not included",
-    "refAmount": 250,
-    "checkedAt": "2026-11-30T22:30:00Z",
-    "country": "NG"
-   },
-   {
     "provider": "westernunion",
     "rate": 1828.8606,
     "feeFixed": 4.99,
@@ -915,12 +899,10 @@
     "note": "From WorldRemit's calculator; standard rate, first-transfer offers not included",
     "refAmount": 1000,
     "checkedAt": "2026-12-04T11:20:00Z"
-   }
-  ],
-  "uk-ghana": [
+   },
    {
     "provider": "remitly",
-    "rate": 15.5522,
+    "rate": 1852.85,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -928,11 +910,14 @@
      "mobile",
      "cash"
     ],
-    "speed": "",
     "note": "Standard rate; new-customer offers not included",
     "refAmount": 250,
-    "checkedAt": "2026-11-30T22:30:00Z"
-   },
+    "checkedAt": "2026-12-04T11:30:00Z",
+    "speed": "",
+    "country": "NG"
+   }
+  ],
+  "uk-ghana": [
    {
     "provider": "westernunion",
     "rate": 15.4755,
@@ -988,6 +973,21 @@
     "note": "From WorldRemit's calculator; standard rate, first-transfer offers not included",
     "refAmount": 1000,
     "checkedAt": "2026-12-04T11:20:00Z"
+   },
+   {
+    "provider": "remitly",
+    "rate": 15.4049,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 250,
+    "checkedAt": "2026-12-04T11:30:00Z",
+    "speed": ""
    }
   ],
   "uk-kenya": [
@@ -1022,45 +1022,6 @@
      {
       "amount": 1000,
       "rate": 160.181417499,
-      "fee": 0
-     }
-    ]
-   },
-   {
-    "provider": "remitly",
-    "rate": 165.0710978767,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 250,
-    "checkedAt": "2026-12-04T09:40:12.843616Z",
-    "source": "wise-feed",
-    "country": "KE",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 165.0710978767,
-      "fee": 0
-     },
-     {
-      "amount": 250,
-      "rate": 165.0710978767,
-      "fee": 0
-     },
-     {
-      "amount": 500,
-      "rate": 165.0710978767,
-      "fee": 0
-     },
-     {
-      "amount": 1000,
-      "rate": 165.0710978767,
       "fee": 0
      }
     ]
@@ -1160,48 +1121,20 @@
     "note": "From WorldRemit's calculator; standard rate, first-transfer offers not included",
     "refAmount": 1000,
     "checkedAt": "2026-12-04T11:20:00Z"
+   },
+   {
+    "provider": "remitly",
+    "rate": 165.45,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [],
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 250,
+    "checkedAt": "2026-12-04T11:30:00Z",
+    "speed": ""
    }
   ],
   "uk-uganda": [
-   {
-    "provider": "remitly",
-    "rate": 5349.4856652451,
-    "feeFixed": 0.99,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 250,
-    "checkedAt": "2026-12-04T09:40:23.580769Z",
-    "source": "wise-feed",
-    "country": "UG",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 5349.4856652451,
-      "fee": 0.99
-     },
-     {
-      "amount": 250,
-      "rate": 5349.4856652451,
-      "fee": 0.99
-     },
-     {
-      "amount": 500,
-      "rate": 5349.4856652451,
-      "fee": 0.99
-     },
-     {
-      "amount": 1000,
-      "rate": 5349.4856652451,
-      "fee": 0.99
-     }
-    ]
-   },
    {
     "provider": "xoom",
     "rate": 5346.8668684951,
@@ -1290,6 +1223,17 @@
     "note": "From Taptap Send's website; no transfer fee shown",
     "refAmount": 250,
     "checkedAt": "2026-12-04T11:05:00Z",
+    "speed": ""
+   },
+   {
+    "provider": "remitly",
+    "rate": 5341.05,
+    "feeFixed": 0.99,
+    "feePct": 0,
+    "payout": [],
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 250,
+    "checkedAt": "2026-12-04T11:30:00Z",
     "speed": ""
    }
   ],
