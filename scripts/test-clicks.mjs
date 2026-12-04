@@ -39,6 +39,7 @@ const assets = {
 
 const kv = memoryKV();
 const env = { SENDFAIR_KV: kv, ASSETS: assets, STATS_KEY: "secret" };
+const BROWSER = { headers: { "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36", referer: "https://sendfair.africa/send-money/uk-to-nigeria/" } };
 const today = new Date().toISOString().slice(0, 10);
 const m = today.slice(0, 7);
 
@@ -46,7 +47,7 @@ const m = today.slice(0, 7);
 const pending = [];
 const clicks = Array.from({ length: 60 }, () => go({
   params: { provider: "wise" }, env,
-  request: new Request("https://sendfair.africa/go/wise?r=uk-nigeria"),
+  request: new Request("https://sendfair.africa/go/wise?r=uk-nigeria", BROWSER),
   waitUntil: (p) => pending.push(p)
 }));
 const responses = await Promise.all(clicks);
@@ -59,8 +60,8 @@ check(![...kv.store.keys()].some((k) => k.startsWith("clicks:")), "no legacy rea
 
 // 2. Unknown route is stored as "unknown"; unknown provider is not counted.
 pending.length = 0;
-await go({ params: { provider: "wise" }, env, request: new Request("https://sendfair.africa/go/wise?r=nope"), waitUntil: (p) => pending.push(p) });
-await go({ params: { provider: "not-a-provider" }, env, request: new Request("https://sendfair.africa/go/not-a-provider?r=uk-nigeria"), waitUntil: (p) => pending.push(p) });
+await go({ params: { provider: "wise" }, env, request: new Request("https://sendfair.africa/go/wise?r=nope", BROWSER), waitUntil: (p) => pending.push(p) });
+await go({ params: { provider: "not-a-provider" }, env, request: new Request("https://sendfair.africa/go/not-a-provider?r=uk-nigeria", BROWSER), waitUntil: (p) => pending.push(p) });
 await Promise.all(pending);
 check([...kv.store.keys()].filter((k) => k.startsWith(`c:${today}:unknown:wise:`)).length === 1, "unknown route counted under 'unknown'");
 check(![...kv.store.keys()].some((k) => k.includes(":not-a-provider")), "unknown provider not counted");
@@ -84,5 +85,31 @@ check(other.clicks.length === 1 && other.clicks[0].count === 100, "an old month 
 const denied = await stats({ env, request: new Request(`https://sendfair.africa/api/stats?month=${m}`) });
 check(denied.status === 401, "stats without the key is refused");
 
+// 4. Bot filter: bots and requests that did not come from one of our pages are not counted or sent on.
+{
+  const before = [...kv.store.keys()].length;
+  const call = (headers) => go({ params: { provider: "wise" }, env, request: new Request("https://sendfair.africa/go/wise?r=uk-nigeria", { headers }), waitUntil: (p) => pending.push(p) });
+  const chrome = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";
+  const noUa = await call({});
+  check(noUa.status === 302 && noUa.headers.get("location") === "https://sendfair.africa/", "no user agent: sent to the homepage");
+  const bot = await call({ "user-agent": "Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)", referer: "https://sendfair.africa/" });
+  check(bot.status === 302 && bot.headers.get("location") === "https://sendfair.africa/", "known bot: sent to the homepage even with our referer");
+  const preview = await call({ "user-agent": "WhatsApp/2.23.20.0" });
+  check(preview.headers.get("location") === "https://sendfair.africa/", "link preview: not sent to the partner");
+  const direct = await call({ "user-agent": chrome });
+  const html = await direct.text();
+  check(direct.status === 200 && /Continue/.test(html) && html.includes('href="/go/wise?r=uk-nigeria"'), "browser without our referer: gets the Continue page linking back to the same /go/ URL");
+  check(direct.headers.get("x-robots-tag") === "noindex, nofollow", "Continue page is noindex");
+  const fake = await call({ "user-agent": chrome, referer: "https://sendfair.africa.example.com/" });
+  check(fake.status === 200, "look-alike referer domain is not trusted");
+  const xss = await go({ params: { provider: "wise" }, env, request: new Request('https://sendfair.africa/go/wise?r="><script>alert(1)</script>', { headers: { "user-agent": chrome } }), waitUntil: (p) => pending.push(p) });
+  check(!(await xss.text()).includes("<script>alert"), "Continue page escapes the URL");
+  const sfs = await call({ "user-agent": chrome, "sec-fetch-site": "same-origin" });
+  check(sfs.status === 302 && sfs.headers.get("location") !== "https://sendfair.africa/", "Sec-Fetch-Site same-origin passes");
+  await Promise.all(pending);
+  check([...kv.store.keys()].length === before + 1, "only the passing click was counted");
+}
+
 console.log(`clicks: ${failures} failure(s)`);
+
 if (failures) process.exit(1);
