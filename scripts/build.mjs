@@ -3725,8 +3725,13 @@ const trust = {
 <p>${esc(config.legalName || config.businessName || config.siteName)} runs the site from Nairobi. SendFair does not send money and does not build houses.</p>`,
     [{ "@context": "https://schema.org", "@type": "ContactPage", name: "Contact SendFair", url: `${site}/contact/`, description: "Email SendFair about a rate, a privacy request or a provider update." }]]
 };
+// Trust pages (about, method, disclosure, legal) carry a WebPage node tied to the SendFair Organization,
+// so search engines and AI assistants can see who publishes the site and how it ranks.
+const TRUST_TYPES = { "about/": "AboutPage", "contact/": "ContactPage" };
+const trustOrg = { "@type": "Organization", name: config.siteName, url: site + "/", logo: `${site}/icon-512.png`, ...(config.contactEmail ? { email: config.contactEmail } : {}), ...(config.legalName || config.businessName ? { legalName: config.legalName || config.businessName } : {}), ...(config.founderName ? { founder: { "@type": "Person", name: config.founderName } } : {}) };
+const trustLd = (rel, title, desc) => ({ "@context": "https://schema.org", "@type": TRUST_TYPES[rel] || "WebPage", name: title, description: desc, url: `${site}/${rel}`, inLanguage: "en", publisher: trustOrg, ...(rel === "about/" ? { mainEntity: trustOrg } : {}) });
 for (const [rel, [title, desc, html, extraLd]] of Object.entries(trust)) {
-  write(rel + "index.html", page({ prefix: "../", canonical: rel, rank: false, title: `${title} · ${config.siteName}`, description: desc, jsonld: extraLd || [], body: `<section class="block page"><div class="wrap"><article class="prose">${insertContentAds(html)}</article></div></section>` }));
+  write(rel + "index.html", page({ prefix: "../", canonical: rel, rank: false, title: `${title} · ${config.siteName}`, description: desc, jsonld: extraLd && extraLd.length ? extraLd : [trustLd(rel, title, desc)], body: `<section class="block page"><div class="wrap"><article class="prose">${insertContentAds(html)}</article></div></section>` }));
   urls.push(rel);
 }
 writeGuides();
@@ -4014,7 +4019,18 @@ ${ke ? `- A simple 3-bedroom bungalow (110 m²) in Nairobi costs about ${plain(R
 - Paying a builder in stages from abroad: ${site}/cost-to-build/stage-payments/
 - Buying land safely from abroad (Kenya, Nigeria, Ghana): ${site}/guides/buying-land/
 
+## Short answers to common questions (figures from today's build)
+${questionsWithData.filter((q) => q.status === "live").map((q) => { const d = questionPage(q, questionDeps); return d ? `- ${q.question} ${d.description} (${site}/${d.canonical})` : null; }).filter(Boolean).join("\n")}
+
+## Compare every service, by receiving country
+${corridors.receivers.map((r) => `- Send money to ${r.name}: ${site}/send-money-to/${r.id}/`).join("\n")}
+
+## House cost calculator, by country
+${Object.entries(buildCosts.countries).map(([id, c]) => `- Cost to build in ${c.name} (${c.city || c.name}): ${site}/cost-to-build/${id}/`).join("\n")}
+- Each country page says which prices are published local prices and which are guides scaled from a neighbouring country.
+
 ## Other pages
+- All questions: ${site}/questions/
 - All routes: ${site}/send-money-to/
 - Monthly best-way-to-send guides: ${site}/guides/best-way-to-send-money/
 - Flying home (flights, airport pickup, eSIM): ${site}/flying-home/
