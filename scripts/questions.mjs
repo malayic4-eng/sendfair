@@ -144,7 +144,8 @@ export function questionPage(q, deps) {
   const ctas = ans.type === "send"
     ? [
         { target: "route", label: `Compare every service from ${ans.s.label} to ${ans.r.name}`, href: link(prefix, `send-money/${ans.s.id}-to-${ans.r.id}/`) },
-        { target: "rates", label: `${ans.s.currency} to ${ans.r.currency} rate and history`, href: link(prefix, `rates/${ans.s.currency.toLowerCase()}-to-${ans.r.currency.toLowerCase()}/`) },
+        // No rate page when both sides use the same currency (for example USD to Zimbabwe).
+        ...(ans.s.currency !== ans.r.currency ? [{ target: "rates", label: `${ans.s.currency} to ${ans.r.currency} rate and history`, href: link(prefix, `rates/${ans.s.currency.toLowerCase()}-to-${ans.r.currency.toLowerCase()}/`) }] : []),
         { target: "calculator", label: `Cost to build in ${ans.r.name}`, href: link(prefix, `cost-to-build/${ans.r.id}/`) }
       ]
     : [
