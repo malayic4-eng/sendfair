@@ -1,0 +1,869 @@
+{
+ "checked": "2026-12-06",
+ "wallets": [
+  {
+   "id": "mpesa-ke",
+   "name": "M-Pesa",
+   "operator": "Safaricom",
+   "country": "kenya",
+   "currency": "KES",
+   "effective": "2023-07-29",
+   "source": "https://www.safaricom.co.ke/personal/m-pesa/mpesa-charges",
+   "sourceTitle": "M-PESA Charges",
+   "receivingFree": true,
+   "receivingNote": "Safaricom IMT FAQ (https://safaricom.co.ke/media-center-landing/frequently-asked-questions/international-money-transfer): 'You will not be charged for receiving IMT via M-PESA.' Single inbound IMT capped at about KES 70,000; other caps set by sending partner. Charges page lists deposits as free.",
+   "limits": {
+    "perTransaction": 250000,
+    "daily": 500000,
+    "balance": 500000,
+    "atmDaily": 35000
+   },
+   "bands": {
+    "send": [
+     {
+      "min": 1,
+      "max": 49,
+      "fee": 0
+     },
+     {
+      "min": 50,
+      "max": 100,
+      "fee": 0
+     },
+     {
+      "min": 101,
+      "max": 500,
+      "fee": 7
+     },
+     {
+      "min": 501,
+      "max": 1000,
+      "fee": 13
+     },
+     {
+      "min": 1001,
+      "max": 1500,
+      "fee": 23
+     },
+     {
+      "min": 1501,
+      "max": 2500,
+      "fee": 33
+     },
+     {
+      "min": 2501,
+      "max": 3500,
+      "fee": 53
+     },
+     {
+      "min": 3501,
+      "max": 5000,
+      "fee": 57
+     },
+     {
+      "min": 5001,
+      "max": 7500,
+      "fee": 78
+     },
+     {
+      "min": 7501,
+      "max": 10000,
+      "fee": 90
+     },
+     {
+      "min": 10001,
+      "max": 15000,
+      "fee": 100
+     },
+     {
+      "min": 15001,
+      "max": 20000,
+      "fee": 105
+     },
+     {
+      "min": 20001,
+      "max": 35000,
+      "fee": 108
+     },
+     {
+      "min": 35001,
+      "max": 50000,
+      "fee": 108
+     },
+     {
+      "min": 50001,
+      "max": 250000,
+      "fee": 108
+     }
+    ],
+    "withdraw": [
+     {
+      "min": 50,
+      "max": 100,
+      "fee": 11
+     },
+     {
+      "min": 101,
+      "max": 500,
+      "fee": 29
+     },
+     {
+      "min": 501,
+      "max": 1000,
+      "fee": 29
+     },
+     {
+      "min": 1001,
+      "max": 1500,
+      "fee": 29
+     },
+     {
+      "min": 1501,
+      "max": 2500,
+      "fee": 29
+     },
+     {
+      "min": 2501,
+      "max": 3500,
+      "fee": 52
+     },
+     {
+      "min": 3501,
+      "max": 5000,
+      "fee": 69
+     },
+     {
+      "min": 5001,
+      "max": 7500,
+      "fee": 87
+     },
+     {
+      "min": 7501,
+      "max": 10000,
+      "fee": 115
+     },
+     {
+      "min": 10001,
+      "max": 15000,
+      "fee": 167
+     },
+     {
+      "min": 15001,
+      "max": 20000,
+      "fee": 185
+     },
+     {
+      "min": 20001,
+      "max": 35000,
+      "fee": 197
+     },
+     {
+      "min": 35001,
+      "max": 50000,
+      "fee": 278
+     },
+     {
+      "min": 50001,
+      "max": 250000,
+      "fee": 309
+     }
+    ],
+    "atm": [
+     {
+      "min": 200,
+      "max": 2500,
+      "fee": 35
+     },
+     {
+      "min": 2501,
+      "max": 5000,
+      "fee": 69
+     },
+     {
+      "min": 5001,
+      "max": 10000,
+      "fee": 115
+     },
+     {
+      "min": 10001,
+      "max": 35000,
+      "fee": 203
+     }
+    ],
+    "sendUnregistered": []
+   },
+   "notes": "Charges page shows no effective date; the date comes from Safaricom's M-PESA Rates FAQ (https://safaricom.co.ke/media-center-landing/frequently-asked-questions/m-pesa-rates: 'New prices: 29 July 2023', limits from 21 Sep 2023, ATM max KES 35,000/day). WebFetch served a stored copy of the charges page (retrieval date unknown); direct download was blocked by the proxy. Press coverage of Aug 2026 'Pata More' cuts (tech-ish.com, 1 Aug 2026) changed only Pochi la Biashara, Buy Goods and business-till transfers and says the P2P send table has not changed since 29 Jul 2023; no withdrawal change found. Send bands = 'transfer to M-PESA users / other registered mobile money users'. Minimum agent withdrawal KES 50. Unregistered-user tariff is no longer published on the charges page. Same FAQ also says transfers over KES 35,000 are not permitted under a CBK KYC/AML policy (unclear scope; likely unregistered/limited-KYC). Fees include excise duty per Safaricom."
+  },
+  {
+   "id": "mtn-momo-ug",
+   "name": "MTN MoMo",
+   "operator": "MTN Uganda",
+   "country": "uganda",
+   "currency": "UGX",
+   "effective": "",
+   "source": "https://www.mtn.co.ug/tariffs/mobile-money-tariffs/",
+   "sourceTitle": "Mobile Money Tariffs - MTN Uganda",
+   "receivingFree": true,
+   "receivingNote": "MTN Uganda MoMo customer page (https://www.mtn.co.ug/momo/customer) says receiving from abroad into MoMo is free; tariff page lists depositing as free.",
+   "limits": {
+    "perTransaction": 5000000,
+    "daily": null,
+    "balance": 20000000,
+    "minTransaction": 500
+   },
+   "bands": {
+    "send": [
+     {
+      "min": 500,
+      "max": 2500,
+      "fee": 100
+     },
+     {
+      "min": 2501,
+      "max": 5000,
+      "fee": 100
+     },
+     {
+      "min": 5001,
+      "max": 15000,
+      "fee": 500
+     },
+     {
+      "min": 15001,
+      "max": 30000,
+      "fee": 500
+     },
+     {
+      "min": 30001,
+      "max": 45000,
+      "fee": 500
+     },
+     {
+      "min": 45001,
+      "max": 60000,
+      "fee": 500
+     },
+     {
+      "min": 60001,
+      "max": 125000,
+      "fee": 1000
+     },
+     {
+      "min": 125001,
+      "max": 250000,
+      "fee": 1000
+     },
+     {
+      "min": 250001,
+      "max": 500000,
+      "fee": 1000
+     },
+     {
+      "min": 500001,
+      "max": 1000000,
+      "fee": 1500
+     },
+     {
+      "min": 1000001,
+      "max": 2000000,
+      "fee": 2000
+     },
+     {
+      "min": 2000001,
+      "max": 4000000,
+      "fee": 2000
+     },
+     {
+      "min": 4000001,
+      "max": 5000000,
+      "fee": 2000
+     }
+    ],
+    "withdraw": [
+     {
+      "min": 500,
+      "max": 2500,
+      "fee": 330
+     },
+     {
+      "min": 2501,
+      "max": 5000,
+      "fee": 440
+     },
+     {
+      "min": 5001,
+      "max": 15000,
+      "fee": 700
+     },
+     {
+      "min": 15001,
+      "max": 30000,
+      "fee": 880
+     },
+     {
+      "min": 30001,
+      "max": 45000,
+      "fee": 1210
+     },
+     {
+      "min": 45001,
+      "max": 60000,
+      "fee": 1500
+     },
+     {
+      "min": 60001,
+      "max": 125000,
+      "fee": 1925
+     },
+     {
+      "min": 125001,
+      "max": 250000,
+      "fee": 3575
+     },
+     {
+      "min": 250001,
+      "max": 500000,
+      "fee": 7000
+     },
+     {
+      "min": 500001,
+      "max": 1000000,
+      "fee": 12500
+     },
+     {
+      "min": 1000001,
+      "max": 2000000,
+      "fee": 15000
+     },
+     {
+      "min": 2000001,
+      "max": 4000000,
+      "fee": 18000
+     },
+     {
+      "min": 4000001,
+      "max": 5000000,
+      "fee": 20000
+     }
+    ],
+    "atm": [
+     {
+      "min": 2501,
+      "max": 5000,
+      "fee": 1150
+     },
+     {
+      "min": 5001,
+      "max": 15000,
+      "fee": 1150
+     },
+     {
+      "min": 15001,
+      "max": 30000,
+      "fee": 1150
+     },
+     {
+      "min": 30001,
+      "max": 45000,
+      "fee": 1400
+     },
+     {
+      "min": 45001,
+      "max": 60000,
+      "fee": 1400
+     },
+     {
+      "min": 60001,
+      "max": 125000,
+      "fee": 2150
+     },
+     {
+      "min": 125001,
+      "max": 250000,
+      "fee": 4000
+     },
+     {
+      "min": 250001,
+      "max": 500000,
+      "fee": 6650
+     },
+     {
+      "min": 500001,
+      "max": 1000000,
+      "fee": 11950
+     }
+    ],
+    "sendToBank": [
+     {
+      "min": 2501,
+      "max": 5000,
+      "fee": 1500
+     },
+     {
+      "min": 5001,
+      "max": 15000,
+      "fee": 1500
+     },
+     {
+      "min": 15001,
+      "max": 30000,
+      "fee": 1500
+     },
+     {
+      "min": 30001,
+      "max": 45000,
+      "fee": 1500
+     },
+     {
+      "min": 45001,
+      "max": 60000,
+      "fee": 1500
+     },
+     {
+      "min": 60001,
+      "max": 125000,
+      "fee": 1500
+     },
+     {
+      "min": 125001,
+      "max": 250000,
+      "fee": 2250
+     },
+     {
+      "min": 250001,
+      "max": 500000,
+      "fee": 4100
+     },
+     {
+      "min": 500001,
+      "max": 1000000,
+      "fee": 6150
+     },
+     {
+      "min": 1000001,
+      "max": 2000000,
+      "fee": 9250
+     },
+     {
+      "min": 2000001,
+      "max": 4000000,
+      "fee": 11300
+     },
+     {
+      "min": 4000001,
+      "max": 5000000,
+      "fee": 11300
+     }
+    ],
+    "withdrawTax": [
+     {
+      "min": 500,
+      "max": 2500,
+      "taxMin": 3,
+      "taxMax": 13
+     },
+     {
+      "min": 2501,
+      "max": 5000,
+      "taxMin": 13,
+      "taxMax": 25
+     },
+     {
+      "min": 5001,
+      "max": 15000,
+      "taxMin": 25,
+      "taxMax": 75
+     },
+     {
+      "min": 15001,
+      "max": 30000,
+      "taxMin": 75,
+      "taxMax": 150
+     },
+     {
+      "min": 30001,
+      "max": 45000,
+      "taxMin": 150,
+      "taxMax": 225
+     },
+     {
+      "min": 45001,
+      "max": 60000,
+      "taxMin": 225,
+      "taxMax": 300
+     },
+     {
+      "min": 60001,
+      "max": 125000,
+      "taxMin": 300,
+      "taxMax": 625
+     },
+     {
+      "min": 125001,
+      "max": 250000,
+      "taxMin": 625,
+      "taxMax": 1250
+     },
+     {
+      "min": 250001,
+      "max": 500000,
+      "taxMin": 1250,
+      "taxMax": 2500
+     },
+     {
+      "min": 500001,
+      "max": 1000000,
+      "taxMin": 2500,
+      "taxMax": 5000
+     },
+     {
+      "min": 1000001,
+      "max": 2000000,
+      "taxMin": 5000,
+      "taxMax": 10000
+     },
+     {
+      "min": 2000001,
+      "max": 4000000,
+      "taxMin": 10000,
+      "taxMax": 20000
+     },
+     {
+      "min": 4000001,
+      "max": 5000000,
+      "taxMin": 20000,
+      "taxMax": 35000
+     }
+    ]
+   },
+   "notes": "No effective date on the page (footer (c) 2025). Send column is 'MTN or Other Networks' (no registered/unregistered split). Withdrawal tax is deducted on top of the agent fee; published min/max per band equal 0.5% of the band edges, except the 4,000,001-5,000,000 band shows max 35,000 (0.5% would be 25,000) - likely a page error. ATM not available in the 500-2,500 band and above UGX 1,000,000 (cells blank). Daily limit not stated on tariff page; customer page states UGX 20m/day for international send. Page fetched live by WebFetch (no stored-copy note)."
+  },
+  {
+   "id": "airtel-ke",
+   "name": "Airtel Money",
+   "operator": "Airtel Kenya",
+   "country": "kenya",
+   "currency": "KES",
+   "effective": "",
+   "source": "https://www.airtelkenya.com/ke/personal/tariffs-charges",
+   "sourceTitle": "Tarrif Plan | KE",
+   "receivingFree": null,
+   "receivingNote": "Not stated directly; page says Airtel-to-Airtel transfers are free and person-to-person fees are waived across all bands.",
+   "limits": {
+    "perTransaction": 250000,
+    "daily": 500000,
+    "balance": 500000
+   },
+   "bands": {
+    "send": [
+     {
+      "min": 10,
+      "max": 49,
+      "fee": 0
+     },
+     {
+      "min": 50,
+      "max": 100,
+      "fee": 0
+     },
+     {
+      "min": 101,
+      "max": 500,
+      "fee": 0
+     },
+     {
+      "min": 501,
+      "max": 1000,
+      "fee": 0
+     },
+     {
+      "min": 1001,
+      "max": 1500,
+      "fee": 0
+     },
+     {
+      "min": 1501,
+      "max": 2500,
+      "fee": 0
+     },
+     {
+      "min": 2501,
+      "max": 3500,
+      "fee": 0
+     },
+     {
+      "min": 3501,
+      "max": 5000,
+      "fee": 0
+     },
+     {
+      "min": 5001,
+      "max": 7500,
+      "fee": 0
+     },
+     {
+      "min": 7501,
+      "max": 10000,
+      "fee": 0
+     },
+     {
+      "min": 10001,
+      "max": 15000,
+      "fee": 0
+     },
+     {
+      "min": 15001,
+      "max": 20000,
+      "fee": 0
+     },
+     {
+      "min": 20001,
+      "max": 25000,
+      "fee": 0
+     },
+     {
+      "min": 25001,
+      "max": 30000,
+      "fee": 0
+     },
+     {
+      "min": 30001,
+      "max": 35000,
+      "fee": 0
+     },
+     {
+      "min": 35001,
+      "max": 40000,
+      "fee": 0
+     },
+     {
+      "min": 40001,
+      "max": 45000,
+      "fee": 0
+     },
+     {
+      "min": 45001,
+      "max": 50000,
+      "fee": 0
+     },
+     {
+      "min": 50001,
+      "max": 70000,
+      "fee": 0
+     },
+     {
+      "min": 70001,
+      "max": 150000,
+      "fee": 0
+     },
+     {
+      "min": 150001,
+      "max": 250000,
+      "fee": 0
+     }
+    ],
+    "sendOtherNetworks": [
+     {
+      "min": 101,
+      "max": 500,
+      "fee": 7
+     },
+     {
+      "min": 501,
+      "max": 1000,
+      "fee": 13
+     },
+     {
+      "min": 1001,
+      "max": 1500,
+      "fee": 23
+     },
+     {
+      "min": 1501,
+      "max": 2500,
+      "fee": 33
+     },
+     {
+      "min": 2501,
+      "max": 3500,
+      "fee": 53
+     },
+     {
+      "min": 3501,
+      "max": 5000,
+      "fee": 57
+     },
+     {
+      "min": 5001,
+      "max": 7500,
+      "fee": 78
+     },
+     {
+      "min": 7501,
+      "max": 10000,
+      "fee": 90
+     },
+     {
+      "min": 10001,
+      "max": 15000,
+      "fee": 100
+     },
+     {
+      "min": 15001,
+      "max": 20000,
+      "fee": 105
+     },
+     {
+      "min": 20001,
+      "max": 25000,
+      "fee": 108
+     },
+     {
+      "min": 25001,
+      "max": 30000,
+      "fee": 108
+     },
+     {
+      "min": 30001,
+      "max": 35000,
+      "fee": 108
+     },
+     {
+      "min": 35001,
+      "max": 40000,
+      "fee": 108
+     },
+     {
+      "min": 40001,
+      "max": 45000,
+      "fee": 108
+     },
+     {
+      "min": 45001,
+      "max": 50000,
+      "fee": 108
+     },
+     {
+      "min": 50001,
+      "max": 70000,
+      "fee": 108
+     },
+     {
+      "min": 70001,
+      "max": 150000,
+      "fee": 108
+     },
+     {
+      "min": 150001,
+      "max": 250000,
+      "fee": 108
+     }
+    ],
+    "withdraw": [
+     {
+      "min": 50,
+      "max": 100,
+      "fee": 11
+     },
+     {
+      "min": 101,
+      "max": 500,
+      "fee": 29
+     },
+     {
+      "min": 501,
+      "max": 1000,
+      "fee": 29
+     },
+     {
+      "min": 1001,
+      "max": 1500,
+      "fee": 29
+     },
+     {
+      "min": 1501,
+      "max": 2500,
+      "fee": 29
+     },
+     {
+      "min": 2501,
+      "max": 3500,
+      "fee": 52
+     },
+     {
+      "min": 3501,
+      "max": 5000,
+      "fee": 69
+     },
+     {
+      "min": 5001,
+      "max": 7500,
+      "fee": 87
+     },
+     {
+      "min": 7501,
+      "max": 10000,
+      "fee": 115
+     },
+     {
+      "min": 10001,
+      "max": 15000,
+      "fee": 167
+     },
+     {
+      "min": 15001,
+      "max": 20000,
+      "fee": 185
+     },
+     {
+      "min": 20001,
+      "max": 25000,
+      "fee": 197
+     },
+     {
+      "min": 25001,
+      "max": 30000,
+      "fee": 197
+     },
+     {
+      "min": 30001,
+      "max": 35000,
+      "fee": 197
+     },
+     {
+      "min": 35001,
+      "max": 40000,
+      "fee": 278
+     },
+     {
+      "min": 40001,
+      "max": 45000,
+      "fee": 278
+     },
+     {
+      "min": 45001,
+      "max": 50000,
+      "fee": 278
+     },
+     {
+      "min": 50001,
+      "max": 70000,
+      "fee": 309
+     },
+     {
+      "min": 70001,
+      "max": 150000,
+      "fee": 309
+     },
+     {
+      "min": 150001,
+      "max": 250000,
+      "fee": 309
+     }
+    ],
+    "atm": []
+   },
+   "notes": "Stored copy (retrieval date unknown); no effective date. Top band shown as '>150000'; recorded max as 250,000 (per-transaction limit). Withdrawal for KES 10-49 not offered. Agent withdrawal needs original ID/passport. Fees identical to M-Pesa's."
+  }
+ ]
+}
