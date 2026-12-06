@@ -92,7 +92,7 @@ ${rows ? `<div class="table-wrap"><table class="rates-table"><caption>${esc(name
   }
   {
     const rel = "deals/", prefix = "../", trail = [[config.siteName, ""], ["Deals", rel]];
-    const list = G.deals.providers.map((p) => `<tr><th scope="row"><a href="${link(prefix, `deals/${p.id}/`)}">${esc(pname(p.id))}</a></th><td>${p.offers && p.offers.length ? esc(p.offers.map((o) => o.headline).slice(0, 2).join("; ")) + (p.offers.length > 2 ? ` and ${p.offers.length - 2} more` : "") : '<span class="muted">No public offer found</span>'}</td></tr>`).join("");
+    const list = G.deals.providers.map((p) => `<tr><th scope="row"><a href="${link(prefix, `deals/${p.id}/`)}">${esc(pname(p.id))}</a></th><td>${p.offers && p.offers.length ? `${p.offers.length === 1 ? "1 offer" : p.offers.length + " offers"}: ${esc([...new Set(p.offers.map((o) => o.headline))].slice(0, 2).join(" · "))}${p.offers.length > 2 ? ` <a href="${link(prefix, `deals/${p.id}/`)}">See all ${p.offers.length}</a>` : ""}` : '<span class="muted">No public offer found</span>'}</td></tr>`).join("");
     put(rel, { prefix, noindex: dealsStale,
       title: `Money transfer promo codes and offers for Africa (${MONTH_SHORT}) · ${config.siteName}`,
       description: `New-customer and referral offers from ${withOffers.length} money transfer services to Africa, read from each provider's own website on ${G.deals.checked}. No made-up codes.`,
@@ -336,7 +336,7 @@ ${limText ? `<h2>Limits</h2><p>${esc(limText)}. A large transfer, such as a buil
       description: fitDescription([`A free printable and spreadsheet list of ${lines.length} building items with ${co.name} listed prices, and blank columns for your builder's quantities and prices. Spot an overpriced line.`, `Free ${co.name} building cost list to compare with your builder's quote.`]),
       jsonld: [crumbs(trail)],
       body: article(prefix, trail, `<h1>House building cost list for ${esc(co.name)}</h1>
-<p class="lede"><strong>Give this list to your builder and ask them to fill in their quantities and prices.</strong> Then compare each line with the listed price. ${lines.length} items, prices checked ${esc(buildCosts.updated)}. Quantities are left blank on purpose: they come from your drawings, not from us.</p>
+<p class="lede"><strong>Give this list to your builder and ask them to fill in their quantities and prices.</strong> Then compare each line with the listed price. ${lines.length} items, prices checked ${esc(new Date(buildCosts.updated + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }))}. Quantities are left blank on purpose: they come from your drawings, not from us.</p>
 <p><a class="btn" href="${link(prefix, `downloads/house-cost-list/${id}.csv`)}" download>Download the spreadsheet (CSV)</a> <button type="button" class="btn btn-ghost" onclick="window.print()">Print this list</button></p>
 <div class="table-wrap"><table class="rates-table cost-list"><thead><tr><th scope="col">Group</th><th scope="col">Item</th><th scope="col">Unit</th><th scope="col">Listed price</th><th scope="col">Type</th><th scope="col">Builder's quantity</th><th scope="col">Builder's price</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>
 <p class="muted">"Listed price" is a published retail price; "All-in rate" already includes labour; "Guide" is a planning figure. Don't add labour on top of an all-in rate. Sources for each price are on the <a href="${link(prefix, `cost-to-build/${id}/`)}">${esc(co.name)} calculator</a>.</p>

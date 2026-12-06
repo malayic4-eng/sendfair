@@ -369,7 +369,6 @@
     if (tier) { if (!tier.covered) bits.push('<span class="ref-txt" title="The rate and fee were read for other amounts; they can differ for yours">checked for ' + esc(money(tier.min, c.s.currency, 0)) + "–" + esc(money(tier.max, c.s.currency, 0)) + "</span>"); }
     else if (ref && shownAmt > 0 && Math.abs(shownAmt - ref) / ref > 0.15) bits.push('<span class="ref-txt" title="The rate and fee were read for this amount; they can differ for yours">checked for ' + esc(money(ref, c.s.currency, 0)) + "</span>");
     if (extra.length) bits.push('<span class="xtra">' + extra.join(DOT) + "</span>");
-    if (x.stale) bits.push('<span class="stale-txt">not rechecked today</span>');
     var mark = fn ? ' <a class="fn" href="#sf-fn-' + fn + '" aria-label="Footnote ' + fn + ' about ' + esc(x.p.name) + '">' + fn + "</a>" : "";
     return '<article class="result' + (top ? " best" : "") + (x.stale ? " is-stale" : "") + '">' +
       '<div class="rank"' + (x.tied ? ' title="Tied"' : "") + ">" + (x.pos || i + 1) + (x.tied ? "=" : "") + "</div>" +
@@ -381,8 +380,13 @@
       (c.target
         ? '<div class="gets notranslate"><span class="gets-value num">' + moneyHtml(x.pay, c.s.currency) + "</span>" +
           (top && c.low && c.low.pay - x.pay >= 0.01 ? '<span class="gets-save num">' + esc(money(c.low.pay - x.pay, c.s.currency, 2)) + " less than the dearest</span>" : '<span class="gets-cost">' + costTxt + "</span>") + "</div>"
-        : '<div class="gets notranslate"><span class="gets-value num">' + moneyHtml(x.gets, c.r.currency) + "</span>" +
-          (top && c.low && x.gets - c.low.gets >= 1 ? '<span class="gets-save num">' + esc(money(x.gets - c.low.gets, c.r.currency)) + " more than the lowest</span>" : '<span class="gets-cost">' + costTxt + "</span>") + "</div>") +
+        : x.stale
+          // A price not rechecked today never shows a figure in the money column, so an old number can't look
+          // better than today's winner (audit, 6 Dec 2026). The last figure stays in Details.
+          ? '<div class="gets notranslate"><span class="gets-stale">Not rechecked today</span><span class="gets-cost">last price in Details</span></div>'
+          : '<div class="gets notranslate"><span class="gets-value num">' + moneyHtml(x.gets, c.r.currency) + "</span>" +
+          '<span class="gets-cost">' + costTxt + "</span>" +
+          (top && c.low && x.gets - c.low.gets >= 1 ? '<span class="gets-save num">' + esc(money(x.gets - c.low.gets, c.r.currency)) + " more than the lowest</span>" : "") + "</div>") +
       '<div class="go-cell"><a class="go" href="' + esc(c.hrefFor(x.p, c.key)) + '" target="_blank" rel="sponsored nofollow noopener" aria-label="Go to ' + esc(x.p.name) + '">Go<span class="go-name"> to ' + esc(x.p.name) + "</span></a></div>" +
       details(x, c, pid, open) +
       "</article>";
@@ -395,7 +399,7 @@
       (x.ev.fee > 0.004 ? " − " + money(x.ev.fee, cur, 2) + " fee" + (f.pct && f.fixed ? " (" + fixed(f.pct, 2) + "% + " + money(f.fixed, cur, 2) + ")" : "") : ", no fee") +
       " = " + money(x.ev.sent, cur, 2) + " converted at " + rateStr(x.ev.rate) + " = " + money(x.gets, c.r.currency, 2);
     var items = [
-      ["How it adds up", esc(maths)],
+      [x.stale ? "Last price (not rechecked today)" : "How it adds up", esc(maths)],
       ["They can receive by", esc((x.q.payout || []).map(function (m) { return LABEL[m]; }).join(", ") || "Not stated")],
       ["Delivery time", esc(x.q.speed || "Not shown by the provider for this route")],
       ["Ways to pay", esc((x.p.payIn || []).join(", ") || "See the provider's site") + ((x.p.payIn || []).some(function (m) { return /credit/i.test(m); }) ? ". Card payments can cost more; the rate above assumes the provider's standard method." : "")],

@@ -189,6 +189,8 @@ body { top: 0 !important; }
 .gets { display: grid; gap: 0; min-width: 0; justify-items: end; text-align: right; }
 .gets-value { font: 760 1.4rem/1.1 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; white-space: nowrap; }
 .gets-cost { font-size: .72rem; color: var(--muted); }
+.gets-stale { font-size: .8rem; font-weight: 650; color: var(--muted); }
+.result.is-stale { opacity: .72; }
 .gets-save { font-size: .72rem; color: var(--leaf); font-weight: 700; }
 /* Trustpilot score, details toggle and panel */
 .tp { font: 700 .74rem var(--font-body); color: var(--ink); text-decoration: none; display: inline-flex; gap: 3px; align-items: center; padding: 1px 7px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); }
@@ -553,6 +555,7 @@ details p { margin-top: 10px; color: var(--muted); }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .results-head, .result { grid-template-columns: 22px minmax(0, 1fr) auto auto; gap: 10px; }
   .go-name { display: none; }
+  .result.best .go-name { display: inline; }
 }
 @media (max-width: 600px) {
   body { font-size: 16px; }
@@ -564,7 +567,7 @@ details p { margin-top: 10px; color: var(--muted); }
   .lang-btn { padding: 4px 7px; }
   .hero { padding-block: 0 44px; }
   .hero h1 { font-size: 1.45rem; }
-  .hero .lede { display: none; }
+  .hero .lede { font-size: .86rem; line-height: 1.35; }
   .hero-copy { gap: 6px; }
   .tool { padding: 10px 10px 14px; gap: 8px; border-radius: 18px; }
   .controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 8px; }
@@ -587,10 +590,16 @@ details p { margin-top: 10px; color: var(--muted); }
   .results-head { display: none; }
   .result { grid-template-columns: 20px minmax(0, 1fr) auto auto; gap: 8px; padding: 5px 6px; min-height: 48px; }
   .result.best { margin-top: 0; }
-  .chip.best { display: none; }
+  .chip.best { font-size: .62rem; padding: 1px 6px; white-space: nowrap; }
   .xtra, .xtra + .dot, .prov-sub .dot:has(+ .xtra) { display: none; }
   .gets-value { font-size: 1.12rem; }
-  .gets-cost, .gets-save { display: none; }
+  .gets-save { display: none; }
+  .gets-cost { font-size: .64rem; white-space: nowrap; }
+  /* Winner row on a phone: the label sits under the name and the button names the company. */
+  .result.best .prov-name { flex-wrap: wrap; row-gap: 2px; }
+  .result.best .prov-name .chip.best { order: 10; flex-basis: auto; }
+  .result.best .go { padding: 4px 10px; font-size: .74rem; line-height: 1.15; max-width: 6.6rem; white-space: normal; text-align: center; }
+  .result.best .go-name { display: inline; margin-left: .25em; }
   .picks { display: flex; flex-wrap: nowrap; overflow-x: auto; margin: 0 -2px; padding-bottom: 2px; scrollbar-width: none; }
   .pick { flex: none; padding: 3px 9px; }
   /* Fade the right edge so it's clear the quick picks scroll sideways */
