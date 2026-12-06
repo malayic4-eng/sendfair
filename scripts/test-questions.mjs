@@ -30,10 +30,10 @@ function check(name, fn) {
   catch (e) { failures++; console.error("FAIL " + name + ": " + (e && e.message)); }
 }
 
-check("data/questions.json holds 52 valid questions", () => {
-  assert.equal(questions.length, 52);
+check("data/questions.json holds 54 valid questions", () => {
+  assert.equal(questions.length, 54);
   assert.equal(questions.every((q) => ["draft", "live"].includes(q.status)), true);
-  assert.equal(new Set(questions.map((q) => q.slug)).size, 52);
+  assert.equal(new Set(questions.map((q) => q.slug)).size, 54);
   for (const q of questions) { assert.ok(q.country); assert.ok(["send", "build"].includes(q.topic)); }
 });
 
