@@ -105,6 +105,19 @@ export function questionAnswer(q, deps) {
         country: c, est
       };
     }
+    if (q.budget > 0) {
+      // "Can R100,000 build a house?": the largest standard house whose receipt fits the budget.
+      const rates = (deps.midmarket && deps.midmarket.rates) || {};
+      const sizes = (deps.buildCosts.houses || []).map((h) => ({ h, e: BC.estimate(deps.buildCosts, q.country, h.m2, 1, rates, {}, { finish: "economy" }) })).filter((x) => x.e && x.e.total > 0);
+      if (!sizes.length) return null;
+      const fits = sizes.filter((x) => x.e.total <= q.budget).pop();
+      const small = sizes[0];
+      const b = money(q.budget, est.currency);
+      const direct = fits
+        ? `Yes, for a small house: ${b} covers about a ${fits.h.name} house of ${fits.h.m2} m² in ${c.name} in the economy finish (about ${money(fits.e.total, est.currency)} for materials and trade days at prices checked ${dateLong(checkedAt)}). Land, the contractor's fee and a contingency are extra.`
+        : `Not for a whole house on our figures. The smallest house in our receipt, a ${small.h.name} house of ${small.h.m2} m² in ${c.name}, comes to about ${money(small.e.total, est.currency)} in the economy finish for materials and trade days, at prices checked ${dateLong(checkedAt)}. ${b} can pay for a stage, such as the foundation or the walls, rather than the whole build.`;
+      return { type: "build-budget", direct, figures: { budget: q.budget, smallest: +small.e.total.toFixed(2), fits: fits ? fits.h.id : null, currency: est.currency, checkedAt }, country: c, est };
+    }
     if (/quote/i.test(slug) || /quote/i.test(question)) {
       const direct = `A useful benchmark is our standard receipt for a 3-bedroom house in ${c.name}: about ${money(est.total, est.currency)} for materials and trade days at prices checked ${dateLong(checkedAt)}. If your quote is much higher, ask your builder to itemise it: it may include land, their fee or work our receipt leaves out, or some prices may be high.`;
       return { type: "build-quote", direct, figures: { total: +est.total.toFixed(2), currency: est.currency, checkedAt }, country: c, est };
@@ -130,6 +143,7 @@ const HOW = {
   send: "We record the rate and fee each service quotes on the route, apply the amount you send, and rank by the amount that actually arrives. Quotes are checked through the day; stale quotes are excluded, and no service pays for a better position.",
   build: "The receipt uses standard quantities for the house and the local prices we checked for cement, steel, blocks, roof, finishes, trade days and the published permit fee. It leaves out land, the contractor's fee and a contingency. The total is for a 3-bedroom house of about 110 m².",
   "build-cement": "The cement line in the standard receipt is the quantity for a 3-bedroom house of about 110 m²: concrete, block mortar, plaster and floor screed. It is a planning figure, not a shop order.",
+  "build-budget": "We price each standard house size in the economy finish (cheaper tiles, paint, doors, windows and fittings; the same structure) and take the largest one the budget covers. Land, the contractor's fee and a contingency sit outside the receipt.",
   "build-quote": "We compare the quote with the itemised standard receipt for a 3-bedroom house in the country. The receipt covers materials and trade days; land, the contractor's fee and a contingency sit outside it."
 };
 
@@ -144,7 +158,8 @@ export function questionPage(q, deps) {
   const ctas = ans.type === "send"
     ? [
         { target: "route", label: `Compare every service from ${ans.s.label} to ${ans.r.name}`, href: link(prefix, `send-money/${ans.s.id}-to-${ans.r.id}/`) },
-        { target: "rates", label: `${ans.s.currency} to ${ans.r.currency} rate and history`, href: link(prefix, `rates/${ans.s.currency.toLowerCase()}-to-${ans.r.currency.toLowerCase()}/`) },
+        // No rate page when both sides use the same currency (for example USD to Zimbabwe).
+        ...(ans.s.currency !== ans.r.currency ? [{ target: "rates", label: `${ans.s.currency} to ${ans.r.currency} rate and history`, href: link(prefix, `rates/${ans.s.currency.toLowerCase()}-to-${ans.r.currency.toLowerCase()}/`) }] : []),
         { target: "calculator", label: `Cost to build in ${ans.r.name}`, href: link(prefix, `cost-to-build/${ans.r.id}/`) }
       ]
     : [

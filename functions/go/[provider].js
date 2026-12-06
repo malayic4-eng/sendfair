@@ -16,6 +16,37 @@ async function loadFlightPlaces(context) {
   return flightPlaces;
 }
 
+// Bot filter (4 Dec 2026). 22-25 Nov 2026 about 650 "clicks" reached the travel partners from ~90
+// countries, 99% desktop, almost no real page visits: a crawler working through /go/ links. A click is
+// only counted and sent to the (tracked) partner link when it comes from a page on this site.
+//   bot        - a known bot / script / link-preview user agent, or none at all: sent to the homepage,
+//                not counted, partner never sees it.
+//   unverified - a browser-like request that did not come from one of our pages (no same-origin Referer
+//                and no Sec-Fetch-Site: same-origin; e.g. a pasted /go/ link or a crawler): gets a small
+//                "Continue" page; clicking it comes from our own page, so it then passes as a human.
+//   human      - redirected and counted as before.
+const BOT_UA = /bot\b|bot\/|crawl|spider|slurp|scrap|preview|monitor|uptime|pingdom|headless|phantom|puppeteer|playwright|selenium|python|curl|wget|httpclient|okhttp|axios|go-http|java\/|libwww|node-fetch|undici|facebookexternalhit|facebot|whatsapp|telegram|discord|skype|slack|lighthouse|gtmetrix|ahrefs|semrush|mj12|dotbot|bytespider|gptbot|claudebot|ccbot|petalbot|yandex|baidu|duckduck|bingpreview|googleother|feedfetcher/i;
+
+export function classifyClick(request) {
+  const h = request.headers;
+  const ua = h.get("user-agent") || "";
+  if (!ua.trim() || BOT_UA.test(ua)) return "bot";
+  const origin = new URL(request.url).origin;
+  const ref = h.get("referer") || "";
+  const fromOurPage = ref === origin || ref.startsWith(origin + "/");
+  if (fromOurPage || h.get("sec-fetch-site") === "same-origin") return "human";
+  return "unverified";
+}
+
+const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+function continuePage(request) {
+  const u = new URL(request.url);
+  const href = escHtml(u.pathname + u.search);
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Continue | SendFair</title><style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#fff;color:#14213d;margin:0;padding:48px 16px;text-align:center}a.btn{display:inline-block;background:#0b6e4f;color:#fff;padding:14px 22px;border-radius:10px;text-decoration:none;font-weight:600}p{max-width:420px;margin:0 auto 24px;line-height:1.5}</style></head><body><p>You are leaving SendFair for a partner's website.</p><a class="btn" href="${href}" rel="sponsored nofollow noopener">Continue</a><p style="margin-top:24px"><a href="/">Back to SendFair</a></p></body></html>`;
+  return new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
+}
+
 async function partnerRedirect(context, id, route) {
   const home = new URL("/", context.request.url).toString();
   let partners, receivers;
@@ -56,6 +87,11 @@ async function partnerRedirect(context, id, route) {
 }
 
 export async function onRequestGet(context) {
+  const kind = classifyClick(context.request);
+  if (kind === "bot") {
+    return new Response(null, { status: 302, headers: { location: new URL("/", context.request.url).toString(), "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
+  }
+  if (kind === "unverified") return continuePage(context.request);
   const id = String(context.params.provider || "");
   const route = new URL(context.request.url).searchParams.get("r") || "";
   let data;
