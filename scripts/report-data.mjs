@@ -89,7 +89,7 @@ export function reportSummary(r) {
   const lastOfMonth = new Date(Date.UTC(Number(r.month.slice(0, 4)), Number(r.month.slice(5, 7)), 0)).getUTCDate();
   const d1 = Number(String(r.firstDay).slice(8, 10)), d2 = Number(String(r.lastDay).slice(8, 10));
   const when = d1 > 1 || d2 < lastOfMonth ? `Between ${d1} and ${d2} ${r.label}` : `In ${r.label}`;
-  bits.push(`${when}, the average best total cost of a transfer to Africa across the ${r.sorted.length} corridors SendFair checked on at least ${r.minDays} days was ${pct(r.index)}.`);
+  bits.push(`${when}, the average best total cost of a transfer to Africa across the ${r.sorted.length} corridors SendFair checked on at least ${r.minDays} days was ${pct(r.index)}.${r.all && r.all.length > r.sorted.length ? ` Another ${r.all.length - r.sorted.length} routes had prices on fewer than ${r.minDays} days that month and are left out.` : ""}`);
   if (r.bestCorridor) bits.push(`The cheapest corridor was ${r.bestCorridor.name}, at ${pct(r.bestCorridor.avg)}; the dearest was ${r.worstCorridor.name}, at ${pct(r.worstCorridor.avg)}.`);
   if (r.mover) bits.push(`The biggest month-on-month move was ${r.mover.name}, ${r.mover.mom > 0 ? "up" : "down"} ${Math.abs(r.mover.mom * 100).toFixed(2)} percentage points.`);
   if (r.compareSaving != null) bits.push(`On the latest check, picking the best service instead of the worst on each corridor was worth an average of ${(r.compareSaving * 100).toFixed(2)} percentage points.`);
