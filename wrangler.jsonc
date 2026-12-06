@@ -18,7 +18,7 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     // Run the Worker for admin, API, redirect, logo, website photo (/img/), result-image, saved house-plan, embed-widget and vanished compare / French rate pages (redirected when missing) (the www redirect is a Cloudflare rule).
-    "run_worker_first": ["/admin*", "/api/*", "/go/*", "/logos/*", "/img/*", "/og/*", "/cost-to-build/*/plan/*", "/embed/widget*", "/quote-check/report/*", "/quote-check/pay/*", "/compare/*", "/fr/rates/*"]
+    "run_worker_first": ["/admin*", "/api/*", "/go/*", "/logos/*", "/img/*", "/og/*", "/cost-to-build/*/plan/*", "/embed/widget*", "/quote-check/report/*", "/quote-check/pay/*", "/compare/*", "/fr/rates/*", "/rates/*", "/send-money/*", "/fr/send-money/*"]
   },
   // The site's own address. www is forwarded to the main address.
   "routes": [

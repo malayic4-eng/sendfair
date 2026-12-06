@@ -2,6 +2,8 @@
 // Static pages and data are served from dist/ by Workers static assets. This script runs first so it can
 // forward www to the main address, then handles /api/report, /api/reports, /api/stats and /go/<provider>. The handlers live in functions/.
 import * as report from "../functions/api/report.js";
+import { goneTarget } from "./gone-redirects.mjs";
+export { goneTarget };
 import * as reports from "../functions/api/reports.js";
 import * as stats from "../functions/api/stats.js";
 import * as go from "../functions/go/[provider].js";
@@ -194,13 +196,6 @@ async function adminGate(request, env, url) {
 // A provider-vs-provider page or a French rate page exists only while there is data for it, so
 // Google kept finding pages that had since gone (30 "Not found (404)" in Search Console, Nov 2026).
 // When one of those is missing, send visitors and Google to the closest page that does exist.
-export function goneTarget(path) {
-  let m = path.match(/^\/compare\/[^/]+\/([a-z]+-to-[a-z]+)\/?$/);
-  if (m) return [`/send-money/${m[1]}/`];
-  m = path.match(/^\/fr\/rates\/([a-z]{3}-to-[a-z]{3})\/?$/);
-  if (m) return [`/rates/${m[1]}/`, "/fr/"];
-  return null;
-}
 async function goneRedirect(request, env, url, path) {
   if (request.method !== "GET" && request.method !== "HEAD") return null;
   const targets = goneTarget(path);
