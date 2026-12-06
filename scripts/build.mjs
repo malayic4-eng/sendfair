@@ -270,12 +270,15 @@ const link = (prefix, p) => { const out = PREVIEW ? prefix + (p === "" ? "index.
 const hrefFor = (prefix) => (p, k) => (config.trackClicks && !DEMO ? `${prefix}go/${encodeURIComponent(p.id)}?r=${encodeURIComponent(k)}` : (p.affiliateUrl || p.website).replace("{route}", k));
 const hasOg = fs.existsSync(path.join(ROOT, "src/og"));
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const MONTH_SHORT = new Date(NOW).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
 function routeTitle(s, r, top) {
   const from = s.short, name = r.name, sc = s.currency, rc = r.currency;
   if (sc === rc) {
     const t = `Send money from ${from} to ${name}: compare ${sc} transfer services`;
     return t.length <= 60 ? t : `Send money from ${from} to ${name}: ${sc} transfers`;
   }
+  // Month in the title tells searchers the ranking is current (Search Console click-through).
+  if (top) for (const t of [`Send money from ${from} to ${name}: best rate (${MONTH_SHORT})`, `${from} to ${name} money transfer: best rate (${MONTH_SHORT})`]) if (t.length <= 60) return t;
   let t = top
     ? `Send money from ${from} to ${name}: best ${sc} to ${rc} rate today`
     : `Send money from ${from} to ${name}: compare ${sc} to ${rc} transfer services`;
@@ -2063,7 +2066,17 @@ ${faqBlock(faqs)}
     write(rel + "index.html", page({
       prefix: "../../", canonical: rel, buildPage: true, rank: false, og: "home", alternates: alts,
       title: fitTitle([`Cost to build a house in ${c.name} (${new Date(NOW).getUTCFullYear()}): calculator`, `Cost to build a house in ${c.name} (${new Date(NOW).getUTCFullYear()})`], 50) + ` · ${config.siteName}`,
-      description: `What a house costs to build in ${c.name}, with a choice of roof sheets, windows, doors, tiles, ceiling and paint. No land or contractor's fee. Checked ${buildCosts.updated}.`,
+      description: (() => {
+        const est = BC.estimate(buildCosts, id, 110, 1, midmarket.rates || {});
+        const generic = `What a house costs to build in ${c.name}, with a choice of roof sheets, windows, doors, tiles, ceiling and paint. No land or contractor's fee. Checked ${buildCosts.updated}.`;
+        if (!est || !(est.total > 0)) return generic;
+        const amt = plain(R.money(est.total, est.currency));
+        return fitDescription([
+          `A 3-bedroom bungalow in ${c.city || c.name} costs about ${amt} to build. Change the roof, windows, tiles and paint. Excludes land and contractor's fee.`,
+          `A 3-bedroom bungalow in ${c.name} costs about ${amt} to build, without land or the contractor's fee. Change the finishes and see the total.`,
+          generic
+        ]);
+      })(),
       jsonld: [faqLd(faqs), crumbs([[config.siteName, ""], ["Cost to build a house", "cost-to-build/"], [c.name, rel]]), appLd(`House calculator for ${c.name}`, `${site}/${rel}`, `Estimate a simple house in ${c.name}, with that country's prices and permit fee.`)],
       body: bodyFor(id, "../../")
     }));
@@ -3086,8 +3099,16 @@ ${faqBlock(faqs)}
 <ul class="route-links">${corridors.senders.map((s) => `<li><a href="${link(prefix, corridorPath(s, r))}">${esc(s.label)} to ${esc(r.name)}</a></li>`).join("")}</ul>
 </div></div></section>`;
   write(rel + "index.html", page({ prefix, canonical: rel, og: "home",
-    title: `Send money to ${r.name}: today's best rates compared`,
-    description: `Compare every service that sends money to ${r.name}, ranked by what actually arrives after fees and the exchange-rate margin. Updated automatically.`,
+    title: fitTitle([`Send money to ${r.name}: cheapest services compared (${MONTH_SHORT})`, `Send money to ${r.name}: best rates (${MONTH_SHORT})`, `Send money to ${r.name}: today's best rates compared`]),
+    description: (() => {
+      const l = lines.find((x) => x.top && x.lead.length === 1);
+      const best = l ? `Today from ${l.s.short}, ${l.top.p.name} delivers ${plain(R.money(l.top.gets, r.currency))} for ${plain(R.money(l.ctx.amount, l.s.currency, 0))}.` : "";
+      return fitDescription([
+        `${best} Compare every service sending money to ${r.name} by what arrives after fees and the exchange-rate margin.`.trim(),
+        `${best} Compare every service to ${r.name} by what arrives after fees.`.trim(),
+        `Compare every service that sends money to ${r.name}, ranked by what actually arrives after fees and the exchange-rate margin. Updated automatically.`
+      ]);
+    })(),
     jsonld: [faqLd(faqs), crumbs(trail)],
     alternates: FR_RECEIVERS.has(r.id) ? [{ lang: "en", href: `${site}/${rel}` }, { lang: "fr", href: `${site}/${frHubRel(r)}` }, { lang: "x-default", href: `${site}/${rel}` }] : [],
     body }));
