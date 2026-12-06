@@ -16,6 +16,7 @@ import { applyOverrides, sharedCurrencies } from "./feed-lib.mjs";
 import { loadQuestions, questionPage, questionsIndex, relatedQuestions } from "./questions.mjs";
 import { minifyJs, MINIFIED_JS } from "./minify-assets.mjs";
 import { imgTag } from "../src/site-photos.mjs";
+import { loadGrowthData, writeGrowthPages, moreLinksFor, LAYOUTS, HOUSE_SIZE_COUNTRIES } from "./growth-pages.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
@@ -227,6 +228,7 @@ function newestDate(match) {
 }
 const senderById = Object.fromEntries(corridors.senders.map((x) => [x.id, x]));
 const receiverById = Object.fromEntries(corridors.receivers.map((x) => [x.id, x]));
+const GROWTH = loadGrowthData(ROOT);
 const routeParts = (k) => { const [sid, rid] = k.split("-"); return { s: senderById[sid], r: receiverById[rid] }; };
 const midDate = String((midmarket && midmarket.updatedAt) || "").slice(0, 10);
 const later = (a, b) => (a > b ? a : b);
@@ -468,7 +470,7 @@ function footer(prefix, lang) {
 <div><h2>${L.buildHouse}</h2><ul>${QC_ON ? `<li><a href="${link(prefix, "quote-check/")}">Quote Check</a></li>` : ""}<li><a href="${link(prefix, "cost-to-build/same-house/")}">${L.sameHouse}</a></li><li><a href="${link(prefix, "cost-to-build/material-prices/")}">${L.materialPrices}</a></li><li><a href="${link(prefix, fr ? "fr/cost-to-build/what-this-receipt-is/" : "cost-to-build/what-this-receipt-is/")}">${L.whatReceipt}</a></li>${fr ? Object.keys(buildCosts.countries || {}).filter((id) => FR_COST.has(id)).map((id) => `<li><a href="${link(prefix, `fr/cost-to-build/${id}/`)}">${esc(capFirst(frReceiver(receiverById[id] || { id, name: buildCosts.countries[id].name })))}</a></li>`).join("") : ""}<li><a href="${link(prefix, "cost-to-build/")}">${L.costToBuild}</a></li></ul></div>
 </div>
 ${footerSocials.length ? `<nav class="social" aria-label="Social media">${footerSocials.map((s) => `<a href="${esc(s.url)}" rel="noopener" target="_blank">${s.icon}<span>${s.name}</span></a>`).join("")}</nav>` : ""}
-<nav aria-label="${fr ? "Liens de pied de page" : "Footer"}"><a href="${link(prefix, "search/")}">${L.search}</a><a href="${link(prefix, "sitemap/")}">${L.allPages}</a><a href="${link(prefix, "reports/")}">${L.costIndex}</a><a href="${link(prefix, "guides/")}">${L.guides}</a>${questions.some((q) => q.status === "live") ? `<a href="${link(prefix, "questions/")}">Questions</a>` : ""}<a href="${link(prefix, "flying-home/")}">${fr ? "Rentrer au pays" : "Flying home"}</a>${gulfSenders.length ? `<a href="${link(prefix, GULF_GUIDE)}">${L.fromGulf}</a>` : ""}${fr ? "" : `<a href="${link(prefix, "follow/")}">Follow us</a>`}<a href="${link(prefix, "about/")}">${L.about}</a><a href="${link(prefix, "contact/")}">${L.contact}</a><a href="${link(prefix, "methodology/")}">${L.howRank}</a><a href="${link(prefix, "disclosure/")}">${L.howMakeMoney}</a><a href="${link(prefix, "advertise/")}">${fr ? "Publicité" : "Advertise"}</a><a href="${link(prefix, "embed/")}">${L.embed}</a><a href="${link(prefix, "privacy/")}">${L.privacy}</a><a href="${link(prefix, "terms/")}">${L.terms}</a><a href="${link(prefix, "cookies/")}">${L.cookies}</a><a href="${link(prefix, "accessibility/")}">${L.accessibility}</a><button type="button" class="cookie-settings" id="sf-cookie-settings" hidden>${L.cookieSettings}</button><button type="button" class="install-btn" id="sf-install" hidden>${L.install}</button></nav>
+<nav aria-label="${fr ? "Liens de pied de page" : "Footer"}"><a href="${link(prefix, "search/")}">${L.search}</a><a href="${link(prefix, "sitemap/")}">${L.allPages}</a><a href="${link(prefix, "reports/")}">${L.costIndex}</a><a href="${link(prefix, "guides/")}">${L.guides}</a>${fr ? "" : `<a href="${link(prefix, "tools/")}">Tools</a><a href="${link(prefix, "deals/")}">Promo codes</a>`}${questions.some((q) => q.status === "live") ? `<a href="${link(prefix, "questions/")}">Questions</a>` : ""}<a href="${link(prefix, "flying-home/")}">${fr ? "Rentrer au pays" : "Flying home"}</a>${gulfSenders.length ? `<a href="${link(prefix, GULF_GUIDE)}">${L.fromGulf}</a>` : ""}${fr ? "" : `<a href="${link(prefix, "follow/")}">Follow us</a>`}<a href="${link(prefix, "about/")}">${L.about}</a><a href="${link(prefix, "contact/")}">${L.contact}</a><a href="${link(prefix, "methodology/")}">${L.howRank}</a><a href="${link(prefix, "disclosure/")}">${L.howMakeMoney}</a><a href="${link(prefix, "advertise/")}">${fr ? "Publicité" : "Advertise"}</a><a href="${link(prefix, "embed/")}">${L.embed}</a><a href="${link(prefix, "privacy/")}">${L.privacy}</a><a href="${link(prefix, "terms/")}">${L.terms}</a><a href="${link(prefix, "cookies/")}">${L.cookies}</a><a href="${link(prefix, "accessibility/")}">${L.accessibility}</a><button type="button" class="cookie-settings" id="sf-cookie-settings" hidden>${L.cookieSettings}</button><button type="button" class="install-btn" id="sf-install" hidden>${L.install}</button></nav>
 <p>${L.disclaimer}</p>
 <p>${L.ratesBy} <a href="https://www.exchangerate-api.com" rel="noopener" target="_blank">ExchangeRate-API</a>.</p>
 <p>${L.copyright}</p>
@@ -1050,6 +1052,9 @@ ${sponsorBox(cid, prefix)}
 <div class="table-wrap"><table class="rates-table">
 <thead><tr><th scope="col">Material</th><th scope="col">Unit</th><th scope="col" class="num">Price</th></tr></thead>
 <tbody>${materials}</tbody></table></div>
+${house && LAYOUTS[house.id] ? `<h2>A typical ${esc(houseName)} house: rooms and size</h2>
+<p>A ${area} m² one-floor house usually fits ${esc(LAYOUTS[house.id])}. That is a guide to size, not a house plan: an architect draws your plan, a structural engineer checks it, and a soil test comes first. The plan decides the real quantities.</p>` : ""}
+${HOUSE_SIZE_COUNTRIES.includes(cid) ? `<p><a class="btn btn-ghost" href="${link(prefix, `downloads/house-cost-list/${cid}/`)}">Free printable cost list for your builder</a>${GROWTH.mortgages.products.some((m) => m.country === cid) ? ` <a class="btn btn-ghost" href="${link(prefix, `guides/diaspora-mortgages/${cid}/`)}">Diaspora mortgages in ${esc(c.name)}</a>` : ""}</p>` : ""}
 <h2>What is excluded</h2>
 <ul class="tips">
 <li>The plot of land.</li>
@@ -2487,7 +2492,7 @@ function page({ prefix, title, description, canonical, body, jsonld, noindex, in
     ...(init || {})
   };
   const translate = `<script>(function(){var b=document.getElementById("sf-lang"),box=document.getElementById("sf-lang-box"),loaded=false;if(!b)return;
-function load(){if(loaded)return;loaded=true;window.sfTranslateInit=function(){new google.translate.TranslateElement({pageLanguage:"${lang === "fr" ? "fr" : "en"}",autoDisplay:false},"google_translate_element");};var s=document.createElement("script");s.src="https://translate.google.com/translate_a/element.js?cb=sfTranslateInit";s.async=true;document.head.appendChild(s);}
+function load(){if(loaded)return;loaded=true;window.sfTranslateInit=function(){new google.translate.TranslateElement({pageLanguage:"${["fr", "sw"].includes(lang) ? lang : "en"}",autoDisplay:false},"google_translate_element");};var s=document.createElement("script");s.src="https://translate.google.com/translate_a/element.js?cb=sfTranslateInit";s.async=true;document.head.appendChild(s);}
 b.addEventListener("click",function(){var open=box.hidden;box.hidden=!open;b.setAttribute("aria-expanded",String(open));if(open)load();});
 var m=document.cookie.match(/googtrans=.en.([a-zA-Z-]+)/);if(m&&m[1]!=="en")load();})();</script>`;
   const scripts = translate + adBoot() + `<script>window.SF=${JSON.stringify(sf)};</script>` +
@@ -2499,7 +2504,7 @@ var m=document.cookie.match(/googtrans=.en.([a-zA-Z-]+)/);if(m&&m[1]!=="en")load
   const headStr = head({ title, description, canonical, prefix, jsonld, noindex, og, ogType, alternates, extraCss });
   const bodyStr = `<a class="skip" href="#content">${lang === "fr" ? "Aller au contenu" : "Skip to content"}</a>\n${header(prefix, lang, alternates)}\n${lang === "fr" || noindex ? "" : seasonStrip(prefix, canonical)}<main id="content" tabindex="-1">${body}</main>\n${footer(prefix, lang)}\n${scripts}`;
   if (bodyOnly) return `${headStr}\n${bodyStr}`;
-  return `<!doctype html>\n<html lang="${lang === "fr" ? "fr" : "en"}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n${headStr}\n</head>\n<body>\n${bodyStr}\n</body>\n</html>\n`;
+  return `<!doctype html>\n<html lang="${["fr", "sw"].includes(lang) ? lang : "en"}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n${headStr}\n</head>\n<body>\n${bodyStr}\n</body>\n</html>\n`;
 }
 
 function write(rel, content) {
@@ -3095,6 +3100,8 @@ ${flyNote(r, prefix)}
 <ul class="tips">${[...(TIPS[r.id] || []), ...TIPS_ALL].map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
 <h2>Questions</h2>
 ${faqBlock(faqs)}
+<h2>More for ${esc(r.name)}</h2>
+<ul class="route-links">${moreLinksFor(GROWTH, r.id).map(([t, rel]) => `<li><a href="${link(prefix, rel)}">${esc(t)}</a></li>`).join("")}</ul>
 <h2>Compare a route</h2>
 <ul class="route-links">${corridors.senders.map((s) => `<li><a href="${link(prefix, corridorPath(s, r))}">${esc(s.label)} to ${esc(r.name)}</a></li>`).join("")}</ul>
 </div></div></section>`;
@@ -3110,7 +3117,7 @@ ${faqBlock(faqs)}
       ]);
     })(),
     jsonld: [faqLd(faqs), crumbs(trail)],
-    alternates: FR_RECEIVERS.has(r.id) ? [{ lang: "en", href: `${site}/${rel}` }, { lang: "fr", href: `${site}/${frHubRel(r)}` }, { lang: "x-default", href: `${site}/${rel}` }] : [],
+    alternates: FR_RECEIVERS.has(r.id) ? [{ lang: "en", href: `${site}/${rel}` }, { lang: "fr", href: `${site}/${frHubRel(r)}` }, { lang: "x-default", href: `${site}/${rel}` }] : ["kenya", "tanzania", "uganda"].includes(r.id) ? [{ lang: "en", href: `${site}/${rel}` }, { lang: "sw", href: `${site}/sw/tuma-pesa/${r.id}/` }, { lang: "x-default", href: `${site}/${rel}` }] : [],
     body }));
   urls.push(rel);
 }
@@ -3187,6 +3194,7 @@ for (const p of providersWithQuotes()) {
 ${crumbNav(prefix, trail)}
 <h1 class="with-badge">${R.badge(p, "b-lg")}<span>${esc(p.name)} review: rates, fees and ratings for Africa</span></h1>
 <p class="lede">How ${esc(p.name)} compares on ${lines.length} routes to ${esc(joinList(countries))}, using rates checked on ${esc(dateLong)}.</p>
+${GROWTH.regulators.providers.some((g) => g.id === p.id) || GROWTH.deals.providers.some((d) => d.id === p.id) ? `<p>${GROWTH.regulators.providers.some((g) => g.id === p.id) ? `<a href="${link(prefix, `providers/${p.id}/is-it-safe/`)}">Is ${esc(p.name)} safe? Licences and ratings</a>` : ""}${GROWTH.regulators.providers.some((g) => g.id === p.id) && GROWTH.deals.providers.some((d) => d.id === p.id) ? " · " : ""}${GROWTH.deals.providers.some((d) => d.id === p.id) ? `<a href="${link(prefix, `deals/${p.id}/`)}">${esc(p.name)} promo codes and offers</a>` : ""}</p>` : ""}
 <div class="facts">
   <div><span class="k">Customer rating</span><span class="v">${ratingLine(p)}</span></div>
   <div><span class="k">Most money home</span><span class="v">${firsts} of ${fresh.length} routes today</span></div>
@@ -3783,6 +3791,7 @@ writeFollowPage();
 writeEmbedPage();
 writeReports();
 writeFrenchPages();
+writeGrowthPages({ page, write, link, esc, plain, R, BC, buildCosts, midmarket, corridors, receiverById, senderById, providers, routeContext, history, config, site, urls, crumbs, faqLd, crumbNav, faqBlock, waChannel, fitTitle, fitDescription, joinList, dateLong, NOW, hubPath, corridorPath, MONTH_SHORT, coverage }, GROWTH);
 
 function inlineLinks(prefix, text) {
   const safe = esc(text);
