@@ -415,6 +415,7 @@
       var f = e.target;
       if (f && (f.id === "sf-alert-form" || f.id === "sf-exit-form" || (f.classList && f.classList.contains("news-form")))) sfEvent("newsletter", {});
       if (f && f.classList && f.classList.contains("fly-form")) {
+        if (SF.resolveFlight && SF.resolveFlight(f) === false) { e.preventDefault(); return; }
         var fd = new FormData(f);
         goEvent(location.origin + "/go/flights?r=" + encodeURIComponent(fd.get("r") || "") + "&o=" + encodeURIComponent(fd.get("o") || "") + "&d=" + encodeURIComponent(fd.get("d") || ""), { search: "form", adults: String(fd.get("pax") || "1"), one_way: fd.get("ret") ? "no" : "yes" });
       }
@@ -625,6 +626,133 @@
   setupCookieSettings();
   setupDiscovery();
   if (location.pathname.indexOf("/cost-to-build/") === -1) prefetch([root + "cost-to-build/"]);
+
+  // Book a flight: suggest any city as the visitor types. This page has no rate table, and the
+  // script returns just below when that table is missing, so the suggestions have to be set up first.
+  // The matching rules stay in step with placeCode in src/partner-links.mjs.
+  (function () {
+    var inputs = document.querySelectorAll(".fly-place");
+    if (!inputs.length) return;
+    var places = null;
+    function placeCode(raw) {
+      var s = String(raw || "").replace(/\s+/g, " ").trim();
+      if (!s || s.length > 80) return null;
+      var paren = s.match(/\(([A-Za-z]{3})\)\s*$/);
+      if (paren) return paren[1].toUpperCase();
+      if (/^[A-Za-z]{3}$/.test(s)) return s.toUpperCase();
+      if (!places) return null;
+      var low = s.toLowerCase();
+      var i, labelled = null;
+      for (i = 0; i < places.length; i++) {
+        if ((String(places[i][1]) + ", " + String(places[i][2])).toLowerCase() === low) { labelled = places[i][0]; break; }
+      }
+      if (labelled) return labelled;
+      var named = [];
+      for (i = 0; i < places.length; i++) if (String(places[i][1] || "").toLowerCase() === low) named.push(places[i]);
+      if (!named.length) return null;
+      if (named.length === 1) return named[0][0];
+      named.sort(function (a, b) { return (b[3] || 0) - (a[3] || 0); });
+      if ((named[0][3] || 0) > (named[1][3] || 0)) return named[0][0];
+      var topScore = named[0][3] || 0;
+      var pref = named.filter(function (p) { return (p[3] || 0) === topScore && p[4]; });
+      return pref.length === 1 ? pref[0][0] : null;
+    }
+    function showError(form, text) {
+      var el = form.querySelector(".fly-form-error");
+      if (!el) return;
+      el.hidden = !text;
+      el.textContent = text || "";
+    }
+    SF.resolveFlight = function (form) {
+      if (!places) return true;
+      var from = form.querySelector('[name="o"]'), to = form.querySelector('[name="d"]');
+      var o = placeCode(from && from.value), d = placeCode(to && to.value);
+      if (!o || !d) { showError(form, "Choose a city from the list, or type its 3-letter airport code."); (o ? to : from).focus(); return false; }
+      if (o === d) { showError(form, "Choose two different places."); to.focus(); return false; }
+      showError(form, "");
+      return true;
+    };
+    function matches(q) {
+      var out = [], i;
+      for (i = 0; i < places.length; i++) {
+        var p = places[i];
+        var name = String(p[1] || "").toLowerCase(), code = String(p[0] || "").toLowerCase();
+        var word = name.split(/[^a-z0-9]+/).some(function (w) { return w.indexOf(q) === 0; });
+        if (word || code.indexOf(q) === 0) out.push(p);
+      }
+      out.sort(function (a, b) {
+        function rank(p) {
+          var name = String(p[1] || "").toLowerCase(), code = String(p[0] || "").toLowerCase();
+          var bucket = name.indexOf(q) === 0 ? 0 : code.indexOf(q) === 0 ? 1 : 2;
+          return bucket * 10 + ((p[3] || 0) > 0 ? 0 : 1);
+        }
+        return rank(a) - rank(b) || (b[3] || 0) - (a[3] || 0) || String(a[1]).localeCompare(String(b[1]));
+      });
+      return out.slice(0, 8);
+    }
+    function closeList(input) {
+      var list = input.parentNode.querySelector(".fly-suggest");
+      if (list && list.parentNode) list.parentNode.removeChild(list);
+      input.setAttribute("aria-expanded", "false");
+    }
+    function openList(input, items, active) {
+      closeList(input);
+      if (!items.length) { input.setAttribute("aria-expanded", "false"); return; }
+      var list = document.createElement("ul");
+      list.className = "fly-suggest";
+      list.setAttribute("role", "listbox");
+      items.forEach(function (p, n) {
+        var li = document.createElement("li");
+        li.setAttribute("role", "presentation");
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("role", "option");
+        btn.setAttribute("aria-selected", n === active ? "true" : "false");
+        btn.innerHTML = escText(p[1]) + " <small>" + escText(p[2]) + " · " + escText(p[0]) + "</small>";
+        btn.addEventListener("mousedown", function (e) { e.preventDefault(); });
+        btn.addEventListener("click", function () {
+          input.value = p[1] + " (" + p[0] + ")";
+          closeList(input);
+          showError(input.form, "");
+          input.focus();
+        });
+        li.appendChild(btn);
+        list.appendChild(li);
+      });
+      input.parentNode.appendChild(list);
+      input.setAttribute("aria-expanded", "true");
+    }
+    inputs.forEach(function (input) {
+      var active = -1, items = [];
+      function refresh() {
+        var q = input.value.replace(/\s+/g, " ").trim().toLowerCase();
+        if (!places || q.length < 2 || /\([A-Za-z]{3}\)\s*$/.test(input.value)) { items = []; active = -1; closeList(input); return; }
+        items = matches(q);
+        active = items.length ? 0 : -1;
+        openList(input, items, active);
+      }
+      input.addEventListener("input", refresh);
+      input.addEventListener("focus", refresh);
+      input.addEventListener("blur", function () { closeList(input); });
+      input.addEventListener("keydown", function (e) {
+        var list = input.parentNode.querySelector(".fly-suggest");
+        if (!list) return;
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          if (!items.length) return;
+          active = e.key === "ArrowDown" ? Math.min(items.length - 1, active + 1) : Math.max(0, active - 1);
+          openList(input, items, active);
+        } else if (e.key === "Enter" && active >= 0 && items[active]) {
+          e.preventDefault();
+          input.value = items[active][1] + " (" + items[active][0] + ")";
+          closeList(input);
+        } else if (e.key === "Escape") closeList(input);
+      });
+    });
+    fetch(root + "data/flight-places.json", { cache: "force-cache" }).then(function (r) { return r.json(); }).then(function (data) {
+      places = Array.isArray(data) ? data : [];
+    }).catch(function () { places = null; });
+  })();
 
   if (!$("sf-results") || !R) return;
 

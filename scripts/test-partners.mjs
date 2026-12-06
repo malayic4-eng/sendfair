@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { onRequestGet } from "../functions/go/[provider].js";
-import { sponsorsFor, sponsorLive, flightTarget } from "../src/partner-links.mjs";
+import { sponsorsFor, sponsorLive, flightTarget, placeCode } from "../src/partner-links.mjs";
 
 const DIST = path.resolve("dist");
 const issues = [];
@@ -50,8 +50,14 @@ const base = "https://sendfair.africa/go/";
   check(await go(base + `flights?o=LON&d=NBO&r=fly-kenya&dep=${dep}&ret=${ret}&pax=2`) === "https://tp.media/r?campaign_id=100&marker=807652&p=4114&trs=602820&u=" + encodeURIComponent(`https://www.aviasales.com/search/LON${dm(dep)}NBO${dm(ret)}2`), "flight link London to Nairobi with dates (tracked Aviasales)");
   check(/search%2FLON\d{4}NBO\d{4}1$/.test(await go(base + "flights?o=LON&d=NBO&r=fly-kenya")), "old links without dates still open a dated search");
 }
-check(await go(base + "flights?o=LON&d=LOS&r=fly-kenya") === "https://sendfair.africa/", "flight to an airport outside the country must go home");
-check(await go(base + "flights?o=XXX&d=NBO&r=fly-kenya") === "https://sendfair.africa/", "unknown origin must go home");
+{
+  const away = await go(base + "flights?o=LON&d=LOS&r=fly-kenya");
+  check(/\/search\/LON\d{4}LOS\d{4}1$/.test(decodeURIComponent(away || "")), "a flight can leave the country page for any city, such as Lagos");
+  const anywhere = await go(base + "flights?o=" + encodeURIComponent("London") + "&d=" + encodeURIComponent("Dubai") + "&r=fly");
+  check(/\/search\/LON\d{4}DXB\d{4}1$/.test(decodeURIComponent(anywhere || "")), "city names work, and the route does not have to be a country on the site");
+  check(await go(base + "flights?o=not-a-city&d=NBO&r=fly") === "https://sendfair.africa/", "text that is not a city or an airport code is refused");
+  check(await go(base + "flights?o=LON&d=LON&r=fly") === "https://sendfair.africa/", "the same place twice is refused");
+}
 check(await go(base + "esim?r=fly-kenya") === "https://tp.media/r?campaign_id=541&marker=807652&p=8310&trs=602820&u=" + encodeURIComponent("https://www.airalo.com/kenya-esim"), "esim link opens Airalo's Kenya page (tracked)");
 check(/search%2F|kiwi\.com%2Fdeep%3Ffrom%3DLON%26to%3DNBO%26departure%3D\d{4}-\d{2}-\d{2}/.test(await go(base + "flights?o=LON&d=NBO&r=fly-kenya&via=kiwi")) && /kiwi\.com/.test(decodeURIComponent(await go(base + "flights?o=LON&d=NBO&r=fly-kenya&via=kiwi"))), "Kiwi.com dated search via=kiwi");
 check(decodeURIComponent(await go(base + "kiwitaxi?r=fly-kenya")).includes("kiwitaxi.com/en/kenya"), "Kiwitaxi opens the Kenya page");
@@ -73,7 +79,18 @@ check(/sponsor-box/.test(read("cost-to-build/kenya/index.html")), "sponsor box o
 check(/sponsor-box/.test(read("cost-to-build/kenya/3-bedroom/index.html")), "sponsor box on a size page");
 check(/flying-home\/kenya\//.test(read("send-money/uk-to-kenya/index.html")), "route page links to flying home");
 check(/go\/flights\?o=LON&amp;d=NBO&amp;r=fly-kenya/.test(read("flying-home/kenya/index.html")), "flying-home page has flight links");
-check(/links on the flying-home pages are affiliate links/.test(read("disclosure/index.html")), "disclosure says travel links are affiliate links");
+check(/Book a flight pages are affiliate links/.test(read("disclosure/index.html")), "disclosure says travel links are affiliate links");
+check(/<h1>Book a flight<\/h1>/.test(read("flying-home/index.html")) && /class="fly-place"/.test(read("flying-home/index.html")) && !/name="d"[\s\S]{0,40}<select/.test(read("flying-home/index.html")), "book a flight page searches any city");
+check(/Book a flight to Kenya/.test(read("flying-home/kenya/index.html")) && /Nairobi \(NBO\)/.test(read("flying-home/kenya/index.html")), "Kenya page is a book-a-flight page prefilled to Nairobi");
+check(/Book a flight/.test(read("index.html")), "homepage calls the section Book a flight");
+{
+  const places = JSON.parse(fs.readFileSync("data/flight-places.json", "utf8"));
+  check(placeCode("London", places) === "LON", "London means the city with the most airports");
+  check(placeCode("Birmingham", places) === "BHX", "a shared name uses the city we already list");
+  check(placeCode("Barcelona", places) === null, "a shared name with no preferred city is not guessed");
+  check(placeCode("DXB", places) === "DXB" && placeCode("London Heathrow Airport", places) === "LHR", "an airport code or airport name is accepted");
+  check(placeCode("https://evil.example", places) === null, "a web address is not a place");
+}
 check(/\/search\/LON\d{4}NBO\d{4}1$/.test(decodeURIComponent(flightTarget(partners, { origin: "LON", dest: "NBO", receiver: "kenya" }) || "")), "flight links carry travel dates (Aviasales can't search without them)");
 check(/\/search\/LON1812NBO05012$/.test(decodeURIComponent(flightTarget(partners, { origin: "LON", dest: "NBO", receiver: "kenya", depart: "2026-12-18", ret: "2027-01-05", adults: "2", now: Date.parse("2026-11-21") }) || "")), "chosen dates and travellers are used");
 check(/class="fly-form"[\s\S]*name="dep"[\s\S]*name="ret"/.test(read("flying-home/kenya/index.html")), "flying-home page has a date search form");

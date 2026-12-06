@@ -18,7 +18,7 @@ December is the busiest month of the year for sending money home, and transfers 
 
 See today's best service for your route: https://sendfair.africa/send-money-home-for-christmas/?ref=email
 
-**Flying home too?** Search flights with your dates, get an eSIM before you land and book your airport pickup in one place: https://sendfair.africa/flying-home/?ref=email
+**Booking a flight too?** Search any city with your dates, get an eSIM before you land and book your airport pickup in one place: https://sendfair.africa/flying-home/?ref=email
 
 Happy holidays,
 Caleb · SendFair

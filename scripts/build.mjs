@@ -476,7 +476,7 @@ function footer(prefix, lang) {
 <div><h2>${L.buildHouse}</h2><ul>${QC_ON ? `<li><a href="${link(prefix, "quote-check/")}">Quote Check</a></li>` : ""}<li><a href="${link(prefix, "cost-to-build/same-house/")}">${L.sameHouse}</a></li><li><a href="${link(prefix, "cost-to-build/material-prices/")}">${L.materialPrices}</a></li><li><a href="${link(prefix, fr ? "fr/cost-to-build/what-this-receipt-is/" : "cost-to-build/what-this-receipt-is/")}">${L.whatReceipt}</a></li>${fr ? Object.keys(buildCosts.countries || {}).filter((id) => FR_COST.has(id)).map((id) => `<li><a href="${link(prefix, `fr/cost-to-build/${id}/`)}">${esc(capFirst(frReceiver(receiverById[id] || { id, name: buildCosts.countries[id].name })))}</a></li>`).join("") : ""}<li><a href="${link(prefix, "cost-to-build/")}">${L.costToBuild}</a></li></ul></div>
 </div>
 ${footerSocials.length ? `<nav class="social" aria-label="Social media">${footerSocials.map((s) => `<a href="${esc(s.url)}" rel="noopener" target="_blank">${s.icon}<span>${s.name}</span></a>`).join("")}</nav>` : ""}
-<nav aria-label="${fr ? "Liens de pied de page" : "Footer"}"><a href="${link(prefix, "search/")}">${L.search}</a><a href="${link(prefix, "sitemap/")}">${L.allPages}</a><a href="${link(prefix, "reports/")}">${L.costIndex}</a><a href="${link(prefix, "guides/")}">${L.guides}</a>${fr ? "" : `<a href="${link(prefix, "tools/")}">Tools</a><a href="${link(prefix, "deals/")}">Promo codes</a>`}${questions.some((q) => q.status === "live") ? `<a href="${link(prefix, "questions/")}">Questions</a>` : ""}<a href="${link(prefix, "flying-home/")}">${fr ? "Rentrer au pays" : "Flying home"}</a>${gulfSenders.length ? `<a href="${link(prefix, GULF_GUIDE)}">${L.fromGulf}</a>` : ""}${fr ? "" : `<a href="${link(prefix, "follow/")}">Follow us</a>`}<a href="${link(prefix, "about/")}">${L.about}</a><a href="${link(prefix, "contact/")}">${L.contact}</a><a href="${link(prefix, "methodology/")}">${L.howRank}</a><a href="${link(prefix, "disclosure/")}">${L.howMakeMoney}</a><a href="${link(prefix, "advertise/")}">${fr ? "Publicité" : "Advertise"}</a><a href="${link(prefix, "embed/")}">${L.embed}</a><a href="${link(prefix, "privacy/")}">${L.privacy}</a><a href="${link(prefix, "terms/")}">${L.terms}</a><a href="${link(prefix, "cookies/")}">${L.cookies}</a><a href="${link(prefix, "accessibility/")}">${L.accessibility}</a><button type="button" class="cookie-settings" id="sf-cookie-settings" hidden>${L.cookieSettings}</button><button type="button" class="install-btn" id="sf-install" hidden>${L.install}</button></nav>
+<nav aria-label="${fr ? "Liens de pied de page" : "Footer"}"><a href="${link(prefix, "search/")}">${L.search}</a><a href="${link(prefix, "sitemap/")}">${L.allPages}</a><a href="${link(prefix, "reports/")}">${L.costIndex}</a><a href="${link(prefix, "guides/")}">${L.guides}</a>${fr ? "" : `<a href="${link(prefix, "tools/")}">Tools</a><a href="${link(prefix, "deals/")}">Promo codes</a>`}${questions.some((q) => q.status === "live") ? `<a href="${link(prefix, "questions/")}">Questions</a>` : ""}<a href="${link(prefix, "flying-home/")}">${fr ? "Réserver un vol" : "Book a flight"}</a>${gulfSenders.length ? `<a href="${link(prefix, GULF_GUIDE)}">${L.fromGulf}</a>` : ""}${fr ? "" : `<a href="${link(prefix, "follow/")}">Follow us</a>`}<a href="${link(prefix, "about/")}">${L.about}</a><a href="${link(prefix, "contact/")}">${L.contact}</a><a href="${link(prefix, "methodology/")}">${L.howRank}</a><a href="${link(prefix, "disclosure/")}">${L.howMakeMoney}</a><a href="${link(prefix, "advertise/")}">${fr ? "Publicité" : "Advertise"}</a><a href="${link(prefix, "embed/")}">${L.embed}</a><a href="${link(prefix, "privacy/")}">${L.privacy}</a><a href="${link(prefix, "terms/")}">${L.terms}</a><a href="${link(prefix, "cookies/")}">${L.cookies}</a><a href="${link(prefix, "accessibility/")}">${L.accessibility}</a><button type="button" class="cookie-settings" id="sf-cookie-settings" hidden>${L.cookieSettings}</button><button type="button" class="install-btn" id="sf-install" hidden>${L.install}</button></nav>
 <p>${L.disclaimer}</p>
 <p>${L.ratesBy} <a href="https://www.exchangerate-api.com" rel="noopener" target="_blank">ExchangeRate-API</a>.</p>
 <p>${L.copyright}</p>
@@ -915,9 +915,11 @@ function serviceGroups(prefix) {
       { id: "calculator", href: link(prefix, "cost-to-build/"), name: "House cost calculator", text: `Price walls, roof, finishes, labour and the permit in ${Object.keys(buildCosts.countries).length} countries.` },
       { id: "quote-check", href: link(prefix, "quote-check/"), name: "Quote Check", tag: QC_ON ? "" : "Opens soon", text: "Is your builder's quote fair? We check it line by line against local prices." }
     ] },
+    { title: "Book a flight", items: [
+      { id: "flying-home", href: link(prefix, "flying-home/"), name: "Book a flight", text: "Search flights between any cities, then book on Aviasales or Kiwi.com." }
+    ] },
     { title: "Stay updated", items: [
-      { id: "alerts", href: link(prefix, "") + "#alerts", name: "Rate alerts", text: "One short message each morning with the best service for your route." },
-      { id: "flying-home", href: link(prefix, "flying-home/"), name: "Flying home", text: "Flights, airport pickup, car hire, eSIMs and money tips for the trip back home." }
+      { id: "alerts", href: link(prefix, "") + "#alerts", name: "Rate alerts", text: "One short message each morning with the best service for your route." }
     ] }
   ];
 }
@@ -946,7 +948,7 @@ function serviceStrip(prefix) {
     ["send", link(prefix, "") + "#corridors", "Send money", "Compare what arrives"],
     ["build", link(prefix, "cost-to-build/"), "Build a house", `Cost in ${Object.keys(buildCosts.countries).length} countries`],
     ["check", link(prefix, "quote-check/"), "Check a quote", QC_ON ? "Is your builder fair?" : "Opening soon"],
-    ["fly", link(prefix, "flying-home/"), "Fly home", "Flights, pickup, car, eSIM"]
+    ["fly", link(prefix, "flying-home/"), "Book a flight", "Any city worldwide"]
   ];
   return `<nav class="svc-strip" aria-label="SendFair services">${doors.map(([id, href, name, text]) => `<a class="svc-door svc-${id}" href="${href}"><strong>${name}</strong><span>${esc(text)}</span></a>`).join("")}</nav>`;
 }
@@ -1490,7 +1492,7 @@ function sponsorBox(cid, prefix, lang) {
 function flyNote(r, prefix) {
   const more = [];
   if (buildCosts.countries[r.id]) more.push(`<a href="${link(prefix, `cost-to-build/${r.id}/`)}">Building in ${esc(r.name)}? Price the house</a>`);
-  if (hasFlyPage(r)) more.push(`<a href="${link(prefix, flyPath(r))}">Flying home? Flights, airport pickup, car hire and eSIM</a>`);
+  if (hasFlyPage(r)) more.push(`<a href="${link(prefix, flyPath(r))}">Book a flight to ${esc(r.name)}, plus airport pickup, car hire and an eSIM</a>`);
   more.push(`<a href="${link(prefix, "") + "#alerts"}">Free morning rate alert</a>`);
   return `<p class="fly-note also-note"><strong>Also on SendFair:</strong> ${more.join(" · ")}</p>`;
 }
@@ -1508,21 +1510,23 @@ const ARRIVE_TIPS = [
   "If you're visiting a building site, take the itemised house receipt with you and compare it with the bags, blocks and days actually on site."
 ];
 
-// A real search box: from, to, dates and travellers, sent through /go/flights so the click is counted
-// and Aviasales opens with live fares for those dates.
-function flightForm(prefix, r, senders, ports) {
+// A real search box: any city to any city, dates and travellers, sent through /go/flights so the
+// click is counted and Aviasales opens with live fares. The country pages prefill the destination
+// and still list one-tap routes, but the box itself is not limited to countries on the site.
+function flightForm(prefix, r, picked = {}) {
   const dflt = tripDates({ now: NOW });
-  const opts = senders.map((s) => `<optgroup label="${esc(s.short)}">${partners.origins[s.id].map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join("")}</optgroup>`).join("");
+  const today = new Date(NOW).toISOString().slice(0, 10);
   return `<form class="fly-form" action="${prefix}go/flights" method="get" target="_blank">
-<input type="hidden" name="r" value="fly-${r.id}">
-<label>From<select name="o" required>${opts}</select></label>
-<label>To<select name="d" required>${ports.map(([c, n]) => `<option value="${c}">${esc(n)} (${c})</option>`).join("")}</select></label>
-<label>Leaving<input type="date" name="dep" value="${dflt.depart}" min="${new Date(NOW).toISOString().slice(0, 10)}" required></label>
-<label>Coming back<input type="date" name="ret" value="${dflt.ret}" min="${new Date(NOW).toISOString().slice(0, 10)}"></label>
+<input type="hidden" name="r" value="${r ? `fly-${r.id}` : "fly"}">
+<label class="fly-field">From<input class="fly-place" name="o" required value="${esc(picked.origin || "")}" placeholder="City or airport" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false"></label>
+<label class="fly-field">To<input class="fly-place" name="d" required value="${esc(picked.dest || "")}" placeholder="City or code" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false"></label>
+<label>Leaving<input type="date" name="dep" value="${dflt.depart}" min="${today}" required></label>
+<label>Coming back<input type="date" name="ret" value="${dflt.ret}" min="${today}"></label>
 <label>Adults<select name="pax">${[1, 2, 3, 4, 5, 6].map((n) => `<option${n === 1 ? " selected" : ""}>${n}</option>`).join("")}</select></label>
 <button type="submit" class="btn">Search flights</button>
 <button type="submit" class="btn btn-alt" name="via" value="kiwi">Also try Kiwi.com</button>
-<p class="fly-form-note">Opens Aviasales (or Kiwi.com) with live fares for your dates; comparing both often finds a cheaper combination. Clear "Coming back" for a one-way ticket. You book and pay on the airline or agent's site.</p>
+<p class="fly-form-error" role="alert" hidden></p>
+<p class="fly-form-note">Type a city, or a 3-letter airport code. Any destination works, not only the countries on SendFair. Opens Aviasales (or Kiwi.com) with live fares for your dates; comparing both often finds a cheaper combination. Clear "Coming back" for a one-way ticket. You book and pay on the airline or agent's site.</p>
 </form>`;
 }
 
@@ -1660,15 +1664,15 @@ ${crumbNav(prefix, [[config.siteName, ""], ["Christmas", rel]])}
 <div class="table-wrap"><table class="rates-table"><caption>Best service today on the busiest routes</caption><thead><tr><th scope="col">Route</th><th scope="col">Best today</th><th scope="col" class="num">You pay in total</th><th scope="col" class="num">Arrives</th></tr></thead><tbody>${rows.map(({ s, r, top }) => `<tr><th scope="row"><a href="${link(prefix, corridorPath(s, r))}">${esc(capFirst(s.short))} to ${esc(r.name)}</a></th><td>${esc(top.p.name)}</td><td class="num">${esc(plain(R.money(config.defaultAmounts[s.currency], s.currency, 0)))}</td><td class="num top">${esc(plain(R.money(top.gets, r.currency)))}</td></tr>`).join("")}</tbody></table></div>
 <p><a class="btn" href="${link(prefix, "")}#corridors">Compare your own route</a> <a class="btn btn-ghost" href="${link(prefix, "")}#alerts">Free rate alert</a></p>
 ${waChannel()}
-<h2>Flying home for Christmas?</h2>
-<p>Compare flights with your dates, then book the airport pickup and a travel eSIM before you go.</p>
+<h2>Booking a flight for Christmas?</h2>
+<p>Search any city with your dates, then book the airport pickup and a travel eSIM before you go.</p>
 <ul class="route-links">${corridors.receivers.filter(hasFlyPage).slice(0, 12).map((r) => `<li><a href="${link(prefix, flyPath(r))}">Flights home to ${esc(r.name)}</a></li>`).join("")}</ul>
 <h2>Your December checklist</h2>
 <ol>
 <li>Compare on the day, by what arrives, not by the fee.</li>
 <li>Send a few days before you need it; allow extra time for bank deposits.</li>
 <li>Check the recipient's name and number: mobile money payments are hard to reverse.</li>
-<li>Flying home too? <a href="${link(prefix, "flying-home/")}">Compare flights, airport pickup, car hire and eSIMs</a>.</li>
+<li>Need a flight? <a href="${link(prefix, "flying-home/")}">Book a flight to any city</a>, then sort airport pickup, car hire and an eSIM.</li>
 <li>Building over the holidays? <a href="${link(prefix, "cost-to-build/stage-payments/")}">Plan the builder's payments</a> before you travel.</li>
 </ol>
 <h2>Questions</h2>
@@ -1765,7 +1769,7 @@ function writeWhatsappWeekly() {
     const best = Object.entries(wins).sort((x, y) => y[1] - x[1])[0];
     lines.push(`• ${capFirst(s.short)} → ${r.name}: today ${top.p.name}, ${plain(R.money(config.defaultAmounts[s.currency], s.currency, 0))} = ${plain(R.money(top.gets, r.currency))}${best ? `; this week ${(providers[best[0]] || { name: best[0] }).name} led on ${best[1]} of ${days.length} days` : ""}`);
   }
-  const text = `💸 SendFair weekly rate check (${dateLong})\n\nWho gives the most this week:\n${lines.join("\n")}\n\nCompare your own amount: ${site}\nFlying home for December? Flights, airport pickup and eSIMs: ${site}/flying-home/\nBuilding back home? ${site}/cost-to-build/\nFollow us everywhere: ${site.replace("https://", "")}/follow`;
+  const text = `💸 SendFair weekly rate check (${dateLong})\n\nWho gives the most this week:\n${lines.join("\n")}\n\nCompare your own amount: ${site}\nBooking a flight? Search any city, then pickup and eSIMs: ${site}/flying-home/\nBuilding back home? ${site}/cost-to-build/\nFollow us everywhere: ${site.replace("https://", "")}/follow`;
   write("admin/whatsapp/index.html", page({ prefix: "../../", canonical: "admin/whatsapp/", noindex: true, rank: false, title: `WhatsApp weekly summary · ${config.siteName}`, description: "Ready-to-paste weekly summary.",
     body: `<section class="block page"><div class="wrap"><div class="prose wide"><h1>WhatsApp weekly summary</h1><p>Rebuilt with every rate update. Tap Copy, then paste into the SendFair channel and your groups.</p><textarea id="wa-text" rows="16" style="width:100%;font:inherit;padding:12px;border-radius:12px">${esc(text)}</textarea><p><button class="btn" type="button" onclick="var t=document.getElementById('wa-text');t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value);this.textContent='Copied'">Copy</button> <a class="btn btn-ghost" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">Open in WhatsApp</a></p></div></div></section>` }));
 }
@@ -1796,14 +1800,14 @@ function writeFarePages() {
         [`Are these live prices?`, `No. They are the lowest return fares travellers found on Aviasales in the last few days, by month of departure. Search with your dates for live prices.`],
         [`How do I get the price shown?`, `Search with flexible dates in that month. Prices change daily and seats at the lowest fare sell out first.`]
       ];
-      const trail = [[config.siteName, ""], ["Flying home", "flying-home/"], [r.name, flyPath(r)], [`${f.oName} to ${f.dName}`, f.rel]];
+      const trail = [[config.siteName, ""], ["Book a flight", "flying-home/"], [r.name, flyPath(r)], [`${f.oName} to ${f.dName}`, f.rel]];
       const body = `<section class="block page"><div class="wrap"><article class="prose wide">
 ${crumbNav(prefix, trail)}
 <h1>${esc(f.oName)} to ${esc(f.dName)} flight prices by month</h1>
 <p class="lede"><strong>${esc(answer)}</strong> Lowest return fares travellers found in the last few days, updated weekly (${esc(new Date(fares.updatedAt || NOW).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }))}). Live fares differ.</p>
 <div class="table-wrap"><table class="rates-table fare-table"><caption>Lowest return fare found, by month of departure (${esc(f.currency)})</caption><thead><tr><th scope="col">Month</th><th scope="col" class="num">From</th><th scope="col">Compared with the dearest month</th></tr></thead><tbody>${ms.map((m) => `<tr${m === min ? ' class="top"' : ""}><th scope="row">${esc(mName(m.month))}</th><td class="num">${esc(money(m.price))}</td><td><span class="fare-bar" style="width:${Math.max(6, Math.round(m.price / max * 100))}%"></span></td></tr>`).join("")}</tbody></table></div>
 <h2>Search your dates</h2>
-${flightForm(prefix, r, corridors.senders.filter((s) => ((partners.origins || {})[s.id] || []).length), partners.airports[r.id]).replace(`<option value="${f.origin}">`, `<option value="${f.origin}" selected>`).replace(`<option value="${f.dest}">`, `<option value="${f.dest}" selected>`)}
+${flightForm(prefix, r, { origin: `${f.oName} (${f.origin})`, dest: `${f.dName} (${f.dest})` })}
 <p><a href="${link(prefix, flyPath(r))}">Airport pickup, car hire and eSIMs for ${esc(r.name)}</a> · <a href="${link(prefix, hubPath(r))}">Send money to ${esc(r.name)} ahead of your trip</a></p>
 <h2>Questions</h2>
 ${faqBlock(faqs)}
@@ -1894,7 +1898,6 @@ ${form}
 
 function writeFlyingHome() {
   const rs = corridors.receivers.filter(hasFlyPage);
-  if (!rs.length) return;
   const senders = corridors.senders.filter((s) => ((partners.origins || {})[s.id] || []).length);
   const travelDisclosure = (flightsTracked || esimTracked)
     ? `Some flight, hotel, eSIM, airport pickup, car hire, claim and activity links are affiliate links: if you book, we may earn a commission at no extra cost to you. It never changes the advice on this page.`
@@ -1904,9 +1907,9 @@ function writeFlyingHome() {
     const ports = partners.airports[r.id];
     const nets = networks(r);
     const portNames = joinList(ports.map(([code, name]) => `${name} (${code})`));
-    const trail = [[config.siteName, ""], ["Flying home", "flying-home/"], [r.name, rel]];
+    const trail = [[config.siteName, ""], ["Book a flight", "flying-home/"], [r.name, rel]];
     const faqs = [
-      [`Which airports do people fly into in ${r.name}?`, `The main international airports are ${ports.map(([code, name]) => `${name} (${code})`).join(" and ")}. Use the search buttons on this page to compare flights from the UK, the US, Canada, Europe and Australia.`],
+      [`Which airports do people fly into in ${r.name}?`, `The main international airports are ${ports.map(([code, name]) => `${name} (${code})`).join(" and ")}. The search box also accepts any other city, or use the quick links from the UK, the US, Canada, Europe and Australia.`],
       [`When should I book flights home to ${r.name} for December?`, `Start comparing in September or October. Fares for the weeks around Christmas and New Year usually rise as seats sell, and moving your dates by a day or two can make a large difference.`],
       [`How do I get mobile data when I land in ${r.name}?`, `A travel eSIM works as soon as you land if your phone supports eSIM and is unlocked. A local SIM is usually cheaper for a long stay but needs registration with your passport at an official shop.`],
       [`What's the cheapest way to have money ready when I arrive in ${r.name}?`, `Send it ahead to a family member's ${nets.length ? `mobile money wallet (${joinList(nets)}) or ` : ""}bank account using the best rate on SendFair, rather than exchanging cash at the airport.`]
@@ -1917,10 +1920,10 @@ function writeFlyingHome() {
     }).join("\n");
     const body = `<section class="block page"><div class="wrap"><div class="prose wide">
 ${crumbNav(prefix, trail)}
-<h1>Flying home to ${esc(r.name)}</h1>
-<p class="lede">Compare flights into ${esc(portNames)}, book the airport pickup or a car, get mobile data for when you land, and send the money you'll need ahead of you at a fair rate. Planning for December? Read the booking tips first.</p>
-<h2>Search flights to ${esc(r.name)}</h2>
-${flightForm(prefix, r, senders, ports)}
+<h1>Book a flight to ${esc(r.name)}</h1>
+<p class="lede">Search a flight into ${esc(portNames)}, or change the cities and fly anywhere. Then book the airport pickup or a car, get mobile data for when you land, and send the money you'll need ahead of you at a fair rate. Planning for December? Read the booking tips first.</p>
+<h2>Search flights</h2>
+${flightForm(prefix, r, { dest: `${ports[0][1]} (${ports[0][0]})` })}
 <p>Or open a quick search from your nearest city (leaving in 3 weeks, back 2 weeks later; you can change the dates on the next page).</p>
 ${fromBlocks}
 ${farePagesFor(r.id).length ? `<h2>Cheapest month to fly</h2><ul class="route-links">${farePagesFor(r.id).map((f) => `<li><a href="${link(prefix, f.rel)}">${esc(f.oName)} to ${esc(f.dName)}: prices by month</a></li>`).join("")}</ul>` : ""}
@@ -1937,28 +1940,31 @@ ${buildCosts.countries[r.id] ? `<p>Visiting a building site? <a href="${link(pre
 <p class="note">${esc(travelDisclosure)} Fares and availability are set by the airlines and booking sites; check the final price before you pay.</p>
 <h2>Questions</h2>
 ${faqBlock(faqs)}
-<h2>Flying home to another country</h2>
+<h2>Book a flight to another country</h2>
 <ul class="route-links">${rs.filter((x) => x.id !== r.id).map((x) => `<li><a href="${link(prefix, flyPath(x))}">${esc(x.name)}</a></li>`).join("")}</ul>
 </div></div></section>`;
     write(rel + "index.html", page({ prefix, canonical: rel, rank: false, og: "home",
-      title: fitTitle([`Flights home to ${r.name}: fares, eSIM and money`, `Flights home to ${r.name}`], 49) + ` · ${config.siteName}`,
-      description: fitDescription([`Compare flights to ${portNames} from the UK, US, Canada, Europe and Australia.`, `December booking tips, a travel eSIM and the cheapest way to have money ready when you land.`]),
+      title: fitTitle([`Book a flight to ${r.name}: fares, eSIM and money`, `Book a flight to ${r.name}`], 49) + ` · ${config.siteName}`,
+      description: fitDescription([`Search flights to ${portNames}, or any other city.`, `December booking tips, a travel eSIM and the cheapest way to have money ready when you land.`]),
       jsonld: [faqLd(faqs), crumbs(trail)], body }));
     urls.push(rel);
   }
-  const trail = [[config.siteName, ""], ["Flying home", "flying-home/"]];
+  const trail = [[config.siteName, ""], ["Book a flight", "flying-home/"]];
   const body = `<section class="block page"><div class="wrap"><div class="prose wide">
 ${crumbNav("../", trail)}
-<h1>Flying home</h1>
-<p class="lede">Compare flights home to ${rs.length} African countries from the UK, the US, Canada, Europe and Australia, with booking tips for the December rush, a travel eSIM for when you land, and the cheapest way to have money waiting for you.</p>
-<ul class="route-links big">${rs.map((r) => `<li><a href="${link("../", flyPath(r))}">${esc(r.name)}</a></li>`).join("")}</ul>
+<h1>Book a flight</h1>
+<p class="lede">Search flights between any cities, then book and pay on Aviasales or Kiwi.com. SendFair does not sell the ticket. Going to a country we cover? Open that page for airport pickup, car hire, a travel eSIM and the cheapest way to have money waiting.</p>
+<h2>Search any route</h2>
+${flightForm("../", null)}
+${rs.length ? `<h2>Countries we cover</h2>
+<ul class="route-links big">${rs.map((r) => `<li><a href="${link("../", flyPath(r))}">${esc(r.name)}</a></li>`).join("")}</ul>` : ""}
 <h2>Booking tips for the December rush</h2>
 <ul class="tips">${FLY_TIPS.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
 <p class="note">${esc(travelDisclosure)}</p>
 </div></div></section>`;
   write("flying-home/index.html", page({ prefix: "../", canonical: "flying-home/", rank: false, og: "home",
-    title: `Flying home to Africa: flights, eSIM and money · ${config.siteName}`,
-    description: `Compare flights home to ${rs.length} African countries, with December booking tips, a travel eSIM and the cheapest way to have money ready when you land.`,
+    title: `Book a flight to any city: fares, eSIM and money · ${config.siteName}`,
+    description: `Search flights between any cities and book on Aviasales or Kiwi.com. Country guides add airport pickup, car hire, a travel eSIM and money tips.`,
     jsonld: [crumbs(trail)], body }));
   urls.push("flying-home/");
 }
@@ -2827,6 +2833,9 @@ write("data/quotes.json", JSON.stringify(quotesFile));
 write("data/midmarket.json", JSON.stringify(midmarket));
 write("data/build-costs.json", JSON.stringify(buildCosts));
 write("data/partners.json", JSON.stringify(partners));
+const flightPlacesFile = path.join(ROOT, "data/flight-places.json");
+if (!fs.existsSync(flightPlacesFile)) throw new Error("data/flight-places.json is missing. Run: node scripts/build-flight-places.mjs");
+fs.copyFileSync(flightPlacesFile, path.join(OUT, "data/flight-places.json"));
 // Published city factors only (null = not published), for saved plans priced by the Worker.
 write("data/regional-factors.json", JSON.stringify({ countries: Object.fromEntries(Object.entries(regionalFactors.countries || {}).map(([cid, rc]) => [cid, { cities: Object.fromEntries(Object.entries(rc.cities || {}).filter(([, c]) => c.factor > 0).map(([slug, c]) => [slug, { name: c.name, factor: c.factor }])) }])) }));
 write("data/history.json", JSON.stringify(history));
@@ -2855,13 +2864,13 @@ const homeFaqs = [
   ["Does SendFair send the money or build the house?", "No. We do not send, hold or exchange money, and we do not build houses. The ranking sends you to the provider to complete the transfer. The house figure is a receipt check, not a contractor's quote."],
   ["How much does it cost to build a house back home?", "Open the house calculator, pick the country and the size, then choose the type of roof sheet, windows, doors, tiles, ceiling and paint. Land and the contractor's fee are not included, and every line shows its quantity and its source."],
   ["Do commissions change which service ranks first?", "No. The transfer ranking is sorted only by how much your family receives."],
-  ["Can SendFair help me plan the trip home?", "Yes. The Flying home pages compare flights from the UK, the US, Canada, Europe and Australia to 17 African countries, with airport pickup, car hire, travel eSIMs and December booking tips."]
+  ["Can SendFair help me book a flight?", "Yes. Book a flight searches any city, not only the countries we compare. You book and pay on Aviasales or Kiwi.com. The country pages also cover airport pickup, car hire, a travel eSIM and sending money ahead."]
 ];
 write("index.html", page({
   prefix: "", canonical: "", bodyOnly: PREVIEW, og: "home",
-  title: PREVIEW ? config.siteName : `Send money to Africa, build a house & fly home | ${config.siteName}`,
-  description: `Compare money transfers to ${corridors.receivers.length} African countries by what arrives, price a house back home, check a builder's quote, plan the flight home and get free rate alerts.`,
-  jsonld: [{ "@context": "https://schema.org", "@type": "WebSite", name: config.siteName, url: site + "/", description: "Free tools for the African diaspora: compare money transfers to Africa by what arrives, estimate the cost to build a house back home, check a builder's quote, get daily rate alerts and plan the trip home." },
+  title: PREVIEW ? config.siteName : `Send money to Africa, build a house & book a flight | ${config.siteName}`,
+  description: `Compare money transfers to ${corridors.receivers.length} African countries by what arrives, price a house back home, check a builder's quote, book a flight to any city and get free rate alerts.`,
+  jsonld: [{ "@context": "https://schema.org", "@type": "WebSite", name: config.siteName, url: site + "/", description: "Free tools for the African diaspora: compare money transfers to Africa by what arrives, estimate the cost to build a house back home, check a builder's quote, book a flight to any city and get daily rate alerts." },
     { "@context": "https://schema.org", "@type": "Organization", name: config.siteName, url: site + "/", logo: `${site}/icon-512.png`, email: config.contactEmail,
       ...(socialProfiles.length ? { sameAs: socialProfiles.map((s) => s.url) } : {}),
       ...(config.legalName || config.businessName ? { legalName: config.legalName || config.businessName } : {}), ...(config.founderName ? { founder: { "@type": "Person", name: config.founderName } } : {}), areaServed: [...corridors.senders, ...corridors.receivers].map((x) => x.iso2) },
@@ -3738,7 +3747,7 @@ const trust = {
 <p>SendFair is free to use. We earn money in two ways:</p>
 <ul><li><strong>Referral commissions.</strong> ${hasAffiliate ? 'Some "Go to" buttons are affiliate links. If you open an account and make your first transfer, the provider may pay us a fee. You pay the same either way.' : 'We intend to earn a referral commission from some providers when you sign up through us. Those affiliate links are being added as each provider approves us, and you never pay more.'}</li>${hasAds ? `<li><strong>Advertising.</strong> Some pages show ads served by Google. Ads are labelled as ads, are never placed inside the ranking, and advertisers cannot choose or influence where a service ranks.</li>` : `<li><strong>Advertising.</strong> We don't show ads at the moment. If we ever do, they will be labelled, kept out of the ranking, and this page will say so.</li>`}</ul>
 <p>Neither affects the ranking. Results are sorted only by how much your recipient receives. Providers that pay us nothing appear and rank on the same terms.</p>
-<ul><li><strong>Sponsored listings.</strong> Builders, suppliers, SACCOs and banks can pay for a listing under the house calculator for a country. Each one is labelled Sponsored, sits outside the receipt and never changes a price, a quantity or the total. Sponsors never appear in the transfer rankings. See <a href="${link("../", "advertise/")}">advertise on SendFair</a>.</li><li><strong>Travel links.</strong> ${(partners.travel || {}).flightsWrap || (partners.travel || {}).esimWrap ? "Flight, hotel, eSIM, airport pickup, car hire, flight-delay claim and activity links on the flying-home pages are affiliate links (through Travelpayouts). If you book, we may earn a commission at no extra cost to you." : "The flight and eSIM links on the flying-home pages open the search sites directly and earn us nothing at the moment. If that changes, the links will be marked and this page will say so."}</li></ul>
+<ul><li><strong>Sponsored listings.</strong> Builders, suppliers, SACCOs and banks can pay for a listing under the house calculator for a country. Each one is labelled Sponsored, sits outside the receipt and never changes a price, a quantity or the total. Sponsors never appear in the transfer rankings. See <a href="${link("../", "advertise/")}">advertise on SendFair</a>.</li><li><strong>Travel links.</strong> ${(partners.travel || {}).flightsWrap || (partners.travel || {}).esimWrap ? "Flight, hotel, eSIM, airport pickup, car hire, flight-delay claim and activity links on the Book a flight pages are affiliate links (through Travelpayouts). If you book, we may earn a commission at no extra cost to you." : "The flight and eSIM links on the Book a flight pages open the search sites directly and earn us nothing at the moment. If that changes, the links will be marked and this page will say so."}</li></ul>
 <p>The receipt itself is not paid for by a supplier or a contractor. Choosing a roof sheet, a door or a tile does not earn us a fee.</p>`],
   "privacy/": ["Privacy policy", "How SendFair handles personal data: the little it collects, mostly an email if you set a rate alert, your rights, and how to contact us.", `
 <h1>Privacy policy</h1>
@@ -4096,7 +4105,7 @@ ${Object.entries(buildCosts.countries).map(([id, c]) => `- Cost to build in ${c.
 - All questions: ${site}/questions/
 - All routes: ${site}/send-money-to/
 - Monthly best-way-to-send guides: ${site}/guides/best-way-to-send-money/
-- Flying home (flights, airport pickup, eSIM): ${site}/flying-home/
+- Book a flight (any city, plus airport pickup and an eSIM on the country pages): ${site}/flying-home/
 - Remittance Cost Index (monthly, CC BY 4.0): ${site}/reports/
 - Contact: ${config.contactEmail || "hello@sendfair.africa"}
 `;
