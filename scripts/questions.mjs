@@ -147,6 +147,43 @@ const HOW = {
   "build-quote": "We compare the quote with the itemised standard receipt for a 3-bedroom house in the country. The receipt covers materials and trade days; land, the contractor's fee and a contingency sit outside it."
 };
 
+// More context under the direct answer, from the same figures: the leading services on a send
+// question, the biggest receipt lines on a build question, and what to check before paying.
+function sendDetail(ans) {
+  const { s, r, ctx } = ans;
+  const amount = ans.figures.amount;
+  const fresh = ctx.rows.filter((x) => !x.stale && x.gets > 0).slice(0, 5);
+  if (!fresh.length) return "";
+  const ideal = ctx.mid ? amount * ctx.mid : 0;
+  const pct = (x) => x.cost != null ? `${Math.max(0, x.cost * 100).toFixed(1)}%` : ideal > 0 ? `${Math.max(0, ((ideal - x.gets) / ideal) * 100).toFixed(1)}%` : "–";
+  const best = fresh[0], last = fresh[fresh.length - 1];
+  const gap = best.gets - last.gets;
+  const rows = fresh.map((x, i) => `<tr><th scope="row">${i + 1}. ${esc(x.p.name)}</th><td class="num">${esc(money(x.gets, r.currency))}</td><td class="num">${pct(x)}</td></tr>`).join("");
+  const sameCur = s.currency === r.currency;
+  return `<h2>The leading services today</h2>
+<p>For ${esc(s.currency)} ${Number(amount).toLocaleString("en")} sent from ${esc(s.short)} to ${esc(r.name)}, these services delivered the most on today's check. The cost column is the gap between what arrives and ${sameCur ? "the full amount sent" : "a fee-free conversion at the mid-market rate"}, so it includes the fee and the exchange-rate margin.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Service</th><th scope="col">Arrives</th><th scope="col">Total cost</th></tr></thead><tbody>${rows}</tbody></table></div>
+${fresh.length > 1 && gap > 0 ? `<p>The best of these delivers ${esc(money(gap, r.currency))} more than the ${["", "", "second", "third", "fourth", "fifth"][fresh.length]} on the same amount. On a regular monthly transfer, that difference adds up over a year.</p>` : ""}
+<h2>Before you send to ${esc(r.name)}</h2>
+<ul><li><strong>Use your own amount.</strong> Fees are often tiered, so the order can change for a larger or smaller sum. The comparison page re-ranks for any amount.</li><li><strong>Match the payout.</strong> Bank deposit, mobile money and cash pickup can carry different prices. Pick the one the recipient will use.</li><li><strong>Confirm on the provider's screen.</strong> Rates move during the day, and the provider's final screen is the price you pay.</li><li><strong>Check the details twice.</strong> The recipient's name must match their ID or account, and a wrong account or phone number is the most common cause of delay.</li></ul>`;
+}
+
+function buildDetail(ans, prefix) {
+  const est = ans.est;
+  if (!est || !Array.isArray(est.lines)) return "";
+  const lines = est.lines.filter((l) => l.cost > 0).sort((a, b) => b.cost - a.cost).slice(0, 8);
+  if (!lines.length) return "";
+  const share = lines.reduce((t, l) => t + l.cost, 0) / est.total * 100;
+  const qty = (l) => String(l.qtyLabel || "").split(" · ")[0].split(", for ")[0].split(". ")[0];
+  const rows = lines.map((l) => `<tr><th scope="row">${esc(l.label)}</th><td>${esc(qty(l))}</td><td class="num">${esc(money(l.cost, est.currency))}</td><td>${l.quoted ? "Listed price" : "Guide"}</td></tr>`).join("");
+  return `<h2>Where the money goes</h2>
+<p>These are the largest lines in our standard-finish receipt for a 3-bedroom house of about 110 m² in ${esc(ans.country.name)}. Together they make up about ${Math.round(share)}% of the total, so they are the lines to check first against a builder's quote. "Listed price" means a published local price; "Guide" means a figure scaled or assumed and marked as such.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Line</th><th scope="col">Quantity</th><th scope="col">Cost</th><th scope="col">Source</th></tr></thead><tbody>${rows}</tbody></table></div>
+<h2>Not in this figure</h2>
+<ul><li>The land, and the legal costs of buying it.</li><li>The contractor's overhead and profit, and a contingency for price rises and surprises.</li><li>Professional fees for an architect or engineer, a soil test and any extra foundation work it calls for.</li><li>Water and power connections, appliances, solar, security and landscaping.</li></ul>
+<p>The receipt is a planning figure, not a structural design: get drawings and an engineer before you build. The <a href="${link(prefix, "guides/build-a-house/what-the-total-includes/")}">guide to what the total includes</a> explains each part.</p>`;
+}
+
 export function questionPage(q, deps) {
   if (!q || q.status !== "live") return null;
   const ans = questionAnswer(q, deps);
@@ -166,6 +203,7 @@ export function questionPage(q, deps) {
         { target: "calculator", label: `Open the ${ans.country.name} house calculator`, href: link(prefix, `cost-to-build/${q.country}/`) },
         { target: "quote-check", label: "Check a builder's quote", href: link(prefix, "quote-check/") }
       ];
+  const extra = ans.type === "send" ? sendDetail(ans) : buildDetail(ans, prefix);
   const ctaHtml = ctas.map((c, i) => `<a class="btn${i ? " btn-ghost" : ""}" href="${c.href}" data-qcta="${c.target}">${esc(c.label)}</a>`).join(" ");
   const body = `<section class="block page"><div class="wrap"><div class="prose wide">
 ${crumbNav(prefix, trail)}
@@ -173,6 +211,7 @@ ${crumbNav(prefix, trail)}
 <p class="lede">${esc(ans.direct)}</p>
 <h2>How we worked this out</h2>
 <p>${esc(HOW[ans.type] || HOW.send)}</p>
+${extra}
 <p class="q-cta">${ctaHtml}</p>
 ${related.length ? `<h2>People also ask</h2><ul class="route-links">${related.map((x) => `<li><a href="${link(prefix, `questions/${x.slug}/`)}">${esc(x.question)}</a></li>`).join("")}</ul>` : ""}
 </div></div></section>

@@ -60,7 +60,7 @@
       "seoTitle": "Compare a money transfer by what arrives",
       "seoDescription": "Compare transfers to Africa by the amount that arrives, for your own amount and payout method.",
       "description": "Compare transfers to Africa by the amount that arrives, for your amount and your payout method.",
-      "updated": "2026-11-15",
+      "updated": "2026-12-07",
       "lede": "Compare the amount that arrives, for the sum you will actually send and the way your family will receive it. Ignore a league table that uses a different amount or a different payout.",
       "steps": [
         {
@@ -112,6 +112,32 @@
             "Rates move during the day. The page shows when each quote was checked. A quote that is too old is marked or dropped.",
             "The Go button leaves SendFair. The provider's screen is the one that takes your money."
           ]
+        },
+        {
+          "id": "more-1",
+          "h": "A worked example",
+          "paragraphs": [
+            "Say you pay £300 and two services both quote a rate into naira. Service A charges a £3.99 fee and a rate 1% below the mid-market rate. Service B charges no fee but a rate 3% below. On £300, the 2% gap in the rate is worth about £6, more than Service A's whole fee, so Service A delivers more even though it shows a fee.",
+            "That is why the comparison sorts by the amount received and not by the fee. Our pages do this sum for every provider at once, using the fee and rate each one showed when it was checked."
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "Mistakes that cost the most",
+          "paragraphs": [
+            "Comparing at a round example amount when you will send much more or much less. Fees are often tiered, so the order can change with the amount.",
+            "Reading the cheapest row for a payout your family cannot use. A bank row is no help to someone who will collect cash.",
+            "Treating a first-transfer bonus as the normal price. It applies once; the next transfer goes at the standard rate.",
+            "Paying by card without checking the fee. Many providers charge more for a credit or debit card than for a bank transfer."
+          ]
+        },
+        {
+          "id": "more-3",
+          "h": "After you pick a service",
+          "paragraphs": [
+            "Check the recipient's name exactly as it appears on their ID or account, and the account or wallet number twice. A wrong digit is the most common reason a transfer is delayed or returned.",
+            "Keep the confirmation and the reference number until the money has arrived. If the provider's screen shows a different figure from ours, tell us through the [contact page](/contact/) so the quote can be rechecked."
+          ]
         }
       ],
       "faq": [
@@ -132,7 +158,7 @@
       "slug": "zero-fee-is-not-free",
       "title": "Why a zero fee can still cost more",
       "description": "A transfer with no fee can lose more in the exchange rate than one that shows a fee.",
-      "updated": "2026-11-15",
+      "updated": "2026-12-07",
       "lede": "A zero fee is not a free transfer. The provider can take its margin in the exchange rate, and that gap is invisible if you only look at the fee line.",
       "sections": [
         {
@@ -150,6 +176,29 @@
             "Look at the received amount for your payout method. Then look at when the quote was checked.",
             "A promotion that applies only to a first transfer is not treated as the everyday price unless the page says so."
           ]
+        },
+        {
+          "id": "more-1",
+          "h": "How the margin hides in the rate",
+          "paragraphs": [
+            "Every provider buys currency close to the mid-market rate and sells it to you at a lower one. The difference is their margin. On a fee-free offer, that margin is usually where the provider earns its money, so it tends to be wider.",
+            "The margin is a percentage of the whole amount, so it grows as you send more. A £5 fee is the same on £100 or £1,000. A 2% margin costs £2 on £100 and £20 on £1,000."
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "A quick way to check any offer",
+          "paragraphs": [
+            "Find the mid-market rate for the pair, multiply it by the amount you pay, and compare that with the amount the provider says will arrive. The gap is the true cost of the transfer, fee and margin together. Divide it by the amount you pay to get a percentage you can compare across services.",
+            "SendFair shows that percentage on every row, so you can see at a glance which offers are cheap and which only look cheap. The [mid-market rate guide](/guides/send-money/mid-market-rate/) explains the reference rate."
+          ]
+        },
+        {
+          "id": "more-3",
+          "h": "When a zero fee is a good deal",
+          "paragraphs": [
+            "Some services with no fee also offer a rate close to the mid-market rate, especially on busy routes where competition is strong. In that case the zero fee is genuine and the row will rank high. The point is not that zero-fee offers are bad, only that the fee alone cannot tell you."
+          ]
         }
       ],
       "author": "sendfair",
@@ -164,7 +213,7 @@
       "slug": "mid-market-rate",
       "title": "What the mid-market rate means",
       "description": "The mid-market rate is the reference SendFair uses to show the hidden margin in a transfer.",
-      "updated": "2026-11-15",
+      "updated": "2026-12-07",
       "lede": "The mid-market rate is the midpoint between buy and sell prices on the currency market. Providers sell you a worse rate. The gap is a cost, even when the fee says zero.",
       "sections": [
         {
@@ -173,6 +222,29 @@
           "paragraphs": [
             "You cannot usually send money at the mid-market rate. It is the yardstick. The total cost of a transfer is how far the amount you receive sits below a no-fee conversion at that rate.",
             "SendFair refreshes the reference from ExchangeRate-API. The route page names the figure it used."
+          ]
+        },
+        {
+          "id": "more-1",
+          "h": "Why providers do not give it to you",
+          "paragraphs": [
+            "Banks and transfer companies pay to hold currency, move it between countries and pay out through local partners. Most recover those costs and their profit partly through the exchange rate. A few charge a visible fee and a rate very close to the mid-market rate; others charge no fee and a wider margin.",
+            "Either way, the mid-market rate is the fairest common yardstick, because it does not belong to any provider."
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "How to use it yourself",
+          "paragraphs": [
+            "Search for the currency pair in a currency converter to see roughly where the mid-market rate sits. Then compare the rate a provider offers you. A rate 0.5% below is close; a rate 3% or 5% below is expensive, whatever the fee.",
+            "Remember that rates move all day. Compare the provider's rate and the reference at about the same moment, or the gap will look bigger or smaller than it really is."
+          ]
+        },
+        {
+          "id": "more-3",
+          "h": "Where you see it on SendFair",
+          "paragraphs": [
+            "Each route page uses the mid-market rate to work out the total cost of every row, as a percentage of what you pay. It also shows what the same amount would deliver at the World Bank's regional average cost, so you can see how far today's best service beats it. The [methodology](/methodology/) gives the details."
           ]
         }
       ],
@@ -188,7 +260,7 @@
       "slug": "bank-mobile-money-or-cash",
       "title": "Bank, mobile money or cash pickup",
       "description": "The same provider can quote a different rate for a bank account, a mobile wallet and cash pickup.",
-      "updated": "2026-11-15",
+      "updated": "2026-12-07",
       "lede": "Choose the payout your family will actually use before you compare. A bank rate, a mobile-money rate and a cash-pickup rate from the same company are often three different prices.",
       "sections": [
         {
@@ -206,6 +278,28 @@
             "If your family will collect cash, ignore the bank row even if the bank row looks cheaper. They cannot use it.",
             "The route page lists the payout methods that country supports."
           ]
+        },
+        {
+          "id": "more-1",
+          "h": "Bank deposit",
+          "paragraphs": [
+            "Best for larger amounts and for paying a school, a builder or a landlord who needs a bank record. The recipient needs an account in their own name, and the name you enter must match it. Some receiving banks charge a fee for incoming international transfers, so ask if the full amount must arrive."
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "Mobile money",
+          "paragraphs": [
+            "Often the fastest choice, and convenient where most people use a phone wallet, as in Kenya, Uganda, Tanzania and Ghana. Wallets have balance and transaction limits, so a large sum may need to go to a bank instead. Cashing out at an agent usually costs a fee; our mobile money [tools](/tools/) show the published charges for some wallets."
+          ]
+        },
+        {
+          "id": "more-3",
+          "h": "Cash pickup",
+          "paragraphs": [
+            "Useful when the recipient has no account or wallet. They collect at an agent or bank branch with a valid ID and the reference number. Cash pickup is often the dearest option, and the agent's opening hours matter, so check them before sending on a weekend.",
+            "Whichever payout you choose, tell the recipient which service is sending the money and never share the reference with anyone except them."
+          ]
         }
       ],
       "author": "sendfair",
@@ -219,7 +313,7 @@
       "slug": "sending-from-the-uk",
       "title": "Sending money from the UK",
       "description": "How a pound transfer to Africa is compared, and what to confirm before you pay.",
-      "updated": "2026-11-15",
+      "updated": "2026-12-07",
       "lede": "A UK transfer is compared in pounds: the fee comes off the amount you pay, and the rest converts at the provider's rate into the currency your family receives.",
       "sections": [
         {
@@ -237,6 +331,28 @@
             "The provider will ask how you pay them, by bank transfer or by card. A card payment can carry a different fee from the one on an open-banking transfer.",
             "Confirm the received amount, the fee and the delivery time on their screen. SendFair does not move the money."
           ]
+        },
+        {
+          "id": "more-1",
+          "h": "Paying the provider from the UK",
+          "paragraphs": [
+            "Most providers let you pay by bank transfer (often through open banking) or by debit card. A bank transfer is usually the cheapest. Credit cards are often refused or treated as a cash advance by the card issuer, which can add charges and interest.",
+            "Large payments can trigger extra identity checks under UK money-laundering rules. Have your ID and, for big sums, proof of where the money comes from ready, so the transfer is not held."
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "Check the provider is authorised",
+          "paragraphs": [
+            "Money transfer companies serving UK customers must be authorised or registered by the Financial Conduct Authority. You can search the FCA register by company name. Our [is it safe pages](/providers/wise/is-it-safe/) list the licences we have confirmed for the main services."
+          ]
+        },
+        {
+          "id": "more-3",
+          "h": "Timing and amounts",
+          "paragraphs": [
+            "Sterling rates move throughout the day. If you are sending a large amount, a rate alert lets you wait for a target without watching the screen; see [rate alerts](/guides/send-money/rate-alerts/). For everyday amounts, the gap between services is usually bigger than the movement in a day, so choosing the right service matters more than timing."
+          ]
         }
       ],
       "author": "sendfair",
@@ -251,7 +367,7 @@
       "slug": "sending-from-the-us",
       "title": "Sending money from the United States",
       "description": "How a dollar transfer to Africa is compared on SendFair.",
-      "updated": "2026-11-15",
+      "updated": "2026-12-07",
       "lede": "A US transfer is compared in dollars, by the amount that arrives after the fee and the rate. The cheapest headline is not always the most money home.",
       "sections": [
         {
@@ -269,6 +385,28 @@
             "Dollar rates move through the day. The row shows the check time. An old quote is marked and ranks below a fresh one.",
             "If the figure on the provider's app disagrees, send the route, the amount and a screenshot to the [contact page](/contact/). The quote is rechecked."
           ]
+        },
+        {
+          "id": "more-1",
+          "h": "Paying the provider from the US",
+          "paragraphs": [
+            "Most services accept a bank account (ACH) payment or a debit card. ACH is usually cheapest but can take longer to clear; a debit card is faster but often costs more. Credit card payments may be charged as a cash advance by your card issuer.",
+            "For large or frequent transfers, providers may ask for more identity details. This is normal under US anti-money-laundering rules."
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "Check the provider is licensed",
+          "paragraphs": [
+            "Money transmitters in the US are registered with FinCEN and licensed state by state. A provider should tell you which state licences it holds, and you can look them up on the NMLS Consumer Access site. Our [is it safe pages](/providers/remitly/is-it-safe/) list what we have confirmed."
+          ]
+        },
+        {
+          "id": "more-3",
+          "h": "Your rights if something goes wrong",
+          "paragraphs": [
+            "US rules on international remittances give you a disclosure of the fee, rate and amount to be received before you pay, a receipt, and time to cancel shortly after paying in most cases. If an error happens, contact the provider first, then the Consumer Financial Protection Bureau if it is not resolved."
+          ]
         }
       ],
       "author": "sendfair",
@@ -283,7 +421,7 @@
       "slug": "how-long-a-transfer-takes",
       "title": "How long a transfer takes",
       "description": "What SendFair shows about delivery time, and what it does not promise.",
-      "updated": "2026-11-15",
+      "updated": "2026-12-07",
       "lede": "Delivery time on a route is the provider's stated time, plus a sender report when at least three people have reported that route in the last two months. It is not a guarantee.",
       "sections": [
         {
@@ -301,6 +439,24 @@
             "Where enough senders have reported a time on that route, the page shows the most common answer. Fewer than three reports and the line is left off.",
             "A report is not a complaint form. Corrections to a rate go through the [contact page](/contact/)."
           ]
+        },
+        {
+          "id": "more-1",
+          "h": "What slows a transfer down",
+          "paragraphs": [
+            "Identity checks on a first transfer or a large amount. The first payment to a new provider often takes longer than later ones.",
+            "The way you pay. A card payment is usually instant, while a bank payment can take a day to reach the provider.",
+            "The payout. Mobile money and cash pickup are often ready within minutes; bank deposits can depend on the receiving bank's processing hours.",
+            "Weekends and public holidays in either country, and spelling differences between the name you entered and the recipient's ID."
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "If the money has not arrived",
+          "paragraphs": [
+            "Check the status in the provider's app first, and the reference number with the recipient. Most delays are an identity check or a mismatch in the name or account number. Contact the provider through its own app or website; never through a number someone sent you on social media.",
+            "If you report the time a transfer actually took on a route page, it helps other senders. Reports are counted only when enough people have reported the same route."
+          ]
         }
       ],
       "author": "sendfair",
@@ -314,7 +470,7 @@
       "slug": "first-transfer-promotions",
       "title": "First-transfer promotions",
       "description": "Why a new-customer rate is not used as the everyday comparison.",
-      "updated": "2026-11-15",
+      "updated": "2026-12-07",
       "lede": "A first-transfer promotion applies once. SendFair leaves it out of the everyday ranking unless the page says the quote is a promotion.",
       "sections": [
         {
@@ -331,6 +487,22 @@
           "paragraphs": [
             "If a note on the row says the figure is promotional, treat it as one send. The [method](/methodology/) says first-transfer promotions are excluded unless noted."
           ]
+        },
+        {
+          "id": "more-1",
+          "h": "How the offers usually work",
+          "paragraphs": [
+            "A provider may give a better exchange rate, waive the fee or pay a bonus on your first transfer, often up to a set amount. Some offers need a promo code or a referral link; others apply automatically to new accounts. The terms usually limit the offer to one transfer per person.",
+            "Our [promo codes page](/deals/) lists current new-customer offers as each provider describes them, with the date we checked."
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "Is it worth switching for a bonus?",
+          "paragraphs": [
+            "Sometimes. If you are sending a one-off sum, a generous first-transfer rate can beat everyone's standard price. If you send every month, the standard rate matters far more, because you will pay it every time after the first.",
+            "A sensible approach is to use the promotion for the first transfer, then compare again for the second. If the provider is still near the top on its standard rate, stay; if not, move."
+          ]
         }
       ],
       "author": "sendfair",
@@ -345,7 +517,7 @@
       "slug": "when-a-quote-looks-wrong",
       "title": "When a quote looks wrong",
       "description": "What to send if a rate on SendFair does not match the provider's screen.",
-      "updated": "2026-11-15",
+      "updated": "2026-12-07",
       "lede": "If the provider's screen shows a different amount, the quote needs a recheck. Send the route, the amount, the payout and a screenshot.",
       "steps": [
         {
@@ -377,6 +549,23 @@
             "Some large providers are updated from Wise's comparison data and marked auto. A hand check in the last 30 hours replaces that. An automatic rate far from the mid-market rate is held back as a likely error.",
             "The full rules are on [How we rank](/methodology/)."
           ]
+        },
+        {
+          "id": "more-1",
+          "h": "Other reasons the figures can differ",
+          "paragraphs": [
+            "The payout method: a provider can quote one rate for bank deposit and another for mobile money or cash.",
+            "The amount: fees and rates are often tiered, so a quote checked at one amount can differ at another.",
+            "A first-transfer offer: the provider's screen may show a promotional rate for new customers, while our ranking uses the standard rate.",
+            "Your location or account: some providers show different prices to logged-in customers or by state or region."
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "What happens after you tell us",
+          "paragraphs": [
+            "We open the provider's own calculator for the same route, amount and payout, and compare it with the stored quote. If ours is out of date, it is replaced and the page is rebuilt. If the difference is a promotion or a different payout, we leave the quote but may add a note. Corrections are usually made the same day."
+          ]
         }
       ],
       "author": "sendfair",
@@ -391,7 +580,7 @@
       "slug": "rate-alerts",
       "title": "How to set a rate alert",
       "description": "Get one email when the best service on a route reaches the amount you want.",
-      "updated": "2026-11-15",
+      "updated": "2026-12-07",
       "lede": "A rate alert watches one route after each daily check and emails you once, when the best service reaches your target. It does not send a newsletter.",
       "steps": [
         {
@@ -415,6 +604,21 @@
             "The alert stores your email, the route, the amount and the target. It is deleted when it fires, when you use the remove link, or after 12 months.",
             "The [privacy policy](/privacy/) is the full account of that."
           ]
+        },
+        {
+          "id": "more-1",
+          "h": "Choosing a sensible target",
+          "paragraphs": [
+            "Look at the route's recent history before you set a target. A target a little above today's best amount is often reached within days; one far above it may never be. If you need to send by a deadline, such as school fees, do not wait for a target that might not come.",
+            "The alert checks the best service on the route, not one provider. If you want a particular service, check its row when the email arrives."
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "When the email arrives",
+          "paragraphs": [
+            "Rates move, so open the route page and the provider's own screen before you pay. The figure in the email was true when it was checked, not necessarily minutes later. If you no longer need the alert, use the remove link in any email."
+          ]
         }
       ],
       "author": "sendfair",
@@ -428,7 +632,7 @@
       "slug": "how-to-use-the-house-calculator",
       "title": "How to use the house calculator",
       "description": "Pick a country, a size and the material types, then read the quantities.",
-      "updated": "2026-11-15",
+      "updated": "2026-12-07",
       "lede": "The calculator prices one simple house in the country you choose. Change the size, the number of floors and the material menus, and the total changes with them.",
       "steps": [
         {
@@ -464,6 +668,28 @@
             "It is not a structural design and not a contractor's price. Land is not included. An architect's fee is not included.",
             "Start at the [calculator](/cost-to-build/)."
           ]
+        },
+        {
+          "id": "more-1",
+          "h": "Reading the result",
+          "paragraphs": [
+            "The total at the top is the sum of the lines below it: materials, trade days, finish, plot works and the permit. Under it you can add a contingency, a contractor margin and an architect's fee; they stay out of the total until you include them, so you always know what the base figure covers.",
+            "Each line carries a tag. A listed price comes from a published list; a guide was scaled or assumed and is marked. Treat guide lines as the first ones to check with a local supplier."
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "Using it with a builder",
+          "paragraphs": [
+            "The page address keeps your choices, so you can send the link to a builder or a relative and both of you see the same house. Ask the builder to mark which lines they agree with and which they would price differently, and why. A builder who explains a higher line with a reason (a longer haul, a better block, a steep plot) is easier to trust than one who will not show any quantities."
+          ]
+        },
+        {
+          "id": "more-3",
+          "h": "What it cannot tell you",
+          "paragraphs": [
+            "The calculator prices a simple rectangular house. It is not a structural design. Foundations, steel and concrete for your plot depend on the soil and the drawings, so get a soil test and an engineer's design before you build. Land, legal costs and the contractor's own fee are not in the total."
+          ]
         }
       ],
       "author": "sendfair",
@@ -478,7 +704,7 @@
       "slug": "what-the-total-includes",
       "title": "What the house total includes",
       "description": "Structure, finish, plot works and the published permit, and what is still left out.",
-      "updated": "2026-11-15",
+      "updated": "2026-12-07",
       "lede": "The total includes the structure, the finish, the plot works and that country's published building permit. It leaves out the land, the contractor's fee, appliances and the architect's professional fee.",
       "sections": [
         {
@@ -496,6 +722,24 @@
             "The plot of land and the contractor's own fee stay out, so the receipt can be checked against materials. Appliances are out. Where a country has not published a permit tariff, the permit line is shown and not given a guessed price.",
             "The [method](/methodology/) says the same thing in the house section."
           ]
+        },
+        {
+          "id": "more-1",
+          "h": "Costs to plan for separately",
+          "paragraphs": [
+            "Land and the legal work to buy it, including searches, surveys and transfer fees. See our [land buying guides](/guides/buying-land/).",
+            "Professional fees: architect, structural engineer and, where required, a quantity surveyor.",
+            "Site studies such as a soil test, and any extra foundation work the results call for.",
+            "Connections to water and power, appliances, solar or a generator, security and landscaping.",
+            "The contractor's overhead and profit, and a contingency for price rises and surprises. Many people plan 10% or more."
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "Why the total leaves these out",
+          "paragraphs": [
+            "These costs vary far more than materials from one plot to the next, and including a guess would make the whole figure harder to check. Keeping them out means the receipt can be matched line by line against real invoices, and you can add the rest from your own quotes."
+          ]
         }
       ],
       "author": "sendfair",
@@ -510,7 +754,7 @@
       "slug": "one-floor-and-two-floors",
       "title": "Why two floors are not double the price",
       "description": "A two-floor house on this calculator has the same floor area, a smaller roof and an upper slab.",
-      "updated": "2026-11-15",
+      "updated": "2026-12-07",
       "lede": "Two floors on this page are the same floor area, split onto a smaller footprint. The roof gets smaller. The upper slab, the staircase and the formwork are added. The price goes up. It does not double.",
       "sections": [
         {
@@ -528,6 +772,22 @@
             "More cement and steel, soffit formwork, and a staircase. The sheet roof and the gutters cover a smaller plan.",
             "If you want a two-floor house with more than 190 square metres, type that floor area yourself. The bedroom buttons do not double the area."
           ]
+        },
+        {
+          "id": "more-1",
+          "h": "Other things that change with a second floor",
+          "paragraphs": [
+            "The foundations usually need to carry more weight, which an engineer must design. The calculator does not add structural quantities, so get drawings before you price this part.",
+            "A staircase takes floor space on both levels, so a two-floor house with the same area can feel slightly smaller inside.",
+            "Building upward can save land, which matters on a small or expensive plot. On a large plot, one floor can be simpler and faster to build."
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "Building in phases",
+          "paragraphs": [
+            "Some families build the ground floor first and add the upper floor later. If you plan that, tell the engineer at the start so the foundations, columns and roof are designed for it. Adding a floor to a house that was not designed for one can be unsafe and expensive."
+          ]
         }
       ],
       "author": "sendfair",
@@ -542,7 +802,7 @@
       "slug": "check-a-contractor-quote",
       "title": "How to check a contractor quote",
       "description": "Put a lump-sum quote next to the calculator's bags, blocks and days.",
-      "updated": "2026-11-15",
+      "updated": "2026-12-07",
       "lede": "Ask for the quote as quantities, then set them beside the calculator. A gap is not automatically padding. It is a question: which line is the extra money paying for?",
       "steps": [
         {
@@ -570,6 +830,25 @@
             "This page does not include the contractor's overhead. A quote that is higher by that fee can still be honest.",
             "A quote that will not show bags or days is the one to treat carefully."
           ]
+        },
+        {
+          "id": "more-1",
+          "h": "Questions to ask the contractor",
+          "paragraphs": [
+            "Which drawings is the quote based on, and which revision?",
+            "Are transport, labour and supervision included in each line or added at the end?",
+            "Which items are provisional sums, and how will they be settled?",
+            "What is the payment schedule, and what work must be complete before each payment?",
+            "Who pays for the permit, the inspections and any utility connections?"
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "Red flags",
+          "paragraphs": [
+            "A quote with no quantities, only a total. A request for most of the money up front. Prices far below everyone else's, which often return later as extras. A refusal to put the agreement in writing. None of these proves bad faith, but each is a reason to slow down and ask more.",
+            "Our [Quote Check](/quote-check/) service will compare a quote against published prices once it opens; until then, the calculator and these questions do most of the work."
+          ]
         }
       ],
       "author": "sendfair",
@@ -584,7 +863,7 @@
       "slug": "listed-prices-and-guides",
       "title": "Listed prices and guides",
       "description": "A listed price is a published figure. A guide is scaled, or built from a coverage assumption.",
-      "updated": "2026-11-15",
+      "updated": "2026-12-07",
       "lede": "A listed price was published by a yard, a council or a supplier. A guide was scaled from another country's figure at the mid-market rate, or it assumes how much a box or a sheet covers.",
       "sections": [
         {
@@ -602,6 +881,21 @@
             "Sand, ballast and haulage move more than a bag of cement on a city price list. The city named on the page is the one the list came from.",
             "Check the yard before you send the money to buy."
           ]
+        },
+        {
+          "id": "more-1",
+          "h": "How we keep prices current",
+          "paragraphs": [
+            "Every listed price has a source, a unit, a place and a date. Country pages say when their prices were collected, and the lists are reviewed regularly. When a supplier publishes a new list, the line is updated and the date changes.",
+            "If you buy something for much less or much more than a listed line, tell us through the [contact page](/contact/) with the item, the place and the receipt if you can. That is how the lists get better."
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "How to use a guide line",
+          "paragraphs": [
+            "A guide line is a starting point, not a quote. Ask two local suppliers for the same item and compare. If both are far from the guide, trust the suppliers and adjust the line in your own plan."
+          ]
         }
       ],
       "author": "sendfair",
@@ -615,7 +909,7 @@
       "slug": "building-permits",
       "title": "Building permits, country by country",
       "description": "Each country keeps its own published permit fee. A missing tariff is not copied from somewhere else.",
-      "updated": "2026-11-15",
+      "updated": "2026-12-07",
       "lede": "The permit line uses that country's own published fee. It is not a Nairobi fee converted into another currency. If no tariff was published, the line stays and the price is left blank.",
       "sections": [
         {
@@ -633,6 +927,21 @@
             "Lusaka and Addis Ababa require a permit. A current residential tariff was not published in a form that could be quoted, so the line is not filled with a guess.",
             "Open the country on the [calculator](/cost-to-build/) and read that permit line. The source is under the list."
           ]
+        },
+        {
+          "id": "more-1",
+          "h": "Before you apply",
+          "paragraphs": [
+            "Most councils want approved drawings by a registered architect or engineer, proof of ownership of the land and the plot's survey details. Some also require an environmental or public-health review. Ask the planning office for its current checklist, because requirements change.",
+            "Allow time. Approval can take weeks or months, and starting without one can lead to fines, stop orders or demolition."
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "Inspections and the final certificate",
+          "paragraphs": [
+            "A permit is usually followed by inspections at key stages and a certificate when the house is finished. Keep every approval and receipt. You may need them to connect utilities, to get a mortgage or to sell the house later."
+          ]
         }
       ],
       "author": "sendfair",
@@ -646,7 +955,7 @@
       "slug": "septic-kitchen-wardrobes-wall",
       "title": "Septic tank, kitchen, wardrobes and the wall",
       "description": "How the plot works and the joinery are counted, and which published ranges they use.",
-      "updated": "2026-11-15",
+      "updated": "2026-12-07",
       "lede": "A house that is not on a sewer gets one septic tank, sized from the published range by the number of bedrooms. Cupboards, wardrobes, the boundary wall and the gate are separate lines.",
       "sections": [
         {
@@ -664,6 +973,21 @@
             "The septic range, the cupboard rate, the wardrobe rate and the stone-wall rate are published Kenyan figures. Other countries take them at the mid-market rate and the line is marked as a guide, unless that country has its own price.",
             "You can switch the wall to chain link or to a cheaper block rate, and the kitchen to a laminate run without a stone top."
           ]
+        },
+        {
+          "id": "more-1",
+          "h": "Getting the septic tank right",
+          "paragraphs": [
+            "A septic tank must be the right size for the household and placed at a safe distance from wells, boreholes and the house, according to local rules. The soil must also be able to absorb the outflow. Ask the council or a qualified plumber before you dig, and check whether a sewer connection is available, which can make the tank unnecessary."
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "Joinery and the wall",
+          "paragraphs": [
+            "Kitchen cupboards and wardrobes vary widely in price with the material and finish. Ask for samples and a written specification before you pay a deposit.",
+            "A boundary wall is often built early to secure the site and the materials. Make sure it follows the surveyed boundary, not an old fence line, to avoid a dispute with a neighbour."
+          ]
         }
       ],
       "author": "sendfair",
@@ -678,7 +1002,7 @@
       "slug": "kenya-cost-band",
       "title": "The Kenya published cost band",
       "description": "Why the calculator can sit near a published per-square-metre band without being a builder's quote.",
-      "updated": "2026-11-15",
+      "updated": "2026-12-07",
       "lede": "Kenya publishes a whole-build band for an economy to standard finish that includes a builder's overhead. The calculator shows that band beside its own receipt. The receipt does not include the builder's fee.",
       "sections": [
         {
@@ -695,6 +1019,21 @@
           "paragraphs": [
             "Where another country publishes an all-in rate, it is shown the same way and labelled as including a contractor. Ghana and South Africa are examples. The line total remains the receipt."
           ]
+        },
+        {
+          "id": "more-1",
+          "h": "How to use the band",
+          "paragraphs": [
+            "Use the band for planning: it tells you roughly what a finished house of your size costs with a contractor. Use the calculator's receipt to check the contractor's quote line by line. If the quote sits inside the band and the quantities match the receipt, it is in a normal range.",
+            "If a quote is far above the band, ask what is included that a standard build does not have, such as a better finish, a difficult site or longer haulage. If it is far below, ask what is left out."
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "Prices move",
+          "paragraphs": [
+            "Material prices in Kenya change with fuel, the exchange rate and demand. The page shows when its prices were collected. For a build that will take a year or more, plan for some increase and keep a contingency."
+          ]
         }
       ],
       "author": "sendfair",
@@ -709,7 +1048,7 @@
       "slug": "choosing-materials",
       "title": "Choosing the roof, windows, doors and tiles",
       "description": "The menu on a line switches the price. The quantity stays so you can check the receipt.",
-      "updated": "2026-11-15",
+      "updated": "2026-12-07",
       "lede": "Each menu is a published type or the ends of a published range. The quantity does not change when you pick a dearer sheet. The price does.",
       "sections": [
         {
@@ -727,6 +1066,21 @@
             "The page address stores the size, the floors and the menus you picked, so you can send the same check to a builder or a relative.",
             "The [calculator](/cost-to-build/) is the place to do it."
           ]
+        },
+        {
+          "id": "more-1",
+          "h": "Cost now versus cost later",
+          "paragraphs": [
+            "A cheaper roof sheet or window can cost more over the life of the house if it rusts, leaks or needs replacing sooner. Thicker roof sheets, quality door frames and good-quality paint often save money in repairs. Spend most where repairs are hardest: the roof, the structure and the plumbing.",
+            "Tiles and fittings are easier to upgrade later, so they are a reasonable place to save at the start."
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "Check the specification",
+          "paragraphs": [
+            "Ask the supplier for the exact type, size and thickness, and write it into the agreement with the builder. Substituting a cheaper material on site is one of the most common ways a build ends up below what was paid for. Someone you trust should check deliveries against the specification."
+          ]
         }
       ],
       "author": "sendfair",
@@ -741,7 +1095,7 @@
       "slug": "before-you-send",
       "title": "What to ask before you send the money",
       "description": "The checks to make before a transfer is meant to pay for a house.",
-      "updated": "2026-11-15",
+      "updated": "2026-12-07",
       "lede": "Before you send a lump sum for a build, match the calculator to the quote, confirm the permit and the land are understood, and confirm the transfer itself on the provider's screen.",
       "sections": [
         {
@@ -759,6 +1113,21 @@
             "Use the [comparison](/) for the amount you will actually send. A house payment is often larger than the amount a route was checked at, so read the warning if the page shows one.",
             "Confirm the payout method the builder or the family can receive."
           ]
+        },
+        {
+          "id": "more-1",
+          "h": "On the people",
+          "paragraphs": [
+            "Agree in writing who on the ground can receive money, who approves each payment and who checks the work. Ask for photos or a video call at each stage, and receipts for materials.",
+            "Keep the builder's and supplier's details, and never send money to a new account because of a message alone. Confirm by phone with someone you know."
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "On the timing",
+          "paragraphs": [
+            "Send money for a stage just before it is needed, not months ahead. Money sitting on site or in someone else's account is easier to lose or spend on something else. The [stage payment planner](/cost-to-build/stage-payments/) helps you split the total into sensible payments."
+          ]
         }
       ],
       "author": "sendfair",
@@ -775,7 +1144,7 @@
       "seoTitle": "How to cut the cost of sending money to Africa",
       "seoDescription": "Practical ways to reduce the transfer fee and the exchange-rate markup when you send money home.",
       "description": "Practical ways to reduce the fee and the exchange-rate markup when you send money to Africa.",
-      "updated": "2026-11-16",
+      "updated": "2026-12-07",
       "lede": "The amount your family receives is reduced twice — once by the fee and again by the exchange-rate markup. Both can be cut.",
       "sections": [
         {
@@ -802,6 +1171,27 @@
             "Pick the payout your family can actually use — bank, mobile money and cash can carry different rates.",
             "A [first-transfer offer](/guides/send-money/first-transfer-promotions/) saves once; a consistently better rate saves every time."
           ]
+        },
+        {
+          "id": "more-1",
+          "h": "Pay the cheapest way",
+          "paragraphs": [
+            "Paying the provider by bank transfer is usually cheaper than by card. A credit card can be treated as a cash advance by your card issuer, which adds a fee and interest on top of the transfer cost."
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "Send less often, in larger amounts",
+          "paragraphs": [
+            "If a provider charges a fixed fee, one transfer of £400 costs less than four of £100. Only do this if the family can manage the money safely, and remember that the exchange-rate margin is a percentage, so it does not shrink with fewer transfers."
+          ]
+        },
+        {
+          "id": "more-3",
+          "h": "Choose the payout carefully",
+          "paragraphs": [
+            "Mobile money and bank deposits are often cheaper than cash pickup. If the recipient will cash out a mobile wallet, include the withdrawal fee in your comparison. Our [mobile money tools](/tools/) show published charges for some wallets."
+          ]
         }
       ],
       "author": "sendfair",
@@ -818,7 +1208,7 @@
       "seoTitle": "The best day and time to send money to Africa",
       "seoDescription": "Whether timing a transfer saves money, and what actually moves the amount that arrives.",
       "description": "Whether timing a transfer saves money, and what actually moves the amount that arrives.",
-      "updated": "2026-11-16",
+      "updated": "2026-12-07",
       "lede": "Timing matters less than people think, but two things do move the amount that arrives.",
       "sections": [
         {
@@ -844,6 +1234,20 @@
             "Fees are often tiered, so the amount you send changes the cost more than the day you pick.",
             "Type your exact amount into the comparison — it re-ranks for that sum."
           ]
+        },
+        {
+          "id": "more-1",
+          "h": "Should you wait for a better rate?",
+          "paragraphs": [
+            "Nobody can reliably predict currency moves. If the money is needed by a date, send it in good time rather than waiting for a better rate that may not come. If there is no deadline, a [rate alert](/guides/send-money/rate-alerts/) lets you set a target and get one email if it is reached."
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "Busy dates",
+          "paragraphs": [
+            "Before Christmas, at the start of school terms and at month end, many people send at once. Some services take longer at those times, so allow an extra day or two for delivery."
+          ]
         }
       ],
       "author": "sendfair",
@@ -860,7 +1264,7 @@
       "seoTitle": "How to spot a money-transfer scam",
       "seoDescription": "The warning signs of a fraudulent transfer offer, and how to check a service is real before you send.",
       "description": "The warning signs of a fraudulent transfer offer, and how to check a service is real.",
-      "updated": "2026-11-16",
+      "updated": "2026-12-07",
       "lede": "A scam usually promises an impossible rate or asks you to pay outside the provider's app. Check before you send.",
       "sections": [
         {
@@ -885,6 +1289,23 @@
           "paragraphs": [
             "If a number on SendFair does not match the provider, tell us on the [contact page](/contact/) and we re-check it, usually the same day."
           ]
+        },
+        {
+          "id": "more-1",
+          "h": "Common scams to know",
+          "paragraphs": [
+            "Fake customer support: someone contacts you on social media claiming to be from a provider and asks for a code or a payment. Real providers do not ask for your password or one-time code.",
+            "Fake emergencies: a message claiming to be from a relative who needs money urgently, from a new number. Call the person on the number you already have before sending anything.",
+            "Black-market rates: an individual offers a rate well above any licensed service. If the money disappears there is no protection and no one to complain to.",
+            "Changed bank details: a message says a school, builder or supplier has a new account. Confirm by phone with someone you know before paying."
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "If you have been scammed",
+          "paragraphs": [
+            "Contact the provider straight away through its own app or website; it may be able to stop the transfer if it has not been paid out. Report the scam to your bank and to the police or national fraud reporting service in your country, such as Action Fraud in the UK or the FTC in the US."
+          ]
         }
       ],
       "author": "sendfair",
@@ -900,7 +1321,7 @@
       "seoTitle": "Why remittances to Africa are more expensive",
       "seoDescription": "The reasons remittances to Africa are among the most expensive in the world, and what you can do about it.",
       "description": "The reasons remittances to Africa are among the most expensive in the world, and what you can do.",
-      "updated": "2026-11-16",
+      "updated": "2026-12-07",
       "lede": "The World Bank measures the cost of sending money worldwide, and Africa is consistently among the most expensive. The reasons are specific — and so are the ways around them.",
       "sections": [
         {
@@ -925,6 +1346,21 @@
           "paragraphs": [
             "Compare on the day you send, for your amount and payout, and prefer services that charge a transparent fee rather than hiding the cost in the rate."
           ]
+        },
+        {
+          "id": "more-1",
+          "h": "What is changing",
+          "paragraphs": [
+            "Mobile money and digital-only services have brought costs down on many busy routes, and competition is growing as new providers enter. Routes with many competing services tend to be cheapest; smaller routes still often cost several times more.",
+            "Our monthly [Remittance Cost Index](/reports/) tracks how the cost on each route moves over time, from the quotes we check."
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "What you can do",
+          "paragraphs": [
+            "Compare at the moment you send, choose a digital service over a high-street agent where the recipient can use it, pay by bank transfer and pick the payout the recipient can use most cheaply. On many routes the difference between the best and the average service is several percent of the amount sent."
+          ]
         }
       ],
       "author": "sendfair",
@@ -941,7 +1377,7 @@
       "seoTitle": "How to send school fees abroad without shortfall",
       "seoDescription": "How to make sure a school-fee transfer arrives in full, on time, and with the right reference.",
       "description": "How to make sure a school-fee transfer arrives in full, on time, and with the right reference.",
-      "updated": "2026-11-16",
+      "updated": "2026-12-07",
       "lede": "A school payment has a deadline and a reference. The school credits what lands, not what you sent.",
       "sections": [
         {
@@ -966,6 +1402,21 @@
           "paragraphs": [
             "Pick the payout the school can receive — a bank deposit to the school's account is usually the safest."
           ]
+        },
+        {
+          "id": "more-1",
+          "h": "Paying the school directly",
+          "paragraphs": [
+            "Pay the school's own bank account, named on an official invoice, rather than a person. Ask the school for written confirmation of its account details, and be wary of any message saying the account has changed.",
+            "Some schools accept mobile money through a paybill or merchant number. Check which one with the school's office, not a parent's group chat."
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "Plan ahead for the new term",
+          "paragraphs": [
+            "The start of term is a busy time for transfers. Send a few days before the deadline and keep the transfer receipt and the school's receipt together. Our [school fees pages](/school-fees/) show what to send so the full fee arrives, using today's best service."
+          ]
         }
       ],
       "author": "sendfair",
@@ -982,7 +1433,7 @@
       "seoTitle": "How to send money to build a house in Africa",
       "seoDescription": "How to send a house payment so the right amount lands, and how to check the quote first.",
       "description": "How to send a house payment so the right amount lands, and how to check the quote first.",
-      "updated": "2026-11-16",
+      "updated": "2026-12-07",
       "lede": "Building is one of the biggest reasons people send money home — and a round sum is where quotes get inflated. Check the figure, then send the amount that lands.",
       "sections": [
         {
@@ -1007,6 +1458,21 @@
             "Pay for completed stages rather than everything up front. It keeps the risk on both sides small.",
             "Keep the receipts and the calculator link, so the family can check each delivery."
           ]
+        },
+        {
+          "id": "more-1",
+          "h": "Who to send it to",
+          "paragraphs": [
+            "Wherever possible, pay suppliers and the builder directly against invoices rather than sending a large sum to a relative to pass on. It keeps a clear record and reduces the pressure on the family.",
+            "If a relative must handle the money, agree in writing what each payment is for, and ask for receipts and photos before the next payment."
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "Exchange rate risk on a long build",
+          "paragraphs": [
+            "A build can take a year or more, and the exchange rate will move. Plan your budget in the local currency and keep some contingency, because a fall in your home currency raises the cost of everything you still have to buy."
+          ]
         }
       ],
       "author": "sendfair",
@@ -1023,7 +1489,7 @@
       "seoTitle": "How to fund a house build from abroad",
       "seoDescription": "How to structure the money for a build so the family is never short and the builder is paid for what is done.",
       "description": "How to structure the money for a build so the family is never short and the builder is paid for what is done.",
-      "updated": "2026-11-16",
+      "updated": "2026-12-07",
       "lede": "A build from abroad fails on cash flow more often than on materials. Stage the money to the work, and send it so the full amount lands.",
       "sections": [
         {
@@ -1049,6 +1515,20 @@
             "A relative or a trusted foreman who visits the site and sends photos protects the money better than any contract.",
             "Ask for receipts against the calculator's quantities."
           ]
+        },
+        {
+          "id": "more-1",
+          "h": "Paying for it",
+          "paragraphs": [
+            "Most people fund a build from savings sent in stages. Some use a diaspora mortgage or building loan from a bank at home; our [diaspora mortgages](/guides/diaspora-mortgages/) guides compare what lenders publish. Others use a savings group or SACCO. Whatever the source, match the money to the stages so nothing sits idle on site."
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "Keep records",
+          "paragraphs": [
+            "Keep a simple spreadsheet of every payment: date, amount sent, amount received, what it paid for and the receipt. It shows where the money went, helps settle disagreements and gives you a true final cost to compare with the calculator."
+          ]
         }
       ],
       "author": "sendfair",
@@ -1065,7 +1545,7 @@
       "seoTitle": "How to avoid overpaying a building contractor",
       "seoDescription": "The checks that catch an inflated quote before you send the money.",
       "description": "The checks that catch an inflated quote before you send the money.",
-      "updated": "2026-11-16",
+      "updated": "2026-12-07",
       "lede": "A contractor's round sum is hard to check. Break it into quantities and match it to published prices before you pay.",
       "sections": [
         {
@@ -1089,6 +1569,20 @@
           "h": "Pay for work done",
           "paragraphs": [
             "Pay per completed stage against receipts, and keep the money in a form the family can release, not all up front."
+          ]
+        },
+        {
+          "id": "more-1",
+          "h": "Write it down",
+          "paragraphs": [
+            "Agree the scope, the specification, the price, the stages and what happens if the work is late or below standard, in writing, before any money is sent. A short signed agreement protects you and an honest contractor alike."
+          ]
+        },
+        {
+          "id": "more-2",
+          "h": "Watch for extras",
+          "paragraphs": [
+            "Variations are normal on a build, but each one should be agreed and priced in writing before the work is done. A build that runs up large unagreed extras is a sign the original quote was too low or the scope was unclear."
           ]
         }
       ],

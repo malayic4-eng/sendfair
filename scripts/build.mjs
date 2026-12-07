@@ -2509,7 +2509,23 @@ function seasonStrip(prefix, canonical) {
   return `<div class="season-strip"><div class="wrap"><a href="${link(prefix, msg[0])}"><strong>${msg[1]}</strong> <span>${msg[2]} →</span></a></div></div>\n`;
 }
 
+// Thin-page guard (AdSense "low value content", Dec 2026): a generated page whose main text is
+// shorter than THIN_MIN words is served "noindex, follow" and left out of both sitemaps, so search
+// engines and ad reviewers see only pages with real content. Trust, utility and section hub pages are
+// exempt. Promo-code pages (deals/) are short-lived offer lists, so they are always kept out.
+const THIN_MIN = 150;
+const THIN_EXEMPT = new Set(["", "about/", "contact/", "privacy/", "terms/", "cookies/", "accessibility/", "disclosure/", "methodology/", "advertise/", "follow/", "search/", "sitemap/", "quote-check/", "embed/",
+  "guides/", "reports/", "tools/", "school-fees/", "bank-codes/", "for-communities/", "guides/receive-money/", "guides/buying-land/", "guides/diaspora-mortgages/", "guides/best-way-to-send-money/", "downloads/building-from-abroad-checklist/"]);
+const thinPages = new Set();
+function mainWords(html) {
+  const t = String(html || "").replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/g, " ").replace(/<nav[^>]*class="crumbs"[\s\S]*?<\/nav>/g, " ").replace(/<[^>]+>/g, " ");
+  return (t.match(/[A-Za-zÀ-ÿ]{2,}/g) || []).length;
+}
 function page({ prefix, title, description, canonical, body, jsonld, noindex, init, bodyOnly, og, ogType, buildPage, lang = "en", alternates = [], rank = true, extraCss = [], extraJs = "" }) {
+  if (!noindex && canonical != null && !bodyOnly && !THIN_EXEMPT.has(canonical) && !buildPage && (String(canonical).startsWith("deals/") || String(canonical).startsWith("guides/author/") || mainWords(body) < THIN_MIN)) {
+    noindex = "follow";
+    thinPages.add(canonical);
+  }
   if (alternates.length && canonical) sitemapAlts[canonical] = alternates;
   const sf = {
     root: prefix, siteUrl: site, disclosureHref: link(prefix, "disclosure/"),
@@ -4066,6 +4082,8 @@ function writeHtmlSitemap() {
   }));
   urls.push("sitemap/");
 }
+for (let i = urls.length - 1; i >= 0; i--) if (thinPages.has(urls[i])) urls.splice(i, 1);
+if (thinPages.size) console.log(`Thin-page guard: ${thinPages.size} short pages set to noindex and left out of the sitemap`);
 writeHtmlSitemap();
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.map((u) => { const lm = lastmodFor(u); const alts = sitemapAlts[u]; return `  <url><loc>${site}/${u}</loc>${lm ? `<lastmod>${lm}</lastmod>` : ""}${alts ? alts.map((a) => `<xhtml:link rel="alternate" hreflang="${a.lang}" href="${a.href}"/>`).join("") : ""}</url>`; }).join("\n")}\n</urlset>\n`);
 // AI answer engines may read the site so SendFair can be cited in their answers; model-training crawlers are
