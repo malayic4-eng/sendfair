@@ -106,7 +106,8 @@ const URL_RE = /https?:\/\//;
   // schedule.fbLinkInComment is false until Meta approves comment permissions: the link goes in the caption.
   ok(fin && fin.body.description && fin.body.description.includes("https://sendfair.africa/"), "Facebook Reel description carries the site link");
   ok(fin && !fin.body.description.includes("first comment"), "Facebook description doesn't point to a comment that can't be posted");
-  ok(fin && fin.body.description.startsWith(`${plan.reel.series.emoji} ${plan.reel.series.name} | `), "Facebook description opens with the series name");
+  // Facebook shows ~2 caption lines over the Reel, so the description opens with the headline (9 Dec 2026).
+  ok(fin && fin.body.description.startsWith(`${plan.reel.series.emoji} ${plan.reel.hook}`), "Facebook description opens with the emoji and headline");
   const igCont = g.calls.find((c) => c.path.endsWith("/IG1/media") && c.body.media_type === "REELS");
   ok(igCont && !URL_RE.test(igCont.body.caption), "Instagram caption has no URL");
   const fbC = commentCalls(g.calls, /\/VID\d+\/comments$/);
