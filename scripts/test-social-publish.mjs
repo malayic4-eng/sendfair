@@ -103,9 +103,17 @@ const URL_RE = /https?:\/\//;
   const g = fakeGraph();
   const log = await run(dir, g);
   const fin = finishCall(g.calls);
-  // schedule.fbLinkInComment is false until Meta approves comment permissions: the link goes in the caption.
-  ok(fin && fin.body.description && fin.body.description.includes("https://sendfair.africa/"), "Facebook Reel description carries the site link");
-  ok(fin && !fin.body.description.includes("first comment"), "Facebook description doesn't point to a comment that can't be posted");
+  // schedule.fbLinkInComment (true from 9 Dec 2026, when first comments were posting reliably): the link
+  // goes in the first comment and the caption points to it (outside links in captions get less reach).
+  const linkInComment = JSON.parse(fs.readFileSync("data/social/schedule.json", "utf8")).fbLinkInComment === true;
+  if (linkInComment) {
+    ok(fin && fin.body.description && !URL_RE.test(fin.body.description) && fin.body.description.includes("first comment"), "Facebook Reel description points to the first comment, with no URL");
+    const fbc = g.calls.find((c) => /\/comments$/.test(c.path) && String(c.body.message || "").includes("https://sendfair.africa/"));
+    ok(!!fbc, "Facebook first comment carries the site link");
+  } else {
+    ok(fin && fin.body.description && fin.body.description.includes("https://sendfair.africa/"), "Facebook Reel description carries the site link");
+    ok(fin && !fin.body.description.includes("first comment"), "Facebook description doesn't point to a comment that can't be posted");
+  }
   // Facebook shows ~2 caption lines over the Reel, so the description opens with the headline (9 Dec 2026).
   ok(fin && fin.body.description.startsWith(`${plan.reel.series.emoji} ${plan.reel.hook}`), "Facebook description opens with the emoji and headline");
   const igCont = g.calls.find((c) => c.path.endsWith("/IG1/media") && c.body.media_type === "REELS");
@@ -198,6 +206,7 @@ if (CAROUSEL_ON) {
   ok(log.some((a) => a.type === "comment" && a.status === "dry-run" && a.platform === "facebook"), "dry run logs the Facebook comment");
 }
 
+const linkInCommentNow = () => JSON.parse(fs.readFileSync("data/social/schedule.json", "utf8")).fbLinkInComment === true;
 // 6. An old manifest whose captions still hold URLs: the publisher strips them from FB/IG text.
 {
   const { dir, plan } = setup("2026-11-18T12:00:00Z", { carousel: false });
@@ -209,7 +218,7 @@ if (CAROUSEL_ON) {
   const g = fakeGraph();
   await run(dir, g);
   const fin = finishCall(g.calls);
-  ok(fin && !fin.body.description.includes("first comment"), "old manifest: Facebook description has no dangling first-comment line");
+  ok(fin && !URL_RE.test(linkInCommentNow() ? fin.body.description : "") && (linkInCommentNow() || !fin.body.description.includes("first comment")), "old manifest: Facebook description is consistent with where the link goes");
   const igCont = g.calls.find((c) => c.path.endsWith("/IG1/media") && c.body.media_type === "REELS");
   ok(igCont && !URL_RE.test(igCont.body.caption), "old manifest: URL stripped from the Instagram caption");
 }

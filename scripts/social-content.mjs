@@ -108,8 +108,10 @@ const CORE_COUNTRIES = new Set(["kenya", "nigeria", "ghana", "uganda", "zimbabwe
 export function countryOfRoute(route) {
   const parts = String(route || "").split("-");
   if (parts[1] === "material") return null; // material reels compare four countries; they don't use a turn
-  const cid = parts[1] === "country" || !parts[1] ? parts[0] : parts[1];
-  return REEL_ORDER.includes(cid) ? cid : null;
+  // "uk-kenya" (sender-receiver), "kenya-country", "kenya-nairobi" (house city), "nigeria-quote-check".
+  // Until 9 Dec 2026 city routes like "kenya-nairobi" weren't counted, so Kenya repeated on house days.
+  if (REEL_ORDER.includes(parts[1])) return parts[1];
+  return REEL_ORDER.includes(parts[0]) ? parts[0] : null;
 }
 export function rotationState() {
   let log = { attempts: [] };
@@ -119,12 +121,14 @@ export function rotationState() {
     if (a.status !== "posted" || !["reel", "carousel", "image"].includes(a.type) || !a.date) continue;
     if (PLAN_DATE && a.date >= PLAN_DATE) continue;
     const cid = countryOfRoute(a.route);
-    if (cid && !byDate.has(a.date)) byDate.set(a.date, cid);
+    if (!cid) continue;
+    if (!byDate.has(a.date)) byDate.set(a.date, new Set());
+    byDate.get(a.date).add(cid); // every country posted that day uses its turn (reposts/two Reels in a day)
   }
   const done = new Set();
   let cycles = 0;
   for (const d of [...byDate.keys()].sort()) {
-    done.add(byDate.get(d));
+    for (const cid of byDate.get(d)) done.add(cid);
     if (REEL_ORDER.every((c) => done.has(c))) { done.clear(); cycles++; }
   }
   // Countries still due this cycle first (in REEL_ORDER), then the rest as a fallback.
