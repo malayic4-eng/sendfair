@@ -555,15 +555,29 @@ function walletReel() {
 // Weekly calendar (owner's plan, 21 Nov 2026): each day of the week has a service. The options for a
 // day are tried in order (weights from the weekly report can reorder options of the same service);
 // the first that has live data wins, and "route" is the last resort.
-export const WEEK_PLAN = { mon: ["house", "material", "route"], tue: ["house"], wed: ["house"], thu: ["material", "house"], fri: ["house", "school-fees"], sat: ["rate-move", "best-vs-average", "wallet", "route"], sun: ["quote-check", "house"] };
+export const WEEK_PLAN = { mon: ["best-vs-average", "route", "wallet", "house"], tue: ["house", "material", "quote-check", "route"], wed: ["rate-move", "route", "wallet", "best-vs-average", "house"], thu: ["material", "house", "quote-check", "route"], fri: ["wallet", "school-fees", "best-vs-average", "route", "house"], sat: ["house", "quote-check", "material", "route"], sun: ["best-vs-average", "route", "quote-check", "house"] }; // even mix, 9 Dec 2026 (same as schedule.week)
+// Even mix (owner, 9 Dec 2026): transfer and building days alternate (schedule.week). The weekly
+// report's weights (data/social/weights.json) then shift the balance: a day hands the lead to the
+// other family when that family's average weight is at least schedule.familySwitchRatio (2) times
+// its own (on swing days, schedule.flexDays, whichever is higher), and within a family the templates follow their weights.
+const BUILD_FAMILY = new Set(["house", "material", "quote-check"]);
+const familyOf = (t) => (BUILD_FAMILY.has(t) ? "building" : "transfer");
 function dayOptions(date) {
   const plan = schedule.week || WEEK_PLAN;
   const opts = [...(plan[weekdayKey(date)] || ["route"])];
   const tw = (weights && weights.templates) || {};
-  // rate-move stays first when it applies (a real move); the others follow the weights.
-  const head = opts[0] === "rate-move" ? [opts.shift()] : [];
-  opts.sort((a, b) => (tw[b] || 1) - (tw[a] || 1));
-  return [...head, ...opts, "route"].filter((x, i, a) => a.indexOf(x) === i);
+  const w = (t) => tw[t] || 1;
+  const avg = (fam) => { const ts = opts.filter((t) => familyOf(t) === fam); return ts.length ? ts.reduce((a, t) => a + w(t), 0) / ts.length : 0; };
+  const leadFam = familyOf(opts.find((t) => t !== "rate-move") || "route");
+  const other = leadFam === "building" ? "transfer" : "building";
+  // Swing days (schedule.flexDays, Sunday) go to whichever family is doing better; other days
+  // switch only when the other family does at least familySwitchRatio (2) times as well.
+  const ratio = (schedule.flexDays || []).includes(weekdayKey(date)) ? 1.0001 : (schedule.familySwitchRatio || 2);
+  const first = avg(other) >= ratio * avg(leadFam) && avg(other) > 0 ? other : leadFam;
+  // rate-move stays first on a transfer-led day when it applies (a real move).
+  const head = first === "transfer" && opts[0] === "rate-move" ? [opts.shift()] : [];
+  const byW = (fam) => opts.filter((t) => familyOf(t) === fam && !head.includes(t)).sort((a, b) => w(b) - w(a));
+  return [...head, ...byW(first), ...byW(first === "building" ? "transfer" : "building"), "route"].filter((x, i, a) => a.indexOf(x) === i);
 }
 
 function buildImage(reel) {

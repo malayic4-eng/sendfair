@@ -7,9 +7,9 @@ import {
   cleanError, LABEL, PLATFORMS, MAX_AUTO_ATTEMPTS, STALE_MS
 } from "./store.js";
 
-// 20:00–22:40 Nairobi (17–19 UTC): evening in the UK and Europe, afternoon in the US, when most of
+// 20:00–23:40 Nairobi (17–20 UTC; to 20:59 UTC since the Reel moved to ~20:30 Nairobi, 9 Dec 2026): evening in the UK and Europe, afternoon in the US, when most of
 // the diaspora audience is online.
-export const SOCIAL_CRON = "*/20 17-19 * * *";
+export const SOCIAL_CRON = "*/20 17-20 * * *";
 const TT = "https://open.tiktokapis.com";
 const MAX_SINGLE_CHUNK = 64 * 1024 * 1024;
 const sleepDefault = (ms) => new Promise((r) => setTimeout(r, ms));
