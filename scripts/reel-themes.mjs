@@ -219,3 +219,203 @@ export function pickTheme(date, list, rows) {
   }
   return "photo";
 }
+
+// =====================================================================================
+// Looks v2 (owner, 9 Dec 2026: "the themes almost look like the old one… be creative").
+// None of these use the old dark wash, header bar, white cards or footer: each borrows a format
+// people already scroll past every day. Photo stays full colour (no wash); text is outlined so it
+// reads on any photo. Key content stays inside x 60–960, y 170–1580 (platform buttons and captions
+// cover the right edge and the bottom). `motion: true` asks social-reel.mjs for moving holds
+// (row/cta get t = 0…1 through the hold), so nothing sits still.
+// =====================================================================================
+import { asset } from "./reel-design.mjs";
+const fitSize = (txt, maxW, max, k = 0.62) => Math.max(28, Math.min(max, Math.floor(maxW / (k * Math.max(1, String(txt).length)))));
+const st = (x, y, size, fill, txt, o = {}) => `<text x="${x}" y="${y}" font-family="${FONT}" font-size="${size}" font-weight="700" fill="${fill}" stroke="${o.stroke || "#000"}" stroke-width="${o.sw != null ? o.sw : Math.max(6, size * 0.13)}" stroke-linejoin="round" paint-order="stroke"${o.anchor ? ` text-anchor="${o.anchor}"` : ""}${o.ls != null ? ` letter-spacing="${o.ls}"` : ""}${o.op != null ? ` opacity="${o.op}"` : ""}>${esc(txt)}</text>`;
+const emo = (code, x, y, size, rot = 0, op = 1) => { const a = asset(`assets/emoji/${code}.svg`, "image/svg+xml"); return a ? `<image href="${a}" x="${-size / 2}" y="${-size / 2}" width="${size}" height="${size}" opacity="${op}" transform="translate(${x},${y}) rotate(${rot})"/>` : ""; };
+// Full-colour photo with a slow pan (Ken Burns); each scene pans a different way.
+function pan(photo, k, dir = 0, zoom = 1.16, box = [0, 0, W, H]) {
+  const [bx, by, bw, bh] = box;
+  if (!photo) return `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="#2b2b2b"/>`;
+  const z = zoom + 0.08 * k, pw = bw * z, ph = bh * z;
+  const dx = [-(pw - bw) * k, -(pw - bw) * (1 - k), -(pw - bw) / 2, -(pw - bw) / 2][dir % 4];
+  const dy = [-(ph - bh) / 2, -(ph - bh) / 2, -(ph - bh) * k, -(ph - bh) * (1 - k)][dir % 4];
+  return `<svg x="${bx}" y="${by}" width="${bw}" height="${bh}" viewBox="0 0 ${bw} ${bh}"><image href="${photo}" x="${dx}" y="${dy}" width="${pw}" height="${ph}" preserveAspectRatio="xMidYMid slice"/></svg>`;
+}
+const shadeBottom = (from = 0.45) => `<defs><linearGradient id="sb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="${from}" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sb)"/>`;
+const mark = (x = M, y = 120, dark = false) => `<g transform="translate(${x},${y})"><rect width="300" height="56" rx="28" fill="${dark ? "#111" : "#fff"}" opacity="0.88"/>${t(150, 38, 28, dark ? "#fff" : "#111", "sendfair.africa", { bold: true, anchor: "middle" })}</g>`;
+const plain = (body) => svg("", body);
+const isEA = (ctx) => ["kenya", "uganda", "tanzania", "rwanda"].includes(ctx.cid);
+// "POV" line for the meme look, written like people talk.
+function pov(ctx) {
+  const tp = ctx.template || "";
+  if (tp === "material") return "POV: you ask for today's cement and block prices back home";
+  if (tp === "school-fees") return "POV: January school fees are coming and you're abroad";
+  if (tp === "wallet") return "POV: you send to mobile money and want every coin to land";
+  if (ctx.building) return `POV: you're abroad and the ${isEA(ctx) ? "fundi" : "builder"} says the house will cost…`;
+  return "POV: Mum asks why less money arrived this month";
+}
+const rowEmoji = (ctx, i, n) => (i === n - 1 ? (ctx.building ? "1f92f" : "1f4b8") : ["1f440", "1f633", "1f914"][i % 3]);
+
+// ---------- captions: CapCut-style word-by-word captions over a moving full-colour photo ----------
+function chunks(text, n = 3) { const w = String(text).split(" "), out = []; for (let i = 0; i < w.length; i += n) out.push(w.slice(i, i + n)); return out; }
+function capLine(words, active, y, size, accent, sc = 1) {
+  const lines = wrap(words.join(" "), 11);
+  let idx = 0;
+  return `<g transform="translate(${W / 2},${y}) scale(${sc})">` + lines.map((l, li) => {
+    const ws = l.split(" ");
+    const spans = ws.map((w) => { const on = idx++ === active; return `<tspan fill="${on ? accent : "#fff"}">${esc(w.toUpperCase())}</tspan>`; }).join(" ");
+    return `<text x="0" y="${(li - (lines.length - 1) / 2) * size * 1.08}" font-family="${FONT}" font-size="${size}" font-weight="700" stroke="#000" stroke-width="${size * 0.14}" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">${spans}</text>`;
+  }).join("") + `</g>`;
+}
+const captions = {
+  motion: true,
+  // The cover (grid thumbnail) shows the whole headline, not just the last caption chunk.
+  cover(ctx, hook, tag) {
+    const lines = wrap(String(hook).toUpperCase(), 13).slice(0, 5), size = lines.length > 4 ? 96 : 112;
+    return plain(pan(ctx.photoA, 0.5, 0) + shadeBottom(0.4) + mark() + sticker(ctx, M, 220, 1) +
+      lines.map((l, i) => st(W / 2, 1000 + (i - (lines.length - 1) / 2) * size * 1.08, size, i === lines.length - 1 ? ctx.pal.accent : "#fff", l, { anchor: "middle" })).join("") + emo("1f633", W - 190, 700, 150, -10));
+  },
+  hook(ctx, hook, tag, k) {
+    const cs = chunks(hook, 3), pos = Math.min(cs.length - 1e-6, k * cs.length * 1.05);
+    const ci = Math.floor(pos), local = pos - ci, words = cs[ci];
+    const active = Math.min(words.length - 1, Math.floor(local * words.length));
+    const size = fitSize(words.join(" ").toUpperCase(), 1500, 132, 0.66);
+    return plain(pan(ctx.photoA, k, 0) + shadeBottom(0.5) + mark() + sticker(ctx, M, 220, k) +
+      capLine(words, active, 1000, size, ctx.pal.accent, pop(Math.min(1, local * 3))) + emo("1f633", W - 190, 760, 150, -10 + 20 * k));
+  },
+  row(ctx, hook, rows, idx, shown, enter, h = 1) {
+    const r = rows[idx], val = String(shown != null ? shown : r.value), last = idx === rows.length - 1;
+    const logo = providerLogo(ctx, r.label);
+    const vs = fitSize(val, 920, 180, 0.62);
+    return plain(pan(ctx.photoA, Math.min(1, 0.3 * idx + 0.3 * h), idx + 1, 1.2 + 0.05 * idx) + shadeBottom(0.35) + mark() +
+      (logo ? `<g transform="translate(${W / 2 - 60},560)"><rect width="120" height="120" rx="30" fill="#fff"/><image href="${logo}" x="14" y="14" width="92" height="92"/></g>` : "") +
+      wrap(r.label.toUpperCase(), 16).map((l, i) => st(W / 2, 770 + i * 92, 84, "#fff", l, { anchor: "middle" })).join("") +
+      `<g transform="translate(${W / 2},1010) scale(${pop(enter)}) rotate(${last ? -3 : 0})">${st(0, 0, vs, last ? ctx.pal.accent : "#fff", val, { anchor: "middle" })}</g>` +
+      emo(rowEmoji(ctx, idx, rows.length), W - 170, 1150 + 20 * Math.sin(h * 6), 140, -12 + 24 * h) +
+      (last && ctx.lastNote ? st(W / 2, 1140, 44, "#fff", ctx.lastNote, { anchor: "middle" }) : ""));
+  },
+  cta(ctx, k, h = 1) {
+    const c = cta(ctx), words = `${c.top} ${c.accent}`.split(" ");
+    const n = Math.max(1, Math.ceil(words.length * Math.min(1, k * 2.2)));
+    const size = fitSize(words.join(" ").toUpperCase(), 1900, 108, 0.66);
+    return plain(pan(ctx.photoB || ctx.photoA, h, 2) + shadeBottom(0.4) + mark() +
+      capLine(words.slice(0, n), n - 1, 820, size, ctx.pal.accent) +
+      `<g transform="translate(${W / 2},1180) scale(${pop(Math.min(1, h * 2))})"><rect x="-330" y="-70" width="660" height="120" rx="20" fill="#000"/>${t(0, 14, 58, "#fff", "sendfair.africa", { bold: true, anchor: "middle" })}</g>` +
+      emo("1f449", W / 2 - 400, 1170, 110, 0) + st(W / 2, 1330, 40, "#fff", share(ctx), { anchor: "middle" }));
+  }
+};
+
+// ---------- meme: white caption band on top ("POV: …"), full photo below ----------
+const BAND = 560;
+function memeFrame(ctx, bandText, photo, k, dir, body, bandSize = 72) {
+  const lines = wrap(bandText, Math.floor(1700 / bandSize)).slice(0, 5);
+  const y0 = BAND / 2 - ((lines.length - 1) * bandSize * 1.18) / 2 + bandSize * 0.35;
+  return plain(`<rect width="${W}" height="${H}" fill="#fff"/>` + pan(photo, k, dir, 1.12, [0, BAND, W, H - BAND]) +
+    lines.map((l, i) => t(M, y0 + i * bandSize * 1.18, bandSize, "#111", esc(l), { bold: true })).join("") + body);
+}
+const meme = {
+  motion: true,
+  hook(ctx, hook, tag, k) {
+    const words = String(hook).split(" "), n = Math.max(1, Math.ceil(words.length * Math.min(1, k * 1.6)));
+    const lines = wrap(words.slice(0, n).join(" "), 20);
+    return memeFrame(ctx, pov(ctx), ctx.photoA, k, 0,
+      lines.map((l, i) => st(W / 2, 1180 + i * 84 - (lines.length - 1) * 42, 72, "#fff", l, { anchor: "middle" })).join("") +
+      emo("1f633", W - 200, BAND + 170, 190 * pop(Math.min(1, k * 2)), -8) + mark(M, BAND + 40));
+  },
+  row(ctx, hook, rows, idx, shown, enter, h = 1) {
+    const r = rows[idx], val = String(shown != null ? shown : r.value), last = idx === rows.length - 1;
+    // Read like a sentence: "Taptap Send (best) gives:", "Economy finish costs:".
+    const m = String(r.label).match(/^(Best|Second|Third|Lowest): (.+)$/);
+    const base = m ? `${m[2]} (${m[1].toLowerCase()}) gives:` : ctx.template === "house" ? `${r.label} finish costs:` : `${String(r.label).replace(/:$/, "")}:`;
+    const band = last && ctx.lastNote ? `${base.replace(/:$/, "")} (${ctx.lastNote}):` : base;
+    const vs = fitSize(val, 920, 170, 0.62);
+    return memeFrame(ctx, band, ctx.photoA, Math.min(1, 0.25 * idx + 0.25 * h), idx + 1,
+      `<g transform="translate(${W / 2},1260) scale(${pop(enter)})">${st(0, 0, vs, last ? ctx.pal.accent : "#fff", val, { anchor: "middle" })}</g>` +
+      emo(rowEmoji(ctx, idx, rows.length), W - 190, BAND + 180, 170, -10 + 20 * h) +
+      t(W - M, BAND - 36, 30, "#888", `${idx + 1}/${rows.length}`, { anchor: "end", bold: true }) + mark(M, BAND + 40), last ? 70 : 96);
+  },
+  cta(ctx, k, h = 1) {
+    const c = cta(ctx);
+    return memeFrame(ctx, `${c.top} ${c.accent}`, ctx.photoB || ctx.photoA, h, 2,
+      st(W / 2, 1120, 92, "#fff", "sendfair.africa", { anchor: "middle" }) + st(W / 2, 1210, 46, ctx.pal.accent, "Free · no sign-up", { anchor: "middle" }) +
+      emo("1f449", W / 2 - 330, 1250 + 10 * Math.sin(h * 8), 110) + st(W / 2 + 40, 1290, 40, "#fff", share(ctx).replace("Share with", "Tag"), { anchor: "middle" }), 76);
+  }
+};
+
+// ---------- news: TV breaking-news graphics over a live-looking photo ----------
+function newsChrome(ctx, k, head, sub, tickerText, tick) {
+  const hs = fit(head, [{ chars: 26, max: 2, size: 54, lh: 62 }, { chars: 32, max: 2, size: 46, lh: 54 }, { chars: 40, max: 3, size: 38, lh: 44 }]);
+  const barH = hs.lines.length * hs.lh + 40, y = 1500 - barH - 70 - 60;
+  const tw = Math.max(1, tickerText.length * 22);
+  const tx = -((tick * 900) % tw);
+  return `<g transform="translate(${M},130)"><rect width="250" height="70" fill="#d61f3a"/>${t(125, 49, 40, "#fff", "BREAKING", { bold: true, anchor: "middle", ls: 2 })}<rect x="250" width="${Math.max(300, (ctx.country || "Africa").length * 24 + 230)}" height="70" fill="#fff"/>${t(270, 47, 32, "#111", "SENDFAIR NEWS · " + esc((ctx.noBadge ? "AFRICA" : ctx.country || "AFRICA").toUpperCase()), { bold: true })}</g>` +
+    `<g transform="translate(${W - M - 130},140)"><rect width="130" height="52" rx="8" fill="#000" opacity="0.6"/><circle cx="28" cy="26" r="10" fill="#ff3b3b" opacity="${0.4 + 0.6 * Math.abs(Math.sin(k * 9))}"/>${t(80, 37, 28, "#fff", "LIVE", { bold: true, anchor: "middle" })}</g>` +
+    `<rect x="0" y="${y}" width="${W}" height="${barH}" fill="#d61f3a"/>` + hs.lines.map((l, i) => t(M, y + 28 + hs.size * 0.85 + i * hs.lh, hs.size, "#fff", esc(l.toUpperCase()), { bold: true })).join("") +
+    `<rect x="0" y="${y + barH}" width="${W}" height="70" fill="#fff"/>${t(M, y + barH + 47, 32, "#111", esc(sub), { bold: true })}` +
+    `<rect x="0" y="${y + barH + 70}" width="${W}" height="60" fill="#111"/><svg x="0" y="${y + barH + 70}" width="${W}" height="60"><text x="${tx}" y="42" font-family="${FONT}" font-size="34" font-weight="700" fill="#ffd23f">${esc(tickerText + "   ·   " + tickerText + "   ·   " + tickerText)}</text></svg>`;
+}
+const tickerFor = (rows) => rows.map((r) => `${r.label.toUpperCase()}: ${r.value}`).join("   ·   ");
+const news = {
+  motion: true,
+  hook(ctx, hook, tag, k) {
+    return plain(pan(ctx.photoA, k, 0, 1.1) + newsChrome(ctx, k, hook, `Checked ${ctx.date} · sendfair.africa`, ctx.ticker || "", k * 0.6) + sticker(ctx, M, 240, k));
+  },
+  row(ctx, hook, rows, idx, shown, enter, h = 1) {
+    const r = rows[idx], val = String(shown != null ? shown : r.value), last = idx === rows.length - 1;
+    const e = ease(enter), x = -W + (W + M) * e;
+    const vs = fitSize(val, 840, 130, 0.62);
+    const box = `<g transform="translate(${x},470)"><rect width="${W - 2 * M}" height="380" fill="#fff"/><rect width="18" height="380" fill="#d61f3a"/>${t(56, 90, 46, "#333", esc(r.label), { bold: true })}${t(56, 250, vs, last ? "#d61f3a" : "#111", esc(val), { bold: true })}${t(56, 330, 30, "#777", esc(last ? (ctx.lastNote || "") : `${idx + 1} of ${rows.length}`))}</g>`;
+    return plain(pan(ctx.photoA, Math.min(1, 0.2 * idx + 0.2 * h), 1, 1.1) + box + newsChrome(ctx, h, hook, `Checked ${ctx.date} · sendfair.africa`, tickerFor(rows), 0.6 + idx * 0.5 + h * 0.5));
+  },
+  cta(ctx, k, h = 1) {
+    const c = cta(ctx);
+    return plain(pan(ctx.photoB || ctx.photoA, h, 2, 1.1) + `<g transform="translate(${W / 2},700) scale(${pop(Math.min(1, k * 1.5))})"><rect x="-430" y="-120" width="860" height="240" fill="#fff"/>${t(0, -14, 58, "#111", esc(c.top), { bold: true, anchor: "middle" })}${t(0, 66, 58, "#d61f3a", esc(c.accent), { bold: true, anchor: "middle" })}</g>` +
+      newsChrome(ctx, h, "Check yours free at sendfair.africa", share(ctx), ctx.ticker || "", 2 + h));
+  }
+};
+
+// ---------- scrapbook: a polaroid of the place with sticky notes, over the blurred photo ----------
+const NOTE = ["#ffe066", "#ffadc6", "#9fe3ff", "#b9f5a5"];
+function blurBg(photo) { return `<defs><filter id="bl" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="28"/></filter></defs>` + (photo ? `<image href="${photo}" x="-60" y="-60" width="${W + 120}" height="${H + 120}" preserveAspectRatio="xMidYMid slice" filter="url(#bl)"/>` : `<rect width="${W}" height="${H}" fill="#6b5a45"/>`) + `<rect width="${W}" height="${H}" fill="#2a1d10" opacity="0.28"/>`; }
+function polaroid(ctx, photo, x, y, w, rot, k, caption) {
+  const ph = w * 1.02, hgt = ph + 150;
+  const tape = (tx, r) => `<rect x="${tx}" y="-26" width="150" height="52" fill="#f3e9c8" opacity="0.85" transform="rotate(${r} ${tx + 75} 0)"/>`;
+  return `<g transform="translate(${x},${y}) rotate(${rot}) scale(${0.85 + 0.15 * ease(k)})"><rect x="${-w / 2 - 34 + 10}" y="${-34 + 14}" width="${w + 68}" height="${hgt}" fill="#000" opacity="0.3"/><rect x="${-w / 2 - 34}" y="-34" width="${w + 68}" height="${hgt}" fill="#fdfcf8"/>` +
+    pan(photo, k, 0, 1.25, [-w / 2, 0, w, ph]) + t(0, ph + 82, 46, "#333", esc(caption), { anchor: "middle", bold: true }) + tape(-w / 2 - 60, -18) + tape(w / 2 - 90, 16) + `</g>`;
+}
+function note(x, y, w, hgt, color, rot, s, inner) {
+  return `<g transform="translate(${x},${y}) rotate(${rot}) scale(${s})"><rect x="${-w / 2 + 8}" y="${-hgt / 2 + 12}" width="${w}" height="${hgt}" fill="#000" opacity="0.25"/><rect x="${-w / 2}" y="${-hgt / 2}" width="${w}" height="${hgt}" fill="${color}"/><rect x="${-w / 2}" y="${-hgt / 2}" width="${w}" height="34" fill="#000" opacity="0.06"/>${inner}</g>`;
+}
+const scrapbook = {
+  motion: true,
+  hook(ctx, hook, tag, k) {
+    const cap = ctx.noBadge ? "Back home" : (ctx.country || "Back home");
+    const lines = wrap(hook, 20).slice(0, 5);
+    const inner = lines.map((l, i) => t(0, -((lines.length - 1) * 33) + i * 66 + 18, 50, "#222", esc(l), { bold: true, anchor: "middle" })).join("");
+    return plain(blurBg(ctx.photoA) + polaroid(ctx, ctx.photoA, W / 2, 230, 700, -4 + 3 * k, k, cap) +
+      note(W / 2 + 20, 1330, 820, Math.max(300, lines.length * 66 + 90), NOTE[0], 3, pop(Math.min(1, k * 1.8)), inner) + sticker(ctx, M, 150, k));
+  },
+  row(ctx, hook, rows, idx, shown, enter, h = 1) {
+    const cap = ctx.noBadge ? "Back home" : (ctx.country || "Back home");
+    const pos = [[300, 1010], [780, 1050], [300, 1370], [780, 1410]];
+    let notes = "";
+    rows.forEach((r, i) => {
+      if (i > idx) return;
+      const [x, y] = pos[i % 4], val = String(i === idx && shown != null ? shown : r.value), last = i === rows.length - 1;
+      const vs = fitSize(val, 380, 64, 0.6);
+      const ring = last && i === idx ? `<ellipse cx="0" cy="44" rx="${Math.min(220, val.length * vs * 0.36 + 30)}" ry="${vs * 0.85}" fill="none" stroke="#d61f3a" stroke-width="7" stroke-dasharray="${1400 * ease(h)} 1400" transform="rotate(-4)"/>` : "";
+      const inner = wrap(r.label, 18).slice(0, 2).map((l, j) => t(0, -72 + j * 44, 38, "#333", esc(l), { anchor: "middle", bold: true })).join("") + t(0, 60, vs, "#111", esc(val), { bold: true, anchor: "middle" }) + ring;
+      notes += note(x, y, 440, 300, NOTE[i % 4], i % 2 ? 4 : -3, i === idx ? pop(enter) : 1, inner);
+    });
+    return plain(blurBg(ctx.photoA) + polaroid(ctx, ctx.photoA, W / 2, 190, 520, -5 + h * 2, 1, cap) + notes + mark(M, 1600 - 60, true));
+  },
+  cta(ctx, k, h = 1) {
+    const c = cta(ctx);
+    const inner = t(0, -80, fitSize(c.top, 640, 60, 0.6), "#222", esc(c.top), { bold: true, anchor: "middle" }) + t(0, 0, fitSize(c.accent, 640, 60, 0.6), "#c1121f", esc(c.accent), { bold: true, anchor: "middle" }) +
+      t(0, 110, 56, "#111", "sendfair.africa", { bold: true, anchor: "middle" }) + `<path d="M -230 135 Q 0 ${150 + 10 * h} 230 130" stroke="#c1121f" stroke-width="8" fill="none" stroke-dasharray="${600 * ease(h)} 600"/>`;
+    return plain(blurBg(ctx.photoB || ctx.photoA) + polaroid(ctx, ctx.photoB || ctx.photoA, W / 2, 200, 560, 4, 1, "See you back home") +
+      note(W / 2, 1220, 820, 400, NOTE[2], -2, pop(Math.min(1, k * 1.6)), inner) + t(W / 2, 1500, 38, "#fff", esc(share(ctx)), { bold: true, anchor: "middle" }));
+  }
+};
+
+Object.assign(THEMES, { captions, meme, news, scrapbook });

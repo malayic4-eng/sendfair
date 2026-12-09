@@ -1,0 +1,53 @@
+name: Reel look preview
+
+# Manual only. Renders today's Reel in every look listed in schedule.reelThemes (or the looks typed
+# below) with the real photos and music, and uploads each to R2 at social/preview/<date>/<look>.mp4
+# so the owner can watch them on his phone. Posts nothing and writes no log.
+on:
+  workflow_dispatch:
+    inputs:
+      looks:
+        description: Looks to render, space-separated (empty = every look in the daily rotation)
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Build today's plan
+        run: node scripts/social-content.mjs
+      - name: Download background photos (Unsplash)
+        run: node scripts/fetch-reel-photos.mjs
+      - name: Download music beds
+        continue-on-error: true
+        run: |
+          mkdir -p assets/music
+          node -e 'for (const t of require("./data/social/music.json").tracks) console.log(t.file + " " + t.url)' | while read f u; do
+            curl -sSfL --retry 2 -o "assets/music/$f" "$u" || echo "music: could not download $f"
+          done
+      - name: Render and upload each look
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          LOOKS: ${{ inputs.looks }}
+        run: |
+          D=$(node -e 'console.log(require("./data/social/plan.json").date)')
+          L="$LOOKS"; [ -z "$L" ] && L=$(node -e 'console.log((require("./data/social/schedule.json").reelThemes || []).join(" "))')
+          for look in $L; do
+            REEL_THEME=$look node scripts/social-reel.mjs
+            f=data/social/reels/$D/reel-music.mp4; [ -f "$f" ] || f=data/social/reels/$D/reel.mp4
+            npx --yes wrangler@4 r2 object put "$R2_BUCKET/social/preview/$D/$look.mp4" --file "$f" --content-type video/mp4 --remote
+            echo "preview: ${{ vars.R2_PUBLIC_BASE }}/social/preview/$D/$look.mp4"
+            rm -f data/social/reels/$D/reel-music.mp4
+          done

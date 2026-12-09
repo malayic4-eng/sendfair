@@ -184,8 +184,7 @@ export function ctaFor(ctx) {
 const STICKERS = {
   nigeria: ["OMO! CHECK AM FIRST"],
   ghana: ["CHALE, CHECK FIRST"],
-  kenya: ["USIPIGWE!"],
-  tanzania: ["USIPIGWE!"],
+  kenya: ["USIGONGWE!"],
   uganda: ["DON'T GET CONNED!"],
   southafrica: ["EISH, CHECK FIRST"],
   _: ["REAL NUMBERS", "DIASPORA CHECK", "DON'T GET CONNED"]
