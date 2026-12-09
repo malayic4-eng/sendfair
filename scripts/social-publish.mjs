@@ -44,7 +44,8 @@ const fbText = (t) => schedule.fbLinkInComment === true
   : String(t || "").replace("link in the first comment 👇", links.facebook || "https://sendfair.africa/").replace(/Compare your own amount: (https?:\/\/\S+)/, "Compare your own amount 👉 $1");
 const igText = (t) => noLinks(t, "instagram");
 
-const idem = (platform) => createHash("sha256").update(`${platform}|${plan.route}|${plan.date}|${plan.template}`).digest("hex").slice(0, 16);
+// REPOST=1 (manual "repost" run): post today's Reel again as a new version, e.g. after a design change.
+const idem = (platform) => createHash("sha256").update(`${platform}|${plan.route}|${plan.date}|${plan.template}${process.env.REPOST === "1" ? "|repost" : ""}`).digest("hex").slice(0, 16);
 const posted = (k) => (log.attempts || []).some((a) => a.idem === k && a.status === "posted");
 function record(a) {
   log.attempts = log.attempts || [];

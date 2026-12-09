@@ -15,6 +15,10 @@ on:
         description: Test only - post the Reel to Instagram even on a carousel day (no Facebook, TikTok or image)
         type: boolean
         default: false
+      repost:
+        description: Post today's Reel again as a new version (after a design change), even if it already went out today
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -110,6 +114,7 @@ jobs:
           IMAGE_URL: ${{ vars.R2_PUBLIC_BASE }}/social/${{ steps.date.outputs.date }}/image.png
           DRY_RUN: "0"
           FORCE_REEL: ${{ github.event_name == 'workflow_dispatch' && inputs.force_reel && '1' || '0' }}
+          REPOST: ${{ github.event_name == 'workflow_dispatch' && inputs.repost && '1' || '0' }}
         run: node scripts/social-publish.mjs
       - name: Keep the Reel for hand-posting (30 days)
         uses: actions/upload-artifact@v4
