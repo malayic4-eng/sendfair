@@ -6,7 +6,7 @@ on:
     # daily Reel. A swipe-through post about a service other than money transfers (land, flying home,
     # stage payments, checklist). Shares the Reel's concurrency group, so the two run one after the
     # other and never fight over data/social/log.json.
-    - cron: "45 7 * * 2,4,6"
+    - cron: "45 16 * * 2,4,6"
   workflow_dispatch:
     inputs:
       dry_run:
