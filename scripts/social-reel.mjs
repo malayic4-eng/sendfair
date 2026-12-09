@@ -49,11 +49,19 @@ function photosFor(cid, date) {
   try { list = read("data/social/photos.json"); } catch {}
   const ids = ((list.countries || {})[cid] || []).map((p) => p.id).filter((id) => fs.existsSync(`data/social/photo-cache/${id}.jpg`));
   if (!ids.length) return { a: null, b: null };
-  // A country comes round about every 17 days; each visit moves on to the next pair of photos, so the
-  // same country never repeats the photos of its previous reel, and the hook and the ending differ.
-  const [y, m, d] = String(date).split("-").map(Number);
-  const day = Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 86400000) || 0;
-  const visit = Math.floor(day / 17);
+  // Owner (9 Dec 2026): new photos for a country on every cycle. The visit number is how many earlier
+  // days posted a Reel for this country (data/social/log.json), so each visit moves on to the next pair
+  // of photos (hook and ending differ) and only comes back to the first pair once all have been used.
+  let visit = 0;
+  try {
+    const days = new Set((read("data/social/log.json").attempts || [])
+      .filter((a) => a.type === "reel" && a.status === "posted" && a.date < date && countryOf(a.route) === cid)
+      .map((a) => a.date));
+    visit = days.size;
+  } catch {
+    const [y, m, d] = String(date).split("-").map(Number);
+    visit = Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 86400000 / 17) || 0;
+  }
   const at = (n) => D.asset(`data/social/photo-cache/${ids[(visit * 2 + n) % ids.length]}.jpg`, "image/jpeg");
   return { a: at(0), b: ids.length > 1 ? at(1) : at(0) };
 }
