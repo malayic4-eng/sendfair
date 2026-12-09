@@ -725,7 +725,9 @@ export function buildPlan(now = new Date(), forceTemplate = null) {
   const parts = { ...reel.captions }; // the plain text per platform, before the layout below
   const compose = (k, extra = []) => {
     const { body, tags: ht } = split(parts[k] || "");
-    const head = series.name ? `${series.emoji} ${series.name} | ${body}` : body;
+    // Facebook shows ~2 caption lines over the Reel before "…more" (owner, 9 Dec 2026: the caption
+    // hid the video), so its caption opens with the short headline and the details follow.
+    const head = k === "facebook" && reel.hook ? `${series.emoji || "👉"} ${reel.hook}\n\n${body}` : series.name ? `${series.emoji} ${series.name} | ${body}` : body;
     return [head, ...extra, q.caption, ask[k], ht].filter(Boolean).join("\n\n");
   };
   const captions = {};

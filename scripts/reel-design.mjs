@@ -187,6 +187,9 @@ const STICKERS = {
   kenya: ["USIGONGWE!"],
   uganda: ["DON'T GET CONNED!"],
   southafrica: ["EISH, CHECK FIRST"],
+  // French-speaking countries: plain correct French, no slang.
+  senegal: ["VÉRIFIE D'ABORD !"], ivorycoast: ["VÉRIFIE D'ABORD !"], mali: ["VÉRIFIE D'ABORD !"],
+  cameroon: ["VÉRIFIE D'ABORD !"], drc: ["VÉRIFIE D'ABORD !"], morocco: ["VÉRIFIE D'ABORD !"],
   _: ["REAL NUMBERS", "DIASPORA CHECK", "DON'T GET CONNED"]
 };
 export function stickerFor(ctx) {
