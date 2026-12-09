@@ -126,7 +126,9 @@ for (const template of templates) {
     if (!series) add(`${template} no series`);
     for (const k of ["instagram", "facebook", "tiktok"]) {
       const c = manifest.captions[k];
-      if (!c.startsWith(`${manifest.series.emoji} ${series} | `)) add(`${template} ${k} caption doesn't open with the series`);
+      // Facebook opens with the headline (only ~2 lines show over the Reel); the others with the series.
+      const want = k === "facebook" ? `${manifest.series.emoji} ` : `${manifest.series.emoji} ${series} | `;
+      if (!c.startsWith(want)) add(`${template} ${k} caption doesn't open with ${k === "facebook" ? "the emoji and headline" : "the series"}`);
       if (!manifest.question || !c.includes(manifest.question)) add(`${template} ${k} caption missing the question`);
       if (c.indexOf(manifest.question) > c.indexOf("Follow us everywhere")) add(`${template} ${k} question not above the follow line`);
     }
