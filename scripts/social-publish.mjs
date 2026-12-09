@@ -345,7 +345,11 @@ async function main() {
   // On carousel days Instagram gets the carousel and Facebook still gets the Reel, unless
   // schedule.fbReelOnCarouselDays is false (then Facebook gets the cover slide as before).
   const fbReelToday = !plan.carousel || schedule.fbReelOnCarouselDays !== false;
-  if (!fbReelToday) await postCarouselFb(pt);
+  // schedule.fbHandPostDates: dates when the owner posts the Facebook Reel by hand from the Facebook
+  // app (to add a licensed song from Facebook's own music library, which the API cannot attach).
+  const fbByHand = (schedule.fbHandPostDates || []).includes(plan.date);
+  if (fbByHand && fbReelToday && !doneFb) { console.log("[facebook] owner posts today's Reel by hand (fbHandPostDates); skipping."); record({ platform: "facebook", type: "reel", status: "manual", idem: kFb + "-manual", note: "owner posts by hand with Facebook library music" }); }
+  else if (!fbReelToday) await postCarouselFb(pt);
   else if (doneFb) console.log("[facebook] reel already posted today; skipping.");
   else try {
     if (!reelUrl) throw new Error("no public REEL_URL");
