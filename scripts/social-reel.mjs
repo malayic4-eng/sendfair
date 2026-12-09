@@ -5,8 +5,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { Resvg, initWasm } from "@resvg/resvg-wasm";
 import * as D from "./reel-design.mjs";
+import { THEMES, pickTheme } from "./reel-themes.mjs";
 
 const read = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const plan = read("data/social/plan.json");
@@ -55,6 +57,14 @@ function photosFor(cid, date) {
   const at = (n) => D.asset(`data/social/photo-cache/${ids[(visit * 2 + n) % ids.length]}.jpg`, "image/jpeg");
   return { a: at(0), b: ids.length > 1 ? at(1) : at(0) };
 }
+// Neighbouring styles a country can borrow so the same beat doesn't come back every visit
+// (owner, 9 Dec 2026: "I don't want the dull sounds every day").
+const REGION = {
+  east: ["kenya", "tanzania", "uganda", "rwanda", "ethiopia"],
+  west: ["nigeria", "ghana", "ivorycoast", "senegal", "mali", "cameroon"],
+  central: ["drc", "cameroon", "zambia", "zimbabwe", "southafrica"],
+  north: ["egypt", "morocco"]
+};
 function pickTrack(cid, date, musicDir) {
   if (!fs.existsSync(musicDir)) return null;
   const have = new Set(fs.readdirSync(musicDir).filter((f) => /\.(mp3|m4a)$/i.test(f)));
@@ -62,11 +72,23 @@ function pickTrack(cid, date, musicDir) {
   try { list = JSON.parse(fs.readFileSync("data/social/music.json", "utf8")).tracks || []; } catch {}
   list = list.filter((t) => have.has(t.file));
   const own = list.filter((t) => (t.countries || []).includes(cid));
+  const near = new Set(Object.values(REGION).filter((r) => r.includes(cid)).flat());
+  const region = list.filter((t) => !own.includes(t) && (t.countries || []).some((c) => near.has(c)));
   const def = list.filter((t) => t.default);
-  const pool = own.length ? own : def.length ? def : list.length ? list : [...have].sort().map((file) => ({ file }));
-  if (!pool.length) return null;
+  // The country's own tracks, then (on alternate visits) its region's, so each country rotates.
+  const pool = [...own, ...region];
+  const use = pool.length ? pool : def.length ? def : list.length ? list : [...have].sort().map((file) => ({ file }));
+  if (!use.length) return null;
   const day = Math.floor(Date.parse(date + "T00:00:00Z") / 86400000);
-  return path.join(musicDir, pool[day % pool.length].file);
+  return path.join(musicDir, use[day % use.length].file);
+}
+// A different starting point in the track each day (0–60% in), so even a repeat track sounds new.
+function trackStart(track, date) {
+  try {
+    const d = parseFloat(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", track]).toString());
+    const h = parseInt(createHash("sha256").update(date + track).digest("hex").slice(0, 6), 16) / 0xffffff;
+    return d > 12 ? Math.floor(d * 0.6 * h) : 0;
+  } catch { return 0; }
 }
 
 function countryOf(route) {
@@ -85,22 +107,26 @@ async function main() {
   const cid = countryOf(reel.route);
   const recv = read("data/corridors.json").receivers.find((r) => r.id === cid);
   const photos = photosFor(cid, plan.date);
-  const ctx = { cid, country: recv ? recv.name : "", pal: D.palette(cid), photoA: photos.a, photoB: photos.b, date: prettyDate(reel.checkDate), providers: read("data/providers.json").providers, building: BUILDING.has(reel.template),
+  const ctx = { seed: plan.date, cid, country: recv ? recv.name : "", pal: D.palette(cid), photoA: photos.a, photoB: photos.b, date: prettyDate(reel.checkDate), providers: read("data/providers.json").providers, building: BUILDING.has(reel.template),
     ...(reel.template === "material" ? { noBadge: true, lastNote: "the highest of these four, in dollars" } : {}),
     ...({ wallet: { lastNote: "more in the wallet than the lowest" }, "school-fees": { lastNote: "to send, fee included, best service today" }, "quote-check": { lastNote: "listed price, not a quote" } }[reel.template] || {}) };
+  // A different look each day (schedule.reelThemes; REEL_THEME forces one for tests).
+  const theme = process.env.REEL_THEME || pickTheme(plan.date, schedule.reelThemes || read("data/social/schedule.json").reelThemes, reel.numbers);
+  const L = THEMES[theme] || { hook: D.hookFrame, row: D.rowFrame, cta: D.ctaFrame };
+  console.log(`Look: ${theme}`);
   // Hook: slow zoom over the photo (or the gradient), 2.4 s.
   // Hook: headline readable from the first frame, slow zoom, 1.8 s.
   const hookStep = String(reel.hook).length > 60 ? 0.16 : String(reel.hook).length > 40 ? 0.12 : 0.1; // ~1.8–2.9 s, longer for long headlines
-  for (let i = 0; i < 18; i++) release("hook", D.hookFrame(ctx, reel.hook, tag, i / 17), hookStep);
+  for (let i = 0; i < 18; i++) release("hook", L.hook(ctx, reel.hook, tag, i / 17), hookStep);
   // Each number: the card slides up while the figure counts, then holds.
   reel.numbers.forEach((row, idx) => {
     const steps = [0.2, 0.4, 0.6, 0.75, 0.88, 0.96];
-    steps.forEach((k, j) => release(`row-${idx}-${j}`, D.rowFrame(ctx, reel.hook, reel.numbers, idx, countValue(row, k), Math.min(1, (j + 1) / steps.length)), 0.06));
-    release(`row-${idx}`, D.rowFrame(ctx, reel.hook, reel.numbers, idx, row.value, 1), 1.5);
+    steps.forEach((k, j) => release(`row-${idx}-${j}`, L.row(ctx, reel.hook, reel.numbers, idx, countValue(row, k), Math.min(1, (j + 1) / steps.length)), 0.06));
+    release(`row-${idx}`, L.row(ctx, reel.hook, reel.numbers, idx, row.value, 1), 1.5);
   });
   // No separate end card: the call to action ends the reel so it loops straight back to the hook,
   // which keeps viewers watching (completion rate).
-  for (let i = 0; i < 6; i++) release("cta", D.ctaFrame(ctx, i / 5), i < 5 ? 0.08 : 1.8);
+  for (let i = 0; i < 6; i++) release("cta", L.cta(ctx, i / 5), i < 5 ? 0.08 : 1.8);
   // Keep within schedule.reel.minSeconds–maxSeconds by stretching or trimming the holds.
   let total = frames.reduce((a, f) => a + f.secs, 0);
   const holds = frames.filter((f) => f.secs >= 1);
@@ -126,7 +152,7 @@ async function main() {
       if (last && last.key === key) last.end = t0 + f.secs; else spans.push({ key, start: t0, end: t0 + f.secs });
       t0 += f.secs;
     }
-    const textFor = (k) => k === "hook" ? reel.hook : k === "cta" ? (ctx.building ? D.CTA_TEXT.building.srt : D.CTA_TEXT.transfer.srt) : (() => { const r = reel.numbers[Number(k.split("-")[1])]; return r ? `${r.label}: ${r.value}` : ""; })();
+    const textFor = (k) => k === "hook" ? reel.hook : k === "cta" ? D.ctaFor(ctx).srt : (() => { const r = reel.numbers[Number(k.split("-")[1])]; return r ? `${r.label}: ${r.value}` : ""; })();
     const srt = spans.map((sp, i) => `${i + 1}\n${ts(sp.start)} --> ${ts(sp.end)}\n${textFor(sp.key)}\n`).join("\n");
     fs.writeFileSync(path.join(OUT, "captions.en_US.srt"), srt);
   }
@@ -145,7 +171,8 @@ async function main() {
       const track = pickTrack(cid, plan.date, musicDir);
       if (track) {
         const fadeOut = Math.max(0, total - 1.2).toFixed(2);
-        execFileSync("ffmpeg", ["-y", "-i", "reel.mp4", "-stream_loop", "-1", "-i", track, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", `volume=0.8,afade=t=in:d=0.4,afade=t=out:st=${fadeOut}:d=1.2`, "-c:a", "aac", "-b:a", "160k", "-t", total.toFixed(2), "-movflags", "+faststart", "reel-music.mp4"], { cwd: OUT, stdio: "ignore" });
+        // Punchier than before: louder, a little more bass and presence, compressed so it hits on phones.
+        execFileSync("ffmpeg", ["-y", "-i", "reel.mp4", "-stream_loop", "-1", "-ss", String(trackStart(track, plan.date)), "-i", track, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", `bass=g=4:f=90,treble=g=2,acompressor=threshold=-18dB:ratio=3:attack=10:release=200,volume=1.1,alimiter=limit=0.95,afade=t=in:d=0.2,afade=t=out:st=${fadeOut}:d=1.2`, "-c:a", "aac", "-b:a", "160k", "-t", total.toFixed(2), "-movflags", "+faststart", "reel-music.mp4"], { cwd: OUT, stdio: "ignore" });
         console.log(`Reel with music: ${OUT}/reel-music.mp4 (${path.basename(track)} for ${cid})`);
       }
     } catch (e) { console.error("ffmpeg failed:", e.message); }
@@ -186,7 +213,7 @@ async function main() {
   const yt = reel.captions.youtube;
   if (yt) fs.writeFileSync(path.join(OUT, "caption-youtube.txt"), `${yt.title}\n\n${yt.description}\n`);
   const manifest = {
-    date: plan.date, template: plan.template, route: plan.route, durationSeconds: +total.toFixed(1),
+    date: plan.date, template: plan.template, route: plan.route, theme, durationSeconds: +total.toFixed(1),
     checkedAt: reel.checkedAt, checkDate: reel.checkDate, numbers: reel.numbers,
     files: { reel: mp4, cover: "cover.png", image: "image.png", captions: ["instagram", "facebook", "tiktok", ...(yt ? ["youtube"] : [])] },
     // Final captions per platform. youtube is { title, description }. The Worker reads this file from

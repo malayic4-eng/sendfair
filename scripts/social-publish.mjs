@@ -106,23 +106,34 @@ async function pickIgAudio(igId, pt) {
   const genres = schedule.igAudioQueries && schedule.igAudioQueries.length ? schedule.igAudioQueries : ["afrobeats", "amapiano", "afropop", "highlife"];
   const recent = new Set((log.attempts || []).filter((a) => a.audioId).slice(-14).map((a) => a.audioId));
   const day = parseInt(createHash("sha256").update(plan.date).digest("hex").slice(0, 8), 16);
-  const rotated = genres.map((_, i) => genres[(day + i) % genres.length]);
-  // An empty query returns Instagram's trending audio (Audio API docs). Trending goes first unless
-  // igAudioTrendingFirst is false; the genre searches are the fallback.
-  const queries = schedule.igAudioTrendingFirst === false ? [...rotated, ""] : ["", ...rotated];
-  for (const query of queries) {
+  const rot = (xs) => xs.map((_, i) => xs[(day + i) % xs.length]);
+  // Owner's rule (9 Dec 2026): real artists' songs from Instagram's licensed library, matching the
+  // Reel's country (schedule.igAudioArtists[country]); only a result by that artist counts. Then the
+  // country's genres, then trending. (A Business account sees a smaller library than a Creator one.)
+  const cid = countryId();
+  const artists = rot(((schedule.igAudioArtists || {})[cid]) || []);
+  const queries = [...artists.map((a) => ({ q: a, artist: a })), ...rot(genres).map((q) => ({ q })), { q: "" }];
+  const norm = (x) => String(x || "").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
+  for (const { q: query, artist } of queries) {
     for (const tk of [token, pt]) {
       try {
         const u = `https://graph.facebook.com/${version}/ig_audio?audio_type=music&user_id=${igId}${query ? "&search_query=" + encodeURIComponent(query) : ""}&access_token=${encodeURIComponent(tk)}`;
         const data = await fetch(u).then((r) => r.json());
         if (data.error) { console.log(`[instagram] audio search "${query || "trending"}": ${data.error.message}`); continue; }
-        const list = (data.audio || data.data || []).filter((a) => a.audio_id && (a.duration_in_ms || 30000) >= 15000 && !recent.has(String(a.audio_id)));
+        const list = (data.audio || data.data || []).filter((a) => a.audio_id && (a.duration_in_ms || 30000) >= 15000 && !recent.has(String(a.audio_id)) && (!artist || norm(a.display_artist).includes(norm(artist))));
         if (list.length) { const a = list[day % Math.min(list.length, 5)]; return { id: String(a.audio_id), title: a.title || "", artist: a.display_artist || "", query: query || "trending" }; }
+        console.log(`[instagram] audio search "${query || "trending"}": nothing usable`);
         break;
       } catch (e) { console.log("[instagram] audio search failed:", e.message); }
     }
   }
   return null;
+}
+function countryId() {
+  try {
+    const recv = new Set(read("data/corridors.json").receivers.map((r) => r.id));
+    return String(plan.route || "").split("-").find((x) => recv.has(x)) || "";
+  } catch { return ""; }
 }
 // Trial Reels (trial_params, Reels only): shown to non-followers first. SS_PERFORMANCE shares the Reel
 // with followers automatically if it performs well; MANUAL waits for you in the app. If Instagram
@@ -132,7 +143,8 @@ let igTrialUsed = false;
 async function igContainer(igId, pt, caption, audio) {
   const make = (trial) => {
     const body = { media_type: "REELS", video_url: reelUrl, caption, cover_url: coverUrl, share_to_feed: "true", access_token: pt };
-    if (audio) body.audio_configuration = JSON.stringify({ audio_id: audio.id, audio_volume: 80, video_volume: 100 });
+    // With a library song, post the music-free reel.mp4 and play only the song (our bed would clash).
+    if (audio) { body.video_url = reelUrl.replace(/reel-music\.mp4$/, "reel.mp4"); body.audio_configuration = JSON.stringify({ audio_id: audio.id, audio_volume: 100, video_volume: 0 }); }
     if (trial) body.trial_params = trial;
     return fetch(`https://graph.facebook.com/${version}/${igId}/media`, { method: "POST", body: new URLSearchParams(body) }).then((r) => r.json());
   };

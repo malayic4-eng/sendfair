@@ -112,8 +112,7 @@ export function hookFrame(ctx, hook, tag, k = 1) {
   const f = fit(hook, [{ chars: 16, max: 3, size: 108, lh: 118 }, { chars: 20, max: 4, size: 90, lh: 100 }, { chars: 24, max: 5, size: 76, lh: 86 }]);
   const y0 = 1420 - (f.lines.length - 1) * f.lh;
   const lines = f.lines.map((l, i) => `<text x="${M}" y="${y0 + i * f.lh}" font-family="${FONT}" font-size="${f.size}" font-weight="700">${lineSpans(l, ctx.pal.accent)}</text>`).join("");
-  const pillW = 360;
-  const pill = `<g transform="translate(${M},${y0 - f.size - 70})"><rect width="${pillW}" height="66" rx="33" fill="${ctx.pal.accent}"/>${t(pillW / 2, 44, 30, "#111", "TODAY'S CHECK", { bold: true, anchor: "middle", ls: 2 })}</g>`;
+  const pill = sticker(ctx, M, y0 - f.size - 100, k);
   return svg(bg.defs, bg.body + header(ctx, tag) + pill + lines + `<rect x="${M}" y="${y0 + (f.lines.length - 1) * f.lh + 50}" width="${200 * Math.min(1, k * 1.5)}" height="10" rx="5" fill="${ctx.pal.accent}"/>` + footer(ctx));
 }
 
@@ -154,12 +153,57 @@ export const CTA_TEXT = {
   transfer: { top: "Who pays the", accent: "most today?", sub: "Compare your own amount in seconds.", srt: "Who pays the most today? Compare your own amount at sendfair.africa" },
   building: { top: "Price your", accent: "whole house", sub: "Every material and every line, free.", srt: "Price your whole house, every material and every line, at sendfair.africa" }
 };
+// Owner (9 Dec 2026): catchier, in the words people actually search. A different line each day
+// (ctx.seed = the post date); {country} only where the Reel is about one country.
+const CTA_VARIANTS = {
+  building: [
+    { top: "How much to build", accent: "in {country}?", sub: "Every material, every line. Free.", needs: "country" },
+    { top: "Is your builder", accent: "overcharging you?", sub: "Check each line against real prices." },
+    { top: "Building from abroad?", accent: "Know the real cost", sub: "Cement, iron sheets, labour: all priced." },
+    { top: "What will YOUR house", accent: "really cost?", sub: "Free calculator, real local prices." },
+    { top: "Before you send", accent: "the fundi money…", sub: "See what each stage should cost.", only: ["kenya", "tanzania", "uganda", "rwanda"] },
+    { top: "Before you send", accent: "the builder money…", sub: "See what each stage should cost." }
+  ],
+  transfer: [
+    { top: "Which app gives", accent: "Mum the most?", sub: "Same money, more at home." },
+    { top: "Stop losing money", accent: "on every transfer", sub: "Hidden exchange fees add up." },
+    { top: "Best app to send", accent: "money to {country}?", sub: "Ranked by what actually arrives.", needs: "country" },
+    { top: "Same money sent.", accent: "More money home.", sub: "Compare every app in seconds." },
+    { top: "Who pays the", accent: "most today?", sub: "Compare your own amount in seconds." }
+  ]
+};
+const seedNum = (s) => { let h = 0; for (const c of String(s || "")) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+export function ctaFor(ctx) {
+  const list = CTA_VARIANTS[ctx.building ? "building" : "transfer"].filter((v) => (!v.needs || (ctx.country && !ctx.noBadge)) && (!v.only || v.only.includes(ctx.cid)));
+  const v = list[seedNum(ctx.seed || ctx.date) % list.length];
+  const fill = (x) => x.replace("{country}", ctx.country || "");
+  const out = { top: fill(v.top), accent: fill(v.accent), sub: v.sub };
+  return { ...out, srt: `${out.top} ${out.accent} ${out.sub} sendfair.africa` };
+}
+// The sticker on the first frame: a bit of local slang where we are sure of it, else a plain line.
+const STICKERS = {
+  nigeria: ["OMO! CHECK AM FIRST"],
+  ghana: ["CHALE, CHECK FIRST"],
+  kenya: ["USIPIGWE!"],
+  tanzania: ["USIPIGWE!"],
+  uganda: ["DON'T GET CONNED!"],
+  southafrica: ["EISH, CHECK FIRST"],
+  _: ["REAL NUMBERS", "DIASPORA CHECK", "DON'T GET CONNED"]
+};
+export function stickerFor(ctx) {
+  const l = (!ctx.noBadge && STICKERS[ctx.cid]) || STICKERS._;
+  return l[seedNum((ctx.seed || "") + "s") % l.length];
+}
+export function sticker(ctx, x, y, k = 1) {
+  const txt = stickerFor(ctx), w = txt.length * 21 + 70;
+  return `<g transform="translate(${x},${y}) rotate(-5) scale(${0.4 + 0.6 * Math.min(1, k * 3)})"><rect x="6" y="8" width="${w}" height="70" rx="14" fill="#000" opacity="0.35"/><rect width="${w}" height="70" rx="14" fill="${ctx.pal.accent}"/>${t(w / 2, 47, 32, "#111", esc(txt), { bold: true, anchor: "middle", ls: 1 })}</g>`;
+}
 export function ctaFrame(ctx, k = 1) {
   const bg = background(ctx.pal, ctx.photoB || ctx.photoA, 1.04 - 0.04 * k);
   const pw = W - 2 * M;
-  const c = ctx.building ? CTA_TEXT.building : CTA_TEXT.transfer;
+  const c = ctaFor(ctx);
   return svg(bg.defs, bg.body + header(ctx, "") +
-    t(M, 1180, 92, "#fff", esc(c.top), { bold: true }) + t(M, 1290, 92, ctx.pal.accent, esc(c.accent), { bold: true }) +
+    t(M, 1180, Math.min(92, Math.floor(1780 / Math.max(c.top.length, c.accent.length))), "#fff", esc(c.top), { bold: true }) + t(M, 1290, Math.min(92, Math.floor(1780 / Math.max(c.top.length, c.accent.length))), ctx.pal.accent, esc(c.accent), { bold: true }) +
     t(M, 1380, 40, "#fff", esc(c.sub), { opacity: 0.9 }) +
     `<g transform="translate(${M},1450)"><rect width="${pw}" height="128" rx="64" fill="#ffffff"/>${t(pw / 2, 84, 56, darken(ctx.pal.top), "sendfair.africa", { bold: true, anchor: "middle" })}</g>` +
     t(M, 1660, 34, "#fff", ctx.building ? "Share with someone building back home" : "Share with someone who sends money home", { bold: true, opacity: 0.95 }) + footer(ctx));
@@ -284,3 +328,6 @@ export function carouselPoint(ctx, title, text, idx, count, n, total) {
 <rect x="${M}" y="${cardY}" width="18" height="${cardH}" rx="9" fill="${ctx.pal.accent}"/>`;
   return svg45(bg.defs, bg.body + header(ctx, "") + card + badge + titleSvg + bodySvg + footer45(ctx) + progress45(ctx, n, total));
 }
+
+// Shared helpers for scripts/reel-themes.mjs (the daily alternative looks).
+export { t, fit, wrap, lineSpans, background, header, footer, providerLogo, darken, svg, M, FONT };
