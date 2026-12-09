@@ -316,7 +316,7 @@ const captions = {
     const n = Math.max(1, Math.ceil(words.length * Math.min(1, k * 2.2)));
     const size = fitSize(words.join(" ").toUpperCase(), 1900, 108, 0.66);
     return plain(pan(ctx.photoB || ctx.photoA, h, 2) + shadeBottom(0.4) + mark() + flag(ctx, M + 350, 148, 80) +
-      capLine(words.slice(0, n), n - 1, 760, size, ctx.pal.accent) +
+      sticker(ctx, M, 240, Math.min(1, h * 3), true) + capLine(words.slice(0, n), n - 1, 760, size, ctx.pal.accent) +
       `<g transform="translate(${W / 2},1080) scale(${pop(Math.min(1, h * 2))})"><rect x="-330" y="-70" width="660" height="120" rx="20" fill="#000"/>${t(0, 14, 58, "#fff", "sendfair.africa", { bold: true, anchor: "middle" })}</g>` +
       emo("1f449", W / 2 - 400, 1070, 110, 0) + st(W / 2, 1230, 40, "#fff", share(ctx), { anchor: "middle" }));
   }
@@ -354,7 +354,7 @@ const meme = {
   cta(ctx, k, h = 1) {
     const c = cta(ctx);
     return memeFrame(ctx, `${c.top} ${c.accent}`, ctx.photoB || ctx.photoA, h, 2,
-      st(W / 2, 930, 92, "#fff", "sendfair.africa", { anchor: "middle" }) + st(W / 2, 1020, 46, ctx.pal.accent, "Free · no sign-up", { anchor: "middle" }) +
+      sticker(ctx, M, BAND + 130, Math.min(1, h * 3), true) + st(W / 2, 930, 92, "#fff", "sendfair.africa", { anchor: "middle" }) + st(W / 2, 1020, 46, ctx.pal.accent, "Free · no sign-up", { anchor: "middle" }) +
       emo("1f449", W / 2 - 330, 1065 + 10 * Math.sin(h * 8), 110) + st(W / 2 + 40, 1100, 40, "#fff", share(ctx).replace("Share with", "Tag"), { anchor: "middle" }), 76);
   }
 };
@@ -389,7 +389,7 @@ const news = {
   cta(ctx, k, h = 1) {
     const c = cta(ctx);
     return plain(pan(ctx.photoB || ctx.photoA, h, 2, 1.1) + `<g transform="translate(${W / 2},600) scale(${pop(Math.min(1, k * 1.5))})"><rect x="-430" y="-120" width="860" height="240" fill="#fff"/>${t(0, -14, 58, "#111", esc(c.top), { bold: true, anchor: "middle" })}${t(0, 66, 58, "#d61f3a", esc(c.accent), { bold: true, anchor: "middle" })}</g>` +
-      newsChrome(ctx, h, "Check yours free at sendfair.africa", share(ctx), ctx.ticker || "", 2 + h));
+      newsChrome(ctx, h, "Check yours free at sendfair.africa", share(ctx), ctx.ticker || "", 2 + h) + sticker(ctx, M, 330, Math.min(1, h * 3), true));
   }
 };
 
@@ -433,7 +433,7 @@ const scrapbook = {
     const inner = t(0, -80, fitSize(c.top, 640, 60, 0.6), "#222", esc(c.top), { bold: true, anchor: "middle" }) + t(0, 0, fitSize(c.accent, 640, 60, 0.6), "#c1121f", esc(c.accent), { bold: true, anchor: "middle" }) +
       t(0, 110, 56, "#111", "sendfair.africa", { bold: true, anchor: "middle" }) + `<path d="M -230 135 Q 0 ${150 + 10 * h} 230 130" stroke="#c1121f" stroke-width="8" fill="none" stroke-dasharray="${600 * ease(h)} 600"/>`;
     return plain(blurBg(ctx.photoB || ctx.photoA) + polaroid(ctx, ctx.photoB || ctx.photoA, W / 2, 170, 460, 4, 1, "See you back home") +
-      note(W / 2, 1060, 820, 380, NOTE[2], -2, pop(Math.min(1, k * 1.6)), inner) + t(W / 2, 1310, 38, "#fff", esc(share(ctx)), { bold: true, anchor: "middle" }));
+      note(W / 2, 1060, 820, 380, NOTE[2], -2, pop(Math.min(1, k * 1.6)), inner) + t(W / 2, 1310, 38, "#fff", esc(share(ctx)), { bold: true, anchor: "middle" }) + sticker(ctx, M, 150, Math.min(1, h * 3), true));
   }
 };
 

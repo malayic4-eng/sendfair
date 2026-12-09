@@ -192,12 +192,27 @@ const STICKERS = {
   cameroon: ["VÉRIFIE D'ABORD !"], drc: ["VÉRIFIE D'ABORD !"], morocco: ["VÉRIFIE D'ABORD !"],
   _: ["REAL NUMBERS", "DIASPORA CHECK", "DON'T GET CONNED"]
 };
-export function stickerFor(ctx) {
-  const l = (!ctx.noBadge && STICKERS[ctx.cid]) || STICKERS._;
-  return l[seedNum((ctx.seed || "") + "s") % l.length];
+// Local phrases (data/social/slang.json, researched and sourced 9 Dec 2026): the first frame gets a
+// "check / price / wow / greeting" phrase, the closing frame an "ok / let's go / thanks / together /
+// home" one, a different pair each day. STICKERS above is the fallback if the file is missing.
+let SLANG = null;
+function slangFor(ctx, themes) {
+  if (SLANG === null) { try { SLANG = JSON.parse(fs.readFileSync("data/social/slang.json", "utf8")).countries || {}; } catch { SLANG = {}; } }
+  if (ctx.noBadge) return [];
+  return (SLANG[ctx.cid] || []).filter((x) => !x.off && x.confidence !== "low" && themes.includes(x.theme)).map((x) => x.phrase);
 }
-export function sticker(ctx, x, y, k = 1) {
-  const txt = stickerFor(ctx), w = txt.length * 21 + 70;
+export function stickerFor(ctx) {
+  const local = slangFor(ctx, ["check", "price", "wow", "greet"]);
+  const l = local.length ? local : (!ctx.noBadge && STICKERS[ctx.cid]) || STICKERS._;
+  return l[seedNum((ctx.seed || "") + "s") % l.length].toUpperCase();
+}
+export function endStickerFor(ctx) {
+  const l = slangFor(ctx, ["ok", "go", "thanks", "together", "home"]);
+  return l.length ? l[seedNum((ctx.seed || "") + "e") % l.length].toUpperCase() : "";
+}
+export function sticker(ctx, x, y, k = 1, end = false) {
+  const txt = end ? endStickerFor(ctx) : stickerFor(ctx), w = txt.length * 21 + 70;
+  if (!txt) return "";
   return `<g transform="translate(${x},${y}) rotate(-5) scale(${0.4 + 0.6 * Math.min(1, k * 3)})"><rect x="6" y="8" width="${w}" height="70" rx="14" fill="#000" opacity="0.35"/><rect width="${w}" height="70" rx="14" fill="${ctx.pal.accent}"/>${t(w / 2, 47, 32, "#111", esc(txt), { bold: true, anchor: "middle", ls: 1 })}</g>`;
 }
 export function ctaFrame(ctx, k = 1) {
