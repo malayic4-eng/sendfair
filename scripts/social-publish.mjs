@@ -45,7 +45,7 @@ const fbText = (t) => schedule.fbLinkInComment === true
 const igText = (t) => noLinks(t, "instagram");
 
 // REPOST=1 (manual "repost" run): post today's Reel again as a new version, e.g. after a design change.
-const idem = (platform) => createHash("sha256").update(`${platform}|${plan.route}|${plan.date}|${plan.template}${process.env.REPOST === "1" ? "|repost" : ""}`).digest("hex").slice(0, 16);
+const idem = (platform) => createHash("sha256").update(`${platform}|${plan.route}|${plan.date}|${plan.template}${process.env.REPOST === "1" ? "|repost|" + (process.env.REPOST_TAG || "") : ""}`).digest("hex").slice(0, 16);
 const posted = (k) => (log.attempts || []).some((a) => a.idem === k && a.status === "posted");
 function record(a) {
   log.attempts = log.attempts || [];

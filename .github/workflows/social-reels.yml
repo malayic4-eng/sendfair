@@ -19,6 +19,10 @@ on:
         description: Post today's Reel again as a new version (after a design change), even if it already went out today
         type: boolean
         default: false
+      look:
+        description: Look to use instead of the day's turn (captions, meme, news, scrapbook); empty = the day's turn
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -56,6 +60,8 @@ jobs:
             curl -sSfL --retry 2 -o "assets/music/$f" "$u" && echo "music: $f" || echo "music: could not download $f"
           done
       - name: Render the Reel, cover, image and captions
+        env:
+          REEL_THEME: ${{ github.event_name == 'workflow_dispatch' && inputs.look || '' }}
         run: node scripts/social-reel.mjs
       - name: Read the date
         id: date
@@ -115,6 +121,7 @@ jobs:
           DRY_RUN: "0"
           FORCE_REEL: ${{ github.event_name == 'workflow_dispatch' && inputs.force_reel && '1' || '0' }}
           REPOST: ${{ github.event_name == 'workflow_dispatch' && inputs.repost && '1' || '0' }}
+          REPOST_TAG: ${{ github.run_id }}
         run: node scripts/social-publish.mjs
       - name: Keep the Reel for hand-posting (30 days)
         uses: actions/upload-artifact@v4
