@@ -111,11 +111,11 @@ async function main() {
   const reel = plan.reel;
   const tag = (reel.series && reel.series.name) || TAG[reel.template] || "";
   const frames = [];
-  const release = (name, svg, secs) => frames.push({ name, svg, secs });
+  const release = (name, svg, secs, hold = false) => frames.push({ name, svg, secs, hold: hold || secs >= 1 });
   const cid = countryOf(reel.route);
   const recv = read("data/corridors.json").receivers.find((r) => r.id === cid);
   const photos = photosFor(cid, plan.date);
-  const ctx = { seed: plan.date, cid, country: recv ? recv.name : "", pal: D.palette(cid), photoA: photos.a, photoB: photos.b, date: prettyDate(reel.checkDate), providers: read("data/providers.json").providers, building: BUILDING.has(reel.template),
+  const ctx = { seed: plan.date, template: reel.template, ticker: reel.numbers.map((r) => `${String(r.label).toUpperCase()}: ${r.value}`).join("   ·   "), cid, country: recv ? recv.name : "", pal: D.palette(cid), photoA: photos.a, photoB: photos.b, date: prettyDate(reel.checkDate), providers: read("data/providers.json").providers, building: BUILDING.has(reel.template),
     ...(reel.template === "material" ? { noBadge: true, lastNote: "the highest of these four, in dollars" } : {}),
     ...({ wallet: { lastNote: "more in the wallet than the lowest" }, "school-fees": { lastNote: "to send, fee included, best service today" }, "quote-check": { lastNote: "listed price, not a quote" } }[reel.template] || {}) };
   // A different look each day (schedule.reelThemes; REEL_THEME forces one for tests).
@@ -130,23 +130,31 @@ async function main() {
   reel.numbers.forEach((row, idx) => {
     const steps = [0.2, 0.4, 0.6, 0.75, 0.88, 0.96];
     steps.forEach((k, j) => release(`row-${idx}-${j}`, L.row(ctx, reel.hook, reel.numbers, idx, countValue(row, k), Math.min(1, (j + 1) / steps.length)), 0.06));
-    release(`row-${idx}`, L.row(ctx, reel.hook, reel.numbers, idx, row.value, 1), 1.5);
+    // Moving looks (L.motion) animate the hold too: 10 frames with t = 0…1 instead of one still.
+    if (L.motion) for (let j = 0; j < 10; j++) release(`row-${idx}`, L.row(ctx, reel.hook, reel.numbers, idx, row.value, 1, j / 9), 0.15, true);
+    else release(`row-${idx}`, L.row(ctx, reel.hook, reel.numbers, idx, row.value, 1), 1.5);
   });
   // No separate end card: the call to action ends the reel so it loops straight back to the hook,
   // which keeps viewers watching (completion rate).
-  for (let i = 0; i < 6; i++) release("cta", L.cta(ctx, i / 5), i < 5 ? 0.08 : 1.8);
+  for (let i = 0; i < 6; i++) release("cta", L.cta(ctx, i / 5, 0), i < 5 ? 0.08 : (L.motion ? 0.12 : 1.8));
+  if (L.motion) for (let j = 1; j <= 12; j++) release("cta", L.cta(ctx, 1, j / 12), 0.14, true);
   // Keep within schedule.reel.minSeconds–maxSeconds by stretching or trimming the holds.
   let total = frames.reduce((a, f) => a + f.secs, 0);
-  const holds = frames.filter((f) => f.secs >= 1);
-  if (total < schedule.reel.minSeconds) { const add = (schedule.reel.minSeconds - total) / holds.length; holds.forEach((f) => { f.secs += add; }); }
-  total = frames.reduce((a, f) => a + f.secs, 0);
-  if (total > schedule.reel.maxSeconds) { const cut = (total - schedule.reel.maxSeconds) / holds.length; holds.forEach((f) => { f.secs = Math.max(0.6, f.secs - cut); }); }
+  // Holds are stretched or shrunk in proportion, so a moving hold (many short frames) keeps its pace.
+  const holds = frames.filter((f) => f.hold);
+  const holdTotal = holds.reduce((a, f) => a + f.secs, 0);
+  const target = total < schedule.reel.minSeconds ? schedule.reel.minSeconds : total > schedule.reel.maxSeconds ? schedule.reel.maxSeconds : total;
+  if (target !== total && holdTotal > 0) {
+    const factor = Math.max(0.4, (holdTotal + target - total) / holdTotal);
+    holds.forEach((f) => { f.secs = f.secs * factor; });
+  }
 
   for (let i = 0; i < frames.length; i++) {
     const png = await renderPng(frames[i].svg);
     fs.writeFileSync(path.join(OUT, "frames", String(i).padStart(3, "0") + ".png"), png);
     if (frames[i].name === "hook" && (i === 17 || i === frames.findLastIndex((f) => f.name === "hook"))) fs.writeFileSync(path.join(OUT, "cover.png"), png);
   }
+  if (L.cover) fs.writeFileSync(path.join(OUT, "cover.png"), await renderPng(L.cover(ctx, reel.hook, tag)));
   // concat list for ffmpeg (each still held for its duration)
   const concat = frames.map((f, i) => `file 'frames/${String(i).padStart(3, "0")}.png'\nduration ${f.secs.toFixed(3)}`).join("\n") + `\nfile 'frames/${String(frames.length - 1).padStart(3, "0")}.png'\n`;
   fs.writeFileSync(path.join(OUT, "concat.txt"), concat);
