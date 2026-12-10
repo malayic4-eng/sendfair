@@ -23,10 +23,12 @@ export function loadGrowthData(root) {
 }
 
 // Links for the country hub page ("More for Kenya").
-export function moreLinksFor(G, rid) {
+// bestApps: false when the country has under two services checked today, so its "best apps" page
+// is not built (DR Congo on 10 Dec 2026 had a dead link otherwise).
+export function moreLinksFor(G, rid, { bestApps = true } = {}) {
   const out = [];
   if (G.receive.countries[rid]) out.push([`How to receive money from abroad in ${cap(rid)}`, `guides/receive-money/${rid}/`]);
-  out.push([`Best apps to send money to ${cap(rid)}`, `best-apps-to-send-money-to/${rid}/`]);
+  if (bestApps) out.push([`Best apps to send money to ${cap(rid)}`, `best-apps-to-send-money-to/${rid}/`]);
   if (G.banks.countries[rid]) out.push([`${cap(rid)} bank codes and SWIFT codes`, `bank-codes/${rid}/`]);
   for (const w of G.wallets.wallets) if (w.country === rid) out.push([`${w.name} charges calculator`, `tools/${w.id}-charges/`]);
   if (G.mortgages.products.some((p) => p.country === rid)) out.push([`Diaspora mortgages in ${cap(rid)}`, `guides/diaspora-mortgages/${rid}/`]);
