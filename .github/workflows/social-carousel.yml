@@ -17,6 +17,10 @@ on:
         description: "Optional: land, fly-home, christmas, stage-payments or checklist (any day)"
         type: string
         default: ""
+      look:
+        description: "Optional look: captions, meme, news, scrapbook (empty = same look as today's Reel)"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -42,6 +46,7 @@ jobs:
       - name: Plan and render today's carousel
         env:
           FORCE_TOPIC: ${{ github.event_name == 'workflow_dispatch' && inputs.topic || '' }}
+          CAROUSEL_LOOK: ${{ github.event_name == 'workflow_dispatch' && inputs.look || '' }}
         run: node scripts/social-carousel.mjs
       - name: Read the date
         id: date

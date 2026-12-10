@@ -229,16 +229,42 @@ async function render(plan) {
   const rows = plan.slides.filter((s) => s.kind === "row");
   const points = plan.slides.filter((s) => s.kind === "point");
   const total = plan.slides.length + 2 + (plan.insight ? 1 : 0);
-  const svgs = [D.carouselCover(ctx, plan.hook, plan.series.name, total)];
-  plan.slides.forEach((s, i) => {
-    const n = i + 2;
-    if (s.kind === "row") svgs.push(D.carouselRow({ ...ctx, lastNote: plan.lastNote || "" }, plan.hook, rows.map((x) => ({ label: x.label, value: x.value })), rows.indexOf(s), n, total));
-    else svgs.push(D.carouselPoint(ctx, s.title, s.text, points.indexOf(s), points.length, n, total));
-  });
-  if (plan.insight) svgs.push(D.carouselInsight(ctx, plan.insight, total - 1, total));
-  svgs.push(D.carouselCta(ctx, total, total));
+  // The look (owner, 10 Dec 2026): the same new look as the day's Reel (captions, meme, news,
+  // scrapbook), so the carousel and the Reel match. CAROUSEL_LOOK=<name> forces one; "classic" is
+  // the old card design, kept only as a fallback.
+  const { CAROUSEL_LOOKS } = await import("./carousel-themes.mjs");
+  const { pickTheme } = await import("./reel-themes.mjs");
+  const names = Object.keys(CAROUSEL_LOOKS);
+  let look = process.env.CAROUSEL_LOOK || pickTheme(plan.date, schedule.reelThemes);
+  if (look !== "classic" && !CAROUSEL_LOOKS[look]) look = names[Math.floor(Date.parse(plan.date + "T00:00:00Z") / 86400000) % names.length];
+  const rowList = rows.map((x) => ({ label: x.label, value: x.value }));
+  const svgs = [];
+  if (look === "classic") {
+    svgs.push(D.carouselCover(ctx, plan.hook, plan.series.name, total));
+    plan.slides.forEach((s, i) => {
+      const n = i + 2;
+      if (s.kind === "row") svgs.push(D.carouselRow({ ...ctx, lastNote: plan.lastNote || "" }, plan.hook, rowList, rows.indexOf(s), n, total));
+      else svgs.push(D.carouselPoint(ctx, s.title, s.text, points.indexOf(s), points.length, n, total));
+    });
+    if (plan.insight) svgs.push(D.carouselInsight(ctx, plan.insight, total - 1, total));
+    svgs.push(D.carouselCta(ctx, total, total));
+  } else {
+    const L = CAROUSEL_LOOKS[look];
+    const lctx = { ...ctx, seed: plan.date, topic: plan.topic, series: plan.series.name, lastNote: plan.lastNote || "", template: plan.template,
+      ticker: plan.slides.map((s) => (s.kind === "row" ? `${s.label}: ${s.value}` : s.title).toUpperCase()).join("  ·  ") };
+    svgs.push(L.cover(lctx, plan.hook, total));
+    plan.slides.forEach((s, i) => {
+      const n = i + 2;
+      if (s.kind === "row") svgs.push(L.row(lctx, rowList, rows.indexOf(s), n, total));
+      else svgs.push(L.point(lctx, s, points.indexOf(s), points.length, n, total));
+    });
+    if (plan.insight) svgs.push(L.insight(lctx, plan.insight, total - 1, total));
+    svgs.push(L.cta(lctx, total, total));
+  }
+  console.log(`Look: ${look}`);
   const out = `data/social/carousels/${plan.date}`;
   fs.mkdirSync(out, { recursive: true });
+  for (const f of fs.readdirSync(out)) if (/^slide-\d+\.(jpg|png)$/.test(f)) fs.unlinkSync(path.join(out, f));
   const files = [];
   const ff = (() => { try { execFileSync("ffmpeg", ["-version"], { stdio: "ignore" }); return true; } catch { return false; } })();
   for (let i = 0; i < svgs.length; i++) {
@@ -247,7 +273,7 @@ async function render(plan) {
     if (ff) { execFileSync("ffmpeg", ["-nostdin", "-y", "-v", "error", "-i", p, "-pix_fmt", "yuvj444p", "-q:v", "2", path.join(out, `slide-${i + 1}.jpg`)]); files.push(`slide-${i + 1}.jpg`); }
     else files.push(`slide-${i + 1}.png`);
   }
-  const manifest = { ...plan, slidesFiles: files };
+  const manifest = { ...plan, look, slidesFiles: files };
   fs.writeFileSync(path.join(out, "manifest.json"), JSON.stringify(manifest, null, 1) + "\n");
   for (const k of ["instagram", "facebook"]) fs.writeFileSync(path.join(out, `caption-${k}.txt`), plan.captions[k] + "\n");
   console.log(`Carousel ${plan.date}: ${plan.topic} (${plan.route}), ${files.length} slides`);
