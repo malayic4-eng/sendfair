@@ -438,3 +438,6 @@ const scrapbook = {
 };
 
 Object.assign(THEMES, { captions, meme, news, scrapbook });
+
+// Shared with scripts/carousel-themes.mjs (the service carousels use the same looks).
+export { st, emo, pan, fitSize, NOTE, note, polaroid, pop, ease, isFr, isEA, WALLET };

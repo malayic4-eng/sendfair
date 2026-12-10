@@ -3154,7 +3154,7 @@ ${flyNote(r, prefix)}
 <h2>Questions</h2>
 ${faqBlock(faqs)}
 <h2>More for ${esc(r.name)}</h2>
-<ul class="route-links">${moreLinksFor(GROWTH, r.id).map(([t, rel]) => `<li><a href="${link(prefix, rel)}">${esc(t)}</a></li>`).join("")}</ul>
+<ul class="route-links">${moreLinksFor(GROWTH, r.id, { bestApps: new Set(corridors.senders.filter((s) => s.region !== "gulf").flatMap((s) => routeContext(s, r, prefix, config.defaultAmounts[s.currency]).rows.filter((x) => !x.stale).map((x) => x.p.id))).size >= 2 }).map(([t, rel]) => `<li><a href="${link(prefix, rel)}">${esc(t)}</a></li>`).join("")}</ul>
 <h2>Compare a route</h2>
 <ul class="route-links">${corridors.senders.map((s) => `<li><a href="${link(prefix, corridorPath(s, r))}">${esc(s.label)} to ${esc(r.name)}</a></li>`).join("")}</ul>
 </div></div></section>`;
