@@ -1,5 +1,5 @@
 // Service carousels and the weekly Reel calendar: right topic per weekday, 3–10 slides, no missing
-// figures, captions with the follow line, no URL in the Instagram caption.
+// figures, captions with the follow line, the link in every caption and first comment.
 import { buildCarouselPlan, CAROUSEL_WEEK } from "./social-carousel.mjs";
 import { buildPlan, WEEK_PLAN } from "./social-content.mjs";
 let n = 0; const fails = [];
@@ -16,7 +16,8 @@ for (const d of days) {
   const text = JSON.stringify(p);
   ok(!/undefined|NaN|null,"title"/.test(text), `${d} ${p.topic}: no undefined or NaN`);
   ok(p.captions.instagram.includes("sendfair.africa/follow") && p.captions.facebook.includes("sendfair.africa/follow"), `${d} ${p.topic}: follow line`);
-  ok(!/https?:\/\//.test(p.captions.instagram), `${d} ${p.topic}: no URL in the Instagram caption`);
+  ok(/https:\/\/sendfair\.africa\/\S*\?ref=ig/.test(p.captions.instagram), `${d} ${p.topic}: Instagram caption carries the ?ref=ig link`);
+  ok(p.comments && p.comments.facebook.includes("?ref=fb") && p.comments.instagram.includes("?ref=ig"), `${d} ${p.topic}: first comments carry the link`);
   ok(p.captions.facebook.includes("https://sendfair.africa/"), `${d} ${p.topic}: Facebook caption links the page`);
   ok(!/-(\w+)$/.test(p.route) || !["kenya", "nigeria", "ghana"].includes(p.route.split("-")[1]), `${d}: carousel never takes a Reel country turn`);
 }

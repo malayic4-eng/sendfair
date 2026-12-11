@@ -205,10 +205,10 @@ export function buildCarouselPlan(now = new Date()) {
   const swipe = `Swipe 👉 Save this 📌`;
   const share = t.building ? "Share this with someone building back home 🔁" : "Share this with someone who sends money home 🔁";
   const captions = {
-    instagram: [head, swipe, `Full guide: link in bio 🔗`, t.question, `${share}\n${FOLLOW}`, tagsC].join("\n\n"),
+    instagram: [head, swipe, `Full guide: ${url}?ref=ig (tap the link in bio 🔗)`, t.question, `${share}\n${FOLLOW}`, tagsC].join("\n\n"),
     facebook: [head, swipe, `Full guide 👉 ${url}?ref=fb`, t.question, `${share}\n${FOLLOW}`, tagsC].join("\n\n")
   };
-  return { date, topic, template: `carousel-${topic}`, route: `${t.cid}-${topic}`, series, ...t, url, captions, comment: t.question };
+  return { date, topic, template: `carousel-${topic}`, route: `${t.cid}-${topic}`, series, ...t, url, captions, comment: t.question, comments: { facebook: `Full guide 👉 ${url}?ref=fb\n\n${t.question}`.trim(), instagram: `Full guide 👉 ${url}?ref=ig\n\n${t.question}`.trim() } };
 }
 
 // ---------- render ----------
@@ -328,6 +328,17 @@ async function publish() {
       const post = await g(`${pageId}/feed`, body);
       record({ platform: "facebook", type: "carousel", status: "posted", postId: post.id, idem: kFb, slides: media.length });
     } catch (e) { record({ platform: "facebook", type: "carousel", status: "failed", idem: kFb, error: String(e.message || e).slice(0, 300) }); }
+  }
+  // First comment with the link under each carousel (owner's rule, 12 Dec 2026: every post and
+  // comment carries the link). Keyed per post, so a rerun only adds a missing comment.
+  const cm = m.comments || { facebook: `Full guide 👉 ${m.url}?ref=fb\n\n${m.comment || ""}`.trim(), instagram: `Full guide 👉 ${m.url}?ref=ig\n\n${m.comment || ""}`.trim() };
+  for (const a of (log.attempts || []).filter((x) => x.date === m.date && x.template === m.template && x.type === "carousel" && x.status === "posted" && x.postId)) {
+    const k = createHash("sha256").update(`comment|${a.platform}|${a.idem}|${a.postId}`).digest("hex").slice(0, 16);
+    if (posted(k) || !cm[a.platform]) continue;
+    try {
+      const c = await g(`${a.postId}/comments`, { message: cm[a.platform], access_token: pt });
+      record({ platform: a.platform, type: "comment", status: "posted", postId: c.id, on: a.postId, onType: "carousel", idem: k, link: `${m.url}?ref=${a.platform === "facebook" ? "fb" : "ig"}` });
+    } catch (e) { record({ platform: a.platform, type: "comment", status: "failed", on: a.postId, onType: "carousel", idem: k, error: String(e.message || e).slice(0, 300) }); }
   }
 }
 

@@ -762,10 +762,10 @@ export function buildPlan(now = new Date(), forceTemplate = null) {
     reel.lang = "fr";
   }
   reel.captions = captions;
-  // First comments, posted by social-publish.mjs right after each post: the link on Facebook, a
-  // question on Instagram (comments there can't hold a clickable link either).
+  // First comments, posted by social-publish.mjs right after each post: the link and a question on
+  // both platforms (owner's rule, 12 Dec 2026: every comment carries the link; Instagram shows it as text).
   const lead = template === "house" ? "See every line of the receipt 👉" : template === "material" || template === "quote-check" ? "Every price with its source 👉" : template === "school-fees" ? "Every amount, from every country 👉" : "Compare your own amount 👉";
-  reel.comments = { facebook: `${lead} ${reel.links.facebook}\n\n${q.comment}`.trim(), instagram: q.comment };
+  reel.comments = { facebook: `${lead} ${reel.links.facebook}\n\n${q.comment}`.trim(), instagram: `${lead} ${reel.links.instagram}\n\n${q.comment}`.trim() };
   // FORCE_REEL=1 (manual test runs only): build the Reel even on a carousel day.
   const carousel = (schedule.carouselDays || []).includes(wd) && process.env.FORCE_REEL !== "1" ? buildCarousel(reel, (k) => compose(k, [`Swipe for the full numbers 👉 Save this for your ${BUILDING.has(template) ? "build" : "next transfer"} 📌`])) : null;
   return { date, weekday: wd, template, route: reel.route, reel, image, carousel, generatedAt: now.toISOString(), schedule };
