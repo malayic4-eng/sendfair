@@ -20,6 +20,46 @@
     try { return JSON.parse(localStorage.getItem("sf-consent") || "null"); } catch (e) { return null; }
   }
   function allowOptional() { return consentChoice() === "all"; }
+  // Google Analytics only (not Clarity, ads, Impact or Translate) is on by default for visitors outside
+  // the UK, the EEA and Switzerland, where the law asks for opt-in. "Essential only" still turns it off.
+  // The country comes from Cloudflare (/cdn-cgi/trace); if it can't be read, we treat the visitor as opt-in.
+  var OPT_IN = "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB UK CH GG JE IM GI".split(" ");
+  var visitorCountry = null;
+  try { visitorCountry = sessionStorage.getItem("sf-cc"); } catch (e) {}
+  function analyticsDefaultOn() { return !!visitorCountry && visitorCountry !== "XX" && OPT_IN.indexOf(visitorCountry) < 0; }
+  function allowAnalytics() {
+    var c = consentChoice();
+    return c === "all" || (c !== "essential" && analyticsDefaultOn());
+  }
+  function readCountry(done) {
+    if (visitorCountry) { done(); return; }
+    var settled = false;
+    var finish = function (cc) {
+      if (settled) return;
+      settled = true;
+      visitorCountry = cc || "XX";
+      // Only a real reading is kept for the visit; a failed one is tried again on the next page.
+      if (cc) { try { sessionStorage.setItem("sf-cc", cc); } catch (e) {} }
+      done();
+    };
+    if (!window.fetch) { finish(""); return; }
+    var timer = setTimeout(function () { finish(""); }, 3000);
+    fetch("/cdn-cgi/trace", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
+      clearTimeout(timer);
+      var m = /(?:^|\n)loc=([A-Z]{2})/.exec(t || "");
+      finish(m ? m[1] : "");
+    }).catch(function () { clearTimeout(timer); finish(""); });
+  }
+  function stopAnalytics() {
+    if (cfg.ga4) { try { window["ga-disable-" + cfg.ga4] = true; } catch (e) {} }
+    var host = location.hostname.replace(/^www\./, "");
+    document.cookie.split(";").forEach(function (c) {
+      var name = c.split("=")[0].trim();
+      if (/^_ga/.test(name)) {
+        ["", "; domain=" + host, "; domain=." + host].forEach(function (d) { document.cookie = name + "=; path=/; max-age=0" + d; });
+      }
+    });
+  }
   function stripImpact() {
     document.querySelectorAll('script[src*="impactcdn.com"]').forEach(function (s) { if (s.parentNode) s.parentNode.removeChild(s); });
     try { window.impactStat = function () {}; } catch (e) {}
@@ -141,7 +181,7 @@
     } catch (err) {}
   }
   function sfEvent(name, params) {
-    if (!allowOptional() || !trackerOn()) return;
+    if (!allowAnalytics() || !trackerOn()) return;
     window.dataLayer = window.dataLayer || [];
     var payload = { event: name };
     if (params) Object.keys(params).forEach(function (k) { payload[k] = params[k]; });
@@ -149,24 +189,29 @@
     if (window.gtag) window.gtag("event", name, params || {});
   }
   function loadTrackers() {
-    if (!allowOptional() || !trackerOn() || window.__sfTrackers) return;
-    window.__sfTrackers = true;
+    if (!trackerOn()) return;
     window.dataLayer = window.dataLayer || [];
-    if (cfg.gtm) {
-      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-      var g = document.createElement("script");
-      g.async = true;
-      g.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(cfg.gtm);
-      document.head.appendChild(g);
-    }
-    if (cfg.ga4) {
+    // Google Analytics: on with "Accept", or by default where the visitor's country doesn't need opt-in.
+    if (cfg.ga4 && allowAnalytics() && !window.__sfGA) {
+      window.__sfGA = true;
+      try { window["ga-disable-" + cfg.ga4] = false; } catch (e) {}
       var s = document.createElement("script");
       s.async = true;
       s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(cfg.ga4);
       document.head.appendChild(s);
       window.gtag = function () { window.dataLayer.push(arguments); };
       window.gtag("js", new Date());
-      window.gtag("config", cfg.ga4);
+      window.gtag("config", cfg.ga4, { allow_google_signals: allowOptional(), allow_ad_personalization_signals: allowOptional() });
+    }
+    // Tag Manager and Clarity (session recording) stay opt-in for everyone.
+    if (!allowOptional() || window.__sfTrackers) return;
+    window.__sfTrackers = true;
+    if (cfg.gtm) {
+      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      var g = document.createElement("script");
+      g.async = true;
+      g.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(cfg.gtm);
+      document.head.appendChild(g);
     }
     if (cfg.clarity) {
       (function (c, l, a, r, i) {
@@ -513,31 +558,41 @@
       deskSearch.textContent = words.length ? "Searches in this browser: " + words.join(", ") : "No searches stored in this browser.";
     }
   }
-  function consentCopy() {
+  function consentCopy(gaOn) {
     var extra = ["Google Translate", "Impact (credits signups)"];
-    if (cfg.ga4) extra.push("Google Analytics");
+    if (cfg.ga4 && !gaOn) extra.push("Google Analytics");
     if (cfg.gtm) extra.push("Tag Manager");
     if (cfg.clarity) extra.push("Clarity");
     if (cfg.adsenseClient) extra.push("Google ads");
-    return "Optional tools: " + extra.join(", ") + ". Rates work without them.";
+    var lead = gaOn ? "We count visits with Google Analytics; choose Essential only to turn it off. " : "";
+    return lead + "Optional tools: " + extra.join(", ") + ". Rates work without them.";
   }
   function setupConsentBar() {
     if (document.getElementById("sf-consent") || consentChoice()) {
       if (consentChoice() === "all") { loadTrackers(); loadImpact(); loadAds(); loadDrive(); }
       return;
     }
-    var bar = document.createElement("div");
-    bar.id = "sf-consent";
-    bar.className = "consent";
-    bar.innerHTML = '<div class="wrap"><p>' + consentCopy() + ' <a href="' + (root || "") + 'privacy/">Privacy</a></p><div class="consent-actions"><button type="button" data-c="essential">Essential only</button><button type="button" class="btn" data-c="all">Accept</button></div></div>';
-    (document.body || document.documentElement).appendChild(bar);
-    bar.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-c]"); if (!b) return;
-      var choice = b.getAttribute("data-c");
-      try { localStorage.setItem("sf-consent", JSON.stringify(choice)); } catch (err) {}
-      bar.remove();
-      if (choice === "essential") stripImpact();
-      if (choice === "all") { loadTrackers(); loadImpact(); loadAds(); loadDrive(); }
+    readCountry(function () {
+      if (consentChoice() || document.getElementById("sf-consent")) return;
+      var gaOn = !!cfg.ga4 && analyticsDefaultOn();
+      if (gaOn) loadTrackers();
+      var bar = document.createElement("div");
+      bar.id = "sf-consent";
+      bar.className = "consent";
+      bar.innerHTML = '<div class="wrap"><p>' + consentCopy(gaOn) + ' <a href="' + (root || "") + 'privacy/">Privacy</a></p><div class="consent-actions"><button type="button" data-c="essential">Essential only</button><button type="button" class="btn" data-c="all">Accept</button></div></div>';
+      (document.body || document.documentElement).appendChild(bar);
+      bar.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-c]"); if (!b) return;
+        var choice = b.getAttribute("data-c");
+        try { localStorage.setItem("sf-consent", JSON.stringify(choice)); } catch (err) {}
+        bar.remove();
+        if (choice === "essential") { stripImpact(); stopAnalytics(); }
+        if (choice === "all") {
+          if (window.__sfGA && window.gtag) window.gtag("set", { allow_google_signals: true, allow_ad_personalization_signals: true });
+          loadTrackers(); loadImpact(); loadAds(); loadDrive();
+        }
+        setupCookieSettings();
+      });
     });
   }
 
@@ -561,6 +616,8 @@
     if (!btn) return;
     if (!consentChoice()) { btn.hidden = true; return; }
     btn.hidden = false;
+    if (btn.__sfBound) return;
+    btn.__sfBound = true;
     btn.addEventListener("click", function () {
       try { localStorage.removeItem("sf-consent"); } catch (err) {}
       location.reload();
