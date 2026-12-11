@@ -117,14 +117,14 @@ const URL_RE = /https?:\/\//;
   // Facebook shows ~2 caption lines over the Reel, so the description opens with the headline (9 Dec 2026).
   ok(fin && fin.body.description.startsWith(`${plan.reel.series.emoji} ${plan.reel.hook}`), "Facebook description opens with the emoji and headline");
   const igCont = g.calls.find((c) => c.path.endsWith("/IG1/media") && c.body.media_type === "REELS");
-  ok(igCont && !URL_RE.test(igCont.body.caption), "Instagram caption has no URL");
+  ok(igCont && igCont.body.caption.includes(plan.reel.links.instagram) && igCont.body.caption.includes("link in bio"), "Instagram caption carries the ?ref=ig link and points to the bio");
   const fbC = commentCalls(g.calls, /\/VID\d+\/comments$/);
   ok(fbC.length === 1, `one Facebook comment on the Reel (got ${fbC.length})`);
   ok(fbC[0] && fbC[0].body.message.includes(plan.reel.links.facebook) && plan.reel.links.facebook.endsWith("?ref=fb"), "Facebook comment carries the ?ref=fb link");
   ok(fbC[0] && /\?/.test(fbC[0].body.message.replace(plan.reel.links.facebook, "")), "Facebook comment asks a question");
   ok(fbC[0] && fbC[0].body.access_token === "PAGE_TOKEN", "Facebook comment uses the Page token");
   const igC = commentCalls(g.calls, /\/IGMEDIA\d+\/comments$/);
-  ok(igC.length === 1 && igC[0].body.message === plan.reel.comments.instagram, "Instagram first comment posted with the question");
+  ok(igC.length === 1 && igC[0].body.message === plan.reel.comments.instagram && igC[0].body.message.includes(plan.reel.links.instagram), "Instagram first comment posted with the link and the question");
   ok(log.filter((a) => a.type === "comment" && a.status === "posted").length === 2, "both comments logged as posted");
   ok(log.some((a) => a.platform === "facebook" && a.type === "reel" && a.status === "posted" && a.link === plan.reel.links.facebook), "Facebook Reel logged with its link");
 
@@ -220,7 +220,7 @@ const linkInCommentNow = () => JSON.parse(fs.readFileSync("data/social/schedule.
   const fin = finishCall(g.calls);
   ok(fin && !URL_RE.test(linkInCommentNow() ? fin.body.description : "") && (linkInCommentNow() || !fin.body.description.includes("first comment")), "old manifest: Facebook description is consistent with where the link goes");
   const igCont = g.calls.find((c) => c.path.endsWith("/IG1/media") && c.body.media_type === "REELS");
-  ok(igCont && !URL_RE.test(igCont.body.caption), "old manifest: URL stripped from the Instagram caption");
+  ok(igCont && igCont.body.caption.includes(plan.reel.links.instagram), "old manifest: Instagram caption keeps its link");
 }
 
 console.log(`social-publish test: ${checks - fails.length}/${checks} checks passed`);

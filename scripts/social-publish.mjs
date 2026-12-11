@@ -2,9 +2,10 @@
 // Idempotent by (platform, route, date, template): a committed log is the source of truth, so a rerun
 // never posts twice. Dry-run renders and logs but calls no publishing API. If the Reel fails, it posts
 // the 4:5 image instead and says so in the log.
-// Links: the Facebook and Instagram text carries no URL (Facebook shows link posts to fewer people;
-// Instagram captions can't link). After each post a first comment goes up: on Facebook the tagged
-// link and a question, on Instagram a question. A comment that fails is logged and never stops the
+// Links (owner's rule, 12 Dec 2026): every post and every first comment carries the site link.
+// Facebook: the link is in the caption (schedule.fbLinkInComment false) and again in the first
+// comment. Instagram: the link is written in the caption and the first comment too (Instagram
+// doesn't make it tappable there, so the text also says "tap the link in bio"). A comment that fails is logged and never stops the
 // run; a rerun retries only the comment. The Graph API cannot pin a comment.
 import fs from "node:fs";
 import { createHash } from "node:crypto";
@@ -41,8 +42,17 @@ const noLinks = (text, platform) => String(text || "").replace(URL_RE, platform 
 // that permission is approved to move it back to the first comment.
 const fbText = (t) => schedule.fbLinkInComment === true
   ? noLinks(t, "facebook")
-  : String(t || "").replace("link in the first comment 👇", links.facebook || "https://sendfair.africa/").replace(/Compare your own amount: (https?:\/\/\S+)/, "Compare your own amount 👉 $1");
-const igText = (t) => noLinks(t, "instagram");
+  : ensureFbLink(String(t || "").replace("link in the first comment 👇", links.facebook || "https://sendfair.africa/").replace(/Compare your own amount: (https?:\/\/\S+)/, "Compare your own amount 👉 $1"));
+// Instagram (12 Dec 2026, owner: every post must carry the link): the link is written out in the
+// caption. Instagram doesn't make caption links tappable, so it also points to the link in the bio.
+const IG_BIO = "link in bio 🔗";
+const igText = (t, url = links.instagram || "https://sendfair.africa/") => {
+  const s = String(t || "");
+  if (/https?:\/\//.test(s)) return s;
+  return s.includes(IG_BIO) ? s.replace(IG_BIO, `${url} (tap the ${IG_BIO})`) : `${s}\n\n🔗 ${url}`;
+};
+// Safety net: a Facebook caption without any link gets one (owner's rule, 12 Dec 2026).
+const ensureFbLink = (t) => (schedule.fbLinkInComment === true || /https?:\/\//.test(t) ? t : `${t}\n\n👉 ${links.facebook || "https://sendfair.africa/"}`);
 
 // REPOST=1 (manual "repost" run): post today's Reel again as a new version, e.g. after a design change.
 const idem = (platform) => createHash("sha256").update(`${platform}|${plan.route}|${plan.date}|${plan.template}${process.env.REPOST === "1" ? "|repost|" + (process.env.REPOST_TAG || "") : ""}`).digest("hex").slice(0, 16);
@@ -283,7 +293,7 @@ async function firstComments(platform, pt) {
     for (let i = 0; i < 3; i++) {
       try {
         const id = await graphComment(a.postId, pt, message);
-        record({ platform, type: "comment", status: "posted", postId: id, on: a.postId, onType: a.type, idem: k, link: platform === "facebook" ? links.facebook || "" : "" });
+        record({ platform, type: "comment", status: "posted", postId: id, on: a.postId, onType: a.type, idem: k, link: links[platform] || "" });
         lastErr = null;
         break;
       } catch (e) { lastErr = e; if (i < 2) await sleep(COMMENT_RETRY_MS); }
