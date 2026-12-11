@@ -1,0 +1,41 @@
+name: Site traffic (manual)
+
+# Manual only. Prints today's Cloudflare traffic for sendfair.africa (requests, page views, unique
+# visitors, visits) so a Claude session can answer "how many visits today?". Cloudflare counts
+# include bots; Google Analytics is the measure of real people. Needs the API token to have
+# Zone → Analytics → Read; if it doesn't, the run says so.
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: UTC date (YYYY-MM-DD); empty = today
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  traffic:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query Cloudflare analytics
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          DAY: ${{ inputs.date }}
+        run: |
+          node - <<'JS'
+          const t = process.env.CF_TOKEN, h = { Authorization: `Bearer ${t}`, "Content-Type": "application/json" };
+          const day = process.env.DAY || new Date().toISOString().slice(0, 10);
+          const z = await fetch("https://api.cloudflare.com/client/v4/zones?name=sendfair.africa", { headers: h }).then((r) => r.json());
+          if (!z.success || !z.result.length) { console.log("ZONE LOOKUP FAILED:", JSON.stringify(z.errors || z).slice(0, 400)); process.exit(1); }
+          const zone = z.result[0].id;
+          const gql = async (query) => fetch("https://api.cloudflare.com/client/v4/graphql", { method: "POST", headers: h, body: JSON.stringify({ query }) }).then((r) => r.json());
+          const daily = await gql(`{ viewer { zones(filter:{zoneTag:"${zone}"}) { httpRequests1dGroups(limit:1, filter:{date:"${day}"}) { dimensions { date } sum { requests pageViews } uniq { uniques } } } } }`);
+          console.log("DAILY", JSON.stringify(daily.data || daily.errors));
+          const start = `${day}T00:00:00Z`, end = new Date(Math.min(Date.now(), Date.parse(`${day}T23:59:59Z`))).toISOString().replace(/\.\d+Z$/, "Z");
+          const visits = await gql(`{ viewer { zones(filter:{zoneTag:"${zone}"}) { all: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:"${start}", datetime_leq:"${end}", requestSource:"eyeball"}) { count sum { visits } } html: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:"${start}", datetime_leq:"${end}", requestSource:"eyeball", edgeResponseContentTypeName:"html"}) { count sum { visits } } } } }`);
+          console.log("VISITS", JSON.stringify(visits.data || visits.errors));
+          const hourly = await gql(`{ viewer { zones(filter:{zoneTag:"${zone}"}) { httpRequests1hGroups(limit:48, orderBy:[datetime_ASC], filter:{datetime_geq:"${start}", datetime_leq:"${end}"}) { dimensions { datetime } sum { pageViews } uniq { uniques } } } } }`);
+          console.log("HOURLY", JSON.stringify(hourly.data || hourly.errors));
+          JS
