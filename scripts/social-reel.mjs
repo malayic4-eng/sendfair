@@ -147,6 +147,7 @@ async function main() {
   if (target !== total && holdTotal > 0) {
     const factor = Math.max(0.4, (holdTotal + target - total) / holdTotal);
     holds.forEach((f) => { f.secs = f.secs * factor; });
+    total = frames.reduce((a, f) => a + f.secs, 0); // the video is cut at this length
   }
 
   for (let i = 0; i < frames.length; i++) {
