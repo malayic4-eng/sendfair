@@ -1,0 +1,31 @@
+name: Social posting status (read-only)
+
+# Prints the YouTube/TikTok auto-post records and switches from KV for the last few days, plus whether
+# each platform is connected and when its sign-in expires. Never prints tokens or app secrets.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read status from KV
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          NS=4184f9d4de9440119baf9408cecc938a
+          get() { npx --yes wrangler@4 kv key get --namespace-id "$NS" "$1" --remote 2>/dev/null || echo "(none)"; }
+          echo "== social:settings"; get social:settings; echo
+          for p in youtube tiktok; do
+            echo "== social:tok:$p (shape only)"
+            get "social:tok:$p" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const t=JSON.parse(s);console.log(JSON.stringify({connected:!!t.refresh||!!t.access,name:t.name,connectedAt:t.connectedAt&&new Date(t.connectedAt).toISOString(),expiresAt:t.expiresAt&&new Date(t.expiresAt).toISOString(),refreshExpiresAt:t.refreshExpiresAt&&new Date(t.refreshExpiresAt).toISOString(),error:t.error||null}))}catch{console.log(s.slice(0,40))}})'
+            for d in $(for i in 0 1 2 3 4; do date -u -d "+3 hours -$i day" +%F; done); do echo "== posted:$p:$d"; get "posted:$p:$d"; echo; done
+          done
