@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wattleheart Cavoodle Rescue</title>
+  <meta name="description" content="A sample Australian cavoodle rescue. Meet dogs waiting for homes, and read how adoption, foster care and surrender work.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aboreto&family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="announce">Adoption contributions cover vet care. Every cavoodle is microchipped and vaccinated before they go home.</div>
+    <div class="bar">
+      <a class="logo" href="/">
+        <span class="logo-mark" aria-hidden="true">♡</span>
+        <span><strong>Wattleheart</strong><small>Cavoodle rescue</small></span>
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="/" aria-current="page">Home</a>
+        <div class="drop">
+          <button class="nav-link" aria-expanded="false">About us <span class="caret">▾</span></button>
+          <div class="drop-panel">
+            <a href="/about/">Our story</a>
+            <a href="/donate/">Donate</a>
+            <a href="/adoption-process/">Adoption process</a>
+            <a href="/faqs/">FAQs</a>
+            <a href="/refunds/">Settling-in promise</a>
+          </div>
+        </div>
+        <div class="drop">
+          <button class="nav-link" aria-expanded="false">Available <span class="caret">▾</span></button>
+          <div class="drop-panel">
+            <a href="/dogs/">All cavoodles</a>
+            <a href="/dogs/?sex=female">Female</a>
+            <a href="/dogs/?sex=male">Male</a>
+            <a href="/dogs/?status=reserved">Reserved</a>
+          </div>
+        </div>
+        <a href="/foster/">Foster</a>
+        <a href="/surrender/">Surrender</a>
+        <a href="/stories/">Stories</a>
+        <div class="drop">
+          <button class="nav-link" aria-expanded="false">Breed <span class="caret">▾</span></button>
+          <div class="drop-panel">
+            <a href="/breed/">Breed profile</a>
+            <a href="/care/">Care guide</a>
+            <a href="/health/">Health</a>
+            <a href="/transport/">Transport</a>
+          </div>
+        </div>
+        <a href="/volunteer/">Volunteer</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <div class="bar-actions">
+        <button class="icon-btn" id="open-search" type="button" aria-label="Search dogs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <a class="btn" href="/dogs/">Meet the dogs</a>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <dialog class="search-dialog" id="search-dialog" aria-label="Search cavoodles">
+    <form method="dialog"><button class="btn btn-ghost" style="float:right">Close</button></form>
+    <h2 style="margin:0;font-size:28px">Find a cavoodle</h2>
+    <input id="search-input" type="search" placeholder="Name, state, coat or sex" aria-label="Search">
+    <div id="search-results"></div>
+  </dialog>
+  <main id="main">
+  <section class="wrap hero">
+    <div>
+      <p class="eyebrow">Where second chances begin with love</p>
+      <h1><em>Wattleheart</em><span class="line2">Cavoodle rescue</span></h1>
+      <p class="lede">Cavoodles who need a calm next home, from Sydney sofas to Darwin shade. Meet the dogs, foster for a season, or help with the vet bill.</p>
+      <div class="btn-row">
+        <a class="btn" href="/dogs/">Meet your match</a>
+        <a class="btn btn-ghost" href="/foster/">Foster a cavoodle</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="/assets/photos/hero.jpg" alt="A cream curly dog standing on green grass">
+      <div class="hero-badge"><strong>7</strong><span>ready for a home</span></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Meet your perfect match</h2>
+        <p>Each card is an example profile. The figure is an adoption contribution for care already given, not a shop price.</p>
+      </div>
+      <div class="dog-grid"><a class="dog-card" href="/dogs/maple/" data-sex="female" data-status="available">
+  <div class="photo">
+    <img src="/assets/photos/maple.jpg" alt="Meet Maple, a apricot cavoodle">
+    <span class="ribbon">Available</span>
+  </div>
+  <div class="body">
+    <h3>Meet Maple</h3>
+    <p class="price"><small>Adoption contribution</small>$648</p>
+    <div class="tags">
+      <span class="pill">Female</span>
+      <span class="pill">NSW</span>
+      <span class="pill">14 months</span>
+    </div>
+  </div>
+</a><a class="dog-card" href="/dogs/banjo/" data-sex="male" data-status="available">
+  <div class="photo">
+    <img src="/assets/photos/banjo.jpg" alt="Meet Banjo, a apricot cavoodle">
+    <span class="ribbon">Available</span>
+  </div>
+  <div class="body">
+    <h3>Meet Banjo</h3>
+    <p class="price"><small>Adoption contribution</small>$710</p>
+    <div class="tags">
+      <span class="pill">Male</span>
+      <span class="pill">VIC</span>
+      <span class="pill">3 years</span>
+    </div>
+  </div>
+</a><a class="dog-card" href="/dogs/pippa/" data-sex="female" data-status="available">
+  <div class="photo">
+    <img src="/assets/photos/pippa.jpg" alt="Meet Pippa, a cream cavoodle">
+    <span class="ribbon">Available</span>
+  </div>
+  <div class="body">
+    <h3>Meet Pippa</h3>
+    <p class="price"><small>Adoption contribution</small>$665</p>
+    <div class="tags">
+      <span class="pill">Female</span>
+      <span class="pill">QLD</span>
+      <span class="pill">5 years</span>
+    </div>
+  </div>
+</a><a class="dog-card" href="/dogs/winnie/" data-sex="female" data-status="available">
+  <div class="photo">
+    <img src="/assets/photos/winnie.jpg" alt="Meet Winnie, a white and apricot cavoodle">
+    <span class="ribbon">Available</span>
+  </div>
+  <div class="body">
+    <h3>Meet Winnie</h3>
+    <p class="price"><small>Adoption contribution</small>$690</p>
+    <div class="tags">
+      <span class="pill">Female</span>
+      <span class="pill">WA</span>
+      <span class="pill">18 months</span>
+    </div>
+  </div>
+</a><a class="dog-card" href="/dogs/hugo/" data-sex="male" data-status="available">
+  <div class="photo">
+    <img src="/assets/photos/hugo.jpg" alt="Meet Hugo, a cream cavoodle">
+    <span class="ribbon">Available</span>
+  </div>
+  <div class="body">
+    <h3>Meet Hugo</h3>
+    <p class="price"><small>Adoption contribution</small>$705</p>
+    <div class="tags">
+      <span class="pill">Male</span>
+      <span class="pill">SA</span>
+      <span class="pill">2 years</span>
+    </div>
+  </div>
+</a><a class="dog-card" href="/dogs/lulu/" data-sex="female" data-status="available">
+  <div class="photo">
+    <img src="/assets/photos/lulu.jpg" alt="Meet Lulu, a red cavoodle">
+    <span class="ribbon">Available</span>
+  </div>
+  <div class="body">
+    <h3>Meet Lulu</h3>
+    <p class="price"><small>Adoption contribution</small>$630</p>
+    <div class="tags">
+      <span class="pill">Female</span>
+      <span class="pill">ACT</span>
+      <span class="pill">11 months</span>
+    </div>
+  </div>
+</a><a class="dog-card" href="/dogs/scout/" data-sex="male" data-status="available">
+  <div class="photo">
+    <img src="/assets/photos/scout.jpg" alt="Meet Scout, a apricot cavoodle">
+    <span class="ribbon">Available</span>
+  </div>
+  <div class="body">
+    <h3>Meet Scout</h3>
+    <p class="price"><small>Adoption contribution</small>$698</p>
+    <div class="tags">
+      <span class="pill">Male</span>
+      <span class="pill">NT</span>
+      <span class="pill">1 year</span>
+    </div>
+  </div>
+</a><a class="dog-card" href="/dogs/nori/" data-sex="male" data-status="reserved">
+  <div class="photo">
+    <img src="/assets/photos/nori.jpg" alt="Meet Nori, a black and white cavoodle">
+    <span class="ribbon reserved">Reserved</span>
+  </div>
+  <div class="body">
+    <h3>Meet Nori</h3>
+    <p class="price"><small>Adoption contribution</small>$680</p>
+    <div class="tags">
+      <span class="pill">Male</span>
+      <span class="pill">TAS</span>
+      <span class="pill">4 years</span>
+    </div>
+  </div>
+</a></div>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head"><h2>Across Australia</h2><p>Foster homes in every state and territory keep dogs out of kennels while we look for the right family.</p></div>
+      <div class="states"><div class="state">NSW</div><div class="state">VIC</div><div class="state">QLD</div><div class="state">WA</div><div class="state">SA</div><div class="state">TAS</div><div class="state">ACT</div><div class="state">NT</div></div>
+    </div>
+  </section>
+  <section class="section" style="padding-top:10px">
+    <div class="wrap stat-band">
+      <div><b>7</b></div>
+      <div>
+        <h2 style="margin:0 0 8px">Ready for a home today</h2>
+        <p style="margin:0;color:var(--muted)">One more dog is reserved while a family completes their home visit. Numbers on this sample site are the dogs you can actually open, not a made-up tally.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section section-band">
+    <div class="wrap">
+      <div class="section-head"><h2>Rescue. Rehome. Care. Teach.</h2><p>Four jobs, done in that order, so a dog is never listed before they are steady.</p></div>
+      <div class="pillars">
+        <article class="info-card"><div class="icon-blob">⌂</div><h3>Rescue</h3><p>We take cavoodles whose families can no longer cope, and dogs handed over by pounds when a curly coat is the clue.</p></article>
+        <article class="info-card"><div class="icon-blob">♡</div><h3>Rehome</h3><p>Matching looks at your hours, your other pets, and the dog’s actual habits. A cute photo is not a match.</p></article>
+        <article class="info-card"><div class="icon-blob">✚</div><h3>Care</h3><p>Vet checks, vaccines, microchips, parasite cover and a behaviour read come before any profile goes live.</p></article>
+        <article class="info-card"><div class="icon-blob">✎</div><h3>Teach</h3><p>New families get a care sheet, a grooming plan, and a person to call during the first fortnight.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap split">
+      <img src="/assets/photos/play.jpg" alt="Two apricot cavoodles running on grass, one carrying a tennis ball">
+      <div>
+        <p class="eyebrow">How you can help</p>
+        <h2>There is a place for you even if a dog is not moving in this month.</h2>
+        <p>Foster carers, drivers, and people who can share a post all change what we can take on. Money covers the unglamorous part: dentals, desexing, and the crate in the back of a car.</p>
+      </div>
+    </div>
+    <div class="wrap help-grid" style="margin-top:22px">
+      <article class="info-card"><h3>Surrender</h3><p>Life changed. We will take a cavoodle kindly and look for the next home without blame.</p><a class="more" href="/surrender/">See how</a></article><article class="info-card"><h3>Adopt</h3><p>Read a profile, send an application, and meet the dog in their foster home.</p><a class="more" href="/dogs/">See how</a></article><article class="info-card"><h3>Foster</h3><p>A few weeks of ordinary home life, with food and vet bills covered.</p><a class="more" href="/foster/">See how</a></article><article class="info-card"><h3>Donate</h3><p>Choose an amount. This demo does not take a card payment.</p><a class="more" href="/donate/">See how</a></article><article class="info-card"><h3>Volunteer</h3><p>Transport, admin, events, or photos. Say what you can actually do.</p><a class="more" href="/volunteer/">See how</a></article><article class="info-card"><h3>Share</h3><p>Send a profile to someone who has been talking about a dog.</p><a class="more" href="/dogs/">See how</a></article>
+    </div>
+  </section>
+  <section class="section section-band">
+    <div class="wrap">
+      <div class="section-head"><h2>Adoption promise</h2><p>Six things every family should be able to count on before they say yes.</p></div>
+      <div class="guarantee">
+        <article class="plain-card"><h3>Healthy start</h3><p>A vet has seen the dog. Vaccines, microchip and parasite cover are done, or dated and written down.</p></article><article class="plain-card"><h3>Honest behaviour</h3><p>We say if they pull, chew, or need a quiet house. The foster notes travel with the dog.</p></article><article class="plain-card"><h3>A person afterwards</h3><p>The first two weeks include a check-in. You can call before a small worry becomes a return.</p></article><article class="plain-card"><h3>A clear process</h3><p>Application, chat, meet, home visit, then a contribution. No surprise fee at the door.</p></article><article class="plain-card"><h3>No impulse listing</h3><p>A dog is not published until they can cope with a visit. Puppies wait until the vet plan is set.</p></article><article class="plain-card"><h3>A match, not a sale</h3><p>We can say no when the home and the dog do not fit. That is the point of the application.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>Words from families</h2></div>
+      <p class="sample-note">Sample quotes, written for this demo. They are not reviews of a real organisation.</p>
+      <div class="quotes">
+        <figure class="quote"><p>“They told us she needed a quiet evening routine. That was exactly what we could offer, and she slept through by the third night.”</p><footer>Amira Hassan <span>Adoption, sample</span></footer></figure>
+        <figure class="quote"><p>“Fostering was two weeks and a lot of photos. Food arrived, the vet was already booked, and I was never left guessing.”</p><footer>Jonah Ellis <span>Foster care, sample</span></footer></figure>
+        <figure class="quote"><p>“I drove a dog from Newcastle to Canberra. The handover notes were a page, not a rumour.”</p><footer>Priya Nair <span>Volunteer driver, sample</span></footer></figure>
+      </div>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="wrap-s">
+      <div class="section-head"><h2>Questions people ask first</h2></div>
+      <div class="faq">
+        <details open><summary>How do I adopt?</summary><p>Start with <a href="/apply/">the application</a>. We read your hours, home and other pets, then invite you to meet one dog. There is a short settling-in period after they move in.</p></details>
+        <details><summary>What does the contribution cover?</summary><p>Desexing where it is already done, microchip, vaccines, a vet check, parasite cover, and a small homecoming pack. It does not buy the dog.</p></details>
+        <details><summary>Can I foster instead?</summary><p>Yes. Foster carers give a temporary home. We cover food and vet care and stay in touch until the dog moves on.</p></details>
+        <details><summary>Where do the dogs come from?</summary><p>In this sample, the stories are examples of the usual paths: a family who cannot continue, a pound, or a move. Real rescues should be able to tell you the same in plain words.</p></details>
+      </div>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="wrap cta-band">
+      <div>
+        <h2>Join the work</h2>
+        <p>Adopt, foster, drive, or send a contribution toward the next vet bill. Together is how a curly dog gets from a spare room to a last name.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="/apply/">Start an application</a>
+        <a class="btn btn-ghost" href="/contact/">Ask a question</a>
+      </div>
+    </div>
+  </section></main>
+  <footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <h3>Wattleheart</h3>
+      <p>A sample cavoodle rescue website for families across Australia. The dogs, fees and stories are examples. This is not a registered charity, and forms stay on your device.</p>
+    </div>
+    <div>
+      <h3>Meet</h3>
+      <ul>
+        <li><a href="/dogs/">Available cavoodles</a></li>
+        <li><a href="/adoption-process/">Adoption process</a></li>
+        <li><a href="/apply/">Apply to adopt</a></li>
+        <li><a href="/stories/">Success stories</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Help</h3>
+      <ul>
+        <li><a href="/foster/">Foster</a></li>
+        <li><a href="/surrender/">Surrender</a></li>
+        <li><a href="/volunteer/">Volunteer</a></li>
+        <li><a href="/donate/">Donate</a></li>
+        <li><a href="/transport/">Transport</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Learn</h3>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/breed/">Breed profile</a></li>
+        <li><a href="/care/">Care guide</a></li>
+        <li><a href="/health/">Health</a></li>
+        <li><a href="/faqs/">FAQs</a></li>
+        <li><a href="/credits/">Photo credits</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">Sample site inspired by the layout of an Australian cavoodle adoption centre. Not affiliated with that organisation. Photos are used under their Wikimedia Commons licences.</div>
+</footer>
+  <script src="/assets/dogs.js"></script>
+  <script src="/assets/site.js"></script>
+</body>
+</html>
