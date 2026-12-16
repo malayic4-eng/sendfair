@@ -97,7 +97,7 @@
    "city": "Abuja and Lagos",
    "roof": "sheet",
    "guideFrom": "ghana",
-   "note": "Cement, blocks, steel, roofing, sand, ballast, floor and wall tiles, paint, ceiling boards, kitchen cupboards and the mason, labourer, electrician and plumber day rates are published 2025–2026 Lagos and Abuja prices. Windows, doors, wiring, pipe, gutters, roof timber and a few finishes remain guides scaled from Greater Accra.",
+   "note": "Cement, blocks, steel, roofing, sand, ballast, floor and wall tiles, paint, ceiling boards, kitchen cupboards and the mason, labourer, electrician and plumber day rates are published 2025–2026 Lagos and Abuja prices. Windows, doors, sanitary ware, wiring, gutters, the septic tank, boundary wall, gate and carpenter are guides: a Nigerian index's Lagos estimates. Pipe, the water tank, roof timber and a few finishes remain guides scaled from Greater Accra.",
    "items": {
     "cement": {
      "price": 12750,
@@ -174,22 +174,112 @@
     "mason": {
      "price": 13000,
      "source": "Mason day rate, middle of ₦8,000–18,000 (OwnKey, Sep 2026).",
-     "url": "https://ownkey.com/ng/blog/how-much-does-it-cost-to-hire-artisan-nigeria"
+     "url": "https://ownkey.com/ng/blog/how-much-does-it-cost-to-hire-artisan-nigeria",
+     "checked": "2026-12-16"
     },
     "hand": {
      "price": 5750,
      "source": "Labourer day rate, middle of ₦4,000–7,500 (OwnKey, Sep 2026).",
-     "url": "https://ownkey.com/ng/blog/how-much-does-it-cost-to-hire-artisan-nigeria"
+     "url": "https://ownkey.com/ng/blog/how-much-does-it-cost-to-hire-artisan-nigeria",
+     "checked": "2026-12-16"
     },
     "spark": {
      "price": 18500,
      "source": "Electrician day rate, middle of ₦12,000–25,000 (OwnKey, Sep 2026).",
-     "url": "https://ownkey.com/ng/blog/how-much-does-it-cost-to-hire-artisan-nigeria"
+     "url": "https://ownkey.com/ng/blog/how-much-does-it-cost-to-hire-artisan-nigeria",
+     "checked": "2026-12-16"
     },
     "plumber": {
      "price": 16000,
      "source": "Plumber day rate, middle of ₦10,000–22,000 (OwnKey, Sep 2026).",
-     "url": "https://ownkey.com/ng/blog/how-much-does-it-cost-to-hire-artisan-nigeria"
+     "url": "https://ownkey.com/ng/blog/how-much-does-it-cost-to-hire-artisan-nigeria",
+     "checked": "2026-12-16"
+    },
+    "window": {
+     "price": 60000,
+     "source": "Aluminium window, 4×4 ft, ₦60,000. Guide: the index's Lagos estimate, scaled from its Enugu price (Nigeria Building Cost, 28 Nov 2026).",
+     "url": "https://nigeriabuildingcost.ng/material-prices",
+     "guide": true,
+     "checked": "2026-12-16"
+    },
+    "doorIn": {
+     "price": 45600,
+     "source": "Internal door with frame, ₦45,600. Guide: the index's Lagos estimate, scaled from its Enugu price (Nigeria Building Cost, 28 Nov 2026).",
+     "url": "https://nigeriabuildingcost.ng/material-prices",
+     "guide": true,
+     "checked": "2026-12-16"
+    },
+    "doorOut": {
+     "price": 96000,
+     "source": "External door with frame, ₦96,000. Guide: the index's Lagos estimate, scaled from its Enugu price (Nigeria Building Cost, 28 Nov 2026).",
+     "url": "https://nigeriabuildingcost.ng/material-prices",
+     "guide": true,
+     "checked": "2026-12-16"
+    },
+    "wc": {
+     "price": 66000,
+     "source": "Close-coupled WC suite, ₦66,000. Guide: the index's Lagos estimate, scaled from its Enugu price (Nigeria Building Cost, 28 Nov 2026).",
+     "url": "https://nigeriabuildingcost.ng/material-prices",
+     "guide": true,
+     "checked": "2026-12-16"
+    },
+    "basin": {
+     "price": 38400,
+     "source": "Wash hand basin, ₦38,400. Guide: the index's Lagos estimate, scaled from its Enugu price (Nigeria Building Cost, 28 Nov 2026).",
+     "url": "https://nigeriabuildingcost.ng/material-prices",
+     "guide": true,
+     "checked": "2026-12-16"
+    },
+    "sink": {
+     "price": 66000,
+     "source": "Stainless kitchen sink, ₦66,000. Guide: the index's Lagos estimate, scaled from its Enugu price (Nigeria Building Cost, 28 Nov 2026).",
+     "url": "https://nigeriabuildingcost.ng/material-prices",
+     "guide": true,
+     "checked": "2026-12-16"
+    },
+    "gutter": {
+     "price": 6000,
+     "source": "Aluminium roof gutter, a metre, ₦6,000. Guide: the index's Lagos estimate, scaled from its Enugu price (Nigeria Building Cost, 28 Nov 2026).",
+     "url": "https://nigeriabuildingcost.ng/material-prices",
+     "guide": true,
+     "checked": "2026-12-16"
+    },
+    "septic": {
+     "price": 936000,
+     "source": "3,000 litre septic tank, supplied and installed, ₦936,000. Guide: the index's Lagos estimate, scaled from its Enugu price (Nigeria Building Cost, 28 Nov 2026).",
+     "url": "https://nigeriabuildingcost.ng/material-prices",
+     "guide": true,
+     "allIn": true,
+     "checked": "2026-12-16"
+    },
+    "boundary": {
+     "price": 54000,
+     "source": "1.8 m block fence, a metre, built, ₦54,000. Guide: the index's Lagos estimate, scaled from its Enugu price (Nigeria Building Cost, 28 Nov 2026).",
+     "url": "https://nigeriabuildingcost.ng/material-prices",
+     "guide": true,
+     "allIn": true,
+     "checked": "2026-12-16"
+    },
+    "gate": {
+     "price": 546156,
+     "source": "3 m sliding gate, ₦546,156. Guide: the index's Lagos estimate, scaled from its Enugu price (Nigeria Building Cost, 28 Nov 2026).",
+     "url": "https://nigeriabuildingcost.ng/material-prices",
+     "guide": true,
+     "checked": "2026-12-16"
+    },
+    "carpenter": {
+     "price": 18000,
+     "source": "Skilled carpenter, a day, ₦18,000. Guide: the index's Lagos estimate, scaled from its Enugu price (Nigeria Building Cost, 28 Nov 2026).",
+     "url": "https://nigeriabuildingcost.ng/material-prices",
+     "guide": true,
+     "checked": "2026-12-16"
+    },
+    "elecPoint": {
+     "price": 15120,
+     "source": "8 metres of 2.5mm twin-and-earth cable at ₦1,440 and a ₦3,600 socket. Guide: the index's Lagos estimate, scaled from its Enugu price (Nigeria Building Cost, 28 Nov 2026).",
+     "url": "https://nigeriabuildingcost.ng/material-prices",
+     "guide": true,
+     "checked": "2026-12-16"
     }
    },
    "permits": [
@@ -365,12 +455,14 @@
        "source": "Middle of GHS 140–190 per m², Rosa Roofing's Q1 2026 estimate for stone-coated steel tiles. Battens and ridge pieces are not included.",
        "url": "https://rosaroof.com/roofing-systems-in-ghana/"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "sand": {
-     "price": 233,
-     "source": "Rough sand GH₵2,800 per double-axle load, Sept 2026, taken as 12 m³ so the price can be used per cubic metre.",
-     "url": "https://yen.com.gh/real-estate/314452-building-materials-prices-ghana-2026-full-list-costs/"
+     "price": 231.25,
+     "source": "Rough sand, about GH₵2,775 a double-axle load, Greater Accra, November 2026 (Yen), taken as 12 m³.",
+     "url": "https://yen.com.gh/real-estate/316213-building-a-house-ghana-prices-essential-building-materials-2026/",
+     "checked": "2026-12-16"
     },
     "mason": {
      "price": 220,
@@ -399,7 +491,8 @@
        "source": "Top of GH₵180–260 a day for a mason, Greater Accra, Q3 2026.",
        "url": "https://design.gabochie.com/building-cost-board/"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "hand": {
      "price": 115,
@@ -428,34 +521,35 @@
        "source": "Top of GH₵90–140 a day for a general labourer, Q3 2026.",
        "url": "https://design.gabochie.com/building-cost-board/"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "blocks": {
-     "price": 6.5,
-     "source": "6-inch cement block, middle of GH₵5–8, September 2026. A Q3 Greater Accra survey put the same block at GH₵6.20–7.80.",
-     "url": "https://yen.com.gh/real-estate/314452-building-materials-prices-ghana-2026-full-list-costs/",
+     "price": 7,
+     "source": "6-inch sandcrete block, middle of GH₵5–9, Greater Accra, November 2026 (Yen).",
+     "url": "https://yen.com.gh/real-estate/316213-building-a-house-ghana-prices-essential-building-materials-2026/",
      "options": [
       {
-       "id": "b6-low",
-       "name": "6-inch block, lower",
+       "id": "low",
+       "name": "Lower",
        "price": 5,
-       "source": "Bottom of GH₵5–8 for a 6-inch cement block, September 2026.",
-       "url": "https://yen.com.gh/real-estate/314452-building-materials-prices-ghana-2026-full-list-costs/"
+       "source": "Bottom of GH₵5–9 for a 6-inch block, Greater Accra, November 2026 (Yen).",
+       "url": "https://yen.com.gh/real-estate/316213-building-a-house-ghana-prices-essential-building-materials-2026/"
       },
       {
-       "id": "b6",
-       "name": "6-inch block, typical",
-       "price": 6.5,
+       "id": "mid",
+       "name": "Typical",
+       "price": 7,
        "default": true,
-       "source": "6-inch cement block, middle of GH₵5–8, September 2026. A Q3 Greater Accra survey put the same block at GH₵6.20–7.80.",
-       "url": "https://yen.com.gh/real-estate/314452-building-materials-prices-ghana-2026-full-list-costs/"
+       "source": "6-inch sandcrete block, middle of GH₵5–9, Greater Accra, November 2026 (Yen).",
+       "url": "https://yen.com.gh/real-estate/316213-building-a-house-ghana-prices-essential-building-materials-2026/"
       },
       {
-       "id": "b6-high",
-       "name": "6-inch block, upper",
-       "price": 8,
-       "source": "Top of GH₵5–8 for a 6-inch cement block, September 2026.",
-       "url": "https://yen.com.gh/real-estate/314452-building-materials-prices-ghana-2026-full-list-costs/"
+       "id": "high",
+       "name": "Upper",
+       "price": 9,
+       "source": "Top of GH₵5–9 for a 6-inch block, Greater Accra, November 2026 (Yen).",
+       "url": "https://yen.com.gh/real-estate/316213-building-a-house-ghana-prices-essential-building-materials-2026/"
       },
       {
        "id": "b9-low",
@@ -478,7 +572,8 @@
        "source": "Top of GH₵7–11 for a 9-inch cement block, September 2026.",
        "url": "https://yen.com.gh/real-estate/314452-building-materials-prices-ghana-2026-full-list-costs/"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "ballast": {
      "price": 200,
@@ -512,7 +607,8 @@
        "source": "Top of GH₵600–2,000 for an aluminium sliding window, September 2026.",
        "url": "https://yen.com.gh/real-estate/314452-building-materials-prices-ghana-2026-full-list-costs/"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "doorIn": {
      "price": 1650,
@@ -541,7 +637,8 @@
        "source": "Top of GH₵800–2,500 for an interior wooden door, September 2026.",
        "url": "https://yen.com.gh/real-estate/314452-building-materials-prices-ghana-2026-full-list-costs/"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "doorOut": {
      "price": 1750,
@@ -570,7 +667,8 @@
        "source": "Top of the published GH₵1,750–8,000 range for a metal security door, September 2026.",
        "url": "https://yen.com.gh/real-estate/314452-building-materials-prices-ghana-2026-full-list-costs/"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "tiles": {
      "price": 120,
@@ -578,9 +676,10 @@
      "url": "https://www.modernghana.com/news/1427183/builders-in-accra-grapple-with-high-construction.html"
     },
     "ceiling": {
-     "price": 69,
-     "source": "Knauf 12.5mm plasterboard, GH₵200 for a 1200×2400mm board, about GH₵69 a square metre (Supply Master, Accra).",
-     "url": "https://supplymaster.store/collections/building-materials/products/knauf-standard-plasterboard-1200-2400-mm-12-5-mm"
+     "price": 65.97,
+     "source": "Gypsum plasterboard, middle of GH₵180–200 a sheet, Greater Accra, November 2026 (Yen), taken as 2.88 m².",
+     "url": "https://yen.com.gh/real-estate/316213-building-a-house-ghana-prices-essential-building-materials-2026/",
+     "checked": "2026-12-16"
     },
     "paint": {
      "price": 14.5,
@@ -609,13 +708,15 @@
        "source": "Middle of GH₵401–511 per 20 litres of exterior emulsion, September 2026.",
        "url": "https://yen.com.gh/real-estate/314452-building-materials-prices-ghana-2026-full-list-costs/"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "elecPoint": {
      "price": 110,
      "guide": true,
      "source": "About 8 metres of 2.5mm² cable from a 90m coil at the middle of GH₵470–610, plus a socket at the middle of GH₵20–60. Conduit is not in this figure.",
-     "url": "https://yen.com.gh/real-estate/314452-building-materials-prices-ghana-2026-full-list-costs/"
+     "url": "https://yen.com.gh/real-estate/314452-building-materials-prices-ghana-2026-full-list-costs/",
+     "checked": "2026-12-16"
     },
     "pipe": {
      "price": 5.4,
@@ -656,7 +757,8 @@
        "source": "Middle of GH₵95–125 a length of three-inch PVC, September 2026, taken as 6 metres. Waste pipes are a different job from the small supply line.",
        "url": "https://yen.com.gh/real-estate/314452-building-materials-prices-ghana-2026-full-list-costs/"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "wc": {
      "price": 1625,
@@ -685,7 +787,8 @@
        "source": "Top of GH₵750–2,500 for a water closet with cistern, September 2026.",
        "url": "https://yen.com.gh/real-estate/314452-building-materials-prices-ghana-2026-full-list-costs/"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "tank": {
      "price": 2008,
@@ -743,7 +846,8 @@
        "source": "Top of GH₵160–240 a day for a painter, Greater Accra, Q3 2026.",
        "url": "https://design.gabochie.com/building-cost-board/"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "spark": {
      "price": 280,
@@ -772,7 +876,8 @@
        "source": "Top of GH₵220–340 a day for an electrician, Greater Accra, Q3 2026.",
        "url": "https://design.gabochie.com/building-cost-board/"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "plumber": {
      "price": 280,
@@ -801,7 +906,8 @@
        "source": "Top of GH₵220–340 a day for a plumber, Greater Accra, Q3 2026.",
        "url": "https://design.gabochie.com/building-cost-board/"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "carpenter": {
      "price": 230,
@@ -830,7 +936,8 @@
        "source": "Top of GH₵180–280 a day for a carpenter, Greater Accra, Q3 2026.",
        "url": "https://design.gabochie.com/building-cost-board/"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "timber": {
      "guideFrom": "kenya"
@@ -896,7 +1003,7 @@
    "currency": "KES",
    "city": "Nairobi",
    "roof": "sheet",
-   "note": "Cement, steel, blocks, sand, ballast, roofing, trusses, windows, internal doors, tiles, paint and pipe are Nairobi retail ranges. The external door is the bottom of a wide published range. Wiring, ceiling boards, the ceiling frame and the plumber, electrician and painter day rates are guides. Carpenter, mason and labourer rates come from published Kenyan rates. Gutters and slab formwork are all-in contractor rates and carry their own labour. Kitchen cupboards are a guide built from published per-metre rates. The septic tank, wardrobes, boundary wall and gate use the middle or the ends of a published range, and the plot size is the usual Kenyan plot for that number of bedrooms. Each line with a menu lets you switch to another point in the published range. Quantities follow published planning takeoffs for a simple Nairobi bungalow: about 4 to 6 bags of cement per square metre of floor, 2.5 to 4 tonnes of steel on a 120 m² house, plus the finish and the plot works. A published all-in band is shown separately because it includes a builder's overhead and does not itemise this wall.",
+   "note": "Sand, ballast, windows, doors, ceiling boards, paint, pipe, water tanks, showers and sinks are asking prices from Nairobi sellers on Jiji, read on 16 December 2026. Cement, steel, blocks, roofing, trusses and tiles are Nairobi retail lists. Wiring and the ceiling frame are guides. All day rates are published 2026 Nairobi trade rates. Gutters and slab formwork are all-in contractor rates and carry their own labour. Kitchen cupboards are a guide built from published per-metre rates. The septic tank, wardrobes, boundary wall and gate use the middle or the ends of a published range, and the plot size is the usual Kenyan plot for that number of bedrooms. Each line with a menu lets you switch to another point in the published range. Quantities follow published planning takeoffs for a simple Nairobi bungalow: about 4 to 6 bags of cement per square metre of floor, 2.5 to 4 tonnes of steel on a 120 m² house, plus the finish and the plot works. A published all-in band is shown separately because it includes a builder's overhead and does not itemise this wall.",
    "items": {
     "cement": {
      "price": 780,
@@ -981,7 +1088,7 @@
     },
     "roof": {
      "price": 580,
-     "source": "Gauge-30 box profile, about KES 1,500–1,600 for a 3m sheet, taken as roughly 2.7 m² of cover.",
+     "source": "Gauge-30 box profile, about KES 1,500–1,600 for a 3m sheet, taken as roughly 2.7 m² of cover. On 16 December 2026 Jiji sellers listed new gauge-30 box profile at KES 490–600 a metre.",
      "url": "https://fixit-construction.com/prices",
      "options": [
       {
@@ -996,7 +1103,7 @@
        "name": "Gauge-30 box profile, typical",
        "price": 580,
        "default": true,
-       "source": "Gauge-30 box profile, about KES 1,500–1,600 for a 3m sheet, taken as roughly 2.7 m² of cover.",
+       "source": "Gauge-30 box profile, about KES 1,500–1,600 for a 3m sheet, taken as roughly 2.7 m² of cover. On 16 December 2026 Jiji sellers listed new gauge-30 box profile at KES 490–600 a metre.",
        "url": "https://fixit-construction.com/prices"
       },
       {
@@ -1006,36 +1113,38 @@
        "source": "Top of KES 1,500–1,600 for a 3m gauge-30 box sheet, taken as about 2.7 m² of cover.",
        "url": "https://fixit-construction.com/prices"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "sand": {
-     "price": 3910,
-     "source": "River sand, middle of KES 38,000–48,000 for an 18-tonne lorry, Nairobi, August 2026, taken as 11 m³. The 11 m³ is an assumed lorry volume: ask the supplier for the volume in cubic metres.",
-     "url": "https://suimas.co.ke/shop/house-construction/",
+     "price": 2909,
+     "source": "River sand, KES 32,000 a lorry load, the middle of 14 listings at KES 27,000–36,000 (Jiji, 16 December 2026). The load is taken as 18 tonnes or 11 m³: ask the supplier for the volume.",
+     "url": "https://jiji.co.ke/search?query=river+sand",
      "options": [
       {
        "id": "low",
-       "name": "River sand, lower",
-       "price": 3455,
-       "source": "Bottom of KES 38,000–48,000 for an 18-tonne lorry, Nairobi, August 2026, divided by 11 m³ (assumed lorry volume; damp sand varies).",
-       "url": "https://suimas.co.ke/shop/house-construction/"
+       "name": "Lower",
+       "price": 2455,
+       "source": "Lowest river sand lorry load, taken as 11 m³, KES 27,000 (Jiji, 16 December 2026).",
+       "url": "https://jiji.co.ke/search?query=river+sand"
       },
       {
        "id": "mid",
-       "name": "River sand, typical",
-       "price": 3910,
+       "name": "Typical",
+       "price": 2909,
        "default": true,
-       "source": "River sand, middle of KES 38,000–48,000 for an 18-tonne lorry, Nairobi, August 2026, taken as 11 m³. The 11 m³ is an assumed lorry volume: ask the supplier for the volume in cubic metres.",
-       "url": "https://suimas.co.ke/shop/house-construction/"
+       "source": "River sand, KES 32,000 a lorry load, the middle of 14 listings at KES 27,000–36,000 (Jiji, 16 December 2026). The load is taken as 18 tonnes or 11 m³: ask the supplier for the volume.",
+       "url": "https://jiji.co.ke/search?query=river+sand"
       },
       {
        "id": "high",
-       "name": "River sand, upper",
+       "name": "Upper",
        "price": 4364,
-       "source": "Top of KES 38,000–48,000 for an 18-tonne lorry, Nairobi, August 2026, divided by 11 m³ (assumed lorry volume).",
+       "source": "Top of KES 38,000–48,000 for an 18-tonne load, Nairobi, August 2026, divided by 11 m³ (assumed volume).",
        "url": "https://suimas.co.ke/shop/house-construction/"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "mason": {
      "price": 1600,
@@ -1064,7 +1173,8 @@
        "source": "Top of KES 1,200–2,000 a day for a mason, 2026 trade ranges.",
        "url": "https://jengahub.co.ke/blog/contractor-rates-kenya"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "hand": {
      "price": 800,
@@ -1093,65 +1203,68 @@
        "source": "Top of KES 600–1,000 a day for a casual labourer, 2026.",
        "url": "https://jengahub.co.ke/blog/contractor-rates-kenya"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "blocks": {
-     "price": 35,
-     "source": "6-inch concrete block, middle of KES 25–42, Nairobi, August 2026.",
-     "url": "https://suimas.co.ke/shop/house-construction/",
-     "options": [
-      {
-       "id": "b6-low",
-       "name": "6-inch block, lower",
-       "price": 25,
-       "source": "Bottom of KES 25–42 for a 6-inch concrete block, Nairobi, August 2026.",
-       "url": "https://suimas.co.ke/shop/house-construction/"
-      },
-      {
-       "id": "b6",
-       "name": "6-inch block, typical",
-       "price": 35,
-       "default": true,
-       "source": "6-inch concrete block, middle of KES 25–42, Nairobi, August 2026.",
-       "url": "https://suimas.co.ke/shop/house-construction/"
-      },
-      {
-       "id": "b6-high",
-       "name": "6-inch block, upper",
-       "price": 42,
-       "source": "Top of KES 25–42 for a 6-inch concrete block, Nairobi, August 2026.",
-       "url": "https://suimas.co.ke/shop/house-construction/"
-      }
-     ]
-    },
-    "ballast": {
-     "price": 2250,
-     "source": "Ballast, middle of KES 22,000–32,000 for an 18-tonne lorry, Nairobi, August 2026, taken as 12 m³. The 12 m³ is an assumed lorry volume: ask the supplier for the volume in cubic metres.",
-     "url": "https://suimas.co.ke/shop/house-construction/",
+     "price": 55,
+     "source": "6-inch concrete block, middle of KES 45–65, Nairobi, March 2026 (JengaHub). Two Jiji sellers listed hollow blocks at KES 58 and KES 75 on 16 December 2026.",
+     "url": "https://jengahub.co.ke/blog/building-materials-price-list-nairobi",
      "options": [
       {
        "id": "low",
-       "name": "Ballast, lower",
-       "price": 1833,
-       "source": "Bottom of KES 22,000–32,000 for an 18-tonne lorry, Nairobi, August 2026, divided by 12 m³ (assumed lorry volume).",
+       "name": "Lower",
+       "price": 35,
+       "source": "6-inch concrete block, middle of KES 25–42, Nairobi, August 2026 (Suimas).",
        "url": "https://suimas.co.ke/shop/house-construction/"
       },
       {
        "id": "mid",
-       "name": "Ballast, typical",
-       "price": 2250,
+       "name": "Typical",
+       "price": 55,
        "default": true,
-       "source": "Ballast, middle of KES 22,000–32,000 for an 18-tonne lorry, Nairobi, August 2026, taken as 12 m³. The 12 m³ is an assumed lorry volume: ask the supplier for the volume in cubic metres.",
-       "url": "https://suimas.co.ke/shop/house-construction/"
+       "source": "6-inch concrete block, middle of KES 45–65, Nairobi, March 2026 (JengaHub). Two Jiji sellers listed hollow blocks at KES 58 and KES 75 on 16 December 2026.",
+       "url": "https://jengahub.co.ke/blog/building-materials-price-list-nairobi"
       },
       {
        "id": "high",
-       "name": "Ballast, upper",
-       "price": 2667,
-       "source": "Top of KES 22,000–32,000 for an 18-tonne lorry, Nairobi, August 2026, divided by 12 m³ (assumed lorry volume).",
-       "url": "https://suimas.co.ke/shop/house-construction/"
+       "name": "Upper",
+       "price": 65,
+       "source": "Top of KES 45–65 for a 6-inch concrete block, Nairobi, March 2026 (JengaHub).",
+       "url": "https://jengahub.co.ke/blog/building-materials-price-list-nairobi"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
+    },
+    "ballast": {
+     "price": 2500,
+     "source": "Ballast, KES 30,000 a lorry load, the middle of 15 listings at KES 27,000–36,000 (Jiji, 16 December 2026). The load is taken as 18 tonnes or 12 m³: ask the supplier for the volume.",
+     "url": "https://jiji.co.ke/search?query=ballast",
+     "options": [
+      {
+       "id": "low",
+       "name": "Lower",
+       "price": 2250,
+       "source": "Lowest ballast lorry load, taken as 12 m³, KES 27,000 (Jiji, 16 December 2026).",
+       "url": "https://jiji.co.ke/search?query=ballast"
+      },
+      {
+       "id": "mid",
+       "name": "Typical",
+       "price": 2500,
+       "default": true,
+       "source": "Ballast, KES 30,000 a lorry load, the middle of 15 listings at KES 27,000–36,000 (Jiji, 16 December 2026). The load is taken as 18 tonnes or 12 m³: ask the supplier for the volume.",
+       "url": "https://jiji.co.ke/search?query=ballast"
+      },
+      {
+       "id": "high",
+       "name": "Upper",
+       "price": 3000,
+       "source": "Highest ballast lorry load, taken as 12 m³, KES 36,000 (Jiji, 16 December 2026).",
+       "url": "https://jiji.co.ke/search?query=ballast"
+      }
+     ],
+     "checked": "2026-12-16"
     },
     "timber": {
      "price": 2500,
@@ -1184,94 +1297,98 @@
        "guide": true
       }
      ],
-     "guide": true
+     "guide": true,
+     "checked": "2026-12-16"
     },
     "window": {
-     "price": 13250,
-     "source": "Aluminium window, middle of KES 8,500–18,000 an opening, Nairobi, August 2026.",
-     "url": "https://suimas.co.ke/shop/house-construction/",
+     "price": 10500,
+     "source": "Aluminium sliding window, KES 10,500, the middle of 14 listings at KES 7,000–25,300 (Jiji, 16 December 2026). Sizes differ between listings.",
+     "url": "https://jiji.co.ke/search?query=aluminium+sliding+window",
      "options": [
       {
-       "id": "win-low",
-       "name": "Smaller aluminium window",
-       "price": 8500,
-       "source": "Bottom of KES 8,500–18,000 for an aluminium window, Nairobi, August 2026.",
-       "url": "https://suimas.co.ke/shop/house-construction/"
+       "id": "low",
+       "name": "Lower",
+       "price": 7800,
+       "source": "Basic aluminium sliding window, KES 7,800 (Jiji, 16 December 2026).",
+       "url": "https://jiji.co.ke/search?query=aluminium+sliding+window"
       },
       {
-       "id": "win",
-       "name": "Typical aluminium window",
-       "price": 13250,
+       "id": "mid",
+       "name": "Typical",
+       "price": 10500,
        "default": true,
-       "source": "Aluminium window, middle of KES 8,500–18,000 an opening, Nairobi, August 2026.",
-       "url": "https://suimas.co.ke/shop/house-construction/"
+       "source": "Aluminium sliding window, KES 10,500, the middle of 14 listings at KES 7,000–25,300 (Jiji, 16 December 2026). Sizes differ between listings.",
+       "url": "https://jiji.co.ke/search?query=aluminium+sliding+window"
       },
       {
-       "id": "win-high",
-       "name": "Larger aluminium window",
-       "price": 18000,
-       "source": "Top of KES 8,500–18,000 for an aluminium window, Nairobi, August 2026.",
-       "url": "https://suimas.co.ke/shop/house-construction/"
+       "id": "high",
+       "name": "Upper",
+       "price": 18500,
+       "source": "Double sliding aluminium window, KES 18,500 (Jiji, 16 December 2026).",
+       "url": "https://jiji.co.ke/search?query=aluminium+sliding+window"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "doorIn": {
-     "price": 6250,
-     "source": "Interior flush door, middle of KES 3,500–9,000, Nairobi, August 2026.",
-     "url": "https://suimas.co.ke/shop/house-construction/",
+     "price": 3400,
+     "source": "Flush door, KES 3,400, the middle of 8 listings at KES 1,300–6,000 (Jiji, 16 December 2026). Frame, lock and hinges are extra.",
+     "url": "https://jiji.co.ke/search?query=flush+door",
      "options": [
       {
-       "id": "din-low",
-       "name": "Basic flush door",
-       "price": 3500,
-       "source": "Bottom of KES 3,500–9,000 for an interior flush door, Nairobi, August 2026.",
-       "url": "https://suimas.co.ke/shop/house-construction/"
+       "id": "low",
+       "name": "Lower",
+       "price": 2800,
+       "source": "Embossed flush door, KES 2,800 (Jiji, 16 December 2026).",
+       "url": "https://jiji.co.ke/search?query=flush+door"
       },
       {
-       "id": "din",
-       "name": "Typical flush door",
-       "price": 6250,
+       "id": "mid",
+       "name": "Typical",
+       "price": 3400,
        "default": true,
-       "source": "Interior flush door, middle of KES 3,500–9,000, Nairobi, August 2026.",
-       "url": "https://suimas.co.ke/shop/house-construction/"
+       "source": "Flush door, KES 3,400, the middle of 8 listings at KES 1,300–6,000 (Jiji, 16 December 2026). Frame, lock and hinges are extra.",
+       "url": "https://jiji.co.ke/search?query=flush+door"
       },
       {
-       "id": "din-high",
-       "name": "Better flush door",
-       "price": 9000,
-       "source": "Top of KES 3,500–9,000 for an interior flush door, Nairobi, August 2026.",
-       "url": "https://suimas.co.ke/shop/house-construction/"
+       "id": "high",
+       "name": "Upper",
+       "price": 6000,
+       "source": "Modern flush door, KES 6,000 (Jiji, 16 December 2026).",
+       "url": "https://jiji.co.ke/search?query=flush+door"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "doorOut": {
-     "price": 15000,
-     "source": "Plain steel security door at the bottom of the KES 15,000–60,000 range published for March 2026. Most doors in that range cost more.",
-     "url": "https://aalisstudios.com/blog/materials-needed-to-build-a-3-bedroom-house-kenya/",
+     "price": 24000,
+     "source": "Security steel door, KES 24,000, the middle of 6 listings at KES 19,999–37,000 (Jiji, 16 December 2026). Double doors cost more.",
+     "url": "https://jiji.co.ke/search?query=steel+door",
      "options": [
       {
-       "id": "dout",
-       "name": "Plain steel security door",
-       "price": 15000,
+       "id": "low",
+       "name": "Lower",
+       "price": 20000,
+       "source": "Heavy steel door, KES 20,000 (Jiji, 16 December 2026).",
+       "url": "https://jiji.co.ke/search?query=steel+door"
+      },
+      {
+       "id": "mid",
+       "name": "Typical",
+       "price": 24000,
        "default": true,
-       "source": "Plain steel security door at the bottom of the KES 15,000–60,000 range published for March 2026. Most doors in that range cost more.",
-       "url": "https://aalisstudios.com/blog/materials-needed-to-build-a-3-bedroom-house-kenya/"
+       "source": "Security steel door, KES 24,000, the middle of 6 listings at KES 19,999–37,000 (Jiji, 16 December 2026). Double doors cost more.",
+       "url": "https://jiji.co.ke/search?query=steel+door"
       },
       {
-       "id": "dout-mid",
-       "name": "Mid-range security door",
-       "price": 37500,
-       "source": "Middle of the KES 15,000–60,000 range published for a steel security door, March 2026.",
-       "url": "https://aalisstudios.com/blog/materials-needed-to-build-a-3-bedroom-house-kenya/"
-      },
-      {
-       "id": "dout-high",
-       "name": "Premium security door",
-       "price": 60000,
-       "source": "Top of the KES 15,000–60,000 range published for a steel security door, March 2026.",
-       "url": "https://aalisstudios.com/blog/materials-needed-to-build-a-3-bedroom-house-kenya/"
+       "id": "high",
+       "name": "Upper",
+       "price": 37000,
+       "source": "Single security steel door, 2,100mm high, KES 37,000 (Jiji, 16 December 2026).",
+       "url": "https://jiji.co.ke/search?query=steel+door"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "tiles": {
      "price": 1500,
@@ -1300,108 +1417,102 @@
        "source": "Top of KES 800–2,200 per m² for ceramic floor tiles, Nairobi, August 2026.",
        "url": "https://suimas.co.ke/shop/house-construction/"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "ceiling": {
-     "price": 182,
-     "guide": true,
-     "source": "Gypsum board, middle of KES 460–620 for a 4×8 ft sheet, August 2026, taken as 3 m². The metal frame is not included.",
-     "url": "https://suimas.co.ke/shop/house-construction/",
+     "price": 268.46,
+     "source": "9mm gypsum board, KES 800 a 4×8 ft sheet, the middle of 12 listings at KES 699–900 (Jiji, 16 December 2026), about 2.98 m². The metal frame is a separate line.",
+     "url": "https://jiji.co.ke/search?query=gypsum+board+9mm",
      "options": [
       {
-       "id": "gyp-low",
-       "name": "Gypsum board, lower",
-       "price": 153.33,
-       "guide": true,
-       "source": "Bottom of KES 460–620 for a 4×8 ft gypsum sheet, August 2026, taken as 3 m². The metal frame is not included.",
-       "url": "https://suimas.co.ke/shop/house-construction/"
+       "id": "low",
+       "name": "Lower",
+       "price": 234.56,
+       "source": "Dragon 9mm board, a sheet of about 2.98 m², KES 699 (Jiji, 16 December 2026).",
+       "url": "https://jiji.co.ke/search?query=gypsum+board+9mm"
       },
       {
-       "id": "gyp",
-       "name": "Gypsum board, typical",
-       "price": 182,
-       "guide": true,
+       "id": "mid",
+       "name": "Typical",
+       "price": 268.46,
        "default": true,
-       "source": "Gypsum board, middle of KES 460–620 for a 4×8 ft sheet, August 2026, taken as 3 m². The metal frame is not included.",
-       "url": "https://suimas.co.ke/shop/house-construction/"
+       "source": "9mm gypsum board, KES 800 a 4×8 ft sheet, the middle of 12 listings at KES 699–900 (Jiji, 16 December 2026), about 2.98 m². The metal frame is a separate line.",
+       "url": "https://jiji.co.ke/search?query=gypsum+board+9mm"
       },
       {
-       "id": "gyp-high",
-       "name": "Gypsum board, upper",
-       "price": 206.67,
-       "guide": true,
-       "source": "Top of KES 460–620 for a 4×8 ft gypsum sheet, August 2026, taken as 3 m². The metal frame is not included.",
-       "url": "https://suimas.co.ke/shop/house-construction/"
+       "id": "high",
+       "name": "Upper",
+       "price": 436.24,
+       "source": "Moisture-resistant 9mm board, a sheet of about 2.98 m², KES 1,300 (Jiji, 16 December 2026).",
+       "url": "https://jiji.co.ke/search?query=gypsum+board+9mm"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "paint": {
-     "price": 100,
-     "source": "Interior emulsion, middle of KES 1,200–2,800 per 20 litres, August 2026, so about KES 100 a litre.",
-     "url": "https://suimas.co.ke/shop/house-construction/",
+     "price": 225,
+     "source": "Crown Covermatt and similar emulsion, KES 4,500 for 20 litres, the middle of 5 listings at KES 4,200–4,700 (Jiji, 16 December 2026).",
+     "url": "https://jiji.co.ke/search?query=crown+covermatt+20l",
      "options": [
       {
-       "id": "paint-low",
-       "name": "Interior emulsion, lower",
-       "price": 60,
-       "source": "Bottom of KES 1,200–2,800 per 20 litres of interior emulsion, August 2026.",
-       "url": "https://suimas.co.ke/shop/house-construction/"
-      },
-      {
-       "id": "paint",
-       "name": "Interior emulsion, typical",
+       "id": "low",
+       "name": "Lower",
        "price": 100,
-       "default": true,
-       "source": "Interior emulsion, middle of KES 1,200–2,800 per 20 litres, August 2026, so about KES 100 a litre.",
+       "source": "Budget interior emulsion, middle of KES 1,200–2,800 for 20 litres, August 2026 (Suimas).",
        "url": "https://suimas.co.ke/shop/house-construction/"
       },
       {
-       "id": "paint-high",
-       "name": "Interior emulsion, upper",
-       "price": 140,
-       "source": "Top of KES 1,200–2,800 per 20 litres of interior emulsion, August 2026.",
-       "url": "https://suimas.co.ke/shop/house-construction/"
+       "id": "mid",
+       "name": "Typical",
+       "price": 225,
+       "default": true,
+       "source": "Crown Covermatt and similar emulsion, KES 4,500 for 20 litres, the middle of 5 listings at KES 4,200–4,700 (Jiji, 16 December 2026).",
+       "url": "https://jiji.co.ke/search?query=crown+covermatt+20l"
+      },
+      {
+       "id": "high",
+       "name": "Upper",
+       "price": 675,
+       "source": "Crown Vinyl Matt luxury emulsion, KES 13,500 for 20 litres (Jiji, 16 December 2026).",
+       "url": "https://jiji.co.ke/search?query=crown+covermatt+20l"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "elecPoint": {
-     "price": 770,
+     "price": 499,
+     "source": "Guide: 8 metres of 2.5mm twin-with-earth cable at about KES 41 a metre (KES 3,700 for 90m at most sellers, Jiji, 16 December 2026), 3 metres of conduit at KES 40 and KES 50 for a socket (JengaHub, March 2026).",
+     "url": "https://jiji.co.ke/search?query=2.5mm+twin+with+earth+cable",
      "guide": true,
-     "source": "About 8 metres of 2.5mm cable at the middle of KES 60–90 a metre, 3 metres of conduit at the middle of KES 30–50, and KES 50 for a socket.",
-     "url": "https://jengahub.co.ke/blog/building-materials-price-list-nairobi"
+     "checked": "2026-12-16"
     },
     "pipe": {
-     "price": 100,
-     "source": "PPR pipe, 1/2 inch, middle of KES 80–120 a metre, Nairobi.",
-     "url": "https://jengahub.co.ke/blog/building-materials-price-list-nairobi",
+     "price": 38,
+     "source": "PPR pipe, 20mm (1/2 inch), KES 3,600–3,800 for a 100m roll, about KES 38 a metre (Jiji, 16 December 2026).",
+     "url": "https://jiji.co.ke/search?query=ppr+pipe+20mm",
      "options": [
       {
-       "id": "pipe-low",
-       "name": "Half-inch PPR, lower",
-       "price": 80,
-       "source": "Bottom of KES 80–120 a metre for 1/2 inch PPR pipe, Nairobi.",
-       "url": "https://jengahub.co.ke/blog/building-materials-price-list-nairobi"
-      },
-      {
-       "id": "pipe",
-       "name": "Half-inch PPR, typical",
-       "price": 100,
+       "id": "mid",
+       "name": "Typical",
+       "price": 38,
        "default": true,
-       "source": "PPR pipe, 1/2 inch, middle of KES 80–120 a metre, Nairobi.",
-       "url": "https://jengahub.co.ke/blog/building-materials-price-list-nairobi"
+       "source": "PPR pipe, 20mm (1/2 inch), KES 3,600–3,800 for a 100m roll, about KES 38 a metre (Jiji, 16 December 2026).",
+       "url": "https://jiji.co.ke/search?query=ppr+pipe+20mm"
       },
       {
-       "id": "pipe-high",
-       "name": "Half-inch PPR, upper",
-       "price": 120,
-       "source": "Top of KES 80–120 a metre for 1/2 inch PPR pipe, Nairobi.",
+       "id": "high",
+       "name": "Upper",
+       "price": 100,
+       "source": "PPR pipe, 1/2 inch, middle of KES 80–120 a metre, Nairobi, March 2026 (JengaHub).",
        "url": "https://jengahub.co.ke/blog/building-materials-price-list-nairobi"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "wc": {
      "price": 12000,
-     "source": "Close-coupled toilet set (pan, cistern and seat), KES 12,000, Shabbiri Hardware, Ongata Rongai, online list viewed 20 Nov 2026. The WC connector and flexi hose may be extra.",
+     "source": "Close-coupled toilet set (pan, cistern and seat), KES 12,000, Shabbiri Hardware, Ongata Rongai, online list viewed 20 Nov 2026. The WC connector and flexi hose may be extra. On 16 December 2026 Jiji sellers listed complete toilet sets mostly at KES 10,500–15,000.",
      "url": "https://shabbirihardware.com/white-close-couple",
      "options": [
       {
@@ -1416,7 +1527,7 @@
        "name": "Standard close-coupled set",
        "price": 12000,
        "default": true,
-       "source": "Close-coupled toilet set (Synnova), KES 12,000, Shabbiri Hardware, viewed 20 Nov 2026.",
+       "source": "Close-coupled toilet set (pan, cistern and seat), KES 12,000, Shabbiri Hardware, Ongata Rongai, online list viewed 20 Nov 2026. The WC connector and flexi hose may be extra. On 16 December 2026 Jiji sellers listed complete toilet sets mostly at KES 10,500–15,000.",
        "url": "https://shabbirihardware.com/white-close-couple"
       },
       {
@@ -1426,154 +1537,165 @@
        "source": "Chicago dual top-flush toilet suite with seat and mechanism, KES 17,415, CTM Kenya, viewed 20 Nov 2026.",
        "url": "https://ctm.co.ke/chicago-white-dual-top-flush-toilet-suite-9220-product.html"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "tank": {
-     "price": 8000,
-     "source": "1,000 litre water tank (Jumbo), KES 8,000, Shabbiri Hardware, viewed 20 Nov 2026. Stand, fittings and delivery are extra.",
-     "url": "https://shabbirihardware.com/1000ltr-jumbo-water-tank",
+     "price": 9600,
+     "source": "1,000 litre upright tank, KES 9,600, the middle of 9 listings at KES 9,000–12,000 (Jiji, 16 December 2026), most with delivery. Stand and fittings are extra.",
+     "url": "https://jiji.co.ke/search?query=1000+litres+tank",
      "options": [
       {
-       "id": "tank-mid",
-       "name": "1,000 litre tank, standard",
-       "price": 8000,
-       "default": true,
-       "source": "1,000 litre Jumbo water tank, KES 8,000, Shabbiri Hardware, viewed 20 Nov 2026.",
-       "url": "https://shabbirihardware.com/1000ltr-jumbo-water-tank"
+       "id": "low",
+       "name": "Lower",
+       "price": 9000,
+       "source": "Bora 1,000 litre tank, KES 9,000 (Jiji, 16 December 2026).",
+       "url": "https://jiji.co.ke/search?query=1000+litres+tank"
       },
       {
-       "id": "tank-high",
-       "name": "1,000 litre tank, premium brand",
-       "price": 12735,
-       "source": "Vee Tank 1,000 litres, KES 12,735, Shabbiri Hardware, viewed 20 Nov 2026.",
-       "url": "https://shabbirihardware.com/vee-tank-1000-litres-water-tank-kenya"
+       "id": "mid",
+       "name": "Typical",
+       "price": 9600,
+       "default": true,
+       "source": "1,000 litre upright tank, KES 9,600, the middle of 9 listings at KES 9,000–12,000 (Jiji, 16 December 2026), most with delivery. Stand and fittings are extra.",
+       "url": "https://jiji.co.ke/search?query=1000+litres+tank"
+      },
+      {
+       "id": "high",
+       "name": "Upper",
+       "price": 12000,
+       "source": "Roto 1,000 litre tank, delivered, KES 12,000 (Jiji, 16 December 2026).",
+       "url": "https://jiji.co.ke/search?query=1000+litres+tank"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "painter": {
-     "price": 1950,
-     "guide": true,
-     "source": "Guide: KeNHA publishes no separate painter rate, so this uses its artisan day rates, KES 1,700–2,200 (Grades II–I), Nairobi Region, Price Reference Guide, May 2026. Middle used.",
-     "url": "https://kenha.co.ke/wp-content/uploads/2026/06/Price-Reference-Guide-May-2026-v1.pdf",
+     "price": 1150,
+     "source": "Painter day rate, middle of KES 800–1,500, Nairobi, March 2026 (JengaHub, page rechecked 16 December 2026).",
+     "url": "https://jengahub.co.ke/blog/contractor-rates-kenya",
      "options": [
       {
        "id": "low",
-       "name": "Artisan Grade II",
-       "price": 1700,
-       "source": "Artisan Grade II, KES 1,700 a day, Nairobi Region, KeNHA, May 2026, used as a guide for a painter.",
-       "url": "https://kenha.co.ke/wp-content/uploads/2026/06/Price-Reference-Guide-May-2026-v1.pdf"
+       "name": "Lower",
+       "price": 800,
+       "source": "Bottom of the published Nairobi painter day rate, March 2026 (JengaHub).",
+       "url": "https://jengahub.co.ke/blog/contractor-rates-kenya"
       },
       {
        "id": "mid",
-       "name": "Typical artisan day rate",
-       "price": 1950,
+       "name": "Typical",
+       "price": 1150,
        "default": true,
-       "source": "Middle of KES 1,700–2,200 a day for an artisan, Nairobi Region, KeNHA, May 2026, used as a guide for a painter.",
-       "url": "https://kenha.co.ke/wp-content/uploads/2026/06/Price-Reference-Guide-May-2026-v1.pdf"
+       "source": "Painter day rate, middle of KES 800–1,500, Nairobi, March 2026 (JengaHub, page rechecked 16 December 2026).",
+       "url": "https://jengahub.co.ke/blog/contractor-rates-kenya"
       },
       {
        "id": "high",
-       "name": "Artisan Grade I",
-       "price": 2200,
-       "source": "Artisan Grade I, KES 2,200 a day, Nairobi Region, KeNHA, May 2026, used as a guide for a painter.",
-       "url": "https://kenha.co.ke/wp-content/uploads/2026/06/Price-Reference-Guide-May-2026-v1.pdf"
+       "name": "Upper",
+       "price": 1500,
+       "source": "Top of the published Nairobi painter day rate, March 2026 (JengaHub).",
+       "url": "https://jengahub.co.ke/blog/contractor-rates-kenya"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "spark": {
-     "price": 1950,
-     "guide": true,
-     "source": "Guide: KeNHA publishes no separate electrician rate, so this uses its artisan day rates, KES 1,700–2,200 (Grades II–I), Nairobi Region, Price Reference Guide, May 2026. Middle used.",
-     "url": "https://kenha.co.ke/wp-content/uploads/2026/06/Price-Reference-Guide-May-2026-v1.pdf",
+     "price": 2000,
+     "source": "Electrician day rate, middle of KES 1,500–2,500, Nairobi, March 2026 (JengaHub, page rechecked 16 December 2026).",
+     "url": "https://jengahub.co.ke/blog/contractor-rates-kenya",
      "options": [
       {
        "id": "low",
-       "name": "Artisan Grade II",
-       "price": 1700,
-       "source": "Artisan Grade II, KES 1,700 a day, Nairobi Region, KeNHA, May 2026, used as a guide for a electrician.",
-       "url": "https://kenha.co.ke/wp-content/uploads/2026/06/Price-Reference-Guide-May-2026-v1.pdf"
+       "name": "Lower",
+       "price": 1500,
+       "source": "Bottom of the published Nairobi electrician day rate, March 2026 (JengaHub).",
+       "url": "https://jengahub.co.ke/blog/contractor-rates-kenya"
       },
       {
        "id": "mid",
-       "name": "Typical artisan day rate",
-       "price": 1950,
+       "name": "Typical",
+       "price": 2000,
        "default": true,
-       "source": "Middle of KES 1,700–2,200 a day for an artisan, Nairobi Region, KeNHA, May 2026, used as a guide for a electrician.",
-       "url": "https://kenha.co.ke/wp-content/uploads/2026/06/Price-Reference-Guide-May-2026-v1.pdf"
+       "source": "Electrician day rate, middle of KES 1,500–2,500, Nairobi, March 2026 (JengaHub, page rechecked 16 December 2026).",
+       "url": "https://jengahub.co.ke/blog/contractor-rates-kenya"
       },
       {
        "id": "high",
-       "name": "Artisan Grade I",
-       "price": 2200,
-       "source": "Artisan Grade I, KES 2,200 a day, Nairobi Region, KeNHA, May 2026, used as a guide for a electrician.",
-       "url": "https://kenha.co.ke/wp-content/uploads/2026/06/Price-Reference-Guide-May-2026-v1.pdf"
+       "name": "Upper",
+       "price": 2500,
+       "source": "Top of the published Nairobi electrician day rate, March 2026 (JengaHub).",
+       "url": "https://jengahub.co.ke/blog/contractor-rates-kenya"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "plumber": {
-     "price": 1950,
-     "guide": true,
-     "source": "Guide: KeNHA publishes no separate plumber rate, so this uses its artisan day rates, KES 1,700–2,200 (Grades II–I), Nairobi Region, Price Reference Guide, May 2026. Middle used.",
-     "url": "https://kenha.co.ke/wp-content/uploads/2026/06/Price-Reference-Guide-May-2026-v1.pdf",
+     "price": 2000,
+     "source": "Plumber day rate, middle of KES 1,500–2,500, Nairobi, March 2026 (JengaHub, page rechecked 16 December 2026).",
+     "url": "https://jengahub.co.ke/blog/contractor-rates-kenya",
      "options": [
       {
        "id": "low",
-       "name": "Artisan Grade II",
-       "price": 1700,
-       "source": "Artisan Grade II, KES 1,700 a day, Nairobi Region, KeNHA, May 2026, used as a guide for a plumber.",
-       "url": "https://kenha.co.ke/wp-content/uploads/2026/06/Price-Reference-Guide-May-2026-v1.pdf"
+       "name": "Lower",
+       "price": 1500,
+       "source": "Bottom of the published Nairobi plumber day rate, March 2026 (JengaHub).",
+       "url": "https://jengahub.co.ke/blog/contractor-rates-kenya"
       },
       {
        "id": "mid",
-       "name": "Typical artisan day rate",
-       "price": 1950,
+       "name": "Typical",
+       "price": 2000,
        "default": true,
-       "source": "Middle of KES 1,700–2,200 a day for an artisan, Nairobi Region, KeNHA, May 2026, used as a guide for a plumber.",
-       "url": "https://kenha.co.ke/wp-content/uploads/2026/06/Price-Reference-Guide-May-2026-v1.pdf"
+       "source": "Plumber day rate, middle of KES 1,500–2,500, Nairobi, March 2026 (JengaHub, page rechecked 16 December 2026).",
+       "url": "https://jengahub.co.ke/blog/contractor-rates-kenya"
       },
       {
        "id": "high",
-       "name": "Artisan Grade I",
-       "price": 2200,
-       "source": "Artisan Grade I, KES 2,200 a day, Nairobi Region, KeNHA, May 2026, used as a guide for a plumber.",
-       "url": "https://kenha.co.ke/wp-content/uploads/2026/06/Price-Reference-Guide-May-2026-v1.pdf"
+       "name": "Upper",
+       "price": 2500,
+       "source": "Top of the published Nairobi plumber day rate, March 2026 (JengaHub).",
+       "url": "https://jengahub.co.ke/blog/contractor-rates-kenya"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "carpenter": {
-     "price": 1350,
-     "source": "Carpenter day rate, middle of KES 900 (Grade II) to KES 1,800 (Grade I), Nairobi Region, KeNHA Price Reference Guide, May 2026.",
-     "url": "https://kenha.co.ke/wp-content/uploads/2026/06/Price-Reference-Guide-May-2026-v1.pdf",
+     "price": 1400,
+     "source": "Carpenter day rate, middle of KES 1,000–1,800, Nairobi, March 2026 (JengaHub, page rechecked 16 December 2026).",
+     "url": "https://jengahub.co.ke/blog/contractor-rates-kenya",
      "options": [
       {
        "id": "low",
-       "name": "Carpenter Grade II",
-       "price": 900,
-       "source": "Carpenter Grade II, KES 900 a day, Nairobi Region, KeNHA Price Reference Guide, May 2026.",
-       "url": "https://kenha.co.ke/wp-content/uploads/2026/06/Price-Reference-Guide-May-2026-v1.pdf"
+       "name": "Lower",
+       "price": 1000,
+       "source": "Bottom of the published Nairobi carpenter day rate, March 2026 (JengaHub).",
+       "url": "https://jengahub.co.ke/blog/contractor-rates-kenya"
       },
       {
        "id": "mid",
-       "name": "Typical day rate",
-       "price": 1350,
+       "name": "Typical",
+       "price": 1400,
        "default": true,
-       "source": "Middle of KES 900–1,800 a day for a carpenter (Grades II and I), Nairobi Region, KeNHA Price Reference Guide, May 2026.",
-       "url": "https://kenha.co.ke/wp-content/uploads/2026/06/Price-Reference-Guide-May-2026-v1.pdf"
+       "source": "Carpenter day rate, middle of KES 1,000–1,800, Nairobi, March 2026 (JengaHub, page rechecked 16 December 2026).",
+       "url": "https://jengahub.co.ke/blog/contractor-rates-kenya"
       },
       {
        "id": "high",
-       "name": "Carpenter Grade I",
+       "name": "Upper",
        "price": 1800,
-       "source": "Carpenter Grade I, KES 1,800 a day, Nairobi Region, KeNHA Price Reference Guide, May 2026.",
-       "url": "https://kenha.co.ke/wp-content/uploads/2026/06/Price-Reference-Guide-May-2026-v1.pdf"
+       "source": "Top of the published Nairobi carpenter day rate, March 2026 (JengaHub).",
+       "url": "https://jengahub.co.ke/blog/contractor-rates-kenya"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "ceilingFrame": {
      "price": 325,
      "guide": true,
      "source": "Middle of KES 250–400 per m² for metal ceiling framework, screws and jointing, from a 2026 Nairobi split of a plain gypsum ceiling. The board is a separate line. Fixing labour is with the carpenter, not in this rate.",
-     "url": "https://interiors.hauzisha.co.ke/gypsum-ceiling-price-kenya/"
+     "url": "https://interiors.hauzisha.co.ke/gypsum-ceiling-price-kenya/",
+     "checked": "2026-12-16"
     },
     "gutter": {
      "price": 1060,
@@ -1611,75 +1733,63 @@
     },
     "shower": {
      "price": 2500,
-     "source": "Instant electric shower, KES 2,500, Buy More Mall Kenya list of 28 September 2026. The cable for it is not in this line.",
-     "url": "https://www.buymoremall.co.ke/blog/bathroom-and-kitchen-plumbing-fittings-price-kenya",
+     "source": "Instant electric shower head, KES 2,500, the middle of 13 listings at KES 999–6,500 (Jiji, 16 December 2026). The cable for it is not in this line.",
+     "url": "https://jiji.co.ke/search?query=instant+shower",
      "options": [
       {
-       "id": "instant",
-       "name": "Instant electric shower",
+       "id": "low",
+       "name": "Lower",
+       "price": 1100,
+       "source": "Lorenzetti instant shower, KES 1,100 (Jiji, 16 December 2026).",
+       "url": "https://jiji.co.ke/search?query=instant+shower"
+      },
+      {
+       "id": "mid",
+       "name": "Typical",
        "price": 2500,
        "default": true,
-       "source": "Instant shower (Ducha), KES 2,500, Buy More Mall Kenya, 28 September 2026.",
-       "url": "https://www.buymoremall.co.ke/blog/bathroom-and-kitchen-plumbing-fittings-price-kenya"
+       "source": "Instant electric shower head, KES 2,500, the middle of 13 listings at KES 999–6,500 (Jiji, 16 December 2026). The cable for it is not in this line.",
+       "url": "https://jiji.co.ke/search?query=instant+shower"
       },
       {
-       "id": "mixer",
-       "name": "Mixer shower",
-       "price": 6500,
-       "source": "Taps mixer, KES 6,500, on the same Buy More Mall list.",
-       "url": "https://www.buymoremall.co.ke/blog/bathroom-and-kitchen-plumbing-fittings-price-kenya"
-      },
-      {
-       "id": "instant-4t",
-       "name": "Instant shower, 4 temperatures",
-       "price": 3100,
-       "source": "Enerbras Enershower 4T instant shower, KES 3,100, Shabbiri Hardware, viewed 20 Nov 2026.",
-       "url": "https://shabbirihardware.com/enershower-4t"
-      },
-      {
-       "id": "instant-premium",
-       "name": "Instant shower, premium",
-       "price": 5250,
-       "source": "Lorenzetti Relax Ultra 4,600 W instant shower, KES 5,250, Shabbiri Hardware, viewed 20 Nov 2026.",
-       "url": "https://shabbirihardware.com/instant-shower-relax-ultra"
+       "id": "high",
+       "name": "Upper",
+       "price": 4500,
+       "source": "Lorenzetti Maxi Ducha instant shower, KES 4,500 (Jiji, 16 December 2026).",
+       "url": "https://jiji.co.ke/search?query=instant+shower"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "sink": {
-     "price": 1300,
-     "source": "Single kitchen sink, KES 1,300, Buy More Mall Kenya list of 28 September 2026. The kitchen tap is not in this line.",
-     "url": "https://www.buymoremall.co.ke/blog/bathroom-and-kitchen-plumbing-fittings-price-kenya",
+     "price": 4500,
+     "source": "Single-bowl stainless sink, KES 4,500, the middle of 13 listings at KES 2,300–6,800 (Jiji, 16 December 2026). The kitchen tap is not in this line.",
+     "url": "https://jiji.co.ke/search?query=kitchen+sink+single+bowl",
      "options": [
       {
-       "id": "single",
-       "name": "Single bowl sink",
-       "price": 1300,
+       "id": "low",
+       "name": "Lower",
+       "price": 2500,
+       "source": "Basic single-bowl sink, KES 2,500 (Jiji, 16 December 2026).",
+       "url": "https://jiji.co.ke/search?query=kitchen+sink+single+bowl"
+      },
+      {
+       "id": "mid",
+       "name": "Typical",
+       "price": 4500,
        "default": true,
-       "source": "Single kitchen sink, KES 1,300, Buy More Mall Kenya, 28 September 2026.",
-       "url": "https://www.buymoremall.co.ke/blog/bathroom-and-kitchen-plumbing-fittings-price-kenya"
+       "source": "Single-bowl stainless sink, KES 4,500, the middle of 13 listings at KES 2,300–6,800 (Jiji, 16 December 2026). The kitchen tap is not in this line.",
+       "url": "https://jiji.co.ke/search?query=kitchen+sink+single+bowl"
       },
       {
-       "id": "large",
-       "name": "Larger sink",
-       "price": 1800,
-       "source": "Larger single-bowl sink, KES 1,800, on the same list.",
-       "url": "https://www.buymoremall.co.ke/blog/bathroom-and-kitchen-plumbing-fittings-price-kenya"
-      },
-      {
-       "id": "bowl-hd",
-       "name": "Heavy-duty steel bowl",
-       "price": 2000,
-       "source": "Stainless steel kitchen sink bowl, KES 2,000, Shabbiri Hardware, viewed 20 Nov 2026.",
-       "url": "https://shabbirihardware.com/kitchen-sink-bowl-only"
-      },
-      {
-       "id": "modern",
-       "name": "Modern single sink",
-       "price": 9999,
-       "source": "Kitchen sink single modern (HM6045), KES 9,999, Shabbiri Hardware, viewed 20 Nov 2026.",
-       "url": "https://shabbirihardware.com/stylish-single-bowl-ks"
+       "id": "high",
+       "name": "Upper",
+       "price": 6500,
+       "source": "Larger single-bowl sink, KES 6,500 (Jiji, 16 December 2026).",
+       "url": "https://jiji.co.ke/search?query=kitchen+sink+single+bowl"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "septic": {
      "price": 140000,
@@ -1712,7 +1822,8 @@
        "allIn": true
       }
      ],
-     "allIn": true
+     "allIn": true,
+     "checked": "2026-12-16"
     },
     "kitchen": {
      "price": 67550,
@@ -1787,7 +1898,7 @@
     "boundary": {
      "price": 6000,
      "source": "Machine-cut stone boundary wall, middle of KES 5,400–6,600 a metre near Nairobi, September 2026. Plaster, paint and the gate are not in this rate. A 50 by 100 ft plot at this rate lands inside the published KES 480,000–560,000 total.",
-     "url": "https://swiftpesa.co.ke/calculator/perimeter-wall-cost-calculator/",
+     "url": "https://mulabase.com/calculator/perimeter-wall-cost-calculator/",
      "options": [
       {
        "id": "chain",
@@ -1811,23 +1922,24 @@
        "price": 6000,
        "default": true,
        "source": "Middle of KES 5,400–6,600 a metre for a machine-cut stone wall near Nairobi, September 2026.",
-       "url": "https://swiftpesa.co.ke/calculator/perimeter-wall-cost-calculator/",
+       "url": "https://mulabase.com/calculator/perimeter-wall-cost-calculator/",
        "allIn": true
       }
      ],
-     "allIn": true
+     "allIn": true,
+     "checked": "2026-12-16"
     },
     "gate": {
      "price": 115000,
      "source": "One vehicle gate, middle of about KES 80,000–150,000, the range a September 2026 Nairobi wall calculator leaves out of the per-metre rate.",
-     "url": "https://swiftpesa.co.ke/calculator/perimeter-wall-cost-calculator/",
+     "url": "https://mulabase.com/calculator/perimeter-wall-cost-calculator/",
      "options": [
       {
        "id": "low",
        "name": "Simpler vehicle gate",
        "price": 80000,
        "source": "Bottom of about KES 80,000–150,000 for a vehicle gate, September 2026.",
-       "url": "https://swiftpesa.co.ke/calculator/perimeter-wall-cost-calculator/"
+       "url": "https://mulabase.com/calculator/perimeter-wall-cost-calculator/"
       },
       {
        "id": "mid",
@@ -1835,16 +1947,17 @@
        "price": 115000,
        "default": true,
        "source": "Middle of about KES 80,000–150,000 for a vehicle gate, September 2026.",
-       "url": "https://swiftpesa.co.ke/calculator/perimeter-wall-cost-calculator/"
+       "url": "https://mulabase.com/calculator/perimeter-wall-cost-calculator/"
       },
       {
        "id": "high",
        "name": "Heavier vehicle gate",
        "price": 150000,
        "source": "Top of about KES 80,000–150,000 for a vehicle gate, September 2026.",
-       "url": "https://swiftpesa.co.ke/calculator/perimeter-wall-cost-calculator/"
+       "url": "https://mulabase.com/calculator/perimeter-wall-cost-calculator/"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     }
    },
    "finished": {
@@ -1889,7 +2002,7 @@
     "url": "https://www.heirstoneconsulting.com/pages/report-africa-construction-costs"
    },
    "why": "Heirstone's 2026 city note: duty and VAT add 57 to 59% to imported cement, and a small-job contractor margin in Nairobi is about 15%. KenyaHub's KES 36,000 to 42,500 a square metre includes a builder. This receipt does not.",
-   "pricesDated": "August to November 2026"
+   "pricesDated": "March to December 2026"
   },
   "uganda": {
    "name": "Uganda",
@@ -1897,7 +2010,7 @@
    "city": "Kampala",
    "roof": "sheet",
    "guideFrom": "kenya",
-   "note": "Cement, steel, roofing, sand, blocks, ballast, floor tiles, paint, kitchen cupboards and the trade day rates are published Kampala prices. Windows, doors, ceiling boards, wall tiles, wiring, pipe and some finishes remain guides scaled from Nairobi.",
+   "note": "Cement, steel, roofing, sand, blocks, ballast, floor tiles, paint, kitchen cupboards and the trade day rates are published Kampala prices. Windows, the external door, ceiling boards, toilets, basins, showers, sinks, gutters and the gate are asking prices from Kampala sellers on Jiji, read on 16 December 2026. Internal doors, wiring, pipe, the water tank, roof timber and some finishes remain guides scaled from Nairobi.",
    "items": {
     "cement": {
      "price": 32500,
@@ -1936,9 +2049,27 @@
      "checked": "2026-12-16"
     },
     "roof": {
-     "price": 20800,
-     "source": "CoverMax gauge-30 box sheet, middle of UGX 48,500–52,000, taken as about 2.4 m² of cover.",
-     "url": "https://aurabuildltd.com/blog/construction-rates-in-uganda-2026"
+     "price": 16667,
+     "source": "Gauge-30 sheet, UGX 40,000, the most common price among five listings at UGX 39,000–47,500 (Jiji, 16 December 2026), taken as about 2.4 m² of cover.",
+     "url": "https://jiji.ug/search?query=iron+sheets+gauge+30",
+     "options": [
+      {
+       "id": "mid",
+       "name": "Typical",
+       "price": 16667,
+       "default": true,
+       "source": "Gauge-30 sheet, UGX 40,000, the most common price among five listings at UGX 39,000–47,500 (Jiji, 16 December 2026), taken as about 2.4 m² of cover.",
+       "url": "https://jiji.ug/search?query=iron+sheets+gauge+30"
+      },
+      {
+       "id": "high",
+       "name": "Upper",
+       "price": 19792,
+       "source": "Gauge-30 roofing sheet, UGX 47,500 (Jiji, 16 December 2026), taken as about 2.4 m² of cover.",
+       "url": "https://jiji.ug/search?query=iron+sheets+gauge+30"
+      }
+     ],
+     "checked": "2026-12-16"
     },
     "sand": {
      "price": 73000,
@@ -1973,22 +2104,188 @@
     "mason": {
      "price": 50000,
      "source": "Mason day rate, middle of UGX 35,000–65,000 (BilaFundi Uganda, 2026).",
-     "url": "https://bilafundi.com/articles/labour-rates-in-uganda-what-contractors-and-clients-should-budget-for"
+     "url": "https://bilafundi.com/articles/labour-rates-in-uganda-what-contractors-and-clients-should-budget-for",
+     "checked": "2026-12-16"
     },
     "hand": {
      "price": 20000,
      "source": "Labourer day rate, middle of UGX 15,000–25,000 (BilaFundi Uganda, 2026).",
-     "url": "https://bilafundi.com/articles/labour-rates-in-uganda-what-contractors-and-clients-should-budget-for"
+     "url": "https://bilafundi.com/articles/labour-rates-in-uganda-what-contractors-and-clients-should-budget-for",
+     "checked": "2026-12-16"
     },
     "spark": {
      "price": 62500,
      "source": "Electrician day rate, middle of UGX 45,000–80,000 (BilaFundi Uganda, 2026).",
-     "url": "https://bilafundi.com/articles/labour-rates-in-uganda-what-contractors-and-clients-should-budget-for"
+     "url": "https://bilafundi.com/articles/labour-rates-in-uganda-what-contractors-and-clients-should-budget-for",
+     "checked": "2026-12-16"
     },
     "plumber": {
      "price": 57500,
      "source": "Plumber day rate, middle of UGX 40,000–75,000 (BilaFundi Uganda, 2026).",
-     "url": "https://bilafundi.com/articles/labour-rates-in-uganda-what-contractors-and-clients-should-budget-for"
+     "url": "https://bilafundi.com/articles/labour-rates-in-uganda-what-contractors-and-clients-should-budget-for",
+     "checked": "2026-12-16"
+    },
+    "window": {
+     "price": 500000,
+     "source": "Aluminium window, UGX 500,000, the middle of 14 listings at UGX 300,000–1,000,000 (Jiji, 16 December 2026). Sizes differ between listings.",
+     "url": "https://jiji.ug/search?query=aluminium+window",
+     "options": [
+      {
+       "id": "low",
+       "name": "Lower",
+       "price": 320000,
+       "source": "Basic aluminium window, UGX 320,000 (Jiji, 16 December 2026).",
+       "url": "https://jiji.ug/search?query=aluminium+window"
+      },
+      {
+       "id": "mid",
+       "name": "Typical",
+       "price": 500000,
+       "default": true,
+       "source": "Aluminium window, UGX 500,000, the middle of 14 listings at UGX 300,000–1,000,000 (Jiji, 16 December 2026). Sizes differ between listings.",
+       "url": "https://jiji.ug/search?query=aluminium+window"
+      },
+      {
+       "id": "high",
+       "name": "Upper",
+       "price": 750000,
+       "source": "Modern aluminium sliding window, UGX 750,000 (Jiji, 16 December 2026).",
+       "url": "https://jiji.ug/search?query=aluminium+window"
+      }
+     ],
+     "checked": "2026-12-16"
+    },
+    "doorOut": {
+     "price": 1000000,
+     "source": "Metal front door, UGX 1,000,000, the middle of 5 listings at UGX 450,000–1,250,000 (Jiji, 16 December 2026).",
+     "url": "https://jiji.ug/search?query=metal+door",
+     "options": [
+      {
+       "id": "low",
+       "name": "Lower",
+       "price": 450000,
+       "source": "High-gauge front metal door, UGX 450,000 (Jiji, 16 December 2026).",
+       "url": "https://jiji.ug/search?query=metal+door"
+      },
+      {
+       "id": "mid",
+       "name": "Typical",
+       "price": 1000000,
+       "default": true,
+       "source": "Metal front door, UGX 1,000,000, the middle of 5 listings at UGX 450,000–1,250,000 (Jiji, 16 December 2026).",
+       "url": "https://jiji.ug/search?query=metal+door"
+      },
+      {
+       "id": "high",
+       "name": "Upper",
+       "price": 1250000,
+       "source": "Front metal door, UGX 1,250,000 (Jiji, 16 December 2026).",
+       "url": "https://jiji.ug/search?query=metal+door"
+      }
+     ],
+     "checked": "2026-12-16"
+    },
+    "ceiling": {
+     "price": 10067,
+     "source": "Gypsum board, UGX 30,000 a sheet at five Kampala sellers (Jiji, 16 December 2026), taken as 2.98 m².",
+     "url": "https://jiji.ug/search?query=gypsum+board",
+     "checked": "2026-12-16"
+    },
+    "wc": {
+     "price": 285000,
+     "source": "Complete toilet set, UGX 285,000, the middle of 14 listings at UGX 160,000–480,000 (Jiji, 16 December 2026).",
+     "url": "https://jiji.ug/search?query=toilet+set",
+     "options": [
+      {
+       "id": "low",
+       "name": "Lower",
+       "price": 210000,
+       "source": "Frencia or Sawa complete set, UGX 210,000 (Jiji, 16 December 2026).",
+       "url": "https://jiji.ug/search?query=toilet+set"
+      },
+      {
+       "id": "mid",
+       "name": "Typical",
+       "price": 285000,
+       "default": true,
+       "source": "Complete toilet set, UGX 285,000, the middle of 14 listings at UGX 160,000–480,000 (Jiji, 16 December 2026).",
+       "url": "https://jiji.ug/search?query=toilet+set"
+      },
+      {
+       "id": "high",
+       "name": "Upper",
+       "price": 450000,
+       "source": "Combined complete set, UGX 450,000 (Jiji, 16 December 2026).",
+       "url": "https://jiji.ug/search?query=toilet+set"
+      }
+     ],
+     "checked": "2026-12-16"
+    },
+    "basin": {
+     "price": 160000,
+     "source": "Hand wash basin, most with pedestal, UGX 160,000, the middle of 15 listings at UGX 130,000–450,000 (Jiji, 16 December 2026).",
+     "url": "https://jiji.ug/search?query=wash+basin+pedestal",
+     "checked": "2026-12-16"
+    },
+    "shower": {
+     "price": 95000,
+     "source": "Instant water heater shower head, UGX 95,000, the middle of 6 listings at UGX 65,000–135,000 (Jiji, 16 December 2026).",
+     "url": "https://jiji.ug/search?query=instant+shower",
+     "checked": "2026-12-16"
+    },
+    "sink": {
+     "price": 185000,
+     "source": "Kitchen sink, single or double bowl, UGX 185,000, the middle of 14 listings at UGX 55,000–280,000 (Jiji, 16 December 2026).",
+     "url": "https://jiji.ug/search?query=kitchen+sink",
+     "options": [
+      {
+       "id": "low",
+       "name": "Lower",
+       "price": 120000,
+       "source": "Single bowl and tray, UGX 120,000 (Jiji, 16 December 2026).",
+       "url": "https://jiji.ug/search?query=kitchen+sink"
+      },
+      {
+       "id": "mid",
+       "name": "Typical",
+       "price": 185000,
+       "default": true,
+       "source": "Kitchen sink, single or double bowl, UGX 185,000, the middle of 14 listings at UGX 55,000–280,000 (Jiji, 16 December 2026).",
+       "url": "https://jiji.ug/search?query=kitchen+sink"
+      },
+      {
+       "id": "high",
+       "name": "Upper",
+       "price": 250000,
+       "source": "Heavy-duty double bowl, double tray, UGX 250,000 (Jiji, 16 December 2026).",
+       "url": "https://jiji.ug/search?query=kitchen+sink"
+      }
+     ],
+     "checked": "2026-12-16"
+    },
+    "gutter": {
+     "price": 4098,
+     "source": "Water gutter, UGX 25,000 a length, the middle of 7 listings at UGX 20,000–35,000 (Jiji, 16 December 2026), taken as 20 ft or about 6.1 m.",
+     "url": "https://jiji.ug/search?query=gutters",
+     "checked": "2026-12-16"
+    },
+    "gate": {
+     "price": 3200000,
+     "source": "Metal gate, mostly sliding, UGX 3,200,000, the middle of 7 listings at UGX 2,700,000–3,700,000 (Jiji, 16 December 2026).",
+     "url": "https://jiji.ug/search?query=metal+gate",
+     "checked": "2026-12-16"
+    },
+    "carpenter": {
+     "price": 55000,
+     "source": "Carpenter day rate, middle of UGX 40,000–70,000 (BilaFundi Uganda, 2026).",
+     "url": "https://bilafundi.com/articles/labour-rates-in-uganda-what-contractors-and-clients-should-budget-for",
+     "checked": "2026-12-16"
+    },
+    "painter": {
+     "price": 32500,
+     "source": "Painter day rate, middle of UGX 25,000–40,000 (BilaFundi Uganda, 2026).",
+     "url": "https://bilafundi.com/articles/labour-rates-in-uganda-what-contractors-and-clients-should-budget-for",
+     "checked": "2026-12-16"
     }
    },
    "permits": [
@@ -2012,7 +2309,7 @@
    "city": "national average",
    "roof": "sheet",
    "guideFrom": "southafrica",
-   "note": "Cement, steel, blocks, sand, ballast and toilets are national averages from the government ZPPA market price index for the fourth quarter of 2026. Paint, internal doors and ceiling boards are from its 2025 edition. Roofing, windows, tiles, kitchen cupboards and the trade rates remain guides scaled from South Africa.",
+   "note": "Cement, steel, blocks, sand, ballast, toilets and basins are national averages from the government ZPPA market price index for the fourth quarter of 2026. Paint, internal doors and ceiling boards are from its 2025 edition. Floor tiles are a guide from the same index. Roofing, windows, kitchen cupboards and the trade rates remain guides scaled from South Africa.",
    "items": {
     "cement": {
      "price": 182,
@@ -2088,6 +2385,19 @@
      "source": "Toilet suite with a PVC cistern, K1,171 (ZPPA market price index, Q4 2026, national average).",
      "url": "https://www.zppa.org.zm/documents/20182/320954/Q4+2026+MPI.pdf/f07dedbb-7838-45d2-bd73-7480355f934d",
      "checked": "2026-12-16"
+    },
+    "basin": {
+     "price": 1055,
+     "source": "Ceramic wash hand basin with pedestal, K1,055 (ZPPA market price index, Q4 2026, national average).",
+     "url": "https://www.zppa.org.zm/documents/20182/320954/Q4+2026+MPI.pdf/f07dedbb-7838-45d2-bd73-7480355f934d",
+     "checked": "2026-12-16"
+    },
+    "tiles": {
+     "price": 226.39,
+     "source": "Guide: 600×600 porcelain tile, K326 a box (ZPPA market price index, Q4 2026, national average), taken as four tiles or 1.44 m².",
+     "url": "https://www.zppa.org.zm/documents/20182/320954/Q4+2026+MPI.pdf/f07dedbb-7838-45d2-bd73-7480355f934d",
+     "guide": true,
+     "checked": "2026-12-16"
     }
    },
    "permits": [
@@ -2104,10 +2414,10 @@
   "zimbabwe": {
    "name": "Zimbabwe",
    "currency": "USD",
-   "city": "",
+   "city": "Harare",
    "roof": "sheet",
    "guideFrom": "southafrica",
-   "note": "Cement, steel, sand, roofing, internal doors, paint, ceiling boards and the mason and labourer day rates are published Harare prices, mostly from market averages, hardware listings and classifieds. Blocks, ballast, floor tiles, kitchen cupboards and the other trades remain guides scaled from South Africa.",
+   "note": "Steel, roofing, doors, paint, ceiling boards, floor tiles, pipe, toilets, basins, the water tank and gutters are shelf prices at Halsteds in Harare on 16 December 2026. Cement, sand and the mason and labourer day rates are other published Harare prices. Wiring is a guide built from Halsteds prices. Blocks, ballast, windows, kitchen cupboards and the other trades remain guides scaled from South Africa.",
    "items": {
     "cement": {
      "price": 14,
@@ -2116,24 +2426,96 @@
      "checked": "2026-12-16"
     },
     "roof": {
-     "price": 12.16,
-     "source": "IBR Chromadek sheet, 25.05 USD for 0.686×3m, about 12.16 USD a square metre (Halsteds).",
-     "url": "https://halsteds.co.zw/mutare/ibr-chromadek-sheet-charcoal-grey-0-47mmx686mm-x-3-0m.html"
+     "price": 11.5,
+     "source": "IBR Chromadek 0.40mm, US$28.41 for 0.686×3.6m (Halsteds, Msasa, Harare, 16 December 2026), about 2.47 m².",
+     "url": "https://halsteds.co.zw/msasa_store/catalogsearch/result/?q=ibr+chromadek",
+     "options": [
+      {
+       "id": "low",
+       "name": "Galvanised 0.30mm",
+       "price": 5.6,
+       "source": "IBR galvanised 0.30mm, US$13.84 for 0.686×3.6m (Halsteds, Msasa, Harare, 16 December 2026), about 2.47 m².",
+       "url": "https://halsteds.co.zw/msasa_store/catalogsearch/result/?q=ibr+chromadek"
+      },
+      {
+       "id": "mid",
+       "name": "Chromadek 0.40mm",
+       "price": 11.5,
+       "default": true,
+       "source": "IBR Chromadek 0.40mm, US$28.41 for 0.686×3.6m (Halsteds, Msasa, Harare, 16 December 2026), about 2.47 m².",
+       "url": "https://halsteds.co.zw/msasa_store/catalogsearch/result/?q=ibr+chromadek"
+      }
+     ],
+     "checked": "2026-12-16"
     },
     "doorIn": {
-     "price": 115.73,
-     "source": "Internal flush door, about 115.73 USD (Halsteds).",
-     "url": "https://halsteds.co.zw/kwekwe/door-internal-flush-2032-x-815-x-s-c-h-b-n-e.html"
+     "price": 20.78,
+     "source": "Internal flush door, hollow core, US$20.78 (Halsteds, Msasa, Harare, 16 December 2026). Frame and lock are extra.",
+     "url": "https://halsteds.co.zw/msasa_store/catalogsearch/result/?q=door+internal+flush",
+     "options": [
+      {
+       "id": "mid",
+       "name": "Typical",
+       "price": 20.78,
+       "default": true,
+       "source": "Internal flush door, hollow core, US$20.78 (Halsteds, Msasa, Harare, 16 December 2026). Frame and lock are extra.",
+       "url": "https://halsteds.co.zw/msasa_store/catalogsearch/result/?q=door+internal+flush"
+      },
+      {
+       "id": "high",
+       "name": "Moulded panel door",
+       "price": 37.26,
+       "source": "Deep-moulded panel door, US$37.26 (Halsteds, Msasa, Harare, 16 December 2026).",
+       "url": "https://halsteds.co.zw/msasa_store/catalogsearch/result/?q=door+internal+flush"
+      }
+     ],
+     "checked": "2026-12-16"
     },
     "paint": {
-     "price": 7.25,
-     "source": "Emulsion paint, middle of 6.5–8 USD a litre (Union Hardware).",
-     "url": "https://unionhardware.co.zw/product-category/paint-decoration/exterior-paint/exterior-emulsion/"
+     "price": 2.9,
+     "source": "Berger Master Nukote PVA, US$57.95 for 20 litres (Halsteds, Msasa, Harare, 16 December 2026).",
+     "url": "https://halsteds.co.zw/msasa_store/catalogsearch/result/?q=pva+paint+20l",
+     "options": [
+      {
+       "id": "low",
+       "name": "Contractor PVA",
+       "price": 1.39,
+       "source": "Dune Contractors PVA, US$27.79 for 20 litres (Halsteds, Msasa, Harare, 16 December 2026).",
+       "url": "https://halsteds.co.zw/msasa_store/catalogsearch/result/?q=pva+paint+20l"
+      },
+      {
+       "id": "mid",
+       "name": "Typical",
+       "price": 2.9,
+       "default": true,
+       "source": "Berger Master Nukote PVA, US$57.95 for 20 litres (Halsteds, Msasa, Harare, 16 December 2026).",
+       "url": "https://halsteds.co.zw/msasa_store/catalogsearch/result/?q=pva+paint+20l"
+      }
+     ],
+     "checked": "2026-12-16"
     },
     "ceiling": {
-     "price": 9.75,
-     "source": "Rhinoboard 2.7×1.2m, 31.60 USD, about 9.75 USD a square metre (Halsteds).",
-     "url": "https://halsteds.co.zw/borrowdale/rhinoboard-2-7m-x-1-2m-x-12-12-5mm.html"
+     "price": 3.54,
+     "source": "Rhinoboard 6.4mm, US$11.48 for 3.6×0.9m (Halsteds, Msasa, Harare, 16 December 2026).",
+     "url": "https://halsteds.co.zw/msasa_store/catalogsearch/result/?q=rhinoboard",
+     "options": [
+      {
+       "id": "mid",
+       "name": "6.4mm board",
+       "price": 3.54,
+       "default": true,
+       "source": "Rhinoboard 6.4mm, US$11.48 for 3.6×0.9m (Halsteds, Msasa, Harare, 16 December 2026).",
+       "url": "https://halsteds.co.zw/msasa_store/catalogsearch/result/?q=rhinoboard"
+      },
+      {
+       "id": "high",
+       "name": "9mm board",
+       "price": 7.32,
+       "source": "Rhinoboard 9mm, US$21.08 for 2.4×1.2m (Halsteds, Msasa, Harare, 16 December 2026).",
+       "url": "https://halsteds.co.zw/msasa_store/catalogsearch/result/?q=rhinoboard"
+      }
+     ],
+     "checked": "2026-12-16"
     },
     "mason": {
      "price": 40,
@@ -2146,9 +2528,33 @@
      "url": "https://www.linkedin.com/posts/sandy-f-bare-42a08a88_construction-tuesdays-with-sandy-f-activity-7335720699661041664-u9U9"
     },
     "steel": {
-     "price": 1.71,
-     "source": "Y12 bar, US$9.10 for 6m, Harare market average, 10 Nov 2026 (construction.co.zw), divided by about 5.33 kg.",
-     "url": "https://construction.co.zw/",
+     "price": 1.31,
+     "source": "10mm deformed bar, US$4.86 for 6m (Halsteds, Msasa, Harare, 16 December 2026), divided by 3.70 kg.",
+     "url": "https://halsteds.co.zw/msasa_store/catalogsearch/result/?q=deformed+bar",
+     "options": [
+      {
+       "id": "low",
+       "name": "16mm bar",
+       "price": 1.04,
+       "source": "16mm deformed bar, US$9.82 for 6m (Halsteds, Msasa, Harare, 16 December 2026), divided by 9.47 kg.",
+       "url": "https://halsteds.co.zw/msasa_store/catalogsearch/result/?q=deformed+bar"
+      },
+      {
+       "id": "mid",
+       "name": "10mm bar",
+       "price": 1.31,
+       "default": true,
+       "source": "10mm deformed bar, US$4.86 for 6m (Halsteds, Msasa, Harare, 16 December 2026), divided by 3.70 kg.",
+       "url": "https://halsteds.co.zw/msasa_store/catalogsearch/result/?q=deformed+bar"
+      },
+      {
+       "id": "high",
+       "name": "12mm bar, market average",
+       "price": 1.71,
+       "source": "Y12 bar, US$9.10 for 6m, Harare market average, 10 Nov 2026 (construction.co.zw), divided by about 5.33 kg.",
+       "url": "https://construction.co.zw/"
+      }
+     ],
      "checked": "2026-12-16"
     },
     "sand": {
@@ -2172,6 +2578,89 @@
        "url": "https://construction.co.zw/"
       }
      ],
+     "checked": "2026-12-16"
+    },
+    "doorOut": {
+     "price": 51.39,
+     "source": "Exterior flush door, hardboard faced, US$51.39 (Halsteds, Msasa, Harare, 16 December 2026).",
+     "url": "https://halsteds.co.zw/msasa_store/catalogsearch/result/?q=door+exterior",
+     "options": [
+      {
+       "id": "mid",
+       "name": "Typical",
+       "price": 51.39,
+       "default": true,
+       "source": "Exterior flush door, hardboard faced, US$51.39 (Halsteds, Msasa, Harare, 16 December 2026).",
+       "url": "https://halsteds.co.zw/msasa_store/catalogsearch/result/?q=door+exterior"
+      },
+      {
+       "id": "high",
+       "name": "Pine double clad",
+       "price": 76.36,
+       "source": "Pine double-clad exterior door, US$76.36 (Halsteds, Msasa, Harare, 16 December 2026).",
+       "url": "https://halsteds.co.zw/msasa_store/catalogsearch/result/?q=door+exterior"
+      }
+     ],
+     "checked": "2026-12-16"
+    },
+    "tiles": {
+     "price": 9.25,
+     "source": "Glazed floor tile 600×600, US$13.32 a 1.44 m² box (Halsteds, Msasa, Harare, 16 December 2026).",
+     "url": "https://halsteds.co.zw/msasa_store/catalogsearch/result/?q=floor+tile",
+     "checked": "2026-12-16"
+    },
+    "elecPoint": {
+     "price": 21.9,
+     "source": "Guide: 8 metres of 2.5mm flat cable at US$1.96, a US$2.92 socket and 3 metres of conduit at US$1.10 (Halsteds, Msasa, Harare, 16 December 2026).",
+     "url": "https://halsteds.co.zw/msasa_store/catalogsearch/result/?q=cable+flat+2.5mm",
+     "guide": true,
+     "checked": "2026-12-16"
+    },
+    "pipe": {
+     "price": 2.62,
+     "source": "CPVC pipe 20mm, US$10.49 for 4m (Halsteds, Msasa, Harare, 16 December 2026).",
+     "url": "https://halsteds.co.zw/msasa_store/catalogsearch/result/?q=cpvc+pipe+20mm",
+     "checked": "2026-12-16"
+    },
+    "wc": {
+     "price": 83.73,
+     "source": "Bettalux front-flush toilet suite, US$83.73; similar suites were US$79–89 (Halsteds, Msasa, Harare, 16 December 2026).",
+     "url": "https://halsteds.co.zw/msasa_store/catalogsearch/result/?q=toilet+suite",
+     "options": [
+      {
+       "id": "mid",
+       "name": "Typical",
+       "price": 83.73,
+       "default": true,
+       "source": "Bettalux front-flush toilet suite, US$83.73; similar suites were US$79–89 (Halsteds, Msasa, Harare, 16 December 2026).",
+       "url": "https://halsteds.co.zw/msasa_store/catalogsearch/result/?q=toilet+suite"
+      },
+      {
+       "id": "high",
+       "name": "Upper",
+       "price": 210.82,
+       "source": "Mirage top-flush toilet suite, US$210.82 (Halsteds, Msasa, Harare, 16 December 2026).",
+       "url": "https://halsteds.co.zw/msasa_store/catalogsearch/result/?q=toilet+suite"
+      }
+     ],
+     "checked": "2026-12-16"
+    },
+    "basin": {
+     "price": 59.24,
+     "source": "Basin US$30.76 plus pedestal US$28.48 (Halsteds, Msasa, Harare, 16 December 2026).",
+     "url": "https://halsteds.co.zw/msasa_store/catalogsearch/result/?q=basin",
+     "checked": "2026-12-16"
+    },
+    "tank": {
+     "price": 128,
+     "source": "JoJo 1,000 litre vertical tank, US$128 (Halsteds, Msasa, Harare, 16 December 2026). Stand and fittings are extra.",
+     "url": "https://halsteds.co.zw/msasa_store/catalogsearch/result/?q=jojo+tank+1000",
+     "checked": "2026-12-16"
+    },
+    "gutter": {
+     "price": 4.62,
+     "source": "Marley square PVC gutter, US$13.86 for 3m (Halsteds, Msasa, Harare, 16 December 2026).",
+     "url": "https://halsteds.co.zw/msasa_store/catalogsearch/result/?q=marley+gutter",
      "checked": "2026-12-16"
     }
    },
@@ -2219,14 +2708,33 @@
      "url": "https://elsabtiya.com/product/"
     },
     "sand": {
-     "price": 127,
-     "source": "Fine sand, middle of EGP 95–160 a cubic metre (Dostor / Ahram Business).",
-     "url": "https://www.dostor.org/5279974"
+     "price": 125,
+     "source": "Sand, EGP 125 a cubic metre on 16 December 2026 (Mwq3 Masr daily list).",
+     "url": "https://mwq3masr.com/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AF-%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D9%85%D9%86%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-1-2/",
+     "checked": "2026-12-16"
     },
     "ballast": {
-     "price": 390,
-     "source": "Gravel, middle of EGP 380–400 a cubic metre (Ahram Business).",
-     "url": "https://business.ahram.org.eg/News/28009.aspx"
+     "price": 275,
+     "source": "Gravel, EGP 275 a cubic metre on 16 December 2026 (Mwq3 Masr daily list).",
+     "url": "https://mwq3masr.com/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AF-%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D9%85%D9%86%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-1-2/",
+     "options": [
+      {
+       "id": "low",
+       "name": "Crushed stone",
+       "price": 250,
+       "source": "Crushed stone, EGP 250 a cubic metre on 16 December 2026 (Mwq3 Masr daily list).",
+       "url": "https://mwq3masr.com/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AF-%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D9%85%D9%86%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-1-2/"
+      },
+      {
+       "id": "mid",
+       "name": "Gravel",
+       "price": 275,
+       "default": true,
+       "source": "Gravel, EGP 275 a cubic metre on 16 December 2026 (Mwq3 Masr daily list).",
+       "url": "https://mwq3masr.com/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AF-%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D9%85%D9%86%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-1-2/"
+      }
+     ],
+     "checked": "2026-12-16"
     },
     "tiles": {
      "price": 260,
@@ -2312,7 +2820,7 @@
    "city": "Casablanca–Rabat",
    "roof": "slab",
    "guideFrom": "egypt",
-   "note": "Cement, steel, blocks, roofing, sand, ballast, floor tiles, ceiling boards, paint, kitchen cupboards, internal doors and the mason and electrician day rates are published Casablanca–Rabat prices. Windows, wiring, pipe and some finishes remain guides scaled from Egypt.",
+   "note": "Cement, steel, sand, ballast, floor tiles and paint are published 2026 Moroccan prices. Toilets, basins and sinks are Bricoma online prices on 16 December 2026. Blocks, roofing, ceiling boards, kitchen cupboards, internal doors and the mason and electrician day rates are published Casablanca–Rabat prices. Windows, wiring, pipe and some finishes remain guides scaled from Egypt.",
    "why": "Heirstone's 2026 note: interest on a two-year, fully debt-funded build is about 5% of the hard cost in Casablanca, the low end of the ten cities it compared. The report found no published construction-cost figure for the city. This receipt includes neither the interest nor a contractor's fee.",
    "items": {
     "cement": {
@@ -2409,6 +2917,58 @@
      "price": 1150,
      "source": "Internal MDF door, middle of MAD 800–1,500 (Fixeo).",
      "url": "https://www.fixeo.ma/blog/prix-menuisier-maroc"
+    },
+    "wc": {
+     "price": 879,
+     "source": "Adele complete WC pack, MAD 879 (Bricoma online, 16 December 2026).",
+     "url": "https://www.bricoma.ma/catalogsearch/result/?q=pack+wc",
+     "options": [
+      {
+       "id": "mid",
+       "name": "Typical",
+       "price": 879,
+       "default": true,
+       "source": "Adele complete WC pack, MAD 879 (Bricoma online, 16 December 2026).",
+       "url": "https://www.bricoma.ma/catalogsearch/result/?q=pack+wc"
+      },
+      {
+       "id": "high",
+       "name": "Upper",
+       "price": 1915,
+       "source": "Roca Debba Round WC pack, MAD 1,915 (Bricoma online, 16 December 2026).",
+       "url": "https://www.bricoma.ma/catalogsearch/result/?q=pack+wc"
+      }
+     ],
+     "checked": "2026-12-16"
+    },
+    "basin": {
+     "price": 315,
+     "source": "Roca Debba 50 wall basin, MAD 315, the middle of three at MAD 235–449 (Bricoma online, 16 December 2026). The tap is extra.",
+     "url": "https://www.bricoma.ma/catalogsearch/result/?q=lavabo",
+     "checked": "2026-12-16"
+    },
+    "sink": {
+     "price": 899,
+     "source": "Round kitchen sink, MAD 899 (Bricoma online, 16 December 2026).",
+     "url": "https://www.bricoma.ma/catalogsearch/result/?q=evier",
+     "options": [
+      {
+       "id": "mid",
+       "name": "Typical",
+       "price": 899,
+       "default": true,
+       "source": "Round kitchen sink, MAD 899 (Bricoma online, 16 December 2026).",
+       "url": "https://www.bricoma.ma/catalogsearch/result/?q=evier"
+      },
+      {
+       "id": "high",
+       "name": "Upper",
+       "price": 1999,
+       "source": "Pyramis two-bowl stainless sink, MAD 1,999 (Bricoma online, 16 December 2026).",
+       "url": "https://www.bricoma.ma/catalogsearch/result/?q=evier"
+      }
+     ],
+     "checked": "2026-12-16"
     }
    },
    "permits": [
@@ -2603,7 +3163,7 @@
    "city": "Abidjan",
    "roof": "sheet",
    "guideFrom": "ghana",
-   "note": "Cement, steel, blocks, sand, ballast, floor tiles and the mason day rate are published Abidjan or national prices. Roofing, windows, doors, wall tiles, paint, ceiling boards, kitchen cupboards and the other trades remain guides scaled from Accra.",
+   "note": "Cement, steel, blocks, sand, ballast, floor tiles and the mason day rate are published Abidjan or national prices. The water tank is a CoinAfrique listing and roofing is a guide from CoinAfrique listings. Windows, doors, paint, ceiling boards, kitchen cupboards and the other trades remain guides scaled from Accra.",
    "items": {
     "cement": {
      "price": 4050,
@@ -2628,9 +3188,34 @@
      "url": "https://ibarmakina.com/fr/fabrication-parpaings-rentable-cote-divoire-cout-par-parpaing/"
     },
     "tiles": {
-     "price": 4300,
-     "source": "40×40 floor ceramic, about 4,300 FCFA a square metre (fatali.ci, Abidjan).",
-     "url": "https://fatali.ci/annonce/carreaux-vente-chez-aba-sanitaire"
+     "price": 6500,
+     "source": "Floor tiles, FCFA 6,500 a square metre, the middle of listings at FCFA 3,000–9,500 (CoinAfrique, 16 December 2026). AfriDomus gave FCFA 6,000–9,000 in August 2026.",
+     "url": "https://ci.coinafrique.com/categorie/materiaux-construction-btp-outillages",
+     "options": [
+      {
+       "id": "low",
+       "name": "Basic 41×41",
+       "price": 4500,
+       "source": "41×41 floor tile, FCFA 4,500 (CoinAfrique, 16 December 2026).",
+       "url": "https://ci.coinafrique.com/categorie/materiaux-construction-btp-outillages"
+      },
+      {
+       "id": "mid",
+       "name": "Typical",
+       "price": 6500,
+       "default": true,
+       "source": "Floor tiles, FCFA 6,500 a square metre, the middle of listings at FCFA 3,000–9,500 (CoinAfrique, 16 December 2026). AfriDomus gave FCFA 6,000–9,000 in August 2026.",
+       "url": "https://ci.coinafrique.com/categorie/materiaux-construction-btp-outillages"
+      },
+      {
+       "id": "high",
+       "name": "Upper",
+       "price": 9000,
+       "source": "Top of FCFA 6,000–9,000 a square metre, Abidjan, August 2026 (AfriDomus).",
+       "url": "https://afridomus.com/prix-budget/"
+      }
+     ],
+     "checked": "2026-12-16"
     },
     "mason": {
      "price": 8000,
@@ -2641,6 +3226,19 @@
      "price": 520,
      "source": "Rebar, middle of FCFA 440,000–600,000 a tonne, depending on the brand, 2026 (NyuKoya), divided by 1000.",
      "url": "https://www.nyukoya.com/resources/guides/prix-construction-cote-divoire-senegal-2026",
+     "checked": "2026-12-16"
+    },
+    "roof": {
+     "price": 2667,
+     "source": "Guide: roofing sheet, about FCFA 2,400, the middle of listings at FCFA 2,100–3,500 (CoinAfrique, 16 December 2026), taken as a metre run covering 0.9 m².",
+     "url": "https://ci.coinafrique.com/categorie/materiaux-construction-btp-outillages",
+     "guide": true,
+     "checked": "2026-12-16"
+    },
+    "tank": {
+     "price": 70000,
+     "source": "New 1,000 litre water tank, FCFA 70,000 (CoinAfrique, 16 December 2026).",
+     "url": "https://ci.coinafrique.com/categorie/materiaux-construction-btp-outillages",
      "checked": "2026-12-16"
     }
    },
@@ -2663,7 +3261,7 @@
    "city": "Bamako",
    "roof": "sheet",
    "guideFrom": "ivorycoast",
-   "note": "Cement, blocks, sand, ballast and floor tiles are published Bamako prices, mostly from the national statistics agency INSTAT and the Ministry of Finance. Steel, roofing, windows, doors, paint, ceiling boards, kitchen cupboards and the trade rates remain guides scaled from Abidjan.",
+   "note": "Cement, blocks, sand, ballast and floor tiles are published Bamako prices, and the toilet is a CoinAfrique price. Steel, roofing, windows, doors, paint, ceiling boards, kitchen cupboards and the trade rates remain guides scaled from Abidjan.",
    "items": {
     "cement": {
      "price": 6500,
@@ -2679,17 +3277,50 @@
     "sand": {
      "price": 10500,
      "source": "Sand, about 10,500 FCFA a cubic metre (iBarMakina, Bamako).",
-     "url": "https://ibarmakina.com/fr/fabrication-parpaings-rentable-mali-bamako-cout-par-parpaing/"
+     "url": "https://ibarmakina.com/fr/fabrication-parpaings-rentable-mali-bamako-cout-par-parpaing/",
+     "checked": "2026-12-16"
     },
     "ballast": {
      "price": 18500,
      "source": "Gravel, about 18,500 FCFA a cubic metre (iBarMakina, Bamako).",
-     "url": "https://ibarmakina.com/fr/fabrication-parpaings-rentable-mali-bamako-cout-par-parpaing/"
+     "url": "https://ibarmakina.com/fr/fabrication-parpaings-rentable-mali-bamako-cout-par-parpaing/",
+     "checked": "2026-12-16"
     },
     "tiles": {
-     "price": 6156,
-     "source": "Imported 30×30 floor ceramic, about 6,156 FCFA a square metre (Ministry of Finance mercuriale, 2026).",
-     "url": "https://finances.ml/sites/default/files/2026-02/Bulletin%20R%C3%A9sult%20Bko26.pdf"
+     "price": 8250,
+     "source": "Floor tiles, FCFA 8,250 a square metre, the middle of listings at FCFA 8,000–8,500 (CoinAfrique, 16 December 2026).",
+     "url": "https://ml.coinafrique.com/categorie/materiaux-construction-btp-outillages",
+     "options": [
+      {
+       "id": "low",
+       "name": "Imported 30×30",
+       "price": 6156,
+       "source": "Imported 30×30 floor ceramic, about 6,156 FCFA a square metre (Ministry of Finance mercuriale, 2026).",
+       "url": "https://finances.ml/sites/default/files/2026-02/Bulletin%20R%C3%A9sult%20Bko26.pdf"
+      },
+      {
+       "id": "mid",
+       "name": "Typical",
+       "price": 8250,
+       "default": true,
+       "source": "Floor tiles, FCFA 8,250 a square metre, the middle of listings at FCFA 8,000–8,500 (CoinAfrique, 16 December 2026).",
+       "url": "https://ml.coinafrique.com/categorie/materiaux-construction-btp-outillages"
+      },
+      {
+       "id": "high",
+       "name": "Upper",
+       "price": 8500,
+       "source": "Glazed floor tile, FCFA 8,500 (CoinAfrique, 16 December 2026).",
+       "url": "https://ml.coinafrique.com/categorie/materiaux-construction-btp-outillages"
+      }
+     ],
+     "checked": "2026-12-16"
+    },
+    "wc": {
+     "price": 63500,
+     "source": "Complete standard toilet, FCFA 63,500 at several Bamako sellers (CoinAfrique, 16 December 2026).",
+     "url": "https://ml.coinafrique.com/categorie/materiaux-construction-btp-outillages",
+     "checked": "2026-12-16"
     }
    },
    "permits": [
@@ -2710,7 +3341,7 @@
    "city": "Douala and Yaoundé",
    "roof": "sheet",
    "guideFrom": "ivorycoast",
-   "note": "Cement, steel, blocks, sand, ballast, floor tiles and the mason and labourer day rates are published Douala–Yaoundé prices. Roofing, windows, doors, paint, ceiling boards, kitchen cupboards and the other trades remain guides scaled from Abidjan.",
+   "note": "Cement, steel, blocks, sand, ballast and the mason and labourer day rates are published Douala–Yaoundé prices. Floor tiles are CoinAfrique prices, and roofing and windows are guides from CoinAfrique listings. Doors, paint, ceiling boards, kitchen cupboards and the other trades remain guides scaled from Abidjan.",
    "items": {
     "cement": {
      "price": 5200,
@@ -2741,9 +3372,34 @@
      "checked": "2026-12-16"
     },
     "tiles": {
-     "price": 12850,
-     "source": "60×60 floor ceramic, middle of 12,500–13,200 FCFA a square metre (Afribobo, Douala).",
-     "url": "https://www.afribobo.com/douala/carreaux-marbre-design-tapis-60x60cm-127107.html"
+     "price": 5700,
+     "source": "Floor tiles, about FCFA 5,700 a square metre, the middle of listings at FCFA 4,700–8,000 (CoinAfrique, 16 December 2026).",
+     "url": "https://cm.coinafrique.com/categorie/materiaux-construction-btp-outillages",
+     "options": [
+      {
+       "id": "low",
+       "name": "Basic 40×40",
+       "price": 4700,
+       "source": "40×40 floor tile, FCFA 4,700 (CoinAfrique, 16 December 2026).",
+       "url": "https://cm.coinafrique.com/categorie/materiaux-construction-btp-outillages"
+      },
+      {
+       "id": "mid",
+       "name": "Typical",
+       "price": 5700,
+       "default": true,
+       "source": "Floor tiles, about FCFA 5,700 a square metre, the middle of listings at FCFA 4,700–8,000 (CoinAfrique, 16 December 2026).",
+       "url": "https://cm.coinafrique.com/categorie/materiaux-construction-btp-outillages"
+      },
+      {
+       "id": "high",
+       "name": "60×60",
+       "price": 8000,
+       "source": "60×60 floor tile, FCFA 8,000 (CoinAfrique, 16 December 2026).",
+       "url": "https://cm.coinafrique.com/categorie/materiaux-construction-btp-outillages"
+      }
+     ],
+     "checked": "2026-12-16"
     },
     "mason": {
      "price": 6000,
@@ -2754,6 +3410,20 @@
      "price": 3500,
      "source": "Labourer day rate, about 3,500 FCFA (Taf4All, Douala).",
      "url": "https://www.taf4all.fr/offre/732135-recherche-a-logbessou-secteur-temoins-de-jehovah-de-2-macons-pour-des-travaux-de"
+    },
+    "roof": {
+     "price": 2556,
+     "source": "Guide: factory roofing sheet, FCFA 2,300, the most common price among listings at FCFA 2,200–2,700 (CoinAfrique, 16 December 2026), taken as a metre run covering 0.9 m².",
+     "url": "https://cm.coinafrique.com/categorie/materiaux-construction-btp-outillages",
+     "guide": true,
+     "checked": "2026-12-16"
+    },
+    "window": {
+     "price": 50000,
+     "source": "Guide: two-panel sliding window, FCFA 50,000, one listing (CoinAfrique, 16 December 2026).",
+     "url": "https://cm.coinafrique.com/categorie/materiaux-construction-btp-outillages",
+     "guide": true,
+     "checked": "2026-12-16"
     }
    },
    "permits": [
@@ -2778,18 +3448,42 @@
    "city": "Addis Ababa",
    "roof": "sheet",
    "guideFrom": "kenya",
-   "note": "Cement, steel and paint are published Addis Ababa prices. Blocks, floor tiles and the mason day rate are published estimates and are tagged as guides. Roofing, sand, ballast, windows, doors, ceiling boards, kitchen cupboards and the other trades remain guides scaled from Nairobi.",
+   "note": "Cement, steel, ceiling boards, toilets and sinks are ConMart shop prices in Addis Ababa on 16 December 2026, VAT included. Sand and ballast are official Addis Ababa rates before VAT. Paint is another published price. Roofing, blocks, floor tiles and the mason day rate are tagged as guides. Windows, doors, kitchen cupboards and the other trades remain guides scaled from Nairobi.",
    "items": {
     "cement": {
-     "price": 1050,
-     "source": "PPC cement, ETB 2,100 a quintal before VAT in the 2026 Addis Ababa rates listed by ConMaret, divided by 2. Cement rose sharply in March 2026.",
+     "price": 930,
+     "source": "National cement, ETB 1,860 a quintal with VAT (ConMart, Addis Ababa, 16 December 2026), divided by 2.",
      "url": "https://conmaret.com/construction-material-price-list-in-ethiopia-2026/",
+     "options": [
+      {
+       "id": "low",
+       "name": "Derba",
+       "price": 870,
+       "source": "Derba cement, ETB 1,740 a quintal with VAT (ConMart, Addis Ababa, 16 December 2026), divided by 2.",
+       "url": "https://conmaret.com/construction-material-price-list-in-ethiopia-2026/"
+      },
+      {
+       "id": "mid",
+       "name": "National",
+       "price": 930,
+       "default": true,
+       "source": "National cement, ETB 1,860 a quintal with VAT (ConMart, Addis Ababa, 16 December 2026), divided by 2.",
+       "url": "https://conmaret.com/construction-material-price-list-in-ethiopia-2026/"
+      },
+      {
+       "id": "high",
+       "name": "Dangote",
+       "price": 990,
+       "source": "Dangote cement, ETB 1,980 a quintal with VAT (ConMart, Addis Ababa, 16 December 2026), divided by 2.",
+       "url": "https://conmaret.com/construction-material-price-list-in-ethiopia-2026/"
+      }
+     ],
      "checked": "2026-12-16"
     },
     "steel": {
-     "price": 200,
-     "source": "Local rebar, ETB 200 a kg before VAT, official Addis Ababa rate for April to June 2026 (real.et).",
-     "url": "https://real.et/construction-materials/rebar",
+     "price": 194,
+     "source": "Abyssinia Grade 75 bar, ETB 194 a kg with VAT (ConMart, Addis Ababa, 16 December 2026).",
+     "url": "https://conmaret.com/construction-material-price-list-in-ethiopia-2026/",
      "checked": "2026-12-16"
     },
     "blocks": {
@@ -2810,15 +3504,71 @@
      "url": "https://erp.360ground.com/shop/trd-0054-emulsion-paint-white-20l-2871"
     },
     "ceiling": {
-     "price": 804,
-     "source": "Gypsum board, about 2,010 ETB for a 2.5 m² board, about 804 ETB a square metre (manufacturingafrica).",
-     "url": "https://manufacturingafrica.org/wp-content/uploads/2025/08/localisation-of-construction-input-materials-ethiopia.pdf"
+     "price": 738.26,
+     "source": "GM gypsum board, ETB 2,200 a sheet with VAT (ConMart, Addis Ababa, 16 December 2026), about 2.98 m².",
+     "url": "https://conmaret.com/construction-material-price-list-in-ethiopia-2026/",
+     "options": [
+      {
+       "id": "low",
+       "name": "Lower",
+       "price": 654.36,
+       "source": "Gypsum board, ETB 1,950 a sheet with VAT (ConMart, Addis Ababa, 16 December 2026), about 2.98 m².",
+       "url": "https://conmaret.com/construction-material-price-list-in-ethiopia-2026/"
+      },
+      {
+       "id": "mid",
+       "name": "Typical",
+       "price": 738.26,
+       "default": true,
+       "source": "GM gypsum board, ETB 2,200 a sheet with VAT (ConMart, Addis Ababa, 16 December 2026), about 2.98 m².",
+       "url": "https://conmaret.com/construction-material-price-list-in-ethiopia-2026/"
+      },
+      {
+       "id": "high",
+       "name": "Knauf",
+       "price": 1040,
+       "source": "Knauf gypsum board, ETB 3,100 a sheet with VAT (ConMart, Addis Ababa, 16 December 2026), about 2.98 m².",
+       "url": "https://conmaret.com/construction-material-price-list-in-ethiopia-2026/"
+      }
+     ],
+     "checked": "2026-12-16"
     },
     "mason": {
      "price": 650,
      "guide": true,
      "source": "Skilled mason day rate, middle of 550–750 ETB (published estimate).",
      "url": "https://www.scribd.com/document/954302583/Unti-Rate-for-Finishing"
+    },
+    "sand": {
+     "price": 6250,
+     "source": "Sand, ETB 6,250 a cubic metre before VAT, official Addis Ababa rate published 2026, listed by ConMart.",
+     "url": "https://conmaret.com/construction-material-price-list-in-ethiopia-2026/",
+     "checked": "2026-12-16"
+    },
+    "ballast": {
+     "price": 5625,
+     "source": "Gravel 02, ETB 5,625 a cubic metre before VAT, official Addis Ababa rate published 2026, listed by ConMart.",
+     "url": "https://conmaret.com/construction-material-price-list-in-ethiopia-2026/",
+     "checked": "2026-12-16"
+    },
+    "roof": {
+     "price": 1089,
+     "source": "Guide: galvanised corrugated sheet, ETB 980 a metre run with VAT (ConMart, Addis Ababa, 16 December 2026), taken as 0.9 m² of cover.",
+     "url": "https://conmaret.com/construction-material-price-list-in-ethiopia-2026/",
+     "guide": true,
+     "checked": "2026-12-16"
+    },
+    "wc": {
+     "price": 16500,
+     "source": "Complete toilet set, ETB 16,500 with VAT (ConMart, Addis Ababa, 16 December 2026).",
+     "url": "https://conmaret.com/construction-material-price-list-in-ethiopia-2026/",
+     "checked": "2026-12-16"
+    },
+    "sink": {
+     "price": 9000,
+     "source": "Stainless steel kitchen sink, ETB 9,000 with VAT (ConMart, Addis Ababa, 16 December 2026).",
+     "url": "https://conmaret.com/construction-material-price-list-in-ethiopia-2026/",
+     "checked": "2026-12-16"
     }
    },
    "permits": [
@@ -2838,7 +3588,7 @@
    "city": "Gauteng",
    "roof": "sheet",
    "guideFrom": "kenya",
-   "note": "Cement, steel, blocks, sand, ballast, floor tiles, ceiling boards, paint, kitchen cupboards, internal doors and the mason and plumber day rates are published Gauteng prices. Roofing, windows, external doors, wiring, pipe and the other trade days remain guides scaled from Nairobi.",
+   "note": "Cement, steel, roofing, windows, doors, ceiling boards, paint, pipe, toilets, basins and sinks are Cashbuild online prices on 16 December 2026. Blocks, sand, ballast, floor tiles, kitchen cupboards and the mason and plumber day rates are other published Gauteng prices. Wiring is a guide built from Cashbuild prices. The other trades, gutters, the water tank and some finishes remain guides scaled from Nairobi.",
    "finished": {
     "low": 7920,
     "high": 11830,
@@ -2848,60 +3598,57 @@
    },
    "items": {
     "cement": {
-     "price": 85,
-     "source": "32.5N, 50kg, R84.99 at a Sandton branch, September 2026 (Build Africa). Bags on PriceBuddy ran from about R75 to R96 on 7 December 2026.",
-     "url": "https://buildafricasa.co.za/cement-price-per-bag-south-africa/",
+     "price": 109.95,
+     "source": "Icon 32.5N cement, 50kg, R109.95 (Cashbuild online, 16 December 2026). Branch prices can differ.",
+     "url": "https://www.cashbuild.co.za/search?controller=search&s=cement+50kg",
      "options": [
       {
-       "id": "c325-low",
-       "name": "General 32.5, lower",
-       "price": 76,
-       "source": "KBC 32.5, 50kg, R76 on 7 December 2026 (PriceBuddy).",
-       "url": "https://pricebuddy.co.za/category.asp?C_ID=3&S_ID=7"
-      },
-      {
-       "id": "c325",
-       "name": "General 32.5N, typical",
+       "id": "low",
+       "name": "Lower",
        "price": 85,
-       "source": "32.5N, 50kg, R84.99 at a Sandton branch, September 2026 (Build Africa). Bags on PriceBuddy ran from about R75 to R96 on 7 December 2026.",
-       "url": "https://buildafricasa.co.za/cement-price-per-bag-south-africa/",
-       "default": true
+       "source": "32.5N, 50kg, R84.99 at a Sandton branch, September 2026 (Build Africa).",
+       "url": "https://buildafricasa.co.za/cement-price-per-bag-south-africa/"
       },
       {
-       "id": "surecem",
-       "name": "PPC Surecem 32.5",
-       "price": 105,
-       "source": "50kg masonry bag, about R100–R112 for PPC Surecem 32.5 in 2026 retail and wholesale guides. Structural 42.5 bags are nearer R115–R133.",
-       "url": "https://sahomebuilderstore.com/cement-price-south-africa-2026/"
+       "id": "mid",
+       "name": "General 32.5N",
+       "price": 109.95,
+       "default": true,
+       "source": "Icon 32.5N cement, 50kg, R109.95 (Cashbuild online, 16 December 2026). Branch prices can differ.",
+       "url": "https://www.cashbuild.co.za/search?controller=search&s=cement+50kg"
       },
       {
-       "id": "c325-high",
-       "name": "Masonry 32.5, upper",
-       "price": 112,
-       "source": "Top of about R100–R112 for a 50kg masonry 32.5 bag in 2026 retail guides.",
-       "url": "https://sahomebuilderstore.com/cement-price-south-africa-2026/"
-      },
-      {
-       "id": "c425-low",
-       "name": "Structural 42.5, lower",
-       "price": 115,
-       "source": "Bottom of about R115–R133 for a structural 42.5 bag in the same 2026 guides.",
-       "url": "https://sahomebuilderstore.com/cement-price-south-africa-2026/"
-      },
-      {
-       "id": "c425-high",
-       "name": "Structural 42.5, upper",
-       "price": 133,
-       "source": "Top of about R115–R133 for a structural 42.5 bag in the same 2026 guides.",
-       "url": "https://sahomebuilderstore.com/cement-price-south-africa-2026/"
+       "id": "high",
+       "name": "Structural 42.5N",
+       "price": 125.9,
+       "source": "PPC Surebuild 42.5N, 50kg, R125.90 (Cashbuild online, 16 December 2026).",
+       "url": "https://www.cashbuild.co.za/search?controller=search&s=cement+50kg"
       }
      ],
      "checked": "2026-12-16"
     },
     "steel": {
-     "price": 15.5,
-     "source": "High-yield rebar, middle of about R13–R18 per kg, Gauteng, October 2026.",
-     "url": "https://indusalloy.co.za/rebar-prices-gauteng-south-africa-2026/"
+     "price": 21.19,
+     "source": "12mm Y-bar, R112.95 for 6m (Cashbuild online, 16 December 2026), divided by 5.33 kg.",
+     "url": "https://www.cashbuild.co.za/search?controller=search&s=rebar+12mm",
+     "options": [
+      {
+       "id": "low",
+       "name": "Merchant price by weight",
+       "price": 15.5,
+       "source": "High-yield rebar, middle of about R13–R18 per kg, Gauteng, October 2026.",
+       "url": "https://indusalloy.co.za/rebar-prices-gauteng-south-africa-2026/"
+      },
+      {
+       "id": "mid",
+       "name": "Typical",
+       "price": 21.19,
+       "default": true,
+       "source": "12mm Y-bar, R112.95 for 6m (Cashbuild online, 16 December 2026), divided by 5.33 kg.",
+       "url": "https://www.cashbuild.co.za/search?controller=search&s=rebar+12mm"
+      }
+     ],
+     "checked": "2026-12-16"
     },
     "blocks": {
      "price": 14,
@@ -2910,8 +3657,8 @@
     },
     "sand": {
      "price": 349,
-     "source": "Building sand, about R349 a cubic metre (Leroy Merlin, Gauteng).",
-     "url": "https://leroymerlin.co.za/local-building-sand-per-m3-minimum-12m3-direct-delivery-customer-81499260"
+     "source": "Building sand, R349 a cubic metre (Leroy Merlin, Gauteng, seen by 16 November 2026). The shop has since taken the page down.",
+     "url": "https://leroymerlin.co.za/building-sand-1m3"
     },
     "ballast": {
      "price": 371,
@@ -2921,17 +3668,44 @@
     "tiles": {
      "price": 149,
      "source": "Ceramic floor tile, about R149 a square metre (Leroy Merlin Kirstenbosch, Gauteng).",
-     "url": "https://leroymerlin.co.za/floor-tile-ceramic-kirstenbosch-saw-cut-280x710mm-1-59m2-box-81503155"
+     "url": "https://leroymerlin.co.za/floor-tile-ceramic-kirstenbosch-saw-cut-280x710mm-1-59m2-box-81503155",
+     "checked": "2026-12-16"
     },
     "ceiling": {
-     "price": 74,
-     "source": "Rhinoboard 6.4mm, R199.95 for a 900×3000mm board, about R74 a square metre (Cashbuild).",
-     "url": "https://www.cashbuild.co.za/gypsum/220-rhinoboard-64mm-900-x-3000mm"
+     "price": 68.5,
+     "source": "Rhinoboard 6.4mm, R184.95 for 900×3000mm (Cashbuild online, 16 December 2026).",
+     "url": "https://www.cashbuild.co.za/search?controller=search&s=rhinoboard",
+     "checked": "2026-12-16"
     },
     "paint": {
-     "price": 102,
-     "source": "Plascon Polvin Super Acrylic, R512 for 5 litres, about R102 a litre (AHM).",
-     "url": "https://www.ahm.co.za/collections/promotions-main/products/plascon-polvin-super-acrylic-white-5l"
+     "price": 30,
+     "source": "Berger Master Nukote PVA, R599.95 for 20 litres (Cashbuild online, 16 December 2026).",
+     "url": "https://www.cashbuild.co.za/search?controller=search&s=pva+paint+20l",
+     "options": [
+      {
+       "id": "low",
+       "name": "Contractor PVA",
+       "price": 15.25,
+       "source": "Contractor PVA, R304.95 for 20 litres (Cashbuild online, 16 December 2026).",
+       "url": "https://www.cashbuild.co.za/search?controller=search&s=pva+paint+20l"
+      },
+      {
+       "id": "mid",
+       "name": "Typical",
+       "price": 30,
+       "default": true,
+       "source": "Berger Master Nukote PVA, R599.95 for 20 litres (Cashbuild online, 16 December 2026).",
+       "url": "https://www.cashbuild.co.za/search?controller=search&s=pva+paint+20l"
+      },
+      {
+       "id": "high",
+       "name": "Premium washable acrylic",
+       "price": 102,
+       "source": "Plascon Polvin Super Acrylic, R512 for 5 litres, about R102 a litre (AHM).",
+       "url": "https://www.ahm.co.za/collections/promotions-main/products/plascon-polvin-super-acrylic-white-5l"
+      }
+     ],
+     "checked": "2026-12-16"
     },
     "kitchen": {
      "price": 7000,
@@ -2949,9 +3723,127 @@
      "url": "https://www.trasa.co.za/job/dynamic-maintenance-plumber-laser-park-honeydew/"
     },
     "doorIn": {
-     "price": 890,
-     "source": "Semi-solid Masonite flush internal door, R890 (K Parker Joinery).",
-     "url": "https://www.kparkerjoinery.co.za/product/semi-solid-masonite-flush-interior-door-813-x-2032mm/"
+     "price": 399.95,
+     "source": "Deep-moulded internal door, R399.95 (Cashbuild online, 16 December 2026); similar doors were R380–440.",
+     "url": "https://www.cashbuild.co.za/search?controller=search&s=hollow+core+door",
+     "options": [
+      {
+       "id": "mid",
+       "name": "Typical",
+       "price": 399.95,
+       "default": true,
+       "source": "Deep-moulded internal door, R399.95 (Cashbuild online, 16 December 2026); similar doors were R380–440.",
+       "url": "https://www.cashbuild.co.za/search?controller=search&s=hollow+core+door"
+      },
+      {
+       "id": "high",
+       "name": "Semi-solid flush door",
+       "price": 890,
+       "source": "Semi-solid Masonite flush internal door, R890 (K Parker Joinery).",
+       "url": "https://www.kparkerjoinery.co.za/product/semi-solid-masonite-flush-interior-door-813-x-2032mm/"
+      }
+     ],
+     "checked": "2026-12-16"
+    },
+    "roof": {
+     "price": 97.06,
+     "source": "Galvanised IBR sheet, R199.95 for 0.686×3m (Cashbuild online, 16 December 2026), about 2.06 m².",
+     "url": "https://www.cashbuild.co.za/search?controller=search&s=IBR+roof+sheet",
+     "checked": "2026-12-16"
+    },
+    "window": {
+     "price": 1095,
+     "source": "Aluminium window frame 1.2×1.2m, R1,094.95 (Cashbuild online, 16 December 2026).",
+     "url": "https://www.cashbuild.co.za/search?controller=search&s=aluminium+window",
+     "options": [
+      {
+       "id": "mid",
+       "name": "Typical",
+       "price": 1095,
+       "default": true,
+       "source": "Aluminium window frame 1.2×1.2m, R1,094.95 (Cashbuild online, 16 December 2026).",
+       "url": "https://www.cashbuild.co.za/search?controller=search&s=aluminium+window"
+      },
+      {
+       "id": "high",
+       "name": "1.5×1.5m",
+       "price": 1575,
+       "source": "Aluminium window frame 1.5×1.5m, R1,574.95 (Cashbuild online, 16 December 2026).",
+       "url": "https://www.cashbuild.co.za/search?controller=search&s=aluminium+window"
+      }
+     ],
+     "checked": "2026-12-16"
+    },
+    "doorOut": {
+     "price": 1800,
+     "source": "Hardwood exterior door, R1,799.95 (Cashbuild online, 16 December 2026).",
+     "url": "https://www.cashbuild.co.za/search?controller=search&s=hardwood+door",
+     "options": [
+      {
+       "id": "low",
+       "name": "Lower",
+       "price": 1030,
+       "source": "Solidor back-to-back door, R1,029.95 (Cashbuild online, 16 December 2026).",
+       "url": "https://www.cashbuild.co.za/search?controller=search&s=hardwood+door"
+      },
+      {
+       "id": "mid",
+       "name": "Typical",
+       "price": 1800,
+       "default": true,
+       "source": "Hardwood exterior door, R1,799.95 (Cashbuild online, 16 December 2026).",
+       "url": "https://www.cashbuild.co.za/search?controller=search&s=hardwood+door"
+      }
+     ],
+     "checked": "2026-12-16"
+    },
+    "elecPoint": {
+     "price": 292,
+     "source": "Guide: 8 metres of 2.5mm Surfix cable at R29.30 (R1,464.95 for 50m) and a R57.95 switched socket (Cashbuild online, 16 December 2026). No conduit.",
+     "url": "https://www.cashbuild.co.za/search?controller=search&s=surfix+2.5mm",
+     "guide": true,
+     "checked": "2026-12-16"
+    },
+    "pipe": {
+     "price": 5.95,
+     "source": "Polycop pipe 15mm, R5.95 a metre (Cashbuild online, 16 December 2026).",
+     "url": "https://www.cashbuild.co.za/search?controller=search&s=polycop+pipe",
+     "checked": "2026-12-16"
+    },
+    "wc": {
+     "price": 1170,
+     "source": "Thandi close-coupled toilet suite, R1,169.95 (Cashbuild online, 16 December 2026).",
+     "url": "https://www.cashbuild.co.za/search?controller=search&s=toilet+suite",
+     "checked": "2026-12-16"
+    },
+    "basin": {
+     "price": 749.95,
+     "source": "Basin and pedestal, R749.95 (Cashbuild online, 16 December 2026). The tap is extra.",
+     "url": "https://www.cashbuild.co.za/search?controller=search&s=basin+pedestal",
+     "checked": "2026-12-16"
+    },
+    "sink": {
+     "price": 559.95,
+     "source": "Single-bowl drop-in kitchen sink, R559.95 (Cashbuild online, 16 December 2026).",
+     "url": "https://www.cashbuild.co.za/search?controller=search&s=kitchen+sink",
+     "options": [
+      {
+       "id": "mid",
+       "name": "Typical",
+       "price": 559.95,
+       "default": true,
+       "source": "Single-bowl drop-in kitchen sink, R559.95 (Cashbuild online, 16 December 2026).",
+       "url": "https://www.cashbuild.co.za/search?controller=search&s=kitchen+sink"
+      },
+      {
+       "id": "high",
+       "name": "Upper",
+       "price": 684.95,
+       "source": "Stainless sit-on sink 915×460, R684.95 (Cashbuild online, 16 December 2026).",
+       "url": "https://www.cashbuild.co.za/search?controller=search&s=kitchen+sink"
+      }
+     ],
+     "checked": "2026-12-16"
     }
    },
    "permits": [
@@ -2977,7 +3869,7 @@
    "city": "Dar es Salaam",
    "roof": "sheet",
    "guideFrom": "kenya",
-   "note": "Cement, steel, blocks, roofing, sand, ballast, floor and wall tiles, paint and the trade day rates are published Dar es Salaam prices. Windows, doors, ceiling boards, kitchen cupboards, wiring, pipe and some finishes remain guides scaled from Nairobi.",
+   "note": "Cement, steel, blocks, roofing, sand, ballast, floor and wall tiles, paint and the trade day rates are published Dar es Salaam prices. Windows, the external door, ceiling boards, basins and sinks are asking prices from sellers on Jiji, read on 16 December 2026; the internal door and toilet come from one listing each, so they are guides. Kitchen cupboards, wiring, pipe, roof timber and some finishes remain guides scaled from Nairobi.",
    "items": {
     "cement": {
      "price": 20000,
@@ -3053,22 +3945,123 @@
     "mason": {
      "price": 30000,
      "source": "Mason day rate, middle of TZS 20,000–40,000 (BilaFundi, 2025).",
-     "url": "https://bilafundi.com/articles/labour-rates-in-tanzania-2025-what-contractors-and-clients-should-budget-for"
+     "url": "https://bilafundi.com/articles/labour-rates-in-tanzania-2025-what-contractors-and-clients-should-budget-for",
+     "checked": "2026-12-16"
     },
     "hand": {
      "price": 11500,
      "source": "Labourer day rate, middle of TZS 8,000–15,000 (BilaFundi, 2025).",
-     "url": "https://bilafundi.com/articles/labour-rates-in-tanzania-2025-what-contractors-and-clients-should-budget-for"
+     "url": "https://bilafundi.com/articles/labour-rates-in-tanzania-2025-what-contractors-and-clients-should-budget-for",
+     "checked": "2026-12-16"
     },
     "spark": {
      "price": 40000,
      "source": "Electrician day rate, middle of TZS 25,000–55,000 (BilaFundi, 2025).",
-     "url": "https://bilafundi.com/articles/labour-rates-in-tanzania-2025-what-contractors-and-clients-should-budget-for"
+     "url": "https://bilafundi.com/articles/labour-rates-in-tanzania-2025-what-contractors-and-clients-should-budget-for",
+     "checked": "2026-12-16"
     },
     "plumber": {
      "price": 37500,
      "source": "Plumber day rate, middle of TZS 25,000–50,000 (BilaFundi, 2025).",
-     "url": "https://bilafundi.com/articles/labour-rates-in-tanzania-2025-what-contractors-and-clients-should-budget-for"
+     "url": "https://bilafundi.com/articles/labour-rates-in-tanzania-2025-what-contractors-and-clients-should-budget-for",
+     "checked": "2026-12-16"
+    },
+    "window": {
+     "price": 300000,
+     "source": "Aluminium window, TZS 300,000, the middle of 10 listings at TZS 300,000–450,000 (Jiji, 16 December 2026). Sizes differ between listings.",
+     "url": "https://jiji.co.tz/search?query=aluminium+window",
+     "checked": "2026-12-16"
+    },
+    "doorIn": {
+     "price": 350000,
+     "source": "Flush door, TZS 350,000, one Dar es Salaam listing (Jiji, 16 December 2026).",
+     "url": "https://jiji.co.tz/search?query=flush+door",
+     "guide": true,
+     "checked": "2026-12-16"
+    },
+    "doorOut": {
+     "price": 1100000,
+     "source": "Security steel door, middle of four listings at TZS 820,000–1,300,000 (Jiji, 16 December 2026).",
+     "url": "https://jiji.co.tz/search?query=steel+door",
+     "options": [
+      {
+       "id": "low",
+       "name": "Lower",
+       "price": 820000,
+       "source": "Lowest security steel door, TZS 820,000 (Jiji, 16 December 2026).",
+       "url": "https://jiji.co.tz/search?query=steel+door"
+      },
+      {
+       "id": "mid",
+       "name": "Typical",
+       "price": 1100000,
+       "default": true,
+       "source": "Security steel door, middle of four listings at TZS 820,000–1,300,000 (Jiji, 16 December 2026).",
+       "url": "https://jiji.co.tz/search?query=steel+door"
+      }
+     ],
+     "checked": "2026-12-16"
+    },
+    "ceiling": {
+     "price": 7047,
+     "source": "Gypsum board, TZS 21,000 a sheet, the middle of 12 listings at TZS 17,000–29,000 (Jiji, 16 December 2026), taken as 2.98 m².",
+     "url": "https://jiji.co.tz/search?query=gypsum+board",
+     "checked": "2026-12-16"
+    },
+    "basin": {
+     "price": 155000,
+     "source": "Hand wash basin, TZS 155,000, the middle of 12 listings at TZS 100,000–370,000 (Jiji, 16 December 2026).",
+     "url": "https://jiji.co.tz/search?query=wash+basin",
+     "checked": "2026-12-16"
+    },
+    "wc": {
+     "price": 250000,
+     "source": "Toilet set, TZS 250,000, one Dar es Salaam listing (Jiji, 16 December 2026).",
+     "url": "https://jiji.co.tz/search?query=toilet+set",
+     "guide": true,
+     "checked": "2026-12-16"
+    },
+    "sink": {
+     "price": 360000,
+     "source": "Homebase stainless kitchen sink, 78×43 cm, TZS 360,000 (Jiji, 16 December 2026). Most listings were larger coloured sinks from the same brand.",
+     "url": "https://jiji.co.tz/search?query=kitchen+sink",
+     "options": [
+      {
+       "id": "low",
+       "name": "Lower",
+       "price": 230000,
+       "source": "Homebase kitchen sink, 78×47 cm, TZS 230,000 (Jiji, 16 December 2026).",
+       "url": "https://jiji.co.tz/search?query=kitchen+sink"
+      },
+      {
+       "id": "mid",
+       "name": "Typical",
+       "price": 360000,
+       "default": true,
+       "source": "Homebase stainless kitchen sink, 78×43 cm, TZS 360,000 (Jiji, 16 December 2026). Most listings were larger coloured sinks from the same brand.",
+       "url": "https://jiji.co.tz/search?query=kitchen+sink"
+      },
+      {
+       "id": "high",
+       "name": "Upper",
+       "price": 490000,
+       "source": "Homebase quartz or black kitchen sink, TZS 490,000 (Jiji, 16 December 2026).",
+       "url": "https://jiji.co.tz/search?query=kitchen+sink"
+      }
+     ],
+     "checked": "2026-12-16"
+    },
+    "carpenter": {
+     "price": 32500,
+     "source": "Carpenter day rate, middle of TZS 20,000–45,000 (BilaFundi, 2025, page rechecked 16 December 2026).",
+     "url": "https://bilafundi.com/articles/labour-rates-in-tanzania-2025-what-contractors-and-clients-should-budget-for",
+     "checked": "2026-12-16"
+    },
+    "painter": {
+     "price": 20000,
+     "source": "Painter day rate, middle of TZS 15,000–25,000 (BilaFundi, 2025, page rechecked 16 December 2026).",
+     "url": "https://bilafundi.com/articles/labour-rates-in-tanzania-2025-what-contractors-and-clients-should-budget-for",
+     "checked": "2026-12-16"
     }
    },
    "permits": [
@@ -3113,7 +4106,7 @@
    "city": "",
    "roof": "sheet",
    "guideFrom": "kenya",
-   "note": "Cement, blocks and the steel and trade rates are published Kinshasa prices. Floor tiles and kitchen cupboards are supplier prices quoted in US dollars and changed to CDF at about 2,800 CDF/USD, so they are tagged as guides. Roofing, windows, doors, sand, ballast, paint and ceiling boards remain guides scaled from Nairobi.",
+   "note": "Cement, blocks and the steel and trade rates are published Kinshasa prices. Sand, ballast, doors, windows, floor tiles, sanitary ware, the septic tank, the gate and kitchen cupboards are Kinshasa supplier prices in US dollars changed at the mid-market rate, so they are tagged as guides. Roofing, paint, ceiling boards and the other trades remain guides scaled from Nairobi.",
    "items": {
     "cement": {
      "price": 26000,
@@ -3133,21 +4126,92 @@
      "checked": "2026-12-16"
     },
     "tiles": {
-     "price": 47600,
+     "price": 39100,
+     "source": "Guide: 60×60 porcelain floor tile, US$17 a square metre (KinBrique, Kinshasa, 16 December 2026, changed at about 2,299 CDF/USD).",
+     "url": "https://kinbrique.com/",
      "guide": true,
-     "source": "60×60 floor porcelain, about 17 USD a square metre (KinBrique), about 47,600 CDF at 2,800 CDF/USD.",
-     "url": "https://kinbrique.com/index.php/product/carrelage-sol-porcelaine-brillant-60x60/"
+     "checked": "2026-12-16"
     },
     "kitchen": {
-     "price": 546000,
+     "price": 448300,
      "guide": true,
-     "source": "Kitchen cupboards, about 195 USD a metre (Wappy.cd), about 546,000 CDF at 2,800 CDF/USD.",
+     "source": "Guide: kitchen cupboards, about US$195 a metre (Wappy.cd), changed at about 2,299 CDF/USD.",
      "url": "https://www.wappy.cd/petites-annonces/kinshasa/meuble-cuisine/6171"
     },
     "mason": {
      "price": 25000,
      "source": "Mason day rate, middle of 20,000–30,000 CDF (Agence Congolaise de Presse, Jan 2026).",
      "url": "https://acp.cd/business/kinshasa-la-jeunesse-encouragee-a-sinvestir-dans-des-travaux-manuels-pour-lautonomie-financiere/"
+    },
+    "sand": {
+     "price": 58900,
+     "source": "Guide: sand, US$80 for 5 tonnes, taken as about 1.6 tonnes a cubic metre (KinBrique, Kinshasa, 16 December 2026, changed at about 2,299 CDF/USD).",
+     "url": "https://kinbrique.com/",
+     "guide": true,
+     "checked": "2026-12-16"
+    },
+    "ballast": {
+     "price": 120700,
+     "source": "Guide: 8/15 crushed stone, US$350 for 10 tonnes, taken as about 1.5 tonnes a cubic metre (KinBrique, Kinshasa, 16 December 2026, changed at about 2,299 CDF/USD).",
+     "url": "https://kinbrique.com/",
+     "guide": true,
+     "checked": "2026-12-16"
+    },
+    "doorIn": {
+     "price": 195400,
+     "source": "Guide: wooden internal door, US$85 (KinBrique, Kinshasa, 16 December 2026, changed at about 2,299 CDF/USD).",
+     "url": "https://kinbrique.com/",
+     "guide": true,
+     "checked": "2026-12-16"
+    },
+    "doorOut": {
+     "price": 643700,
+     "source": "Guide: solid metal door, US$280 (KinBrique, Kinshasa, 16 December 2026, changed at about 2,299 CDF/USD).",
+     "url": "https://kinbrique.com/",
+     "guide": true,
+     "checked": "2026-12-16"
+    },
+    "window": {
+     "price": 643700,
+     "source": "Guide: sliding aluminium window, US$280 (KinBrique, Kinshasa, 16 December 2026, changed at about 2,299 CDF/USD).",
+     "url": "https://kinbrique.com/",
+     "guide": true,
+     "checked": "2026-12-16"
+    },
+    "wc": {
+     "price": 413800,
+     "source": "Guide: complete floor-standing toilet, US$180 (KinBrique, Kinshasa, 16 December 2026, changed at about 2,299 CDF/USD).",
+     "url": "https://kinbrique.com/",
+     "guide": true,
+     "checked": "2026-12-16"
+    },
+    "basin": {
+     "price": 195400,
+     "source": "Guide: ceramic basin, US$85 (KinBrique, Kinshasa, 16 December 2026, changed at about 2,299 CDF/USD).",
+     "url": "https://kinbrique.com/",
+     "guide": true,
+     "checked": "2026-12-16"
+    },
+    "sink": {
+     "price": 321900,
+     "source": "Guide: stainless kitchen sink, US$140 (KinBrique, Kinshasa, 16 December 2026, changed at about 2,299 CDF/USD).",
+     "url": "https://kinbrique.com/",
+     "guide": true,
+     "checked": "2026-12-16"
+    },
+    "septic": {
+     "price": 1494400,
+     "source": "Guide: concrete septic tank, US$650 (KinBrique, Kinshasa, 16 December 2026, changed at about 2,299 CDF/USD).",
+     "url": "https://kinbrique.com/",
+     "guide": true,
+     "checked": "2026-12-16"
+    },
+    "gate": {
+     "price": 1494400,
+     "source": "Guide: wrought-iron swing gate, US$650 (KinBrique, Kinshasa, 16 December 2026, changed at about 2,299 CDF/USD).",
+     "url": "https://kinbrique.com/",
+     "guide": true,
+     "checked": "2026-12-16"
     }
    },
    "permits": [
