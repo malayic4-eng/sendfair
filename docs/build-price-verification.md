@@ -1,5 +1,7 @@
 # Nairobi build prices: verification list
 
+**16 December 2026:** Sand, ballast, windows, blocks and day rates below were updated from Nairobi sellers on Jiji and JengaHub. Current figures are in `data/build-costs.json`: sand KES 2,909 a m³, ballast KES 2,500 a m³, blocks KES 55, windows KES 10,500. The table keeps the November status. Written quotes are still needed, above all for roof timber.
+
 The 15 lines below are 86% of the Kenya 3-bedroom estimate (110 m², checked 21 Nov 2026). Verifying them
 with dated, written quotes is what makes the calculator trustworthy and lets Quote Check open.
 

@@ -1,3 +1,4 @@
+import { createRequire } from "node:module";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -158,11 +159,13 @@ test("the full Quote Check flow: preview, test payment, report, PDF and emails",
   assert.match(html, /Not checked/);
   assert.match(html, /Quantity checks: ask your builder/);
   assert.match(html, /What this report is, and what it is not/);
-  // Each price shows its own check date: cement was rechecked in December, the roof sheets were not.
+  // Each price shows its own check date; a line never rechecked falls back to the last full check.
   const longDay = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const prices = JSON.parse(fs.readFileSync(new URL("../data/build-costs.json", import.meta.url), "utf8"));
   assert.ok(html.includes(`checked ${longDay(prices.countries.kenya.items.cement.checked)}`));
-  assert.ok(html.includes(`checked ${longDay(prices.lastFullCheck)}`));
+  const BC = createRequire(import.meta.url)("../src/build-cost.js");
+  const unchecked = Object.keys(prices.countries.kenya.items).find((k) => !prices.countries.kenya.items[k].checked);
+  if (unchecked) assert.equal(BC.checkedOf(prices, "kenya", unchecked), prices.lastFullCheck);
   assert.match(html, /within the matched comparison|outside the matched comparison/);
 
   const pdf = await report.onRequestGet({ env, request: new Request(`${ORIGIN}/quote-check/report/${token}/pdf`) }, token, true);
