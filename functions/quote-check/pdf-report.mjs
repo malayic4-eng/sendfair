@@ -116,7 +116,7 @@ export function buildReportPdf(report, meta = {}) {
   if (s.guideLines) para(`${s.guideLines} matched line${s.guideLines === 1 ? "" : "s"} use a local guide price, marked (guide). A guide is our published planning figure, not a shop receipt.`, { size: 8.5, color: C.muted });
   if (s.unmatchedValue > 0) para(`${money(s.unmatchedValue, report.country.currency)} of the quote is outside the matched comparison (unmatched lines and any arithmetic difference). Those lines are listed separately below.`, { size: 8.5, color: C.muted });
   if (report.fx.note) para(report.fx.note, { size: 8.5, color: C.muted });
-  para(`Our unit prices were checked ${report.checkedDateLabel}. A line is compared only when the unit matches or can be converted safely.`, { size: 8.5, color: C.muted });
+  para(`Our main prices were updated ${report.checkedDateLabel}. The online report shows the date each price was checked. A line is compared only when the unit matches or can be converted safely.`, { size: 8.5, color: C.muted });
 
   // Line table
   heading("Line by line", 4);

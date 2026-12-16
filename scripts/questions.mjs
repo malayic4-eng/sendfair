@@ -97,7 +97,7 @@ export function questionAnswer(q, deps) {
     if (/cement/i.test(slug) || /cement/i.test(question)) {
       const line = (est.lines || []).find((l) => /cement/i.test(l.label));
       if (!line || !(line.qty > 0)) return null;
-      const direct = `A 3-bedroom house of about ${house.m2} m² in ${c.name} needs about ${Math.round(line.qty)} bags of 50 kg cement, costing about ${money(line.cost, est.currency)} at the prices checked ${dateLong(checkedAt)}.`;
+      const direct = `A 3-bedroom house of about ${house.m2} m² in ${c.name} needs about ${Math.round(line.qty)} bags of 50 kg cement, costing about ${money(line.cost, est.currency)} at the prices updated ${dateLong(checkedAt)}.`;
       return {
         type: "build-cement",
         direct,
@@ -114,15 +114,15 @@ export function questionAnswer(q, deps) {
       const small = sizes[0];
       const b = money(q.budget, est.currency);
       const direct = fits
-        ? `Yes, for a small house: ${b} covers about a ${fits.h.name} house of ${fits.h.m2} m² in ${c.name} in the economy finish (about ${money(fits.e.total, est.currency)} for materials and trade days at prices checked ${dateLong(checkedAt)}). Land, the contractor's fee and a contingency are extra.`
-        : `Not for a whole house on our figures. The smallest house in our receipt, a ${small.h.name} house of ${small.h.m2} m² in ${c.name}, comes to about ${money(small.e.total, est.currency)} in the economy finish for materials and trade days, at prices checked ${dateLong(checkedAt)}. ${b} can pay for a stage, such as the foundation or the walls, rather than the whole build.`;
+        ? `Yes, for a small house: ${b} covers about a ${fits.h.name} house of ${fits.h.m2} m² in ${c.name} in the economy finish (about ${money(fits.e.total, est.currency)} for materials and trade days at prices updated ${dateLong(checkedAt)}). Land, the contractor's fee and a contingency are extra.`
+        : `Not for a whole house on our figures. The smallest house in our receipt, a ${small.h.name} house of ${small.h.m2} m² in ${c.name}, comes to about ${money(small.e.total, est.currency)} in the economy finish for materials and trade days, at prices updated ${dateLong(checkedAt)}. ${b} can pay for a stage, such as the foundation or the walls, rather than the whole build.`;
       return { type: "build-budget", direct, figures: { budget: q.budget, smallest: +small.e.total.toFixed(2), fits: fits ? fits.h.id : null, currency: est.currency, checkedAt }, country: c, est };
     }
     if (/quote/i.test(slug) || /quote/i.test(question)) {
-      const direct = `A useful benchmark is our standard receipt for a 3-bedroom house in ${c.name}: about ${money(est.total, est.currency)} for materials and trade days at prices checked ${dateLong(checkedAt)}. If your quote is much higher, ask your builder to itemise it: it may include land, their fee or work our receipt leaves out, or some prices may be high.`;
+      const direct = `A useful benchmark is our standard receipt for a 3-bedroom house in ${c.name}: about ${money(est.total, est.currency)} for materials and trade days at prices updated ${dateLong(checkedAt)}. If your quote is much higher, ask your builder to itemise it: it may include land, their fee or work our receipt leaves out, or some prices may be high.`;
       return { type: "build-quote", direct, figures: { total: +est.total.toFixed(2), currency: est.currency, checkedAt }, country: c, est };
     }
-    const direct = `A 3-bedroom house of about ${house.m2} m² in ${c.name} comes to about ${money(est.total, est.currency)} in the standard finish, at prices checked ${dateLong(checkedAt)}. That is materials and trade days; land and the contractor's fee are not included.`;
+    const direct = `A 3-bedroom house of about ${house.m2} m² in ${c.name} comes to about ${money(est.total, est.currency)} in the standard finish, at prices updated ${dateLong(checkedAt)}. That is materials and trade days; land and the contractor's fee are not included.`;
     return { type: "build", direct, figures: { total: +est.total.toFixed(2), currency: est.currency, checkedAt }, country: c, est };
   }
   return null;

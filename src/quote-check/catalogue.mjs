@@ -117,7 +117,7 @@ export function buildCatalogue({ data, countryId, rates, synonyms, permitTotal }
       reason: local
         ? ""
         : `No ${country.name} price in this check. The house calculator shows a guide scaled from another country, and we do not compare a quote with a scaled guide.`,
-      checked: data.updated || "",
+      checked: SFBuild.checkedOf(data, countryId, key),
       price: local ? Number(priced.price) : null,
       quoted: local ? !!priced.quoted : false,
       isGuide: local ? !priced.quoted : true,
