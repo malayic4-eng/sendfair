@@ -14,19 +14,21 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version-file: .nvmrc
       - name: Check review date
         id: check
         run: node scripts/price-review-check.mjs
-        continue-on-error: true
       - name: Open reminder issue
-        if: steps.check.outcome == 'failure'
+        if: steps.check.outputs.due == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # `gh issue create` fails if the label doesn't exist, so make sure it does.
+          gh label create "price-review" --color FBCA04 \
+            --description "House prices are due their monthly refresh" --force
           if gh issue list --label "price-review" --state open --json number | grep -q '"number"'; then
             echo "Reminder already open"
           else

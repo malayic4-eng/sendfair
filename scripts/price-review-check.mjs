@@ -1,6 +1,7 @@
 // Checks whether the house-building price data is due for its monthly review.
-// Exits 1 when data/build-costs.json's "nextReview" date has passed, so the workflow
-// can open a reminder issue. This automates the *reminder*; the actual price refresh
+// Tells the workflow (step output due=true/false) whether data/build-costs.json's "nextReview"
+// date has passed, so it can open a reminder issue. A due review is not an error, so this only
+// fails when the date can't be read. This automates the *reminder*; the actual price refresh
 // is a short human/curation task (the prices come from published lists, not a live feed).
 import fs from "node:fs";
 
@@ -10,8 +11,10 @@ const today = new Date().toISOString().slice(0, 10);
 const todayStart = new Date(today + "T00:00:00Z");
 
 console.log(`House prices — updated ${bc.updated}, next review ${bc.nextReview} (today ${today}).`);
-if (next < todayStart) {
-  console.log("OVERDUE: house prices need their monthly refresh.");
+if (Number.isNaN(next.getTime())) {
+  console.error(`data/build-costs.json has no valid "nextReview" date (found: ${bc.nextReview}).`);
   process.exit(1);
 }
-console.log("Not due yet.");
+const due = next < todayStart;
+console.log(due ? "OVERDUE: house prices need their monthly refresh." : "Not due yet.");
+if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `due=${due}\n`);
