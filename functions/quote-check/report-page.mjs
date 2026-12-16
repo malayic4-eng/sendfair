@@ -51,7 +51,7 @@ function lineTable(report) {
     else if (m.status === "unavailable") match = 'Not checked <span class="qc-line-note">no local price</span>';
     else if (m.status === "excluded") match = 'Not checked <span class="qc-line-note">outside our price data</span>';
     const our = m.checked && line.ourPrice != null
-      ? `${amount(line.ourPrice, report.country.currency)}<span class="qc-src">checked ${esc(report.checkedDateLabel)}</span>`
+      ? `${amount(line.ourPrice, report.country.currency)}<span class="qc-src">checked ${esc(m.checkedDate ? dateLong(m.checkedDate) : report.checkedDateLabel)}</span>`
       : "—";
     const diff = m.checked && line.diffPct != null ? `<span class="${flagClass[line.flag.key] || ""}">${pct(line.diffPct)}</span>` : "—";
     const flag = m.checked ? `<span class="qc-flag ${flagClass[line.flag.key] || ""}">${esc(line.flag.label)}</span>` : `<span class="qc-flag qc-flag-none">Not checked</span>`;
@@ -67,7 +67,7 @@ function lineTable(report) {
 </tr>`;
   }).join("");
   return `<div class="table-wrap qc-table-wrap"><table class="rates-table qc-table">
-<caption>Our unit prices checked ${esc(report.checkedDateLabel)}. The difference is against the matched quantity, not the whole quote.</caption>
+<caption>Our main prices were updated ${esc(report.checkedDateLabel)}; each price shows the date it was checked. The difference is against the matched quantity, not the whole quote.</caption>
 <thead><tr><th>Item as written</th><th>Our match</th><th class="num">Qty</th><th>Unit</th><th class="num">Quoted unit</th><th class="num">Our typical unit</th><th class="num">Difference</th><th>Flag</th></tr></thead>
 <tbody>${rows}</tbody></table></div>`;
 }
