@@ -1,6 +1,7 @@
 {
- "updated": "2026-11-16",
- "nextReview": "2026-12-15",
+ "updated": "2026-12-16",
+ "lastFullCheck": "2026-11-16",
+ "nextReview": "2027-01-15",
  "barKg": 10.65,
  "model": {
   "one": {
@@ -99,19 +100,22 @@
    "note": "Cement, blocks, steel, roofing, sand, ballast, floor and wall tiles, paint, ceiling boards, kitchen cupboards and the mason, labourer, electrician and plumber day rates are published 2025–2026 Lagos and Abuja prices. Windows, doors, wiring, pipe, gutters, roof timber and a few finishes remain guides scaled from Greater Accra.",
    "items": {
     "cement": {
-     "price": 13100,
-     "source": "Dangote 3X, 50kg, Buildocrat dealer list 15 Oct 2026 (Abuja about ₦12,500; Lagos about ₦13,700 on 7 Nov 2026, Landalyst).",
-     "url": "https://www.legit.ng/business-economy/industry/1737429-dangote-bua-hbm-cement-current-prices-50kg-bags-nigeria/"
+     "price": 12750,
+     "source": "50kg bag, middle of ₦12,500 (Portland cement, Lagos, Nigeria Building Cost index, 28 Nov 2026) and ₦13,000 (Dangote, buyers' reports on Cordelia, early Dec 2026).",
+     "url": "https://nigeriabuildingcost.ng/material-prices",
+     "checked": "2026-12-16"
     },
     "blocks": {
-     "price": 850,
-     "source": "6-inch hollow sandcrete block, Lagos depot asking price ₦850 on 16 Oct 2026. Landalyst records the vendor's opening price, so cash and bulk buys often close lower.",
-     "url": "https://www.landalyst.com/prices/sandcrete-block-6-inches-hollow-machine-moulded-block"
+     "price": 800,
+     "source": "6-inch hollow block, Lagos, ₦800, range ₦700–900 across the city (Nigeria Building Cost index, 28 Nov 2026).",
+     "url": "https://nigeriabuildingcost.ng/material-prices",
+     "checked": "2026-12-16"
     },
     "steel": {
-     "price": 995,
-     "source": "12mm bar, about ₦995 a kg, middle of ₦950,000–1,040,000 a tonne (Nairametrics market survey, Oct 2025), divided by 1000.",
-     "url": "https://nairametrics.com/2025/10/21/steel-rod-prices-in-nigeria-rise-by-up-to-210-in-two-years/"
+     "price": 1000,
+     "source": "12mm bar, middle of ₦9,800–11,500 a length in 2026 (Marketplace.ng), divided by 10.65 kg. Other lists differ widely: one index shows ₦17,000 a length, so get a written quote.",
+     "url": "https://www.marketplace.ng/blog/building-materials-prices-in-nigeria-2026-cement-blocks-iron-rods-roofing-sheets-and-more",
+     "checked": "2026-12-16"
     },
     "roof": {
      "price": 1800,
@@ -119,14 +123,33 @@
      "url": "https://idealroofingsystem.com/price-of-alu-zinc-in-lagos/"
     },
     "sand": {
-     "price": 9520,
-     "source": "Sharp sand, ₦178,500 for a 30-tonne load taken as about 18.75 m³ (Vanguard, Apr 2025).",
-     "url": "https://vanguardngr.com/2025/04/truck-owners-protest-sharp-sand-price-hike-in-lagos/"
+     "price": 18000,
+     "source": "Sharp sand, Lagos, ₦11,250 a tonne, range ₦9,500–13,000 (Nigeria Building Cost index, 28 Nov 2026), taken as about 1.6 tonnes a cubic metre.",
+     "url": "https://nigeriabuildingcost.ng/material-prices",
+     "checked": "2026-12-16"
     },
     "ballast": {
      "price": 37500,
      "source": "Granite, about ₦25,000 a tonne, taken as about 1.5 tonnes a cubic metre (Pamitadz Lagos supplier list, Oct 2026).",
-     "url": "https://pamitadz.com/granite-chippings-lagos/"
+     "url": "https://pamitadz.com/granite-chippings-lagos/",
+     "options": [
+      {
+       "id": "index",
+       "name": "Granite, lower list",
+       "price": 20625,
+       "source": "Granite, Lagos, ₦13,750 a tonne, range ₦12,500–15,000 (Nigeria Building Cost index, 28 Nov 2026), taken as about 1.5 tonnes a cubic metre.",
+       "url": "https://nigeriabuildingcost.ng/material-prices"
+      },
+      {
+       "id": "supplier",
+       "name": "Granite, supplier list",
+       "price": 37500,
+       "source": "Granite, about ₦25,000 a tonne, taken as about 1.5 tonnes a cubic metre (Pamitadz Lagos supplier list, Oct 2026).",
+       "url": "https://pamitadz.com/granite-chippings-lagos/",
+       "default": true
+      }
+     ],
+     "checked": "2026-12-16"
     },
     "tiles": {
      "price": 8600,
@@ -219,9 +242,9 @@
    },
    "items": {
     "cement": {
-     "price": 109,
-     "source": "50kg bag, middle of the Sept 2026 market average: 32.5R about GH₵100 and 42.5R about GH₵117 (Channel One / Accra Street Journal).",
-     "url": "https://accrastreetjournal.com/2026/11/01/building-materials-prices-in-ghana/",
+     "price": 111,
+     "source": "50kg bag, GH₵111, Greater Accra, updated 7 December 2026 (GhanaHousePlanner). Another November 2026 list gave GH₵99–125 (Yen).",
+     "url": "https://ghanahouseplanner.com/blog/building-materials-ghana-prices/",
      "options": [
       {
        "id": "c325",
@@ -232,11 +255,11 @@
       },
       {
        "id": "cmix",
-       "name": "Middle of 32.5R and 42.5R",
-       "price": 109,
-       "default": true,
-       "source": "50kg bag, middle of the Sept 2026 market average: 32.5R about GH₵100 and 42.5R about GH₵117 (Channel One / Accra Street Journal).",
-       "url": "https://accrastreetjournal.com/2026/11/01/building-materials-prices-in-ghana/"
+       "name": "Greater Accra, December 2026",
+       "price": 111,
+       "source": "50kg bag, GH₵111, Greater Accra, updated 7 December 2026 (GhanaHousePlanner). Another November 2026 list gave GH₵99–125 (Yen).",
+       "url": "https://ghanahouseplanner.com/blog/building-materials-ghana-prices/",
+       "default": true
       },
       {
        "id": "c425",
@@ -245,11 +268,12 @@
        "source": "50kg bag, GH₵117, the September 2026 market average for 42.5R (Channel One / Accra Street Journal).",
        "url": "https://accrastreetjournal.com/2026/11/01/building-materials-prices-in-ghana/"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "steel": {
      "price": 13.15,
-     "source": "Retail 12mm bar, middle of GH₵110–170 per 12m length (about 10.65kg), Sept 2026. A tonne at the mill was about GH₵7,500, which is cheaper than a single bar at a hardware.",
+     "source": "Retail 12mm bar, middle of GH₵110–170 per 12m length (about 10.65kg), Sept 2026. A tonne at the mill was about GH₵7,500, which is cheaper than a single bar at a hardware. The same range was still listed in late November 2026 (Yen).",
      "url": "https://accrastreetjournal.com/2026/11/01/building-materials-prices-in-ghana/",
      "options": [
       {
@@ -264,7 +288,7 @@
        "name": "12mm bar, typical",
        "price": 13.15,
        "default": true,
-       "source": "Retail 12mm bar, middle of GH₵110–170 per 12m length (about 10.65kg), Sept 2026. A tonne at the mill was about GH₵7,500, which is cheaper than a single bar at a hardware.",
+       "source": "Retail 12mm bar, middle of GH₵110–170 per 12m length (about 10.65kg), Sept 2026. A tonne at the mill was about GH₵7,500, which is cheaper than a single bar at a hardware. The same range was still listed in late November 2026 (Yen).",
        "url": "https://accrastreetjournal.com/2026/11/01/building-materials-prices-in-ghana/"
       },
       {
@@ -281,7 +305,8 @@
        "source": "Middle of GH₵190–280 for a 12m length of 16mm, September 2026. A 16mm bar of that length weighs about 18.9kg, so this is the price per kilogram.",
        "url": "https://accrastreetjournal.com/2026/11/01/building-materials-prices-in-ghana/"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "roof": {
      "price": 190,
@@ -921,36 +946,38 @@
        "source": "Bamburi Nguvu, KES 855 for a 50kg bag, Nairobi; Construction Kenya price list, stated accurate as of 1 January 2026, checked 21 Nov 2026.",
        "url": "https://www.constructionkenya.com/3007/cement-price-kenya"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "steel": {
-     "price": 112.68,
-     "source": "12mm bar, 12m, typical KES 1,200 (range KES 1,000–1,350, BeyondForest, updated June 2026), about 10.65 kg, checked 21 Nov 2026.",
-     "url": "https://www.beyondforest.org/post/steel-bar-prices-in-kenya",
+     "price": 122.54,
+     "source": "12mm bar, 12m, middle of KES 1,250–1,360 at four Nairobi sellers (CheckPriceOf, October 2026), divided by 10.65 kg.",
+     "url": "https://www.checkpriceof.co.ke/products/high-yield-deformed-steel-rebar-d12-y12-12m",
      "options": [
       {
        "id": "bar12-low",
        "name": "12mm bar, lower",
-       "price": 93.9,
-       "source": "Bottom of KES 1,000–1,350 for a 12m 12mm bar (BeyondForest, June 2026), divided by 10.65 kg.",
-       "url": "https://www.beyondforest.org/post/steel-bar-prices-in-kenya"
+       "price": 117.37,
+       "source": "Lowest of four Nairobi sellers, KES 1,250 for a 12m 12mm bar (CheckPriceOf, October 2026), divided by 10.65 kg.",
+       "url": "https://www.checkpriceof.co.ke/products/high-yield-deformed-steel-rebar-d12-y12-12m"
       },
       {
        "id": "bar12",
        "name": "12mm bar, typical",
-       "price": 112.68,
-       "default": true,
-       "source": "Typical KES 1,200 for a 12m 12mm bar (BeyondForest, June 2026), divided by 10.65 kg. Checked 21 Nov 2026.",
-       "url": "https://www.beyondforest.org/post/steel-bar-prices-in-kenya"
+       "price": 122.54,
+       "source": "12mm bar, 12m, middle of KES 1,250–1,360 at four Nairobi sellers (CheckPriceOf, October 2026), divided by 10.65 kg.",
+       "url": "https://www.checkpriceof.co.ke/products/high-yield-deformed-steel-rebar-d12-y12-12m",
+       "default": true
       },
       {
        "id": "bar12-high",
        "name": "12mm bar, upper",
-       "price": 125.35,
-       "source": "KES 1,335 average Nairobi price for a 12m D12 bar (Construction Kenya), divided by 10.65 kg.",
-       "url": "https://www.constructionkenya.com/9613/steel-bar-prices-kenya/"
+       "price": 136.15,
+       "source": "Top of KES 1,240–1,450 for a 12m 12mm bar, Nairobi, before delivery (FixIt, 28 Oct 2026), divided by 10.65 kg.",
+       "url": "https://fixit-construction.com/prices"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "roof": {
      "price": 580,
@@ -1873,38 +1900,40 @@
    "note": "Cement, steel, roofing, sand, blocks, ballast, floor tiles, paint, kitchen cupboards and the trade day rates are published Kampala prices. Windows, doors, ceiling boards, wall tiles, wiring, pipe and some finishes remain guides scaled from Nairobi.",
    "items": {
     "cement": {
-     "price": 38500,
-     "source": "Tororo 32.5R, 50kg, Kitende Hardware listing observed 23 Jun 2026 (other 2026 lists run about UGX 30,000–39,000).",
-     "url": "https://ugandaprices.ug/construction-price-checker/",
+     "price": 32500,
+     "source": "Ordinary cement, 50kg, middle of UGX 31,000–34,000 (Smeaton Constructions, Kampala, September 2026).",
+     "url": "https://smeatonconstructions.com/building-materials-prices-uganda-2026/",
      "options": [
       {
        "id": "low",
        "name": "Lower 2026 list",
-       "price": 30000,
-       "source": "Bottom of other 2026 Kampala lists, about UGX 30,000–39,000 a 50kg bag.",
-       "url": "https://ugandaprices.ug/construction-price-checker/"
+       "price": 31000,
+       "source": "CEM IV 32.5N, UGX 31,000 a 50kg bag (Lexa Engineering, Uganda, 2026).",
+       "url": "https://www.lexauganda.com/"
       },
       {
-       "id": "listed",
-       "name": "Tororo 32.5R listing",
-       "price": 38500,
-       "source": "Tororo 32.5R, 50kg, Kitende Hardware listing observed 23 Jun 2026 (other 2026 lists run about UGX 30,000–39,000).",
-       "url": "https://ugandaprices.ug/construction-price-checker/",
+       "id": "mid",
+       "name": "Ordinary cement, typical",
+       "price": 32500,
+       "source": "Ordinary cement, 50kg, middle of UGX 31,000–34,000 (Smeaton Constructions, Kampala, September 2026).",
+       "url": "https://smeatonconstructions.com/building-materials-prices-uganda-2026/",
        "default": true
       },
       {
        "id": "high",
-       "name": "Upper 2026 list",
-       "price": 39000,
-       "source": "Top of other 2026 Kampala lists, about UGX 39,000 a 50kg bag.",
+       "name": "Tororo 32.5R listing",
+       "price": 38500,
+       "source": "Tororo 32.5R, 50kg, Kitende Hardware listing observed 23 Jun 2026 (other 2026 lists run about UGX 30,000–39,000).",
        "url": "https://ugandaprices.ug/construction-price-checker/"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "steel": {
      "price": 3615,
-     "source": "12mm TMX bar, 12m, middle of UGX 38,000–39,000 in a July 2026 Kampala rates article (about 10.65kg).",
-     "url": "https://aurabuildltd.com/blog/construction-rates-in-uganda-2026"
+     "source": "12mm TMX bar, 12m, middle of UGX 38,000–39,000 in a July 2026 Kampala rates article (about 10.65kg). Lexa Engineering's 2026 list also has a 12m T12 bar at UGX 39,000.",
+     "url": "https://aurabuildltd.com/blog/construction-rates-in-uganda-2026",
+     "checked": "2026-12-16"
     },
     "roof": {
      "price": 20800,
@@ -1983,44 +2012,55 @@
    "city": "national average",
    "roof": "sheet",
    "guideFrom": "southafrica",
-   "note": "Cement, steel, sand, ballast, paint, internal doors and ceiling boards are published Lusaka prices from the government ZPPA market price index. Blocks, roofing, windows, tiles, kitchen cupboards and the trade rates remain guides scaled from South Africa.",
+   "note": "Cement, steel, blocks, sand, ballast and toilets are national averages from the government ZPPA market price index for the fourth quarter of 2026. Paint, internal doors and ceiling boards are from its 2025 edition. Roofing, windows, tiles, kitchen cupboards and the trade rates remain guides scaled from South Africa.",
    "items": {
     "cement": {
-     "price": 197,
-     "source": "50kg bag, national average retail K197 in Oct 2026. Some dealers were nearer K180 after the shortage eased.",
-     "url": "https://www.katondostreet.com/analytics/zs_cement_50kg",
+     "price": 182,
+     "source": "32.5 cement, 50kg, K182 (ZPPA market price index, Q4 2026, national average).",
+     "url": "https://www.zppa.org.zm/documents/20182/320954/Q4+2026+MPI.pdf/f07dedbb-7838-45d2-bd73-7480355f934d",
      "options": [
       {
-       "id": "dealer",
-       "name": "Lower dealer price",
-       "price": 180,
-       "source": "Some dealers were nearer K180 after the shortage eased, October 2026.",
-       "url": "https://www.katondostreet.com/analytics/zs_cement_50kg"
+       "id": "lusaka",
+       "name": "32.5, Lusaka",
+       "price": 174,
+       "source": "32.5 cement, 50kg, K174 in Lusaka (ZPPA market price index, Q4 2026).",
+       "url": "https://www.zppa.org.zm/documents/20182/320954/Q4+2026+MPI.pdf/f07dedbb-7838-45d2-bd73-7480355f934d"
       },
       {
        "id": "avg",
-       "name": "National average retail",
-       "price": 197,
-       "source": "50kg bag, national average retail K197 in Oct 2026. Some dealers were nearer K180 after the shortage eased.",
-       "url": "https://www.katondostreet.com/analytics/zs_cement_50kg",
+       "name": "32.5, national average",
+       "price": 182,
+       "source": "32.5 cement, 50kg, K182 (ZPPA market price index, Q4 2026, national average).",
+       "url": "https://www.zppa.org.zm/documents/20182/320954/Q4+2026+MPI.pdf/f07dedbb-7838-45d2-bd73-7480355f934d",
        "default": true
+      },
+      {
+       "id": "c425",
+       "name": "42.5, national average",
+       "price": 188,
+       "source": "42.5 cement, 50kg, K188 (ZPPA market price index, Q4 2026, national average).",
+       "url": "https://www.zppa.org.zm/documents/20182/320954/Q4+2026+MPI.pdf/f07dedbb-7838-45d2-bd73-7480355f934d"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "steel": {
-     "price": 24,
-     "source": "10mm bar, 176 ZMW for 12m (about 7.4 kg), about 24 ZMW a kg (ZPPA Q3 2025).",
-     "url": "https://www.zppa.org.zm/documents/20182/258675/Q3+2025+MPI.pdf/5d9cf5c6-0494-4176-9c0e-6d7c134b6b09"
+     "price": 18.97,
+     "source": "12mm deformed bar, 12m, K202 (ZPPA market price index, Q4 2026, national average), divided by 10.65 kg.",
+     "url": "https://www.zppa.org.zm/documents/20182/320954/Q4+2026+MPI.pdf/f07dedbb-7838-45d2-bd73-7480355f934d",
+     "checked": "2026-12-16"
     },
     "sand": {
-     "price": 560,
-     "source": "Building sand, 350 ZMW a tonne (ZPPA Q3 2025), taken as about 1.6 tonnes a cubic metre.",
-     "url": "https://www.zppa.org.zm/documents/20182/258675/Q3+2025+MPI.pdf/5d9cf5c6-0494-4176-9c0e-6d7c134b6b09"
+     "price": 592,
+     "source": "Building sand, K370 a tonne (ZPPA market price index, Q4 2026, national average), taken as about 1.6 tonnes a cubic metre.",
+     "url": "https://www.zppa.org.zm/documents/20182/320954/Q4+2026+MPI.pdf/f07dedbb-7838-45d2-bd73-7480355f934d",
+     "checked": "2026-12-16"
     },
     "ballast": {
-     "price": 424,
-     "source": "Crushed stone, middle of 276–289 ZMW a tonne (ZPPA Q3 2025), taken as about 1.5 tonnes a cubic metre.",
-     "url": "https://www.zppa.org.zm/documents/20182/258675/Q3+2025+MPI.pdf/5d9cf5c6-0494-4176-9c0e-6d7c134b6b09"
+     "price": 536,
+     "source": "20mm crushed stone, K357 a tonne (ZPPA market price index, Q4 2026, national average), taken as about 1.5 tonnes a cubic metre.",
+     "url": "https://www.zppa.org.zm/documents/20182/320954/Q4+2026+MPI.pdf/f07dedbb-7838-45d2-bd73-7480355f934d",
+     "checked": "2026-12-16"
     },
     "paint": {
      "price": 33,
@@ -2036,6 +2076,18 @@
      "price": 335,
      "source": "Fibre-cement panel 1200×600, 241 ZMW each, about 335 ZMW a square metre (ZPPA Q3 2025).",
      "url": "https://www.zppa.org.zm/documents/20182/258675/Q3+2025+MPI.pdf/5d9cf5c6-0494-4176-9c0e-6d7c134b6b09"
+    },
+    "blocks": {
+     "price": 11,
+     "source": "6-inch concrete hollow block, K11 (ZPPA market price index, Q4 2026, national average).",
+     "url": "https://www.zppa.org.zm/documents/20182/320954/Q4+2026+MPI.pdf/f07dedbb-7838-45d2-bd73-7480355f934d",
+     "checked": "2026-12-16"
+    },
+    "wc": {
+     "price": 1171,
+     "source": "Toilet suite with a PVC cistern, K1,171 (ZPPA market price index, Q4 2026, national average).",
+     "url": "https://www.zppa.org.zm/documents/20182/320954/Q4+2026+MPI.pdf/f07dedbb-7838-45d2-bd73-7480355f934d",
+     "checked": "2026-12-16"
     }
    },
    "permits": [
@@ -2055,12 +2107,13 @@
    "city": "",
    "roof": "sheet",
    "guideFrom": "southafrica",
-   "note": "Cement, roofing, internal doors, paint, ceiling boards and the mason and labourer day rates are published Harare prices, mostly from hardware listings and The Herald. Steel, blocks, sand, ballast, floor tiles, kitchen cupboards and the other trades remain guides scaled from South Africa.",
+   "note": "Cement, steel, sand, roofing, internal doors, paint, ceiling boards and the mason and labourer day rates are published Harare prices, mostly from market averages, hardware listings and classifieds. Blocks, ballast, floor tiles, kitchen cupboards and the other trades remain guides scaled from South Africa.",
    "items": {
     "cement": {
-     "price": 15.5,
-     "source": "50kg bag, middle of 15–16 USD (The Herald, Dec 2025).",
-     "url": "https://www.heraldonline.co.zw/cement-prices-ease/"
+     "price": 14,
+     "source": "50kg bag, US$14.00, Harare market average, 10 Nov 2026 (construction.co.zw). Halsteds was listed at US$12–13 in mid-2026.",
+     "url": "https://construction.co.zw/",
+     "checked": "2026-12-16"
     },
     "roof": {
      "price": 12.16,
@@ -2091,6 +2144,35 @@
      "price": 15,
      "source": "General worker day rate, middle of 10–20 USD (construction cost breakdown).",
      "url": "https://www.linkedin.com/posts/sandy-f-bare-42a08a88_construction-tuesdays-with-sandy-f-activity-7335720699661041664-u9U9"
+    },
+    "steel": {
+     "price": 1.71,
+     "source": "Y12 bar, US$9.10 for 6m, Harare market average, 10 Nov 2026 (construction.co.zw), divided by about 5.33 kg.",
+     "url": "https://construction.co.zw/",
+     "checked": "2026-12-16"
+    },
+    "sand": {
+     "price": 14,
+     "source": "River sand delivered in Harare, middle of US$13–15 a cubic metre (PropZone, 2026, from Harare classifieds).",
+     "url": "https://www.propzone.co.zw/en/knowledge-base/building-design-property-value/3-bedroom-house-construction-cost-zimbabwe/",
+     "options": [
+      {
+       "id": "classified",
+       "name": "River sand, classifieds",
+       "price": 14,
+       "source": "River sand delivered in Harare, middle of US$13–15 a cubic metre (PropZone, 2026, from Harare classifieds).",
+       "url": "https://www.propzone.co.zw/en/knowledge-base/building-design-property-value/3-bedroom-house-construction-cost-zimbabwe/",
+       "default": true
+      },
+      {
+       "id": "market",
+       "name": "River sand, market average",
+       "price": 29.71,
+       "source": "River sand, US$130 for a 7-tonne load, Harare market average, 10 Nov 2026 (construction.co.zw), taken as about 1.6 tonnes a cubic metre.",
+       "url": "https://construction.co.zw/"
+      }
+     ],
+     "checked": "2026-12-16"
     }
    },
    "permits": [
@@ -2115,14 +2197,16 @@
    "note": "Cement, steel, blocks, roofing, sand, ballast, floor tiles, ceiling boards, paint, kitchen cupboards, internal doors and the trade day rates are published Cairo prices. Windows, wiring, pipe and some finishes remain guides scaled from Nairobi.",
    "items": {
     "cement": {
-     "price": 214.4,
-     "source": "Ordinary Portland cement, 50kg, EGP 214.40 in the CAPMAS May 2026 price bulletin, as reported by Enterprise.",
-     "url": "https://enterpriseam.com/egypt/hardhats/real-estate-price-gains-are-masking-a-liquidity-crunch-for-developers/"
+     "price": 203.9,
+     "source": "Grey cement, EGP 4,078 a tonne on 16 December 2026 (Al-Ahram), so about EGP 204 for 50kg.",
+     "url": "https://gate.ahram.org.eg/News/6034156.aspx",
+     "checked": "2026-12-16"
     },
     "steel": {
-     "price": 41.3,
-     "source": "Reinforcing steel, about EGP 41,300 a tonne in the same May 2026 bulletin.",
-     "url": "https://enterpriseam.com/egypt/hardhats/real-estate-price-gains-are-masking-a-liquidity-crunch-for-developers/"
+     "price": 40.4,
+     "source": "Reinforcing steel, middle of EGP 39,213 (investment mills) and EGP 41,512 (Ezz) a tonne on 16 December 2026 (Al-Ahram), divided by 1000.",
+     "url": "https://gate.ahram.org.eg/News/6034156.aspx",
+     "checked": "2026-12-16"
     },
     "blocks": {
      "price": 6.25,
@@ -2232,38 +2316,40 @@
    "why": "Heirstone's 2026 note: interest on a two-year, fully debt-funded build is about 5% of the hard cost in Casablanca, the low end of the ten cities it compared. The report found no published construction-cost figure for the city. This receipt includes neither the interest nor a contractor's fee.",
    "items": {
     "cement": {
-     "price": 78,
-     "source": "CPJ 45, 50kg, middle of MAD 72–85, distributor prices surveyed 10 Oct 2026.",
-     "url": "https://lechantier.ma/en/prix/ciment",
+     "price": 78.5,
+     "source": "50kg bag, middle of MAD 75–82, price confirmed 10 Nov 2026 (CONVXA).",
+     "url": "https://www.convxa.com/prix",
      "options": [
       {
        "id": "low",
-       "name": "CPJ 45, lower",
+       "name": "Lower",
        "price": 72,
-       "source": "Bottom of MAD 72–85 for CPJ 45, 50kg, distributor prices surveyed 10 Oct 2026.",
-       "url": "https://lechantier.ma/en/prix/ciment"
+       "source": "MAD 72 for a 50kg bag (Aloaji, around 1 Dec 2026).",
+       "url": "https://aloaji.ma/blog/materiaux-construction-maroc-guide/"
       },
       {
        "id": "mid",
-       "name": "CPJ 45, typical",
-       "price": 78,
-       "source": "CPJ 45, 50kg, middle of MAD 72–85, distributor prices surveyed 10 Oct 2026.",
-       "url": "https://lechantier.ma/en/prix/ciment",
+       "name": "Typical",
+       "price": 78.5,
+       "source": "50kg bag, middle of MAD 75–82, price confirmed 10 Nov 2026 (CONVXA).",
+       "url": "https://www.convxa.com/prix",
        "default": true
       },
       {
        "id": "high",
-       "name": "CPJ 45, upper",
-       "price": 85,
-       "source": "Top of MAD 72–85 for CPJ 45, 50kg, distributor prices surveyed 10 Oct 2026.",
-       "url": "https://lechantier.ma/en/prix/ciment"
+       "name": "Upper",
+       "price": 82,
+       "source": "Top of MAD 75–82 for a 50kg bag, confirmed 10 Nov 2026 (CONVXA).",
+       "url": "https://www.convxa.com/prix"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "steel": {
-     "price": 9.85,
-     "source": "Rebar, about MAD 9.85 a kg, middle of MAD 9,500–10,200 a tonne (Akhbarona / CYPE).",
-     "url": "https://www.akhbarona.com/economy/433633.html"
+     "price": 9.5,
+     "source": "Rebar, middle of MAD 9.00 a kg including tax (CONVXA, Nov 2026) and MAD 10,000 a tonne (Aloaji, around 1 Dec 2026).",
+     "url": "https://www.convxa.com/prix",
+     "checked": "2026-12-16"
     },
     "blocks": {
      "price": 5.4,
@@ -2276,19 +2362,22 @@
      "url": "https://maroc.prix-construction.info/"
     },
     "sand": {
-     "price": 167,
-     "source": "Sand, about MAD 167 a cubic metre (CITURBAREA).",
-     "url": "https://citurbarea.com/donnees/prix-materiaux-maroc"
+     "price": 215,
+     "source": "Sand, MAD 215 a cubic metre (Aloaji price list, around 1 Dec 2026).",
+     "url": "https://aloaji.ma/blog/materiaux-construction-maroc-guide/",
+     "checked": "2026-12-16"
     },
     "ballast": {
-     "price": 167,
-     "source": "Gravel 5/15, about MAD 167 a cubic metre (CITURBAREA).",
-     "url": "https://citurbarea.com/donnees/prix-materiaux-maroc"
+     "price": 250,
+     "source": "Gravel, MAD 250 a cubic metre (Aloaji price list, around 1 Dec 2026).",
+     "url": "https://aloaji.ma/blog/materiaux-construction-maroc-guide/",
+     "checked": "2026-12-16"
     },
     "tiles": {
-     "price": 68,
-     "source": "Floor ceramic 60×60, about MAD 68 a square metre (CITURBAREA).",
-     "url": "https://citurbarea.com/guide/prix-carrelage-maroc"
+     "price": 65,
+     "source": "Floor tile, MAD 65 a square metre (Aloaji price list, around 1 Dec 2026).",
+     "url": "https://aloaji.ma/blog/materiaux-construction-maroc-guide/",
+     "checked": "2026-12-16"
     },
     "ceiling": {
      "price": 105,
@@ -2296,9 +2385,10 @@
      "url": "https://aplacados.ma/prix-faux-plafond-maroc/"
     },
     "paint": {
-     "price": 55,
-     "source": "Interior acrylic paint, middle of MAD 30–80 a litre (EnginLoc).",
-     "url": "https://enginloc.ma/materiaux/peinture/peinture-interieure-acrylique"
+     "price": 70,
+     "source": "Paint, MAD 70 a litre (Aloaji price list, around 1 Dec 2026).",
+     "url": "https://aloaji.ma/blog/materiaux-construction-maroc-guide/",
+     "checked": "2026-12-16"
     },
     "kitchen": {
      "price": 8000,
@@ -2362,13 +2452,21 @@
    "city": "Dakar",
    "roof": "sheet",
    "guideFrom": "ghana",
-   "note": "Cement, steel, blocks, sand, ballast, floor tiles, paint, internal doors, kitchen cupboards and the mason and labourer day rates are published Dakar prices, mostly from the national statistics agency ANSD. Roofing, windows, ceiling boards and the other trades remain guides scaled from Accra.",
+   "note": "Cement, steel, sand, ballast, floor tiles, windows, doors, toilets and basins are Dakar averages from the national statistics agency ANSD for July to September 2026. Blocks, paint, kitchen cupboards and the mason and labourer day rates are other published Dakar prices. Roofing, ceiling boards and the other trades remain guides scaled from Accra.",
    "items": {
     "cement": {
-     "price": 4075,
-     "source": "50kg bag in Dakar, middle of FCFA 3,650–4,500 in 2026. The regulated 32.5 ceiling is about FCFA 3,650.",
-     "url": "https://isd-groups.sn/ciment-a-dakar-prix-marques-et-guide-dachat-complet-2026/",
+     "price": 3529,
+     "source": "32.5 cement, FCFA 70,586 a tonne (ANSD, Dakar, July–September 2026), so about FCFA 3,529 for 50kg.",
+     "url": "https://www.ansd.sn/sites/default/files/2026-11/Note_ICC_T3_2026.pdf",
      "options": [
+      {
+       "id": "ansd",
+       "name": "32.5, official Dakar average",
+       "price": 3529,
+       "source": "32.5 cement, FCFA 70,586 a tonne (ANSD, Dakar, July–September 2026), so about FCFA 3,529 for 50kg.",
+       "url": "https://www.ansd.sn/sites/default/files/2026-11/Note_ICC_T3_2026.pdf",
+       "default": true
+      },
       {
        "id": "cap",
        "name": "Regulated 32.5 ceiling",
@@ -2381,8 +2479,7 @@
        "name": "Typical Dakar retail",
        "price": 4075,
        "source": "50kg bag in Dakar, middle of FCFA 3,650–4,500 in 2026. The regulated 32.5 ceiling is about FCFA 3,650.",
-       "url": "https://isd-groups.sn/ciment-a-dakar-prix-marques-et-guide-dachat-complet-2026/",
-       "default": true
+       "url": "https://isd-groups.sn/ciment-a-dakar-prix-marques-et-guide-dachat-complet-2026/"
       },
       {
        "id": "high",
@@ -2391,12 +2488,14 @@
        "source": "Top of the FCFA 3,650–4,500 Dakar range quoted for 2026.",
        "url": "https://isd-groups.sn/ciment-a-dakar-prix-marques-et-guide-dachat-complet-2026/"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "steel": {
-     "price": 506,
-     "source": "Fer 12, about 506 FCFA a kg (ANSD ICC, Nov 2025).",
-     "url": "https://prixdakar.com/construction-a-dakar-les-prix-des-materiaux-au-troisieme-trimestre-2025/"
+     "price": 500,
+     "source": "Fer 12, FCFA 49,993 for 100 kg (ANSD, Dakar, July–September 2026).",
+     "url": "https://www.ansd.sn/sites/default/files/2026-11/Note_ICC_T3_2026.pdf",
+     "checked": "2026-12-16"
     },
     "blocks": {
      "price": 475,
@@ -2404,19 +2503,22 @@
      "url": "https://ibarmakina.com/fr/fabrication-parpaings-rentable-senegal-dakar-cout-par-parpaing/"
     },
     "sand": {
-     "price": 6276,
-     "source": "Dune sand, 100,419 FCFA for 16 m³, about 6,276 FCFA a cubic metre (ANSD ICC, Nov 2025).",
-     "url": "https://prixdakar.com/construction-a-dakar-les-prix-des-materiaux-au-troisieme-trimestre-2025/"
+     "price": 5110,
+     "source": "Dune sand, FCFA 81,763 for 16 m³ (ANSD, Dakar, July–September 2026), about FCFA 5,110 a cubic metre.",
+     "url": "https://www.ansd.sn/sites/default/files/2026-11/Note_ICC_T3_2026.pdf",
+     "checked": "2026-12-16"
     },
     "ballast": {
-     "price": 13848,
-     "source": "Gravel 5/15, 110,780 FCFA for 8 m³, about 13,848 FCFA a cubic metre (ANSD ICC, Nov 2025).",
-     "url": "https://prixdakar.com/construction-a-dakar-les-prix-des-materiaux-au-troisieme-trimestre-2025/"
+     "price": 15520,
+     "source": "Gravel 5/15–8/16, FCFA 124,156 for 8 m³ (ANSD, Dakar, July–September 2026), about FCFA 15,520 a cubic metre.",
+     "url": "https://www.ansd.sn/sites/default/files/2026-11/Note_ICC_T3_2026.pdf",
+     "checked": "2026-12-16"
     },
     "tiles": {
-     "price": 4597,
-     "source": "Floor ceramic, about 4,597 FCFA a square metre (ANSD, T3 2026).",
-     "url": "https://www.ansd.sn/sites/default/files/2026-11/Note_ICC_T3_2026.pdf"
+     "price": 4772,
+     "source": "Ceramic stoneware floor tile, FCFA 4,772 a square metre (ANSD, Dakar, July–September 2026).",
+     "url": "https://www.ansd.sn/sites/default/files/2026-11/Note_ICC_T3_2026.pdf",
+     "checked": "2026-12-16"
     },
     "paint": {
      "price": 3467,
@@ -2424,9 +2526,10 @@
      "url": "https://amzi-group.com/produit/peinture-satinee-a600-senegal-pyma-fenix-15l/"
     },
     "doorIn": {
-     "price": 111565,
-     "source": "Internal wood door, about 111,565 FCFA (ANSD ICC, Nov 2025).",
-     "url": "https://prixdakar.com/construction-a-dakar-les-prix-des-materiaux-au-troisieme-trimestre-2025/"
+     "price": 111375,
+     "source": "White-wood bedroom door, FCFA 111,375 (ANSD, Dakar, July–September 2026).",
+     "url": "https://www.ansd.sn/sites/default/files/2026-11/Note_ICC_T3_2026.pdf",
+     "checked": "2026-12-16"
     },
     "kitchen": {
      "price": 300000,
@@ -2442,6 +2545,30 @@
      "price": 6000,
      "source": "Labourer day rate, middle of 4,000–8,000 FCFA (Le Soleil).",
      "url": "https://lesoleil.sn/"
+    },
+    "doorOut": {
+     "price": 143723,
+     "source": "Metal entrance door, FCFA 143,723 (ANSD, Dakar, July–September 2026).",
+     "url": "https://www.ansd.sn/sites/default/files/2026-11/Note_ICC_T3_2026.pdf",
+     "checked": "2026-12-16"
+    },
+    "window": {
+     "price": 103499,
+     "source": "Aluminium window, FCFA 103,499 each (ANSD, Dakar, July–September 2026).",
+     "url": "https://www.ansd.sn/sites/default/files/2026-11/Note_ICC_T3_2026.pdf",
+     "checked": "2026-12-16"
+    },
+    "wc": {
+     "price": 43419,
+     "source": "Toilet with low cistern, FCFA 43,419 (ANSD, Dakar, July–September 2026).",
+     "url": "https://www.ansd.sn/sites/default/files/2026-11/Note_ICC_T3_2026.pdf",
+     "checked": "2026-12-16"
+    },
+    "basin": {
+     "price": 33618,
+     "source": "Porcelain pedestal basin, complete, FCFA 33,618 (ANSD, Dakar, July–September 2026).",
+     "url": "https://www.ansd.sn/sites/default/files/2026-11/Note_ICC_T3_2026.pdf",
+     "checked": "2026-12-16"
     }
    },
    "permits": [
@@ -2476,17 +2603,19 @@
    "city": "Abidjan",
    "roof": "sheet",
    "guideFrom": "ghana",
-   "note": "Cement, blocks, sand, ballast, floor tiles and the mason day rate are published Abidjan prices. Steel, roofing, windows, doors, wall tiles, paint, ceiling boards, kitchen cupboards and the other trades remain guides scaled from Accra.",
+   "note": "Cement, steel, blocks, sand, ballast, floor tiles and the mason day rate are published Abidjan or national prices. Roofing, windows, doors, wall tiles, paint, ceiling boards, kitchen cupboards and the other trades remain guides scaled from Accra.",
    "items": {
     "cement": {
-     "price": 3900,
-     "source": "Official ceiling for a 50kg bag of CPJ 42.5, FCFA 3,900, in force through 2026.",
-     "url": "https://blog.iambeezy.app/fr/prix-ciment-cote-ivoire-tonne-baisse-7000-fcfa-nouveaux-tarifs-2026/"
+     "price": 4050,
+     "source": "50kg bag, middle of FCFA 3,900–4,200, Abidjan, August 2026 (AfriDomus). The official ceiling for CPJ 42.5 is FCFA 3,900.",
+     "url": "https://afridomus.com/prix-budget/",
+     "checked": "2026-12-16"
     },
     "blocks": {
-     "price": 450,
-     "source": "Concrete block, middle of 400–500 FCFA (iBarMakina, Abidjan).",
-     "url": "https://ibarmakina.com/fr/fabrication-parpaings-rentable-cote-divoire-cout-par-parpaing/"
+     "price": 400,
+     "source": "15cm (6-inch) block, middle of FCFA 350–450, Abidjan, August 2026 (AfriDomus).",
+     "url": "https://afridomus.com/prix-budget/",
+     "checked": "2026-12-16"
     },
     "sand": {
      "price": 9000,
@@ -2507,6 +2636,12 @@
      "price": 8000,
      "source": "Mason day rate, about 8,000 FCFA (jobivoire, Apr 2026).",
      "url": "https://beta.jobivoire.ci/job/details/macons-3"
+    },
+    "steel": {
+     "price": 520,
+     "source": "Rebar, middle of FCFA 440,000–600,000 a tonne, depending on the brand, 2026 (NyuKoya), divided by 1000.",
+     "url": "https://www.nyukoya.com/resources/guides/prix-construction-cote-divoire-senegal-2026",
+     "checked": "2026-12-16"
     }
    },
    "permits": [
@@ -2532,8 +2667,9 @@
    "items": {
     "cement": {
      "price": 6500,
-     "source": "50kg bag, middle of 6,000–6,500 FCFA (abamako / INSTAT).",
-     "url": "https://instat-mali.org/"
+     "source": "50kg bag, FCFA 6,500: FCFA 130,000 a tonne in Bamako in July 2026 (Se loger au Mali). The official ceiling since June 2026 is FCFA 110,000 a tonne for local cement.",
+     "url": "https://selogeraumali.com/ciment-a-130-000-fcfa-la-tonne-a-bamako-comment-proteger-le-budget-de-votre-chantier-malgre-la-flambee/",
+     "checked": "2026-12-16"
     },
     "blocks": {
      "price": 425,
@@ -2578,8 +2714,9 @@
    "items": {
     "cement": {
      "price": 5200,
-     "source": "50kg bag, middle of 5,100–5,300 FCFA (CemNet / JCE Group, Sep 2025).",
-     "url": "https://www.cemnet.com/News/story/179980/cameroon-launches-new-1mta-cement-plant.html"
+     "source": "50kg bag, middle of FCFA 5,100–5,300 in Douala and Yaoundé, February 2026, the latest survey quoted in November 2026 (F2CAD Academy).",
+     "url": "https://www.f2cadacademy.com/2026/11/cout-construction-maison-cameroun.html",
+     "checked": "2026-12-16"
     },
     "steel": {
      "price": 500,
@@ -2592,14 +2729,16 @@
      "url": "https://fr.linkedin.com/posts/bric-cameroun_maison-construction-desconstructionsquidurent-activity-7351439201378181120-j3_B"
     },
     "sand": {
-     "price": 6400,
-     "source": "Sand, from 4,000 FCFA a tonne (MINHDU, 2025), taken as about 1.6 tonnes a cubic metre.",
-     "url": "https://www.minhdu.gov.cm/"
+     "price": 9000,
+     "source": "Sand, middle of FCFA 6,000–12,000 a cubic metre, 2026 prices published November 2026 (F2CAD Academy), which assumes a 10 m³ lorry.",
+     "url": "https://www.f2cadacademy.com/2026/11/cout-construction-maison-cameroun.html",
+     "checked": "2026-12-16"
     },
     "ballast": {
-     "price": 10875,
-     "source": "Aggregate, about 7,250 FCFA a tonne (Le360 Afrique, May 2025), taken as about 1.5 tonnes a cubic metre.",
-     "url": "https://afrique.le360.ma/economie/cameroun-le-prix-des-materiaux-de-construction-demolit-le-reve-de-construire-sa-propre-maison_5CK3GS2ZIJFA7FT5OPKB6HJKSY/"
+     "price": 11500,
+     "source": "Gravel, middle of FCFA 8,000–15,000 a cubic metre, 2026 prices published November 2026 (F2CAD Academy), which assumes a 10 m³ lorry.",
+     "url": "https://www.f2cadacademy.com/2026/11/cout-construction-maison-cameroun.html",
+     "checked": "2026-12-16"
     },
     "tiles": {
      "price": 12850,
@@ -2642,14 +2781,16 @@
    "note": "Cement, steel and paint are published Addis Ababa prices. Blocks, floor tiles and the mason day rate are published estimates and are tagged as guides. Roofing, sand, ballast, windows, doors, ceiling boards, kitchen cupboards and the other trades remain guides scaled from Nairobi.",
    "items": {
     "cement": {
-     "price": 525,
-     "source": "50kg bag, about 525 ETB (Birr Metrics, 1,000–1,100 ETB a quintal, Oct 2025, divided by 2).",
-     "url": "https://birrmetrics.com/cement-is-cheaper-than-ever-but-construction-slowdown-casts-long-shadow/"
+     "price": 1050,
+     "source": "PPC cement, ETB 2,100 a quintal before VAT in the 2026 Addis Ababa rates listed by ConMaret, divided by 2. Cement rose sharply in March 2026.",
+     "url": "https://conmaret.com/construction-material-price-list-in-ethiopia-2026/",
+     "checked": "2026-12-16"
     },
     "steel": {
-     "price": 185,
-     "source": "Local rebar, about 185 ETB a kg (Birr Metrics, Dec 2025).",
-     "url": "https://birrmetrics.com/local-rebar-meets-standards-yet-imports-still-win-the-market/"
+     "price": 200,
+     "source": "Local rebar, ETB 200 a kg before VAT, official Addis Ababa rate for April to June 2026 (real.et).",
+     "url": "https://real.et/construction-materials/rebar",
+     "checked": "2026-12-16"
     },
     "blocks": {
      "price": 60,
@@ -2707,24 +2848,31 @@
    },
    "items": {
     "cement": {
-     "price": 105,
-     "source": "50kg masonry bag, about R100–R112 for PPC Surecem 32.5 in 2026 retail and wholesale guides. Structural 42.5 bags are nearer R115–R133.",
-     "url": "https://sahomebuilderstore.com/cement-price-south-africa-2026/",
+     "price": 85,
+     "source": "32.5N, 50kg, R84.99 at a Sandton branch, September 2026 (Build Africa). Bags on PriceBuddy ran from about R75 to R96 on 7 December 2026.",
+     "url": "https://buildafricasa.co.za/cement-price-per-bag-south-africa/",
      "options": [
       {
        "id": "c325-low",
-       "name": "Masonry 32.5, lower",
-       "price": 100,
-       "source": "Bottom of about R100–R112 for a 50kg PPC Surecem 32.5 bag in 2026 retail guides.",
-       "url": "https://sahomebuilderstore.com/cement-price-south-africa-2026/"
+       "name": "General 32.5, lower",
+       "price": 76,
+       "source": "KBC 32.5, 50kg, R76 on 7 December 2026 (PriceBuddy).",
+       "url": "https://pricebuddy.co.za/category.asp?C_ID=3&S_ID=7"
       },
       {
        "id": "c325",
-       "name": "Masonry 32.5, typical",
+       "name": "General 32.5N, typical",
+       "price": 85,
+       "source": "32.5N, 50kg, R84.99 at a Sandton branch, September 2026 (Build Africa). Bags on PriceBuddy ran from about R75 to R96 on 7 December 2026.",
+       "url": "https://buildafricasa.co.za/cement-price-per-bag-south-africa/",
+       "default": true
+      },
+      {
+       "id": "surecem",
+       "name": "PPC Surecem 32.5",
        "price": 105,
        "source": "50kg masonry bag, about R100–R112 for PPC Surecem 32.5 in 2026 retail and wholesale guides. Structural 42.5 bags are nearer R115–R133.",
-       "url": "https://sahomebuilderstore.com/cement-price-south-africa-2026/",
-       "default": true
+       "url": "https://sahomebuilderstore.com/cement-price-south-africa-2026/"
       },
       {
        "id": "c325-high",
@@ -2747,7 +2895,8 @@
        "source": "Top of about R115–R133 for a structural 42.5 bag in the same 2026 guides.",
        "url": "https://sahomebuilderstore.com/cement-price-south-africa-2026/"
       }
-     ]
+     ],
+     "checked": "2026-12-16"
     },
     "steel": {
      "price": 15.5,
@@ -2964,12 +3113,13 @@
    "city": "",
    "roof": "sheet",
    "guideFrom": "kenya",
-   "note": "Cement and the steel and trade rates are published Kinshasa prices. Blocks, floor tiles and kitchen cupboards are supplier prices quoted in US dollars and changed to CDF at about 2,800 CDF/USD, so they are tagged as guides. Roofing, windows, doors, sand, ballast, paint and ceiling boards remain guides scaled from Nairobi.",
+   "note": "Cement, blocks and the steel and trade rates are published Kinshasa prices. Floor tiles and kitchen cupboards are supplier prices quoted in US dollars and changed to CDF at about 2,800 CDF/USD, so they are tagged as guides. Roofing, windows, doors, sand, ballast, paint and ceiling boards remain guides scaled from Nairobi.",
    "items": {
     "cement": {
-     "price": 24000,
-     "source": "50kg grey bag, about 24,000 CDF (Agence Congolaise de Presse, Jan 2026).",
-     "url": "https://acp.cd/business/kinshasa-hausse-de-14-du-prix-du-ciment-gris-sur-le-marche/"
+     "price": 26000,
+     "source": "50kg grey bag, 26,000 CDF in Kinshasa, up from 24,000 in January (Agence Congolaise de Presse, 2 March 2026).",
+     "url": "https://acp.cd/business/kinshasa-hausse-du-prix-du-sac-de-ciment-gris-sur-le-marche/",
+     "checked": "2026-12-16"
     },
     "steel": {
      "price": 3485,
@@ -2977,10 +3127,10 @@
      "url": "https://www.caid.cd/"
     },
     "blocks": {
-     "price": 2590,
-     "guide": true,
-     "source": "Concrete block, about 0.925 USD (iBarMakina), about 2,590 CDF at 2,800 CDF/USD.",
-     "url": "https://ibarmakina.com/fr/fabrication-parpaings-rentable-rdc-kinshasa-cout-par-parpaing/"
+     "price": 2500,
+     "source": "Hollow block, 2,500 CDF in Kinshasa, up from 2,300 (Agence Congolaise de Presse, 2 March 2026).",
+     "url": "https://acp.cd/business/kinshasa-hausse-du-prix-du-sac-de-ciment-gris-sur-le-marche/",
+     "checked": "2026-12-16"
     },
     "tiles": {
      "price": 47600,
@@ -3020,7 +3170,7 @@
    "city": "Kigali",
    "roof": "sheet",
    "guideFrom": "kenya",
-   "note": "Cement, internal doors and the mason, labourer and electrician day rates are published Kigali prices. Most material lines remain guides scaled from Nairobi because Rwanda publishes few retail material prices.",
+   "note": "Cement, internal doors and the mason, labourer and electrician day rates are published Kigali prices. Roofing and steel are undated Kigali seller listings, so they are tagged as guides. Most other material lines remain guides scaled from Nairobi because Rwanda publishes few retail material prices.",
    "items": {
     "cement": {
      "price": 15000,
@@ -3070,6 +3220,20 @@
      "price": 150000,
      "source": "Internal flush door, from RWF 150,000 (Kalka+Partner, Kigali).",
      "url": "https://kalka.rw/category/developers/"
+    },
+    "roof": {
+     "price": 5000,
+     "source": "Gauge-30 tile-profile sheet, RWF 5,000 a square metre, Kigali seller on ToolBay, seen 16 December 2026. The listing has no date.",
+     "url": "https://toolbay.net/building-materials",
+     "guide": true,
+     "checked": "2026-12-16"
+    },
+    "steel": {
+     "price": 1757,
+     "source": "Ø10 bar, RWF 13,000 each, Kigali seller on ToolBay, seen 16 December 2026, taken as about 7.4 kg. The listing has no date.",
+     "url": "https://toolbay.net/building-materials",
+     "guide": true,
+     "checked": "2026-12-16"
     }
    },
    "permits": [

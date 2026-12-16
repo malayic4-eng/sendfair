@@ -51,6 +51,12 @@
     }
     return [];
   }
+  // The day a price line was last checked: its own "checked" date, else the last check of the whole list.
+  function checkedOf(data, id, key) {
+    var c = data.countries[id];
+    var item = c && (c.items || {})[key];
+    return (item && item.checked) || data.lastFullCheck || data.updated || "";
+  }
   function priceOf(data, id, key, rates, seen, optionId) {
     var choices = choicesFor(data, id, key, rates);
     if (!choices.length) return null;
@@ -403,7 +409,7 @@
   function regionalEstimate(data, id, m2, storeys, rates, picks, opts, factor) {
     return applyRegion(estimate(data, id, m2, storeys, rates, picks, opts), factor);
   }
-  var api = { estimate: estimate, regionalEstimate: regionalEstimate, fx: fx, priceOf: priceOf, choicesFor: choicesFor, quantities: quantities };
+  var api = { estimate: estimate, regionalEstimate: regionalEstimate, fx: fx, priceOf: priceOf, checkedOf: checkedOf, choicesFor: choicesFor, quantities: quantities };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.SFBuild = api;
 
@@ -448,12 +454,12 @@
     var frPage = { senegal: 1, ivorycoast: 1, mali: 1, cameroon: 1, drc: 1, rwanda: 1 };
     var frCountry = { senegal: "Sénégal", ivorycoast: "Côte d'Ivoire", mali: "Mali", cameroon: "Cameroun", drc: "RD Congo", rwanda: "Rwanda" };
     var frNote = {
-      senegal: "Le ciment est la fourchette de détail à Dakar. Les autres lignes sont converties depuis le Grand Accra.",
-      ivorycoast: "Le ciment est le plafond officiel : une boutique doit être à ce prix ou en dessous. Les autres lignes sont converties depuis le Grand Accra.",
-      mali: "Pas de liste de boutique à Bamako dans ce contrôle. Le ciment suit le plafond d'Abidjan et les autres lignes suivent ce guide. Le transport jusqu'à Bamako coûte en général en plus.",
-      cameroon: "Pas de liste de boutique à Douala dans ce contrôle. Le franc d'Afrique centrale est arrimé au franc d'Afrique de l'Ouest, donc le plafond du ciment d'Abidjan sert seulement de guide.",
-      drc: "Pas de liste de prix à Kinshasa ni à Lubumbashi dans ce contrôle. Chaque ligne est un guide converti depuis Nairobi, et le transport à l'intérieur de la RD Congo peut le dépasser.",
-      rwanda: "Le ciment est une annonce d'un fournisseur à Kigali. Les autres lignes sont converties depuis Nairobi."
+      senegal: "Le ciment, l'acier, le sable, le gravier, le carrelage, les fenêtres, les portes, les WC et les lavabos sont des moyennes de l'ANSD à Dakar, de juillet à septembre 2026. Les blocs, la peinture, la cuisine et les journées de maçon et de manœuvre sont d'autres prix publiés à Dakar. Les autres lignes sont converties depuis le Grand Accra.",
+      ivorycoast: "Le ciment, l'acier, les blocs, le sable, le gravier, le carrelage et la journée de maçon sont des prix publiés à Abidjan ou au niveau national. Le plafond officiel du ciment CPJ 42.5 est de 3 900 FCFA le sac. Les autres lignes sont converties depuis le Grand Accra.",
+      mali: "Le ciment, les blocs, le sable, le gravier et le carrelage sont des prix publiés à Bamako. Les autres lignes sont converties depuis Abidjan. Le transport jusqu'à Bamako coûte en général en plus.",
+      cameroon: "Le ciment, l'acier, les blocs, le sable, le gravier, le carrelage et les journées de maçon et de manœuvre sont des prix publiés à Douala et Yaoundé. Les autres lignes sont converties depuis Abidjan.",
+      drc: "Le ciment, les blocs, l'acier et la journée de maçon sont des prix publiés à Kinshasa. Le carrelage et la cuisine sont des prix de fournisseurs en dollars, à titre de guide. Les autres lignes sont converties depuis Nairobi, et le transport à l'intérieur de la RD Congo peut coûter plus.",
+      rwanda: "Le ciment, les portes intérieures et les journées de maçon, de manœuvre et d'électricien sont des prix publiés à Kigali. La toiture et l'acier viennent d'annonces de Kigali sans date, à titre de guide. Les autres lignes sont converties depuis Nairobi."
     };
     var frGroup = { "Structure": "Gros œuvre", "Walls and roof": "Murs et toiture", "Windows and doors": "Fenêtres et portes", "Finishes": "Finitions", "Services": "Réseaux", "Plot": "Parcelle", "Labour": "Main-d'œuvre", "Permits": "Permis" };
     var frLine = { cement: "Ciment", steel: "Acier", ballast: "Gravier", sand: "Sable", formwork: "Coffrage de dalle", blocks: "Blocs", roof: "Toiture", timber: "Bois de charpente", gutter: "Gouttières", windows: "Fenêtres", doorIn: "Portes intérieures", doorOut: "Portes extérieures", tiles: "Carrelage de sol", wallTiles: "Carrelage mural", ceiling: "Plafond", ceilingFrame: "Ossature de plafond", paint: "Peinture", kitchen: "Cuisine", wardrobe: "Placards", elec: "Électricité", pipe: "Tuyauterie", wc: "WC", basin: "Lavabos", shower: "Douches", sink: "Évier", tank: "Réservoir", septic: "Fosse septique", boundary: "Mur de clôture", gate: "Portail", mason: "Maçons", hand: "Manœuvres", carpenter: "Menuisier", painter: "Peintre", spark: "Électricien", plumber: "Plombier" };
@@ -714,7 +720,7 @@
         '<div class="share"><a href="https://wa.me/?text=' + encodeURIComponent(orderMessage) + '" target="_blank" rel="noopener">' + (lang === "fr" ? "Envoyer la liste sur WhatsApp" : "Send the order list on WhatsApp") + '</a> <a href="https://wa.me/?text=' + encodeURIComponent(share) + '" target="_blank" rel="noopener">' + (lang === "fr" ? "Partager le total" : "Share the total") + '</a> <button type="button" id="sf-build-copy">' + (lang === "fr" ? "Copier le lien" : "Copy the link") + "</button></div>" +
         '<details class="build-src"><summary>' + (lang === "fr" ? "D'où viennent les prix" : "Where the prices come from") + "</summary><ul>" + est.lines.filter(function (l) { return l.source; }).map(function (l) {
           return "<li><strong>" + esc(shownLabel(l)) + ".</strong> " + esc(l.source) + (l.url ? ' <a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + (lang === "fr" ? "Source" : "Source") + "</a>" : "") + "</li>";
-        }).join("") + "</ul><p>" + (est.country.pricesDated ? esc((lang === "fr" ? "Prix relevés : " : "Prices dated ") + est.country.pricesDated + ". ") : "") + (lang === "fr" ? "Liste revue le " : "List reviewed ") + esc(longDate(data.updated, lang)) + (lang === "fr" ? ". Prochain contrôle le " : ". Next refresh ") + esc(longDate(data.nextReview, lang)) + ".</p></details>" + '<details class="build-src" id="sf-material-calc"><summary>' + (lang === "fr" ? "Calculateurs de matériaux" : "Material calculators") + '</summary><div class="mat-calc"><label>Concrete — floor area <input type="number" data-mat="conc-area" placeholder="m²" inputmode="decimal"> × thickness <input type="number" data-mat="conc-thick" value="0.15" step="0.01" inputmode="decimal"> m → <strong data-mat-out="conc">…</strong></label><label>Tile — floor area <input type="number" data-mat="tile-area" placeholder="m²" inputmode="decimal"> (10% waste) → <strong data-mat-out="tile">…</strong></label><label>Paint — wall area <input type="number" data-mat="paint-area" placeholder="m²" inputmode="decimal"> (2 coats) → <strong data-mat-out="paint">…</strong></label></div></details>' +
+        }).join("") + "</ul><p>" + (est.country.pricesDated ? esc((lang === "fr" ? "Prix relevés : " : "Prices dated ") + est.country.pricesDated + ". ") : "") + (lang === "fr" ? "Principaux prix mis à jour le " : "Main prices updated ") + esc(longDate(data.updated, lang)) + (data.lastFullCheck && data.lastFullCheck !== data.updated ? esc((lang === "fr" ? " ; autres lignes vérifiées le " : "; other lines last checked ") + longDate(data.lastFullCheck, lang)) : "") + (lang === "fr" ? ". Prochain contrôle le " : ". Next refresh ") + esc(longDate(data.nextReview, lang)) + ".</p></details>" + '<details class="build-src" id="sf-material-calc"><summary>' + (lang === "fr" ? "Calculateurs de matériaux" : "Material calculators") + '</summary><div class="mat-calc"><label>Concrete — floor area <input type="number" data-mat="conc-area" placeholder="m²" inputmode="decimal"> × thickness <input type="number" data-mat="conc-thick" value="0.15" step="0.01" inputmode="decimal"> m → <strong data-mat-out="conc">…</strong></label><label>Tile — floor area <input type="number" data-mat="tile-area" placeholder="m²" inputmode="decimal"> (10% waste) → <strong data-mat-out="tile">…</strong></label><label>Paint — wall area <input type="number" data-mat="paint-area" placeholder="m²" inputmode="decimal"> (2 coats) → <strong data-mat-out="paint">…</strong></label></div></details>' +
         '<article class="build-sheet"><h2>SendFair receipt</h2><p>' + esc(houseName) + " · " + esc(shape) + " · " + Math.round(area) + " m² · " + esc(placeName) + " · " + esc(est.country.city) + " · " + esc(longDate(data.updated, lang)) + "</p><p><strong>" + esc(money(est.total, est.currency)) + "</strong></p><p>" + esc(orderBits.join(" · ")) + esc(slabNote) + "</p>" +
         (est.band ? "<p>" + esc(money(est.band.low, est.currency)) + " – " + esc(money(est.band.high, est.currency)) + ". " + esc(est.band.source) + "</p>" : "") +
         '<table><thead><tr><th>Item</th><th>Quantity</th><th>Rate</th><th>Amount</th></tr></thead><tbody>' + sheetRows + "</tbody></table>" +

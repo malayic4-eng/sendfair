@@ -73,6 +73,9 @@ Known problems found Nov 2026, fixed 20 Nov 2026 (PR "Build cost accuracy"):
 5. Shower and sink have a second retailer's options. Basin still comes from one list.
 Quote Check fixture for Kenya now matches 17 lines (the water tank has a Kenyan price).
 
+**Monthly refresh, 16 Dec 2026 (partial):** 52 of 209 listed price lines rechecked, mainly cement, steel, sand, ballast and blocks, in every country except Tanzania (no newer retail price found). Each rechecked line carries its own `checked` date; every other line falls back to `lastFullCheck` (2026-11-16), and the site shows that date (`checkedOf` in build-cost.js, `lineDate` in build.mjs). Only move `lastFullCheck` when every line has been rechecked. A due review no longer turns price-review.yml red; it opens an issue labelled `price-review`.
+Weak spots to settle with written quotes: Nigeria sand (₦18,000/m³, was ₦9,520) and granite (two lists: ₦20,625 vs ₦37,500/m³); Nigeria 12mm bar (₦9,800–17,000 across lists); Ethiopia cement (ETB 1,050, doubled, 2026 rate list before VAT); Zimbabwe river sand (US$14 vs US$30/m³); Zambia paint not updated (the Q4 2026 index row may be a different product). Good repeat sources: ZPPA quarterly index (Zambia), ANSD quarterly ICC note (Senegal), Al-Ahram daily cement and steel (Egypt), nigeriabuildingcost.ng (Lagos tab).
+
 Not priced at all yet: land/legal, site studies, professional fees, most of excavation/foundations as activities, waterproofing, drainage beyond the septic tank, most external works, appliances/solar/security, testing and handover.
 
 ## Everything that runs on a schedule

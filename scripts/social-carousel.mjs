@@ -152,7 +152,7 @@ function buildTopic(topic, date) {
       insight: "Pay each stage only after you've seen the work: dated photos, a video call or someone you trust on site.",
       cta: { l1: "Plan your", l2: "stage payments", sub: "Change the split and your budget, free.", url: "sendfair.africa/cost-to-build", share: "Share with someone building back home" },
       body: `Building a 3-bedroom house in ${c.name} from abroad? On SendFair's guide budget of ${money(total, est.currency)} (no land or contractor fee), a common 5-stage split is: ${STAGES.map(([n, p]) => `${n.toLowerCase()} ${p}%`).join(", ")}. Your contract's schedule comes first.`,
-      path: "cost-to-build/stage-payments/", question: "How do you check the work before paying your builder? 👇", foot: `Guide budget, checked ${buildCosts.updated} · sendfair.africa`, building: true
+      path: "cost-to-build/stage-payments/", question: "How do you check the work before paying your builder? 👇", foot: `Guide budget, updated ${buildCosts.updated} · sendfair.africa`, building: true
     };
   }
   if (topic === "school-fees") {
