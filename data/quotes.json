@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T16:11:50.000Z",
+ "updatedAt": "2026-12-16T18:04:28.625Z",
  "coverage": {
   "us-nigeria": [
    "wise",
@@ -423,7 +423,7 @@
    },
    {
     "provider": "wise",
-    "rate": 1506.0,
+    "rate": 1506,
     "feeFixed": 1.02,
     "feePct": 0.68,
     "payout": [
@@ -1049,6 +1049,41 @@
   ],
   "uk-kenya": [
    {
+    "provider": "skrill",
+    "rate": 158.2480365722,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 250,
+    "checkedAt": "2026-12-16T17:30:45.067600Z",
+    "source": "wise-feed",
+    "country": "KE",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 158.2480365722,
+      "fee": 0
+     },
+     {
+      "amount": 250,
+      "rate": 158.2480365722,
+      "fee": 0
+     },
+     {
+      "amount": 500,
+      "rate": 158.2480365722,
+      "fee": 0
+     },
+     {
+      "amount": 1000,
+      "rate": 158.2480365722,
+      "fee": 0
+     }
+    ]
+   },
+   {
     "provider": "remitly",
     "rate": 163.18,
     "feeFixed": 0,
@@ -1086,41 +1121,6 @@
       "amount": 250,
       "rate": 159.6849198309,
       "fee": 2.99
-     }
-    ]
-   },
-   {
-    "provider": "skrill",
-    "rate": 159.2133563969,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 250,
-    "checkedAt": "2026-12-16T06:32:06.675110Z",
-    "source": "wise-feed",
-    "country": "KE",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 159.2133563969,
-      "fee": 0
-     },
-     {
-      "amount": 250,
-      "rate": 159.2133563969,
-      "fee": 0
-     },
-     {
-      "amount": 500,
-      "rate": 159.2133563969,
-      "fee": 0
-     },
-     {
-      "amount": 1000,
-      "rate": 159.2133563969,
-      "fee": 0
      }
     ]
    },
@@ -1354,6 +1354,44 @@
   ],
   "canada-nigeria": [
    {
+    "provider": "westernunion",
+    "rate": 995.1611278653,
+    "feeFixed": 1.99,
+    "feePct": 0,
+    "payout": [
+     "cash",
+     "bank"
+    ],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 400,
+    "checkedAt": "2026-12-16T16:31:53.946547Z",
+    "source": "wise-feed",
+    "country": "NG",
+    "tiers": [
+     {
+      "amount": 200,
+      "rate": 992.0349672978,
+      "fee": 1.99
+     },
+     {
+      "amount": 400,
+      "rate": 995.1611278653,
+      "fee": 1.99
+     },
+     {
+      "amount": 1000,
+      "rate": 995.1611278653,
+      "fee": 1.99
+     },
+     {
+      "amount": 2000,
+      "rate": 995.1611278653,
+      "fee": 1.99
+     }
+    ]
+   },
+   {
     "provider": "xoom",
     "rate": 958.294152687,
     "feeFixed": 0,
@@ -1380,44 +1418,6 @@
       "amount": 1000,
       "rate": 960.1183379819,
       "fee": 0
-     }
-    ]
-   },
-   {
-    "provider": "westernunion",
-    "rate": 993.968435997,
-    "feeFixed": 1.99,
-    "feePct": 0,
-    "payout": [
-     "cash",
-     "bank"
-    ],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 400,
-    "checkedAt": "2026-12-16T06:28:32.339701Z",
-    "source": "wise-feed",
-    "country": "NG",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 990.8460221737,
-      "fee": 1.99
-     },
-     {
-      "amount": 400,
-      "rate": 993.968435997,
-      "fee": 1.99
-     },
-     {
-      "amount": 1000,
-      "rate": 993.968435997,
-      "fee": 1.99
-     },
-     {
-      "amount": 2000,
-      "rate": 993.968435997,
-      "fee": 1.99
      }
     ]
    },
@@ -1609,7 +1609,7 @@
   "canada-kenya": [
    {
     "provider": "westernunion",
-    "rate": 88.6916451552,
+    "rate": 88.4389076349,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -1619,28 +1619,28 @@
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 400,
-    "checkedAt": "2026-12-16T06:28:00.236435Z",
+    "checkedAt": "2026-12-16T16:31:08.677940Z",
     "source": "wise-feed",
     "country": "KE",
     "tiers": [
      {
       "amount": 200,
-      "rate": 88.6916451552,
+      "rate": 88.4389076349,
       "fee": 0
      },
      {
       "amount": 400,
-      "rate": 88.6916451552,
+      "rate": 88.4389076349,
       "fee": 0
      },
      {
       "amount": 1000,
-      "rate": 88.6916451552,
+      "rate": 88.4389076349,
       "fee": 0
      },
      {
       "amount": 2000,
-      "rate": 88.6916451552,
+      "rate": 88.4389076349,
       "fee": 0
      }
     ]
@@ -1747,7 +1747,7 @@
   "canada-uganda": [
    {
     "provider": "westernunion",
-    "rate": 2956.7999343588,
+    "rate": 2944.9450910606,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -1757,28 +1757,28 @@
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 400,
-    "checkedAt": "2026-12-16T06:29:25.901871Z",
+    "checkedAt": "2026-12-16T16:33:08.279098Z",
     "source": "wise-feed",
     "country": "UG",
     "tiers": [
      {
       "amount": 200,
-      "rate": 2956.7999343588,
+      "rate": 2944.9450910606,
       "fee": 0.99
      },
      {
       "amount": 400,
-      "rate": 2956.7999343588,
+      "rate": 2944.9450910606,
       "fee": 0
      },
      {
       "amount": 1000,
-      "rate": 2956.7999343588,
+      "rate": 2944.9450910606,
       "fee": 0
      },
      {
       "amount": 2000,
-      "rate": 2956.7999343588,
+      "rate": 2944.9450910606,
       "fee": 0
      }
     ]
@@ -2028,6 +2028,44 @@
   ],
   "australia-kenya": [
    {
+    "provider": "westernunion",
+    "rate": 80.8670674919,
+    "feeFixed": 0.99,
+    "feePct": 0,
+    "payout": [
+     "cash",
+     "bank"
+    ],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 450,
+    "checkedAt": "2026-12-16T16:25:18.445551Z",
+    "source": "wise-feed",
+    "country": "KE",
+    "tiers": [
+     {
+      "amount": 200,
+      "rate": 80.8670674919,
+      "fee": 0.99
+     },
+     {
+      "amount": 450,
+      "rate": 80.8670674919,
+      "fee": 0.99
+     },
+     {
+      "amount": 1000,
+      "rate": 81.0757890173,
+      "fee": 0.99
+     },
+     {
+      "amount": 2000,
+      "rate": 81.3513014087,
+      "fee": 0.99
+     }
+    ]
+   },
+   {
     "provider": "remitly",
     "rate": 82.78,
     "feeFixed": 0,
@@ -2058,44 +2096,6 @@
     "checkedAt": "2026-12-16T15:54:00Z"
    },
    {
-    "provider": "westernunion",
-    "rate": 81.2084384461,
-    "feeFixed": 0.99,
-    "feePct": 0,
-    "payout": [
-     "cash",
-     "bank"
-    ],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 450,
-    "checkedAt": "2026-12-16T06:23:47.577675Z",
-    "source": "wise-feed",
-    "country": "KE",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 81.2084384461,
-      "fee": 0.99
-     },
-     {
-      "amount": 450,
-      "rate": 81.2084384461,
-      "fee": 0.99
-     },
-     {
-      "amount": 1000,
-      "rate": 81.4180410529,
-      "fee": 0.99
-     },
-     {
-      "amount": 2000,
-      "rate": 81.6947165659,
-      "fee": 0.99
-     }
-    ]
-   },
-   {
     "provider": "taptapsend",
     "rate": 83.5,
     "feeFixed": 0,
@@ -2113,7 +2113,7 @@
   "australia-uganda": [
    {
     "provider": "westernunion",
-    "rate": 2709.3557959892,
+    "rate": 2697.8539475761,
     "feeFixed": 0.99,
     "feePct": 0,
     "payout": [
@@ -2123,28 +2123,28 @@
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 450,
-    "checkedAt": "2026-12-16T06:26:17.566017Z",
+    "checkedAt": "2026-12-16T16:28:39.852065Z",
     "source": "wise-feed",
     "country": "UG",
     "tiers": [
      {
       "amount": 200,
-      "rate": 2709.3557959892,
+      "rate": 2697.8539475761,
       "fee": 0.99
      },
      {
       "amount": 450,
-      "rate": 2709.3557959892,
+      "rate": 2697.8539475761,
       "fee": 0.99
      },
      {
       "amount": 1000,
-      "rate": 2712.1434859043,
+      "rate": 2700.6298029581,
       "fee": 0.99
      },
      {
       "amount": 2000,
-      "rate": 2714.9311758195,
+      "rate": 2703.4056586177,
       "fee": 0.99
      }
     ]
@@ -2195,35 +2195,35 @@
   "uk-zambia": [
    {
     "provider": "wise",
-    "rate": 27.9138,
-    "feeFixed": 9.53,
+    "rate": 28.0169,
+    "feeFixed": 9.56,
     "feePct": 0,
     "payout": [],
     "speed": "1–2 days",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 250,
-    "checkedAt": "2026-12-16T07:12:47Z",
+    "checkedAt": "2026-12-16T18:02:33Z",
     "source": "wise-feed",
     "tiers": [
      {
       "amount": 100,
-      "rate": 27.9138,
-      "fee": 7.81
+      "rate": 28.0169,
+      "fee": 7.84
      },
      {
       "amount": 250,
-      "rate": 27.9138,
-      "fee": 9.53
+      "rate": 28.0169,
+      "fee": 9.56
      },
      {
       "amount": 500,
-      "rate": 27.9138,
-      "fee": 12.42
+      "rate": 28.0169,
+      "fee": 12.45
      },
      {
       "amount": 1000,
-      "rate": 27.9138,
-      "fee": 18.21
+      "rate": 28.0169,
+      "fee": 18.24
      }
     ]
    },
@@ -2289,35 +2289,35 @@
   "canada-zambia": [
    {
     "provider": "wise",
-    "rate": 15.1076,
-    "feeFixed": 18.12,
+    "rate": 15.183,
+    "feeFixed": 18.15,
     "feePct": 0,
     "payout": [],
     "speed": "5 days",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 400,
-    "checkedAt": "2026-12-16T07:13:16Z",
+    "checkedAt": "2026-12-16T18:03:04Z",
     "source": "wise-feed",
     "tiers": [
      {
       "amount": 200,
-      "rate": 15.1076,
-      "fee": 15.57
+      "rate": 15.183,
+      "fee": 15.6
      },
      {
       "amount": 400,
-      "rate": 15.1076,
-      "fee": 18.12
+      "rate": 15.183,
+      "fee": 18.15
      },
      {
       "amount": 1000,
-      "rate": 15.1076,
-      "fee": 25.76
+      "rate": 15.183,
+      "fee": 25.79
      },
      {
       "amount": 2000,
-      "rate": 15.1076,
-      "fee": 38.51
+      "rate": 15.183,
+      "fee": 38.54
      }
     ]
    },
@@ -2397,35 +2397,35 @@
   "australia-zambia": [
    {
     "provider": "wise",
-    "rate": 13.9995,
-    "feeFixed": 18.04,
+    "rate": 14.0288,
+    "feeFixed": 18.1,
     "feePct": 0,
     "payout": [],
     "speed": "1–2 days",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 450,
-    "checkedAt": "2026-12-16T07:13:44Z",
+    "checkedAt": "2026-12-16T18:03:34Z",
     "source": "wise-feed",
     "tiers": [
      {
       "amount": 200,
-      "rate": 13.9995,
-      "fee": 15.2
+      "rate": 14.0288,
+      "fee": 15.26
      },
      {
       "amount": 450,
-      "rate": 13.9995,
-      "fee": 18.04
+      "rate": 14.0288,
+      "fee": 18.1
      },
      {
       "amount": 1000,
-      "rate": 13.9995,
-      "fee": 24.29
+      "rate": 14.0288,
+      "fee": 24.35
      },
      {
       "amount": 2000,
-      "rate": 13.9995,
-      "fee": 35.66
+      "rate": 14.0288,
+      "fee": 35.72
      }
     ]
    },
@@ -2491,34 +2491,34 @@
   "us-zambia": [
    {
     "provider": "wise",
-    "rate": 21.823,
+    "rate": 22.0025,
     "feeFixed": 15.72,
     "feePct": 0,
     "payout": [],
     "speed": "1–2 days",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T07:12:19Z",
+    "checkedAt": "2026-12-16T18:02:03Z",
     "source": "wise-feed",
     "tiers": [
      {
       "amount": 100,
-      "rate": 21.823,
+      "rate": 22.0025,
       "fee": 14.12
      },
      {
       "amount": 300,
-      "rate": 21.823,
+      "rate": 22.0025,
       "fee": 15.72
      },
      {
       "amount": 500,
-      "rate": 21.823,
+      "rate": 22.0025,
       "fee": 17.33
      },
      {
       "amount": 1000,
-      "rate": 21.823,
+      "rate": 22.0025,
       "fee": 21.35
      }
     ]
@@ -2615,135 +2615,135 @@
   "australia-zimbabwe": [],
   "us-egypt": [
    {
+    "provider": "remitly",
+    "rate": 53.59,
+    "feeFixed": 1.99,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T16:45:20.423148Z",
+    "source": "wise-feed",
+    "country": "EG",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 53.59,
+      "fee": 1.99
+     },
+     {
+      "amount": 300,
+      "rate": 53.59,
+      "fee": 1.99
+     },
+     {
+      "amount": 500,
+      "rate": 53.59,
+      "fee": 1.99
+     },
+     {
+      "amount": 1000,
+      "rate": 53.59,
+      "fee": 1.99
+     }
+    ]
+   },
+   {
     "provider": "wise",
-    "rate": 54.26,
+    "rate": 54.2,
     "feeFixed": 16.12,
     "feePct": 0,
     "payout": [],
     "speed": "Same day",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T07:12:22Z",
+    "checkedAt": "2026-12-16T18:02:07Z",
     "source": "wise-feed",
     "tiers": [
      {
       "amount": 100,
-      "rate": 54.26,
+      "rate": 54.2,
       "fee": 14.51
      },
      {
       "amount": 300,
-      "rate": 54.26,
+      "rate": 54.2,
       "fee": 16.12
      },
      {
       "amount": 500,
-      "rate": 54.26,
+      "rate": 54.2,
       "fee": 17.72
      },
      {
       "amount": 1000,
-      "rate": 54.26,
+      "rate": 54.2,
       "fee": 21.74
      }
     ]
    },
    {
-    "provider": "remitly",
-    "rate": 53.63,
+    "provider": "westernunion",
+    "rate": 53.3788,
     "feeFixed": 1.99,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T06:44:48.308149Z",
+    "checkedAt": "2026-12-16T17:16:07.093094Z",
     "source": "wise-feed",
     "country": "EG",
     "tiers": [
      {
       "amount": 100,
-      "rate": 53.63,
+      "rate": 53.3788,
       "fee": 1.99
      },
      {
       "amount": 300,
-      "rate": 53.63,
+      "rate": 53.3788,
       "fee": 1.99
      },
      {
       "amount": 500,
-      "rate": 53.63,
+      "rate": 53.3788,
       "fee": 1.99
      },
      {
       "amount": 1000,
-      "rate": 53.63,
+      "rate": 53.3788,
       "fee": 1.99
      }
     ]
    },
    {
     "provider": "ofx",
-    "rate": 51.9096,
+    "rate": 51.9138,
     "feeFixed": 5,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T06:39:44.240038Z",
+    "checkedAt": "2026-12-16T16:40:58.738189Z",
     "source": "wise-feed",
     "tiers": [
      {
       "amount": 300,
-      "rate": 51.9096,
+      "rate": 51.9138,
       "fee": 5
      },
      {
       "amount": 500,
-      "rate": 51.9096,
+      "rate": 51.9138,
       "fee": 5
      },
      {
       "amount": 1000,
-      "rate": 51.9096,
+      "rate": 51.9138,
       "fee": 5
-     }
-    ]
-   },
-   {
-    "provider": "westernunion",
-    "rate": 53.477394018,
-    "feeFixed": 1.99,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T06:59:31.991090Z",
-    "source": "wise-feed",
-    "country": "EG",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 53.477394018,
-      "fee": 1.99
-     },
-     {
-      "amount": 300,
-      "rate": 53.477394018,
-      "fee": 1.99
-     },
-     {
-      "amount": 500,
-      "rate": 53.477394018,
-      "fee": 1.99
-     },
-     {
-      "amount": 1000,
-      "rate": 53.477394018,
-      "fee": 1.99
      }
     ]
    },
@@ -2785,6 +2785,139 @@
   ],
   "us-morocco": [
    {
+    "provider": "remitly",
+    "rate": 10.1760082912,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T16:45:32.127280Z",
+    "source": "wise-feed",
+    "country": "MA",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 10.1760082912,
+      "fee": 0
+     },
+     {
+      "amount": 300,
+      "rate": 10.1760082912,
+      "fee": 0
+     },
+     {
+      "amount": 500,
+      "rate": 10.1760082912,
+      "fee": 0
+     },
+     {
+      "amount": 1000,
+      "rate": 10.1760082912,
+      "fee": 0
+     }
+    ]
+   },
+   {
+    "provider": "wise",
+    "rate": 10.3188,
+    "feeFixed": 15.78,
+    "feePct": 0,
+    "payout": [],
+    "speed": "1–2 days",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T18:02:08Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 10.3188,
+      "fee": 12.04
+     },
+     {
+      "amount": 300,
+      "rate": 10.3188,
+      "fee": 15.78
+     },
+     {
+      "amount": 500,
+      "rate": 10.3188,
+      "fee": 19.52
+     },
+     {
+      "amount": 1000,
+      "rate": 10.3189,
+      "fee": 28.9
+     }
+    ]
+   },
+   {
+    "provider": "westernunion",
+    "rate": 10.1458933055,
+    "feeFixed": 0.99,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T17:16:44.498723Z",
+    "source": "wise-feed",
+    "country": "MA",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 10.1458933055,
+      "fee": 0.99
+     },
+     {
+      "amount": 300,
+      "rate": 10.1458933055,
+      "fee": 0.99
+     },
+     {
+      "amount": 500,
+      "rate": 10.1458933055,
+      "fee": 0.99
+     },
+     {
+      "amount": 1000,
+      "rate": 10.1458933055,
+      "fee": 0.99
+     }
+    ]
+   },
+   {
+    "provider": "ofx",
+    "rate": 10.005,
+    "feeFixed": 5,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T16:42:11.550033Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 300,
+      "rate": 10.005,
+      "fee": 5
+     },
+     {
+      "amount": 500,
+      "rate": 10.005,
+      "fee": 5
+     },
+     {
+      "amount": 1000,
+      "rate": 10.005,
+      "fee": 5
+     }
+    ]
+   },
+   {
     "provider": "xoom",
     "rate": 9.8601,
     "feeFixed": 4.99,
@@ -2818,139 +2951,6 @@
       "fee": 0
      }
     ]
-   },
-   {
-    "provider": "remitly",
-    "rate": 10.1261,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T06:44:59.953837Z",
-    "source": "wise-feed",
-    "country": "MA",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 10.1261,
-      "fee": 0
-     },
-     {
-      "amount": 300,
-      "rate": 10.1261,
-      "fee": 0
-     },
-     {
-      "amount": 500,
-      "rate": 10.1261,
-      "fee": 0
-     },
-     {
-      "amount": 1000,
-      "rate": 10.1261,
-      "fee": 0
-     }
-    ]
-   },
-   {
-    "provider": "westernunion",
-    "rate": 10.1212,
-    "feeFixed": 0.99,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T06:59:55.665849Z",
-    "source": "wise-feed",
-    "country": "MA",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 10.1212,
-      "fee": 0.99
-     },
-     {
-      "amount": 300,
-      "rate": 10.1212,
-      "fee": 0.99
-     },
-     {
-      "amount": 500,
-      "rate": 10.1212,
-      "fee": 0.99
-     },
-     {
-      "amount": 1000,
-      "rate": 10.1212,
-      "fee": 0.99
-     }
-    ]
-   },
-   {
-    "provider": "ofx",
-    "rate": 9.9498,
-    "feeFixed": 5,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T06:40:47.861714Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 300,
-      "rate": 9.9498,
-      "fee": 5
-     },
-     {
-      "amount": 500,
-      "rate": 9.9498,
-      "fee": 5
-     },
-     {
-      "amount": 1000,
-      "rate": 9.9498,
-      "fee": 5
-     }
-    ]
-   },
-   {
-    "provider": "wise",
-    "rate": 10.2667,
-    "feeFixed": 15.78,
-    "feePct": 0,
-    "payout": [],
-    "speed": "1–2 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T07:12:24Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 10.2667,
-      "fee": 12.04
-     },
-     {
-      "amount": 300,
-      "rate": 10.2667,
-      "fee": 15.78
-     },
-     {
-      "amount": 500,
-      "rate": 10.2667,
-      "fee": 19.52
-     },
-     {
-      "amount": 1000,
-      "rate": 10.2667,
-      "fee": 28.9
-     }
-    ]
    }
   ],
   "us-ethiopia": [
@@ -2963,7 +2963,7 @@
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T06:59:33.998192Z",
+    "checkedAt": "2026-12-16T17:16:10.584135Z",
     "source": "wise-feed",
     "country": "ET",
     "tiers": [
@@ -3054,31 +3054,135 @@
   ],
   "us-southafrica": [
    {
+    "provider": "wise",
+    "rate": 17.7773,
+    "feeFixed": 10.59,
+    "feePct": 0,
+    "payout": [],
+    "speed": "1–2 days",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T18:02:19Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 17.7773,
+      "fee": 9.71
+     },
+     {
+      "amount": 300,
+      "rate": 17.7773,
+      "fee": 10.59
+     },
+     {
+      "amount": 500,
+      "rate": 17.7773,
+      "fee": 11.47
+     },
+     {
+      "amount": 1000,
+      "rate": 17.7732,
+      "fee": 13.65
+     }
+    ]
+   },
+   {
     "provider": "ofx",
-    "rate": 17.2634948804,
+    "rate": 17.3618526426,
     "feeFixed": 5,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T06:43:04.981584Z",
+    "checkedAt": "2026-12-16T16:44:20.920101Z",
     "source": "wise-feed",
     "tiers": [
      {
       "amount": 300,
-      "rate": 17.2634948804,
+      "rate": 17.3618526426,
       "fee": 5
      },
      {
       "amount": 500,
-      "rate": 17.2634948804,
+      "rate": 17.3618526426,
       "fee": 5
      },
      {
       "amount": 1000,
-      "rate": 17.2634948804,
+      "rate": 17.3618526426,
       "fee": 5
+     }
+    ]
+   },
+   {
+    "provider": "remitly",
+    "rate": 17.6207122827,
+    "feeFixed": 1.49,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T16:45:46.340767Z",
+    "source": "wise-feed",
+    "country": "ZA",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 17.6207122827,
+      "fee": 1.49
+     },
+     {
+      "amount": 300,
+      "rate": 17.6207122827,
+      "fee": 1.49
+     },
+     {
+      "amount": 500,
+      "rate": 17.6207122827,
+      "fee": 1.49
+     },
+     {
+      "amount": 1000,
+      "rate": 17.6207122827,
+      "fee": 0
+     }
+    ]
+   },
+   {
+    "provider": "westernunion",
+    "rate": 17.4463300408,
+    "feeFixed": 0.99,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T17:17:04.052091Z",
+    "source": "wise-feed",
+    "country": "ZA",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 17.4463300408,
+      "fee": 0.99
+     },
+     {
+      "amount": 300,
+      "rate": 17.4463300408,
+      "fee": 0.99
+     },
+     {
+      "amount": 500,
+      "rate": 17.4463300408,
+      "fee": 0.99
+     },
+     {
+      "amount": 1000,
+      "rate": 17.4463300408,
+      "fee": 0.99
      }
     ]
    },
@@ -3116,113 +3220,73 @@
       "fee": 0
      }
     ]
-   },
+   }
+  ],
+  "us-tanzania": [
    {
     "provider": "westernunion",
-    "rate": 17.3393493992,
+    "rate": 2644.233659838,
     "feeFixed": 0.99,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T07:00:09.833885Z",
+    "checkedAt": "2026-12-16T17:17:07.937249Z",
     "source": "wise-feed",
-    "country": "ZA",
+    "country": "TZ",
     "tiers": [
      {
       "amount": 100,
-      "rate": 17.3393493992,
+      "rate": 2644.233659838,
       "fee": 0.99
      },
      {
       "amount": 300,
-      "rate": 17.3393493992,
+      "rate": 2644.233659838,
       "fee": 0.99
      },
      {
       "amount": 500,
-      "rate": 17.3393493992,
+      "rate": 2644.233659838,
       "fee": 0.99
      },
      {
       "amount": 1000,
-      "rate": 17.3393493992,
+      "rate": 2644.233659838,
       "fee": 0.99
      }
     ]
    },
    {
-    "provider": "remitly",
-    "rate": 17.5064318097,
-    "feeFixed": 1.49,
+    "provider": "ofx",
+    "rate": 2582.029091375,
+    "feeFixed": 5,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T06:45:14.292375Z",
+    "checkedAt": "2026-12-16T16:43:48.079207Z",
     "source": "wise-feed",
-    "country": "ZA",
     "tiers": [
      {
-      "amount": 100,
-      "rate": 17.5064318097,
-      "fee": 1.49
-     },
-     {
       "amount": 300,
-      "rate": 17.5064318097,
-      "fee": 1.49
+      "rate": 2582.029091375,
+      "fee": 5
      },
      {
       "amount": 500,
-      "rate": 17.5064318097,
-      "fee": 1.49
+      "rate": 2582.029091375,
+      "fee": 5
      },
      {
       "amount": 1000,
-      "rate": 17.5064318097,
-      "fee": 0
+      "rate": 2582.029091375,
+      "fee": 5
      }
     ]
    },
-   {
-    "provider": "wise",
-    "rate": 17.671,
-    "feeFixed": 10.62,
-    "feePct": 0,
-    "payout": [],
-    "speed": "1–2 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T07:12:34Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 17.671,
-      "fee": 9.74
-     },
-     {
-      "amount": 300,
-      "rate": 17.671,
-      "fee": 10.62
-     },
-     {
-      "amount": 500,
-      "rate": 17.671,
-      "fee": 11.5
-     },
-     {
-      "amount": 1000,
-      "rate": 17.671,
-      "fee": 13.68
-     }
-    ]
-   }
-  ],
-  "us-tanzania": [
    {
     "provider": "xoom",
     "rate": 2582.2746919413,
@@ -3259,70 +3323,6 @@
     ]
    },
    {
-    "provider": "westernunion",
-    "rate": 2639.3061357839,
-    "feeFixed": 0.99,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T07:00:12.608668Z",
-    "source": "wise-feed",
-    "country": "TZ",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 2639.3061357839,
-      "fee": 0.99
-     },
-     {
-      "amount": 300,
-      "rate": 2639.3061357839,
-      "fee": 0.99
-     },
-     {
-      "amount": 500,
-      "rate": 2639.3061357839,
-      "fee": 0.99
-     },
-     {
-      "amount": 1000,
-      "rate": 2639.3061357839,
-      "fee": 0.99
-     }
-    ]
-   },
-   {
-    "provider": "ofx",
-    "rate": 2563.9337320912,
-    "feeFixed": 5,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T06:42:33.093267Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 300,
-      "rate": 2563.9337320912,
-      "fee": 5
-     },
-     {
-      "amount": 500,
-      "rate": 2563.9337320912,
-      "fee": 5
-     },
-     {
-      "amount": 1000,
-      "rate": 2563.9337320912,
-      "fee": 5
-     }
-    ]
-   },
-   {
     "provider": "remitly",
     "rate": 2688.5,
     "feeFixed": 0,
@@ -3340,7 +3340,7 @@
    },
    {
     "provider": "wise",
-    "rate": 2705.0,
+    "rate": 2705,
     "feeFixed": 1.73,
     "feePct": 1.7,
     "payout": [],
@@ -3378,6 +3378,41 @@
   ],
   "us-rwanda": [
    {
+    "provider": "westernunion",
+    "rate": 1390.2038,
+    "feeFixed": 0.99,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T17:16:55.443117Z",
+    "source": "wise-feed",
+    "country": "RW",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 1371.2693,
+      "fee": 0.99
+     },
+     {
+      "amount": 300,
+      "rate": 1390.2038,
+      "fee": 0.99
+     },
+     {
+      "amount": 500,
+      "rate": 1390.2038,
+      "fee": 0.99
+     },
+     {
+      "amount": 1000,
+      "rate": 1390.2038,
+      "fee": 0.99
+     }
+    ]
+   },
+   {
     "provider": "xoom",
     "rate": 1408.5104816073,
     "feeFixed": 2.99,
@@ -3409,41 +3444,6 @@
       "amount": 1000,
       "rate": 1408.5104816073,
       "fee": 2.99
-     }
-    ]
-   },
-   {
-    "provider": "westernunion",
-    "rate": 1390.3071888871,
-    "feeFixed": 0.99,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T07:00:03.357221Z",
-    "source": "wise-feed",
-    "country": "RW",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 1371.37128073,
-      "fee": 0.99
-     },
-     {
-      "amount": 300,
-      "rate": 1390.3071888871,
-      "fee": 0.99
-     },
-     {
-      "amount": 500,
-      "rate": 1390.3071888871,
-      "fee": 0.99
-     },
-     {
-      "amount": 1000,
-      "rate": 1390.3071888871,
-      "fee": 0.99
      }
     ]
    },
@@ -3503,99 +3503,99 @@
   ],
   "uk-egypt": [
    {
-    "provider": "wise",
-    "rate": 69.404,
-    "feeFixed": 8.1,
-    "feePct": 0,
-    "payout": [],
-    "speed": "Same day",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 250,
-    "checkedAt": "2026-12-16T07:12:51Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 69.404,
-      "fee": 6.83
-     },
-     {
-      "amount": 250,
-      "rate": 69.404,
-      "fee": 8.1
-     },
-     {
-      "amount": 500,
-      "rate": 69.404,
-      "fee": 10.21
-     },
-     {
-      "amount": 1000,
-      "rate": 69.404,
-      "fee": 14.42
-     }
-    ]
-   },
-   {
     "provider": "remitly",
-    "rate": 68.9462585595,
+    "rate": 68.5684507378,
     "feeFixed": 0.99,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 250,
-    "checkedAt": "2026-12-16T06:40:06.002918Z",
+    "checkedAt": "2026-12-16T17:40:11.189013Z",
     "source": "wise-feed",
     "country": "EG",
     "tiers": [
      {
       "amount": 100,
-      "rate": 68.9462585595,
+      "rate": 68.5684507378,
       "fee": 0.99
      },
      {
       "amount": 250,
-      "rate": 68.9462585595,
+      "rate": 68.5684507378,
       "fee": 0.99
      },
      {
       "amount": 500,
-      "rate": 68.9462585595,
+      "rate": 68.5684507378,
       "fee": 0.99
      },
      {
       "amount": 1000,
-      "rate": 68.9462585595,
+      "rate": 68.5684507378,
       "fee": 0.99
      }
     ]
    },
    {
+    "provider": "wise",
+    "rate": 69.0156,
+    "feeFixed": 8.1,
+    "feePct": 0,
+    "payout": [],
+    "speed": "Same day",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 250,
+    "checkedAt": "2026-12-16T18:02:37Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 69.0156,
+      "fee": 6.83
+     },
+     {
+      "amount": 250,
+      "rate": 69.0156,
+      "fee": 8.1
+     },
+     {
+      "amount": 500,
+      "rate": 69.0156,
+      "fee": 10.21
+     },
+     {
+      "amount": 1000,
+      "rate": 69.0156,
+      "fee": 14.42
+     }
+    ]
+   },
+   {
     "provider": "ofx",
-    "rate": 66.5321311451,
+    "rate": 66.2185318412,
     "feeFixed": 7,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 250,
-    "checkedAt": "2026-12-16T06:19:18.050235Z",
+    "checkedAt": "2026-12-16T16:19:41.799997Z",
     "source": "wise-feed",
     "tiers": [
      {
       "amount": 250,
-      "rate": 66.5321311451,
+      "rate": 66.2185318412,
       "fee": 7
      },
      {
       "amount": 500,
-      "rate": 66.5321311451,
+      "rate": 66.2185318412,
       "fee": 7
      },
      {
       "amount": 1000,
-      "rate": 66.5321311451,
+      "rate": 66.2185318412,
       "fee": 7
      }
     ]
@@ -3673,36 +3673,99 @@
   ],
   "uk-morocco": [
    {
+    "provider": "ofx",
+    "rate": 12.7756753006,
+    "feeFixed": 7,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 250,
+    "checkedAt": "2026-12-16T16:20:41.397318Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 250,
+      "rate": 12.7756753006,
+      "fee": 7
+     },
+     {
+      "amount": 500,
+      "rate": 12.7756753006,
+      "fee": 7
+     },
+     {
+      "amount": 1000,
+      "rate": 12.7756753006,
+      "fee": 7
+     }
+    ]
+   },
+   {
+    "provider": "wise",
+    "rate": 13.1394,
+    "feeFixed": 7.99,
+    "feePct": 0,
+    "payout": [],
+    "speed": "1–2 days",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 250,
+    "checkedAt": "2026-12-16T18:02:39Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 13.1394,
+      "fee": 5.11
+     },
+     {
+      "amount": 250,
+      "rate": 13.1394,
+      "fee": 7.99
+     },
+     {
+      "amount": 500,
+      "rate": 13.1394,
+      "fee": 12.77
+     },
+     {
+      "amount": 1000,
+      "rate": 13.1394,
+      "fee": 22.33
+     }
+    ]
+   },
+   {
     "provider": "remitly",
-    "rate": 12.9080372776,
+    "rate": 12.9059746757,
     "feeFixed": 0.99,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 250,
-    "checkedAt": "2026-12-16T06:40:12.734265Z",
+    "checkedAt": "2026-12-16T17:40:18.622341Z",
     "source": "wise-feed",
     "country": "MA",
     "tiers": [
      {
       "amount": 100,
-      "rate": 12.9080372776,
+      "rate": 12.9059746757,
       "fee": 0.99
      },
      {
       "amount": 250,
-      "rate": 12.9080372776,
+      "rate": 12.9059746757,
       "fee": 0.99
      },
      {
       "amount": 500,
-      "rate": 12.9080372776,
+      "rate": 12.9059746757,
       "fee": 0.99
      },
      {
       "amount": 1000,
-      "rate": 12.9080372776,
+      "rate": 12.9059746757,
       "fee": 0.99
      }
     ]
@@ -3739,69 +3802,6 @@
       "amount": 1000,
       "rate": 12.7341306286,
       "fee": 2.99
-     }
-    ]
-   },
-   {
-    "provider": "ofx",
-    "rate": 12.7664058653,
-    "feeFixed": 7,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 250,
-    "checkedAt": "2026-12-16T06:20:17.037563Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 250,
-      "rate": 12.7664058653,
-      "fee": 7
-     },
-     {
-      "amount": 500,
-      "rate": 12.7664058653,
-      "fee": 7
-     },
-     {
-      "amount": 1000,
-      "rate": 12.7664058653,
-      "fee": 7
-     }
-    ]
-   },
-   {
-    "provider": "wise",
-    "rate": 13.1321,
-    "feeFixed": 7.99,
-    "feePct": 0,
-    "payout": [],
-    "speed": "1–2 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 250,
-    "checkedAt": "2026-12-16T07:12:52Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 13.1321,
-      "fee": 5.11
-     },
-     {
-      "amount": 250,
-      "rate": 13.1321,
-      "fee": 7.99
-     },
-     {
-      "amount": 500,
-      "rate": 13.1321,
-      "fee": 12.77
-     },
-     {
-      "amount": 1000,
-      "rate": 13.1321,
-      "fee": 22.33
      }
     ]
    },
@@ -4050,6 +4050,104 @@
   ],
   "uk-southafrica": [
    {
+    "provider": "ofx",
+    "rate": 22.1585990512,
+    "feeFixed": 7,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 250,
+    "checkedAt": "2026-12-16T16:23:01.469092Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 250,
+      "rate": 22.1585990512,
+      "fee": 7
+     },
+     {
+      "amount": 500,
+      "rate": 22.1585990512,
+      "fee": 7
+     },
+     {
+      "amount": 1000,
+      "rate": 22.1585990512,
+      "fee": 7
+     }
+    ]
+   },
+   {
+    "provider": "wise",
+    "rate": 22.6367,
+    "feeFixed": 3.51,
+    "feePct": 0,
+    "payout": [],
+    "speed": "1–2 days",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 250,
+    "checkedAt": "2026-12-16T18:02:49Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 22.6367,
+      "fee": 2.8
+     },
+     {
+      "amount": 250,
+      "rate": 22.6367,
+      "fee": 3.51
+     },
+     {
+      "amount": 500,
+      "rate": 22.6367,
+      "fee": 4.71
+     },
+     {
+      "amount": 1000,
+      "rate": 22.6367,
+      "fee": 7.1
+     }
+    ]
+   },
+   {
+    "provider": "remitly",
+    "rate": 22.3837692369,
+    "feeFixed": 1.49,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 250,
+    "checkedAt": "2026-12-16T17:40:29.817254Z",
+    "source": "wise-feed",
+    "country": "ZA",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 22.3837692369,
+      "fee": 1.49
+     },
+     {
+      "amount": 250,
+      "rate": 22.3837692369,
+      "fee": 1.49
+     },
+     {
+      "amount": 500,
+      "rate": 22.3837692369,
+      "fee": 1.49
+     },
+     {
+      "amount": 1000,
+      "rate": 22.3837692369,
+      "fee": 1.49
+     }
+    ]
+   },
+   {
     "provider": "xoom",
     "rate": 21.9917248171,
     "feeFixed": 2.99,
@@ -4081,104 +4179,6 @@
       "amount": 1000,
       "rate": 22.0602750797,
       "fee": 2.99
-     }
-    ]
-   },
-   {
-    "provider": "remitly",
-    "rate": 22.3934619169,
-    "feeFixed": 1.49,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 250,
-    "checkedAt": "2026-12-16T06:40:22.351773Z",
-    "source": "wise-feed",
-    "country": "ZA",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 22.3934619169,
-      "fee": 1.49
-     },
-     {
-      "amount": 250,
-      "rate": 22.3934619169,
-      "fee": 1.49
-     },
-     {
-      "amount": 500,
-      "rate": 22.3934619169,
-      "fee": 1.49
-     },
-     {
-      "amount": 1000,
-      "rate": 22.3934619169,
-      "fee": 1.49
-     }
-    ]
-   },
-   {
-    "provider": "ofx",
-    "rate": 22.1679332603,
-    "feeFixed": 7,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 250,
-    "checkedAt": "2026-12-16T06:22:23.817823Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 250,
-      "rate": 22.1679332603,
-      "fee": 7
-     },
-     {
-      "amount": 500,
-      "rate": 22.1679332603,
-      "fee": 7
-     },
-     {
-      "amount": 1000,
-      "rate": 22.1679332603,
-      "fee": 7
-     }
-    ]
-   },
-   {
-    "provider": "wise",
-    "rate": 22.6013,
-    "feeFixed": 3.52,
-    "feePct": 0,
-    "payout": [],
-    "speed": "1–2 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 250,
-    "checkedAt": "2026-12-16T07:13:02Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 22.6013,
-      "fee": 2.81
-     },
-     {
-      "amount": 250,
-      "rate": 22.6013,
-      "fee": 3.52
-     },
-     {
-      "amount": 500,
-      "rate": 22.6013,
-      "fee": 4.72
-     },
-     {
-      "amount": 1000,
-      "rate": 22.603,
-      "fee": 7.11
      }
     ]
    },
@@ -4220,6 +4220,35 @@
   ],
   "uk-tanzania": [
    {
+    "provider": "ofx",
+    "rate": 3294.3042322788,
+    "feeFixed": 7,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 250,
+    "checkedAt": "2026-12-16T16:22:23.702161Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 250,
+      "rate": 3294.3042322788,
+      "fee": 7
+     },
+     {
+      "amount": 500,
+      "rate": 3294.3042322788,
+      "fee": 7
+     },
+     {
+      "amount": 1000,
+      "rate": 3294.3042322788,
+      "fee": 7
+     }
+    ]
+   },
+   {
     "provider": "xoom",
     "rate": 3352.839118673,
     "feeFixed": 2.99,
@@ -4251,35 +4280,6 @@
       "amount": 1000,
       "rate": 3352.839118673,
       "fee": 2.99
-     }
-    ]
-   },
-   {
-    "provider": "ofx",
-    "rate": 3293.1410216339,
-    "feeFixed": 7,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 250,
-    "checkedAt": "2026-12-16T06:21:48.511825Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 250,
-      "rate": 3293.1410216339,
-      "fee": 7
-     },
-     {
-      "amount": 500,
-      "rate": 3293.1410216339,
-      "fee": 7
-     },
-     {
-      "amount": 1000,
-      "rate": 3293.1410216339,
-      "fee": 7
      }
     ]
    },
@@ -4500,6 +4500,139 @@
   ],
   "canada-egypt": [
    {
+    "provider": "wise",
+    "rate": 37.4012,
+    "feeFixed": 15.21,
+    "feePct": 0,
+    "payout": [],
+    "speed": "1–2 days",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 400,
+    "checkedAt": "2026-12-16T18:03:07Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 200,
+      "rate": 37.4012,
+      "fee": 13.29
+     },
+     {
+      "amount": 400,
+      "rate": 37.4012,
+      "fee": 15.21
+     },
+     {
+      "amount": 1000,
+      "rate": 37.4012,
+      "fee": 20.98
+     },
+     {
+      "amount": 2000,
+      "rate": 37.4012,
+      "fee": 30.59
+     }
+    ]
+   },
+   {
+    "provider": "ofx",
+    "rate": 35.9112187917,
+    "feeFixed": 15,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 400,
+    "checkedAt": "2026-12-16T16:15:23.390072Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 400,
+      "rate": 35.9112187917,
+      "fee": 15
+     },
+     {
+      "amount": 1000,
+      "rate": 35.9112187917,
+      "fee": 15
+     },
+     {
+      "amount": 2000,
+      "rate": 35.9112187917,
+      "fee": 15
+     }
+    ]
+   },
+   {
+    "provider": "remitly",
+    "rate": 36.62,
+    "feeFixed": 3.99,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 400,
+    "checkedAt": "2026-12-16T17:40:51.368878Z",
+    "source": "wise-feed",
+    "country": "EG",
+    "tiers": [
+     {
+      "amount": 200,
+      "rate": 36.62,
+      "fee": 3.99
+     },
+     {
+      "amount": 400,
+      "rate": 36.62,
+      "fee": 3.99
+     },
+     {
+      "amount": 1000,
+      "rate": 36.62,
+      "fee": 3.99
+     },
+     {
+      "amount": 2000,
+      "rate": 36.62,
+      "fee": 3.99
+     }
+    ]
+   },
+   {
+    "provider": "westernunion",
+    "rate": 36.6570067598,
+    "feeFixed": 3.99,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 400,
+    "checkedAt": "2026-12-16T16:30:08.215061Z",
+    "source": "wise-feed",
+    "country": "EG",
+    "tiers": [
+     {
+      "amount": 200,
+      "rate": 36.6570067598,
+      "fee": 3.99
+     },
+     {
+      "amount": 400,
+      "rate": 36.6570067598,
+      "fee": 3.99
+     },
+     {
+      "amount": 1000,
+      "rate": 36.6570067598,
+      "fee": 3.99
+     },
+     {
+      "amount": 2000,
+      "rate": 36.6570067598,
+      "fee": 3.99
+     }
+    ]
+   },
+   {
     "provider": "xoom",
     "rate": 35.8306763494,
     "feeFixed": 4.99,
@@ -4533,174 +4666,139 @@
       "fee": 4.99
      }
     ]
-   },
-   {
-    "provider": "remitly",
-    "rate": 36.7370999038,
-    "feeFixed": 3.99,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 400,
-    "checkedAt": "2026-12-16T06:40:42.708401Z",
-    "source": "wise-feed",
-    "country": "EG",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 36.7370999038,
-      "fee": 3.99
-     },
-     {
-      "amount": 400,
-      "rate": 36.7370999038,
-      "fee": 3.99
-     },
-     {
-      "amount": 1000,
-      "rate": 36.7370999038,
-      "fee": 3.99
-     },
-     {
-      "amount": 2000,
-      "rate": 36.7370999038,
-      "fee": 3.99
-     }
-    ]
-   },
-   {
-    "provider": "westernunion",
-    "rate": 36.774769359,
-    "feeFixed": 3.99,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 400,
-    "checkedAt": "2026-12-16T06:27:16.703528Z",
-    "source": "wise-feed",
-    "country": "EG",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 36.774769359,
-      "fee": 3.99
-     },
-     {
-      "amount": 400,
-      "rate": 36.774769359,
-      "fee": 3.99
-     },
-     {
-      "amount": 1000,
-      "rate": 36.774769359,
-      "fee": 3.99
-     },
-     {
-      "amount": 2000,
-      "rate": 36.774769359,
-      "fee": 3.99
-     }
-    ]
-   },
-   {
-    "provider": "ofx",
-    "rate": 36.0388977422,
-    "feeFixed": 15,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 400,
-    "checkedAt": "2026-12-16T06:14:56.071830Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 400,
-      "rate": 36.0388977422,
-      "fee": 15
-     },
-     {
-      "amount": 1000,
-      "rate": 36.0388977422,
-      "fee": 15
-     },
-     {
-      "amount": 2000,
-      "rate": 36.0388977422,
-      "fee": 15
-     }
-    ]
-   },
-   {
-    "provider": "wise",
-    "rate": 37.5632,
-    "feeFixed": 15.21,
-    "feePct": 0,
-    "payout": [],
-    "speed": "1–2 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 400,
-    "checkedAt": "2026-12-16T07:13:19Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 37.5632,
-      "fee": 13.29
-     },
-     {
-      "amount": 400,
-      "rate": 37.5632,
-      "fee": 15.21
-     },
-     {
-      "amount": 1000,
-      "rate": 37.5632,
-      "fee": 20.98
-     },
-     {
-      "amount": 2000,
-      "rate": 37.5632,
-      "fee": 30.59
-     }
-    ]
    }
   ],
   "canada-morocco": [
    {
-    "provider": "westernunion",
-    "rate": 6.9671847,
+    "provider": "remitly",
+    "rate": 7.0045362862,
     "feeFixed": 1.99,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 400,
-    "checkedAt": "2026-12-16T06:28:21.312661Z",
+    "checkedAt": "2026-12-16T17:41:01.385595Z",
     "source": "wise-feed",
     "country": "MA",
     "tiers": [
      {
       "amount": 200,
-      "rate": 6.9671847,
+      "rate": 7.0045362862,
       "fee": 1.99
      },
      {
       "amount": 400,
-      "rate": 6.9671847,
+      "rate": 7.0045362862,
       "fee": 1.99
      },
      {
       "amount": 1000,
-      "rate": 6.9671847,
+      "rate": 7.0045362862,
       "fee": 1.99
      },
      {
       "amount": 2000,
-      "rate": 6.9671847,
+      "rate": 7.0045362862,
       "fee": 1.99
+     }
+    ]
+   },
+   {
+    "provider": "westernunion",
+    "rate": 6.9589128453,
+    "feeFixed": 1.99,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 400,
+    "checkedAt": "2026-12-16T16:31:36.366395Z",
+    "source": "wise-feed",
+    "country": "MA",
+    "tiers": [
+     {
+      "amount": 200,
+      "rate": 6.9589128453,
+      "fee": 1.99
+     },
+     {
+      "amount": 400,
+      "rate": 6.9589128453,
+      "fee": 1.99
+     },
+     {
+      "amount": 1000,
+      "rate": 6.9589128453,
+      "fee": 1.99
+     },
+     {
+      "amount": 2000,
+      "rate": 6.9589128453,
+      "fee": 1.99
+     }
+    ]
+   },
+   {
+    "provider": "ofx",
+    "rate": 6.9198273497,
+    "feeFixed": 15,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 400,
+    "checkedAt": "2026-12-16T16:16:30.483036Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 400,
+      "rate": 6.9198273497,
+      "fee": 15
+     },
+     {
+      "amount": 1000,
+      "rate": 6.9198273497,
+      "fee": 15
+     },
+     {
+      "amount": 2000,
+      "rate": 6.9198273497,
+      "fee": 15
+     }
+    ]
+   },
+   {
+    "provider": "wise",
+    "rate": 7.12059,
+    "feeFixed": 14.37,
+    "feePct": 0,
+    "payout": [],
+    "speed": "1–2 days",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 400,
+    "checkedAt": "2026-12-16T18:03:09Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 200,
+      "rate": 7.12059,
+      "fee": 10.32
+     },
+     {
+      "amount": 400,
+      "rate": 7.12059,
+      "fee": 14.37
+     },
+     {
+      "amount": 1000,
+      "rate": 7.12059,
+      "fee": 26.54
+     },
+     {
+      "amount": 2000,
+      "rate": 7.12059,
+      "fee": 46.82
      }
     ]
    },
@@ -4738,138 +4836,40 @@
       "fee": 0
      }
     ]
-   },
-   {
-    "provider": "ofx",
-    "rate": 6.8990182747,
-    "feeFixed": 15,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 400,
-    "checkedAt": "2026-12-16T06:16:03.719211Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 400,
-      "rate": 6.8990182747,
-      "fee": 15
-     },
-     {
-      "amount": 1000,
-      "rate": 6.8990182747,
-      "fee": 15
-     },
-     {
-      "amount": 2000,
-      "rate": 6.8990182747,
-      "fee": 15
-     }
-    ]
-   },
-   {
-    "provider": "remitly",
-    "rate": 6.9869,
-    "feeFixed": 1.99,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 400,
-    "checkedAt": "2026-12-16T06:40:52.675019Z",
-    "source": "wise-feed",
-    "country": "MA",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 6.9869,
-      "fee": 1.99
-     },
-     {
-      "amount": 400,
-      "rate": 6.9869,
-      "fee": 1.99
-     },
-     {
-      "amount": 1000,
-      "rate": 6.9869,
-      "fee": 1.99
-     },
-     {
-      "amount": 2000,
-      "rate": 6.9869,
-      "fee": 1.99
-     }
-    ]
-   },
-   {
-    "provider": "wise",
-    "rate": 7.10744,
-    "feeFixed": 14.37,
-    "feePct": 0,
-    "payout": [],
-    "speed": "1–2 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 400,
-    "checkedAt": "2026-12-16T07:13:21Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 7.10744,
-      "fee": 10.32
-     },
-     {
-      "amount": 400,
-      "rate": 7.10744,
-      "fee": 14.37
-     },
-     {
-      "amount": 1000,
-      "rate": 7.1072,
-      "fee": 26.54
-     },
-     {
-      "amount": 2000,
-      "rate": 7.10744,
-      "fee": 46.82
-     }
-    ]
    }
   ],
   "canada-senegal": [
    {
     "provider": "westernunion",
-    "rate": 411.6910197294,
+    "rate": 411.5814084553,
     "feeFixed": 2.99,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 400,
-    "checkedAt": "2026-12-16T06:28:53.127429Z",
+    "checkedAt": "2026-12-16T16:32:26.499923Z",
     "source": "wise-feed",
     "country": "SN",
     "tiers": [
      {
       "amount": 200,
-      "rate": 411.6910197294,
+      "rate": 411.5814084553,
       "fee": 2.99
      },
      {
       "amount": 400,
-      "rate": 411.6910197294,
+      "rate": 411.5814084553,
       "fee": 2.99
      },
      {
       "amount": 1000,
-      "rate": 412.0425086628,
+      "rate": 411.9328038186,
       "fee": 2.99
      },
      {
       "amount": 2000,
-      "rate": 412.0425086628,
+      "rate": 411.9328038186,
       "fee": 2.99
      }
     ]
@@ -4878,6 +4878,40 @@
   "canada-ivorycoast": [],
   "canada-mali": [],
   "canada-ethiopia": [
+   {
+    "provider": "wise",
+    "rate": 111.487,
+    "feeFixed": 18.15,
+    "feePct": 0,
+    "payout": [],
+    "speed": "7 days",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 400,
+    "checkedAt": "2026-12-16T18:03:18Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 200,
+      "rate": 111.487,
+      "fee": 15.6
+     },
+     {
+      "amount": 400,
+      "rate": 111.487,
+      "fee": 18.15
+     },
+     {
+      "amount": 1000,
+      "rate": 111.487,
+      "fee": 25.79
+     },
+     {
+      "amount": 2000,
+      "rate": 111.487,
+      "fee": 38.54
+     }
+    ]
+   },
    {
     "provider": "xoom",
     "rate": 107.8669190566,
@@ -4912,43 +4946,142 @@
       "fee": 44.49
      }
     ]
+   }
+  ],
+  "canada-southafrica": [
+   {
+    "provider": "remitly",
+    "rate": 12.0555748897,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 400,
+    "checkedAt": "2026-12-16T17:41:12.934514Z",
+    "source": "wise-feed",
+    "country": "ZA",
+    "tiers": [
+     {
+      "amount": 200,
+      "rate": 12.0555748897,
+      "fee": 0
+     },
+     {
+      "amount": 400,
+      "rate": 12.0555748897,
+      "fee": 0
+     },
+     {
+      "amount": 1000,
+      "rate": 12.0555748897,
+      "fee": 0
+     },
+     {
+      "amount": 2000,
+      "rate": 12.0555748897,
+      "fee": 0
+     }
+    ]
+   },
+   {
+    "provider": "ofx",
+    "rate": 12.0099920909,
+    "feeFixed": 15,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 400,
+    "checkedAt": "2026-12-16T16:18:47.294274Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 400,
+      "rate": 12.0099920909,
+      "fee": 15
+     },
+     {
+      "amount": 1000,
+      "rate": 12.0099920909,
+      "fee": 15
+     },
+     {
+      "amount": 2000,
+      "rate": 12.0099920909,
+      "fee": 15
+     }
+    ]
+   },
+   {
+    "provider": "westernunion",
+    "rate": 11.9136535967,
+    "feeFixed": 1.99,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 400,
+    "checkedAt": "2026-12-16T16:32:41.264457Z",
+    "source": "wise-feed",
+    "country": "ZA",
+    "tiers": [
+     {
+      "amount": 200,
+      "rate": 11.9136535967,
+      "fee": 1.99
+     },
+     {
+      "amount": 400,
+      "rate": 11.9136535967,
+      "fee": 1.99
+     },
+     {
+      "amount": 1000,
+      "rate": 11.9136535967,
+      "fee": 1.99
+     },
+     {
+      "amount": 2000,
+      "rate": 11.9136535967,
+      "fee": 1.99
+     }
+    ]
    },
    {
     "provider": "wise",
-    "rate": 111.846,
-    "feeFixed": 18.12,
+    "rate": 12.2674,
+    "feeFixed": 7.6,
     "feePct": 0,
     "payout": [],
-    "speed": "7 days",
+    "speed": "1–2 days",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 400,
-    "checkedAt": "2026-12-16T07:13:29Z",
+    "checkedAt": "2026-12-16T18:03:20Z",
     "source": "wise-feed",
     "tiers": [
      {
       "amount": 200,
-      "rate": 111.846,
-      "fee": 15.57
+      "rate": 12.2674,
+      "fee": 6.41
      },
      {
       "amount": 400,
-      "rate": 111.846,
-      "fee": 18.12
+      "rate": 12.2674,
+      "fee": 7.6
      },
      {
       "amount": 1000,
-      "rate": 111.846,
-      "fee": 25.76
+      "rate": 12.2674,
+      "fee": 11.18
      },
      {
       "amount": 2000,
-      "rate": 111.846,
-      "fee": 38.51
+      "rate": 12.2674,
+      "fee": 17.15
      }
     ]
-   }
-  ],
-  "canada-southafrica": [
+   },
    {
     "provider": "xoom",
     "rate": 11.7089871894,
@@ -4983,203 +5116,143 @@
       "fee": 4.99
      }
     ]
-   },
-   {
-    "provider": "remitly",
-    "rate": 12.0284263069,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 400,
-    "checkedAt": "2026-12-16T06:41:03.568516Z",
-    "source": "wise-feed",
-    "country": "ZA",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 12.0284263069,
-      "fee": 0
-     },
-     {
-      "amount": 400,
-      "rate": 12.0284263069,
-      "fee": 0
-     },
-     {
-      "amount": 1000,
-      "rate": 12.0284263069,
-      "fee": 0
-     },
-     {
-      "amount": 2000,
-      "rate": 12.0284263069,
-      "fee": 0
-     }
-    ]
-   },
-   {
-    "provider": "wise",
-    "rate": 12.2309,
-    "feeFixed": 7.62,
-    "feePct": 0,
-    "payout": [],
-    "speed": "1–2 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 400,
-    "checkedAt": "2026-12-16T07:13:31Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 12.2309,
-      "fee": 6.43
-     },
-     {
-      "amount": 400,
-      "rate": 12.2309,
-      "fee": 7.62
-     },
-     {
-      "amount": 1000,
-      "rate": 12.2309,
-      "fee": 11.2
-     },
-     {
-      "amount": 2000,
-      "rate": 12.2309,
-      "fee": 17.17
-     }
-    ]
-   },
-   {
-    "provider": "ofx",
-    "rate": 11.9761461373,
-    "feeFixed": 15,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 400,
-    "checkedAt": "2026-12-16T06:18:24.164009Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 400,
-      "rate": 11.9761461373,
-      "fee": 15
-     },
-     {
-      "amount": 1000,
-      "rate": 11.9761461373,
-      "fee": 15
-     },
-     {
-      "amount": 2000,
-      "rate": 11.9761461373,
-      "fee": 15
-     }
-    ]
-   },
-   {
-    "provider": "westernunion",
-    "rate": 11.8916093749,
-    "feeFixed": 1.99,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 400,
-    "checkedAt": "2026-12-16T06:29:04.467015Z",
-    "source": "wise-feed",
-    "country": "ZA",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 11.8916093749,
-      "fee": 1.99
-     },
-     {
-      "amount": 400,
-      "rate": 11.8916093749,
-      "fee": 1.99
-     },
-     {
-      "amount": 1000,
-      "rate": 11.8916093749,
-      "fee": 1.99
-     },
-     {
-      "amount": 2000,
-      "rate": 11.8916093749,
-      "fee": 1.99
-     }
-    ]
    }
   ],
   "canada-tanzania": [
    {
-    "provider": "ofx",
-    "rate": 1778.1922813055,
-    "feeFixed": 15,
+    "provider": "remitly",
+    "rate": 1866.1314555794,
+    "feeFixed": 0,
     "feePct": 0,
-    "payout": [],
+    "payout": [
+     "mobile",
+     "bank",
+     "cash"
+    ],
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 400,
-    "checkedAt": "2026-12-16T06:17:45.589153Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 400,
-      "rate": 1778.1922813055,
-      "fee": 15
-     },
-     {
-      "amount": 1000,
-      "rate": 1778.1922813055,
-      "fee": 15
-     },
-     {
-      "amount": 2000,
-      "rate": 1778.1922813055,
-      "fee": 15
-     }
-    ]
-   },
-   {
-    "provider": "westernunion",
-    "rate": 1816.3099088191,
-    "feeFixed": 1.99,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 400,
-    "checkedAt": "2026-12-16T06:29:17.229673Z",
+    "checkedAt": "2026-12-16T17:41:09.665847Z",
     "source": "wise-feed",
     "country": "TZ",
     "tiers": [
      {
       "amount": 200,
-      "rate": 1816.3099088191,
+      "rate": 1866.1314555794,
+      "fee": 0
+     },
+     {
+      "amount": 400,
+      "rate": 1866.1314555794,
+      "fee": 0
+     },
+     {
+      "amount": 1000,
+      "rate": 1866.1314555794,
+      "fee": 0
+     },
+     {
+      "amount": 2000,
+      "rate": 1866.1314555794,
+      "fee": 0
+     }
+    ]
+   },
+   {
+    "provider": "ofx",
+    "rate": 1785.6306327844,
+    "feeFixed": 15,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 400,
+    "checkedAt": "2026-12-16T16:18:10.495700Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 400,
+      "rate": 1785.6306327844,
+      "fee": 15
+     },
+     {
+      "amount": 1000,
+      "rate": 1785.6306327844,
+      "fee": 15
+     },
+     {
+      "amount": 2000,
+      "rate": 1785.6306327844,
+      "fee": 15
+     }
+    ]
+   },
+   {
+    "provider": "westernunion",
+    "rate": 1813.3726341085,
+    "feeFixed": 1.99,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 400,
+    "checkedAt": "2026-12-16T16:32:56.759856Z",
+    "source": "wise-feed",
+    "country": "TZ",
+    "tiers": [
+     {
+      "amount": 200,
+      "rate": 1813.3726341085,
       "fee": 1.99
      },
      {
       "amount": 400,
-      "rate": 1816.3099088191,
+      "rate": 1813.3726341085,
       "fee": 1.99
      },
      {
       "amount": 1000,
-      "rate": 1816.3099088191,
+      "rate": 1813.3726341085,
       "fee": 1.99
      },
      {
       "amount": 2000,
-      "rate": 1816.3099088191,
+      "rate": 1813.3726341085,
       "fee": 1.99
+     }
+    ]
+   },
+   {
+    "provider": "wise",
+    "rate": 1870.06,
+    "feeFixed": 8.16,
+    "feePct": 0,
+    "payout": [],
+    "speed": "1–2 days",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 400,
+    "checkedAt": "2026-12-16T18:03:22Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 200,
+      "rate": 1870.06,
+      "fee": 5.53
+     },
+     {
+      "amount": 400,
+      "rate": 1870.06,
+      "fee": 8.16
+     },
+     {
+      "amount": 1000,
+      "rate": 1870.06,
+      "fee": 16.02
+     },
+     {
+      "amount": 2000,
+      "rate": 1870.06,
+      "fee": 29.16
      }
     ]
    },
@@ -5217,83 +5290,79 @@
       "fee": 4.99
      }
     ]
-   },
-   {
-    "provider": "remitly",
-    "rate": 1854.7812833765,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 400,
-    "checkedAt": "2026-12-16T06:41:00.246724Z",
-    "source": "wise-feed",
-    "country": "TZ",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 1854.7812833765,
-      "fee": 0
-     },
-     {
-      "amount": 400,
-      "rate": 1854.7812833765,
-      "fee": 0
-     },
-     {
-      "amount": 1000,
-      "rate": 1854.7812833765,
-      "fee": 0
-     },
-     {
-      "amount": 2000,
-      "rate": 1854.7812833765,
-      "fee": 0
-     }
-    ]
-   },
-   {
-    "provider": "wise",
-    "rate": 1869.55,
-    "feeFixed": 12.25,
-    "feePct": 0,
-    "payout": [],
-    "speed": "1–2 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 400,
-    "checkedAt": "2026-12-16T07:13:32Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 1869.55,
-      "fee": 7.56
-     },
-     {
-      "amount": 400,
-      "rate": 1869.55,
-      "fee": 12.25
-     },
-     {
-      "amount": 1000,
-      "rate": 1869.55,
-      "fee": 26.31
-     },
-     {
-      "amount": 2000,
-      "rate": 1869.55,
-      "fee": 49.76
-     }
-    ]
    }
   ],
   "canada-drc": [],
   "canada-rwanda": [
+   {
+    "provider": "wise",
+    "rate": 1012.86,
+    "feeFixed": 18.15,
+    "feePct": 0,
+    "payout": [],
+    "speed": "7 days",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 400,
+    "checkedAt": "2026-12-16T18:03:25Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 200,
+      "rate": 1012.86,
+      "fee": 15.6
+     },
+     {
+      "amount": 400,
+      "rate": 1012.86,
+      "fee": 18.15
+     },
+     {
+      "amount": 1000,
+      "rate": 1012.86,
+      "fee": 25.79
+     },
+     {
+      "amount": 2000,
+      "rate": 1012.86,
+      "fee": 38.54
+     }
+    ]
+   },
+   {
+    "provider": "westernunion",
+    "rate": 997.5494942555,
+    "feeFixed": 1.99,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 400,
+    "checkedAt": "2026-12-16T16:32:21.006666Z",
+    "source": "wise-feed",
+    "country": "RW",
+    "tiers": [
+     {
+      "amount": 200,
+      "rate": 997.5494942555,
+      "fee": 1.99
+     },
+     {
+      "amount": 400,
+      "rate": 997.5494942555,
+      "fee": 1.99
+     },
+     {
+      "amount": 1000,
+      "rate": 997.5494942555,
+      "fee": 1.99
+     },
+     {
+      "amount": 2000,
+      "rate": 997.5494942555,
+      "fee": 1.99
+     }
+    ]
+   },
    {
     "provider": "xoom",
     "rate": 973.0772508325,
@@ -5328,343 +5397,274 @@
       "fee": 4.99
      }
     ]
-   },
-   {
-    "provider": "westernunion",
-    "rate": 1000.9379367,
-    "feeFixed": 1.99,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 400,
-    "checkedAt": "2026-12-16T06:28:49.285403Z",
-    "source": "wise-feed",
-    "country": "RW",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 1000.9379367,
-      "fee": 1.99
-     },
-     {
-      "amount": 400,
-      "rate": 1000.9379367,
-      "fee": 1.99
-     },
-     {
-      "amount": 1000,
-      "rate": 1000.9379367,
-      "fee": 1.99
-     },
-     {
-      "amount": 2000,
-      "rate": 1000.9379367,
-      "fee": 1.99
-     }
-    ]
-   },
-   {
-    "provider": "wise",
-    "rate": 1023.95,
-    "feeFixed": 22.31,
-    "feePct": 0,
-    "payout": [],
-    "speed": "7 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 400,
-    "checkedAt": "2026-12-16T07:13:36Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 1023.95,
-      "fee": 17.6
-     },
-     {
-      "amount": 400,
-      "rate": 1023.95,
-      "fee": 22.31
-     },
-     {
-      "amount": 1000,
-      "rate": 1023.95,
-      "fee": 36.42
-     },
-     {
-      "amount": 2000,
-      "rate": 1023.95,
-      "fee": 59.95
-     }
-    ]
    }
   ],
   "australia-egypt": [
    {
+    "provider": "ofx",
+    "rate": 33.2305877089,
+    "feeFixed": 15,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 450,
+    "checkedAt": "2026-12-16T16:10:55.302700Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 450,
+      "rate": 33.2305877089,
+      "fee": 15
+     },
+     {
+      "amount": 1000,
+      "rate": 33.2305877089,
+      "fee": 15
+     },
+     {
+      "amount": 2000,
+      "rate": 33.2305877089,
+      "fee": 15
+     }
+    ]
+   },
+   {
     "provider": "wise",
-    "rate": 34.8078,
+    "rate": 34.5579,
     "feeFixed": 14.54,
     "feePct": 0,
     "payout": [],
     "speed": "Same day",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 450,
-    "checkedAt": "2026-12-16T07:13:48Z",
+    "checkedAt": "2026-12-16T18:03:38Z",
     "source": "wise-feed",
     "tiers": [
      {
       "amount": 200,
-      "rate": 34.8078,
+      "rate": 34.5579,
       "fee": 12.49
      },
      {
       "amount": 450,
-      "rate": 34.8078,
+      "rate": 34.5579,
       "fee": 14.54
      },
      {
       "amount": 1000,
-      "rate": 34.8078,
+      "rate": 34.5579,
       "fee": 19.07
      },
      {
       "amount": 2000,
-      "rate": 34.8078,
+      "rate": 34.5579,
       "fee": 27.3
      }
     ]
    },
    {
     "provider": "remitly",
-    "rate": 34.3846277623,
+    "rate": 34.1572350643,
     "feeFixed": 0.99,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 450,
-    "checkedAt": "2026-12-16T06:40:26.701037Z",
+    "checkedAt": "2026-12-16T17:40:34.445512Z",
     "source": "wise-feed",
     "country": "EG",
     "tiers": [
      {
       "amount": 200,
-      "rate": 34.3846277623,
+      "rate": 34.1572350643,
       "fee": 0.99
      },
      {
       "amount": 450,
-      "rate": 34.3846277623,
+      "rate": 34.1572350643,
       "fee": 0.99
      },
      {
       "amount": 1000,
-      "rate": 34.3846277623,
+      "rate": 34.1572350643,
       "fee": 0.99
      },
      {
       "amount": 2000,
-      "rate": 34.3846277623,
+      "rate": 34.1572350643,
       "fee": 0.99
      }
     ]
    },
    {
     "provider": "westernunion",
-    "rate": 33.7588267113,
+    "rate": 33.5917785834,
     "feeFixed": 0.99,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 450,
-    "checkedAt": "2026-12-16T06:22:23.006316Z",
+    "checkedAt": "2026-12-16T16:23:29.034319Z",
     "source": "wise-feed",
     "country": "EG",
     "tiers": [
      {
       "amount": 200,
-      "rate": 33.7588267113,
+      "rate": 33.5917785834,
       "fee": 0.99
      },
      {
       "amount": 450,
-      "rate": 33.7588267113,
+      "rate": 33.5917785834,
       "fee": 0.99
      },
      {
       "amount": 1000,
-      "rate": 33.8459506615,
+      "rate": 33.6784714998,
       "fee": 0.99
      },
      {
       "amount": 2000,
-      "rate": 33.9679243741,
+      "rate": 33.7998416,
       "fee": 0.99
-     }
-    ]
-   },
-   {
-    "provider": "ofx",
-    "rate": 33.4776367612,
-    "feeFixed": 15,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 450,
-    "checkedAt": "2026-12-16T06:10:54.356971Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 450,
-      "rate": 33.4776367612,
-      "fee": 15
-     },
-     {
-      "amount": 1000,
-      "rate": 33.4776367612,
-      "fee": 15
-     },
-     {
-      "amount": 2000,
-      "rate": 33.4776367612,
-      "fee": 15
      }
     ]
    }
   ],
   "australia-morocco": [
    {
-    "provider": "remitly",
-    "rate": 6.4557900604,
-    "feeFixed": 2.99,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 450,
-    "checkedAt": "2026-12-16T06:40:31.696348Z",
-    "source": "wise-feed",
-    "country": "MA",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 6.4557900604,
-      "fee": 2.99
-     },
-     {
-      "amount": 450,
-      "rate": 6.4557900604,
-      "fee": 2.99
-     },
-     {
-      "amount": 1000,
-      "rate": 6.4557900604,
-      "fee": 2.99
-     },
-     {
-      "amount": 2000,
-      "rate": 6.4557900604,
-      "fee": 2.99
-     }
-    ]
-   },
-   {
-    "provider": "westernunion",
-    "rate": 6.4293588365,
-    "feeFixed": 0.99,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 450,
-    "checkedAt": "2026-12-16T06:24:26.104880Z",
-    "source": "wise-feed",
-    "country": "MA",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 6.4293588365,
-      "fee": 0.99
-     },
-     {
-      "amount": 450,
-      "rate": 6.4293588365,
-      "fee": 0.99
-     },
-     {
-      "amount": 1000,
-      "rate": 6.4359550721,
-      "fee": 0.99
-     },
-     {
-      "amount": 2000,
-      "rate": 6.4491475427,
-      "fee": 0.99
-     }
-    ]
-   },
-   {
-    "provider": "ofx",
-    "rate": 6.3994076413,
-    "feeFixed": 15,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 450,
-    "checkedAt": "2026-12-16T06:11:58.851202Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 450,
-      "rate": 6.3994076413,
-      "fee": 15
-     },
-     {
-      "amount": 1000,
-      "rate": 6.3994076413,
-      "fee": 15
-     },
-     {
-      "amount": 2000,
-      "rate": 6.3994076413,
-      "fee": 15
-     }
-    ]
-   },
-   {
     "provider": "wise",
-    "rate": 6.58609,
+    "rate": 6.57927,
     "feeFixed": 14.11,
     "feePct": 0,
     "payout": [],
     "speed": "1–2 days",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 450,
-    "checkedAt": "2026-12-16T07:13:49Z",
+    "checkedAt": "2026-12-16T18:03:40Z",
     "source": "wise-feed",
     "tiers": [
      {
       "amount": 200,
-      "rate": 6.58609,
+      "rate": 6.57927,
       "fee": 9.37
      },
      {
       "amount": 450,
-      "rate": 6.58609,
+      "rate": 6.57927,
       "fee": 14.11
      },
      {
       "amount": 1000,
-      "rate": 6.58609,
+      "rate": 6.57927,
       "fee": 24.53
      },
      {
       "amount": 2000,
-      "rate": 6.58609,
+      "rate": 6.57927,
       "fee": 43.47
+     }
+    ]
+   },
+   {
+    "provider": "ofx",
+    "rate": 6.4072048043,
+    "feeFixed": 15,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 450,
+    "checkedAt": "2026-12-16T16:12:08.899527Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 450,
+      "rate": 6.4072048043,
+      "fee": 15
+     },
+     {
+      "amount": 1000,
+      "rate": 6.4072048043,
+      "fee": 15
+     },
+     {
+      "amount": 2000,
+      "rate": 6.4072048043,
+      "fee": 15
+     }
+    ]
+   },
+   {
+    "provider": "remitly",
+    "rate": 6.4599898975,
+    "feeFixed": 2.99,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 450,
+    "checkedAt": "2026-12-16T17:40:39.896772Z",
+    "source": "wise-feed",
+    "country": "MA",
+    "tiers": [
+     {
+      "amount": 200,
+      "rate": 6.4599898975,
+      "fee": 2.99
+     },
+     {
+      "amount": 450,
+      "rate": 6.4599898975,
+      "fee": 2.99
+     },
+     {
+      "amount": 1000,
+      "rate": 6.4599898975,
+      "fee": 2.99
+     },
+     {
+      "amount": 2000,
+      "rate": 6.4599898975,
+      "fee": 2.99
+     }
+    ]
+   },
+   {
+    "provider": "westernunion",
+    "rate": 6.4156026081,
+    "feeFixed": 0.99,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 450,
+    "checkedAt": "2026-12-16T16:26:09.993984Z",
+    "source": "wise-feed",
+    "country": "MA",
+    "tiers": [
+     {
+      "amount": 200,
+      "rate": 6.4156026081,
+      "fee": 0.99
+     },
+     {
+      "amount": 450,
+      "rate": 6.4156026081,
+      "fee": 0.99
+     },
+     {
+      "amount": 1000,
+      "rate": 6.4221847863,
+      "fee": 0.99
+     },
+     {
+      "amount": 2000,
+      "rate": 6.4353490427,
+      "fee": 0.99
      }
     ]
    }
@@ -5672,35 +5672,35 @@
   "australia-senegal": [
    {
     "provider": "westernunion",
-    "rate": 369.2423055471,
+    "rate": 368.6226729631,
     "feeFixed": 0.99,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 450,
-    "checkedAt": "2026-12-16T06:25:29.764312Z",
+    "checkedAt": "2026-12-16T16:27:35.446745Z",
     "source": "wise-feed",
     "country": "SN",
     "tiers": [
      {
       "amount": 200,
-      "rate": 369.2423055471,
+      "rate": 368.6226729631,
       "fee": 0.99
      },
      {
       "amount": 450,
-      "rate": 369.2423055471,
+      "rate": 368.6226729631,
       "fee": 0.99
      },
      {
       "amount": 1000,
-      "rate": 373.170415199,
+      "rate": 372.5441908032,
       "fee": 0.99
      },
      {
       "amount": 2000,
-      "rate": 377.0985247724,
+      "rate": 376.4657085648,
       "fee": 0.99
      }
     ]
@@ -5710,276 +5710,276 @@
   "australia-mali": [],
   "australia-cameroon": [
    {
-    "provider": "wise",
-    "rate": 391.776,
-    "feeFixed": 5.73,
-    "feePct": 0,
-    "payout": [],
-    "speed": "6 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 450,
-    "checkedAt": "2026-12-16T07:13:56Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 391.776,
-      "fee": 3.8
-     },
-     {
-      "amount": 450,
-      "rate": 391.776,
-      "fee": 5.73
-     },
-     {
-      "amount": 1000,
-      "rate": 391.776,
-      "fee": 9.99
-     },
-     {
-      "amount": 2000,
-      "rate": 391.776,
-      "fee": 17.73
-     }
-    ]
-   },
-   {
     "provider": "westernunion",
-    "rate": 384.7170041755,
+    "rate": 383.9067982188,
     "feeFixed": 0.99,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 450,
-    "checkedAt": "2026-12-16T06:21:35.694105Z",
+    "checkedAt": "2026-12-16T16:22:14.423717Z",
     "source": "wise-feed",
     "country": "CM",
     "tiers": [
      {
       "amount": 200,
-      "rate": 384.7170041755,
+      "rate": 383.9067982188,
       "fee": 0.99
      },
      {
       "amount": 450,
-      "rate": 384.7170041755,
+      "rate": 383.9067982188,
       "fee": 0.99
      },
      {
       "amount": 1000,
-      "rate": 385.1099735342,
+      "rate": 384.2989399248,
       "fee": 0.99
      },
      {
       "amount": 2000,
-      "rate": 385.5029428538,
+      "rate": 384.6910817091,
       "fee": 0.99
+     }
+    ]
+   },
+   {
+    "provider": "wise",
+    "rate": 392.143,
+    "feeFixed": 5.73,
+    "feePct": 0,
+    "payout": [],
+    "speed": "7 days",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 450,
+    "checkedAt": "2026-12-16T18:03:47Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 200,
+      "rate": 392.143,
+      "fee": 3.8
+     },
+     {
+      "amount": 450,
+      "rate": 392.143,
+      "fee": 5.73
+     },
+     {
+      "amount": 1000,
+      "rate": 392.143,
+      "fee": 9.99
+     },
+     {
+      "amount": 2000,
+      "rate": 392.143,
+      "fee": 17.73
      }
     ]
    }
   ],
   "australia-ethiopia": [
    {
-    "provider": "wise",
-    "rate": 103.642,
-    "feeFixed": 18.04,
-    "feePct": 0,
-    "payout": [],
-    "speed": "6 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 450,
-    "checkedAt": "2026-12-16T07:13:58Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 103.642,
-      "fee": 15.2
-     },
-     {
-      "amount": 450,
-      "rate": 103.642,
-      "fee": 18.04
-     },
-     {
-      "amount": 1000,
-      "rate": 103.642,
-      "fee": 24.29
-     },
-     {
-      "amount": 2000,
-      "rate": 103.642,
-      "fee": 35.66
-     }
-    ]
-   },
-   {
     "provider": "westernunion",
-    "rate": 103.9241343164,
+    "rate": 103.350656571,
     "feeFixed": 0.99,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 450,
-    "checkedAt": "2026-12-16T06:22:40.319664Z",
+    "checkedAt": "2026-12-16T16:23:50.896059Z",
     "source": "wise-feed",
     "country": "ET",
     "tiers": [
      {
       "amount": 200,
-      "rate": 103.9241343164,
+      "rate": 103.350656571,
       "fee": 0.99
      },
      {
       "amount": 450,
-      "rate": 103.9241343164,
+      "rate": 103.350656571,
       "fee": 0.99
      },
      {
       "amount": 1000,
-      "rate": 103.9241343164,
+      "rate": 103.350656571,
       "fee": 0.99
      },
      {
       "amount": 2000,
-      "rate": 103.9241343164,
+      "rate": 103.350656571,
       "fee": 0.99
+     }
+    ]
+   },
+   {
+    "provider": "wise",
+    "rate": 103.012,
+    "feeFixed": 18.1,
+    "feePct": 0,
+    "payout": [],
+    "speed": "7 days",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 450,
+    "checkedAt": "2026-12-16T18:03:49Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 200,
+      "rate": 103.012,
+      "fee": 15.26
+     },
+     {
+      "amount": 450,
+      "rate": 103.012,
+      "fee": 18.1
+     },
+     {
+      "amount": 1000,
+      "rate": 103.012,
+      "fee": 24.35
+     },
+     {
+      "amount": 2000,
+      "rate": 103.012,
+      "fee": 35.72
      }
     ]
    }
   ],
   "australia-southafrica": [
    {
-    "provider": "ofx",
-    "rate": 11.1110288731,
-    "feeFixed": 15,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 450,
-    "checkedAt": "2026-12-16T06:14:08.042656Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 450,
-      "rate": 11.1110288731,
-      "fee": 15
-     },
-     {
-      "amount": 1000,
-      "rate": 11.1110288731,
-      "fee": 15
-     },
-     {
-      "amount": 2000,
-      "rate": 11.1110288731,
-      "fee": 15
-     }
-    ]
-   },
-   {
     "provider": "westernunion",
-    "rate": 11.217625287,
+    "rate": 11.2282130665,
     "feeFixed": 0.99,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 450,
-    "checkedAt": "2026-12-16T06:25:43.800585Z",
+    "checkedAt": "2026-12-16T16:27:56.363975Z",
     "source": "wise-feed",
     "country": "ZA",
     "tiers": [
      {
       "amount": 200,
-      "rate": 11.217625287,
+      "rate": 11.2282130665,
       "fee": 0.99
      },
      {
       "amount": 450,
-      "rate": 11.217625287,
+      "rate": 11.2282130665,
       "fee": 0.99
      },
      {
       "amount": 1000,
-      "rate": 11.2289515876,
+      "rate": 11.2395500677,
       "fee": 0.99
      },
      {
       "amount": 2000,
-      "rate": 11.240277989,
+      "rate": 11.2508871687,
       "fee": 0.99
      }
     ]
    },
    {
+    "provider": "ofx",
+    "rate": 11.1105476605,
+    "feeFixed": 15,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 450,
+    "checkedAt": "2026-12-16T16:14:32.704223Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 450,
+      "rate": 11.1105476605,
+      "fee": 15
+     },
+     {
+      "amount": 1000,
+      "rate": 11.1105476605,
+      "fee": 15
+     },
+     {
+      "amount": 2000,
+      "rate": 11.1105476605,
+      "fee": 15
+     }
+    ]
+   },
+   {
     "provider": "wise",
-    "rate": 11.3338,
+    "rate": 11.3348,
     "feeFixed": 6.51,
     "feePct": 0,
     "payout": [],
     "speed": "1–2 days",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 450,
-    "checkedAt": "2026-12-16T07:14:00Z",
+    "checkedAt": "2026-12-16T18:03:50Z",
     "source": "wise-feed",
     "tiers": [
      {
       "amount": 200,
-      "rate": 11.3338,
+      "rate": 11.3348,
       "fee": 5.37
      },
      {
       "amount": 450,
-      "rate": 11.3338,
+      "rate": 11.3348,
       "fee": 6.51
      },
      {
       "amount": 1000,
-      "rate": 11.3338,
+      "rate": 11.3348,
       "fee": 9.03
      },
      {
       "amount": 2000,
-      "rate": 11.3338,
+      "rate": 11.3348,
       "fee": 13.61
      }
     ]
    },
    {
     "provider": "remitly",
-    "rate": 11.21465455,
+    "rate": 11.2263354059,
     "feeFixed": 4.99,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 450,
-    "checkedAt": "2026-12-16T06:40:38.304280Z",
+    "checkedAt": "2026-12-16T17:40:46.859031Z",
     "source": "wise-feed",
     "country": "ZA",
     "tiers": [
      {
       "amount": 200,
-      "rate": 11.21465455,
+      "rate": 11.2163386688,
       "fee": 4.99
      },
      {
       "amount": 450,
-      "rate": 11.21465455,
+      "rate": 11.2263354059,
       "fee": 4.99
      },
      {
       "amount": 1000,
-      "rate": 11.21465455,
+      "rate": 11.2263354059,
       "fee": 4.99
      },
      {
       "amount": 2000,
-      "rate": 11.21465455,
+      "rate": 11.2263354059,
       "fee": 4.99
      }
     ]
@@ -5987,8 +5987,71 @@
   ],
   "australia-tanzania": [
    {
+    "provider": "ofx",
+    "rate": 1653.7557171295,
+    "feeFixed": 15,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 450,
+    "checkedAt": "2026-12-16T16:13:53.104928Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 450,
+      "rate": 1653.7557171295,
+      "fee": 15
+     },
+     {
+      "amount": 1000,
+      "rate": 1653.7557171295,
+      "fee": 15
+     },
+     {
+      "amount": 2000,
+      "rate": 1653.7557171295,
+      "fee": 15
+     }
+    ]
+   },
+   {
+    "provider": "wise",
+    "rate": 1727.9,
+    "feeFixed": 7.17,
+    "feePct": 0,
+    "payout": [],
+    "speed": "1–2 days",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 450,
+    "checkedAt": "2026-12-16T18:03:52Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 200,
+      "rate": 1727.9,
+      "fee": 4.26
+     },
+     {
+      "amount": 450,
+      "rate": 1727.9,
+      "fee": 7.17
+     },
+     {
+      "amount": 1000,
+      "rate": 1727.9,
+      "fee": 13.58
+     },
+     {
+      "amount": 2000,
+      "rate": 1727.9,
+      "fee": 25.24
+     }
+    ]
+   },
+   {
     "provider": "remitly",
-    "rate": 1711.2489672012,
+    "rate": 1707.0982945959,
     "feeFixed": 0.99,
     "feePct": 0,
     "payout": [
@@ -5999,126 +6062,63 @@
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 450,
-    "checkedAt": "2026-12-16T06:40:36.199337Z",
+    "checkedAt": "2026-12-16T17:40:44.654997Z",
     "source": "wise-feed",
     "country": "TZ",
     "tiers": [
      {
       "amount": 200,
-      "rate": 1711.2489672012,
+      "rate": 1707.0982945959,
       "fee": 0.99
      },
      {
       "amount": 450,
-      "rate": 1711.2489672012,
+      "rate": 1707.0982945959,
       "fee": 0.99
      },
      {
       "amount": 1000,
-      "rate": 1711.2489672012,
+      "rate": 1707.0982945959,
       "fee": 0.99
      },
      {
       "amount": 2000,
-      "rate": 1711.2489672012,
+      "rate": 1707.0982945959,
       "fee": 0.99
-     }
-    ]
-   },
-   {
-    "provider": "ofx",
-    "rate": 1650.7534410956,
-    "feeFixed": 15,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 450,
-    "checkedAt": "2026-12-16T06:13:31.885157Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 450,
-      "rate": 1650.7534410956,
-      "fee": 15
-     },
-     {
-      "amount": 1000,
-      "rate": 1650.7534410956,
-      "fee": 15
-     },
-     {
-      "amount": 2000,
-      "rate": 1650.7534410956,
-      "fee": 15
-     }
-    ]
-   },
-   {
-    "provider": "wise",
-    "rate": 1732.42,
-    "feeFixed": 11.88,
-    "feePct": 0,
-    "payout": [],
-    "speed": "Same day",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 450,
-    "checkedAt": "2026-12-16T07:14:01Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 1732.42,
-      "fee": 6.33
-     },
-     {
-      "amount": 450,
-      "rate": 1732.42,
-      "fee": 11.88
-     },
-     {
-      "amount": 1000,
-      "rate": 1732.42,
-      "fee": 24.1
-     },
-     {
-      "amount": 2000,
-      "rate": 1732.42,
-      "fee": 46.29
      }
     ]
    },
    {
     "provider": "westernunion",
-    "rate": 1677.0286008193,
+    "rate": 1673.3480244238,
     "feeFixed": 0.99,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 450,
-    "checkedAt": "2026-12-16T06:25:59.927686Z",
+    "checkedAt": "2026-12-16T16:28:17.812690Z",
     "source": "wise-feed",
     "country": "TZ",
     "tiers": [
      {
       "amount": 200,
-      "rate": 1677.0286008193,
+      "rate": 1673.3480244238,
       "fee": 0.99
      },
      {
       "amount": 450,
-      "rate": 1677.0286008193,
+      "rate": 1673.3480244238,
       "fee": 0.99
      },
      {
       "amount": 1000,
-      "rate": 1678.7551822841,
+      "rate": 1675.0708165584,
       "fee": 0.99
      },
      {
       "amount": 2000,
-      "rate": 1680.4817637489,
+      "rate": 1676.793608693,
       "fee": 0.99
      }
     ]
@@ -6128,75 +6128,146 @@
   "australia-rwanda": [
    {
     "provider": "westernunion",
-    "rate": 911.6849824577,
+    "rate": 907.7188969232,
     "feeFixed": 0.99,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 450,
-    "checkedAt": "2026-12-16T06:25:25.068647Z",
+    "checkedAt": "2026-12-16T16:27:29.957306Z",
     "source": "wise-feed",
     "country": "RW",
     "tiers": [
      {
       "amount": 200,
-      "rate": 911.6849824577,
+      "rate": 907.7188969232,
       "fee": 0.99
      },
      {
       "amount": 450,
-      "rate": 911.6849824577,
+      "rate": 907.7188969232,
       "fee": 0.99
      },
      {
       "amount": 1000,
-      "rate": 912.6364382342,
+      "rate": 908.6662136887,
       "fee": 0.99
      },
      {
       "amount": 2000,
-      "rate": 913.5878941056,
+      "rate": 909.6135304542,
       "fee": 0.99
      }
     ]
    },
    {
     "provider": "wise",
-    "rate": 948.843,
-    "feeFixed": 22.77,
+    "rate": 935.857,
+    "feeFixed": 18.1,
     "feePct": 0,
     "payout": [],
-    "speed": "6 days",
+    "speed": "7 days",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 450,
-    "checkedAt": "2026-12-16T07:14:05Z",
+    "checkedAt": "2026-12-16T18:03:56Z",
     "source": "wise-feed",
     "tiers": [
      {
       "amount": 200,
-      "rate": 948.843,
-      "fee": 17.22
+      "rate": 935.857,
+      "fee": 15.26
      },
      {
       "amount": 450,
-      "rate": 948.843,
-      "fee": 22.77
+      "rate": 935.857,
+      "fee": 18.1
      },
      {
       "amount": 1000,
-      "rate": 948.843,
-      "fee": 34.99
+      "rate": 935.857,
+      "fee": 24.35
      },
      {
       "amount": 2000,
-      "rate": 948.843,
-      "fee": 57.18
+      "rate": 935.857,
+      "fee": 35.72
      }
     ]
    }
   ],
   "europe-nigeria": [
+   {
+    "provider": "wise",
+    "rate": 1606.3,
+    "feeFixed": 3.03,
+    "feePct": 0,
+    "payout": [
+     "bank"
+    ],
+    "speed": "Minutes",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T18:03:58Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 1606.3,
+      "fee": 1.72
+     },
+     {
+      "amount": 300,
+      "rate": 1606.3,
+      "fee": 3.03
+     },
+     {
+      "amount": 500,
+      "rate": 1606.3,
+      "fee": 4.34
+     },
+     {
+      "amount": 1000,
+      "rate": 1606.3,
+      "fee": 7.62
+     }
+    ]
+   },
+   {
+    "provider": "moneygram",
+    "rate": 1579.4067762245,
+    "feeFixed": 2.99,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T12:33:34.595325Z",
+    "source": "wise-feed",
+    "country": "NG",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 1579.4067762245,
+      "fee": 2.99
+     },
+     {
+      "amount": 300,
+      "rate": 1579.4067762245,
+      "fee": 2.99
+     },
+     {
+      "amount": 500,
+      "rate": 1579.4067762245,
+      "fee": 2.99
+     },
+     {
+      "amount": 1000,
+      "rate": 1579.4067762245,
+      "fee": 2.99
+     }
+    ]
+   },
    {
     "provider": "xoom",
     "rate": 1490.3105296096,
@@ -6224,77 +6295,6 @@
       "amount": 500,
       "rate": 1490.3105296096,
       "fee": 1.69
-     }
-    ]
-   },
-   {
-    "provider": "wise",
-    "rate": 1612.22,
-    "feeFixed": 3.03,
-    "feePct": 0,
-    "payout": [
-     "bank"
-    ],
-    "speed": "Minutes",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T07:14:06Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 1612.22,
-      "fee": 1.72
-     },
-     {
-      "amount": 300,
-      "rate": 1612.22,
-      "fee": 3.03
-     },
-     {
-      "amount": 500,
-      "rate": 1612.22,
-      "fee": 4.34
-     },
-     {
-      "amount": 1000,
-      "rate": 1612.22,
-      "fee": 7.62
-     }
-    ]
-   },
-   {
-    "provider": "moneygram",
-    "rate": 1582.8912433015,
-    "feeFixed": 0.99,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-15T12:34:09.497034Z",
-    "source": "wise-feed",
-    "country": "NG",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 1582.8912433015,
-      "fee": 0.99
-     },
-     {
-      "amount": 300,
-      "rate": 1582.8912433015,
-      "fee": 0.99
-     },
-     {
-      "amount": 500,
-      "rate": 1582.8912433015,
-      "fee": 0.99
-     },
-     {
-      "amount": 1000,
-      "rate": 1582.8912433015,
-      "fee": 0.99
      }
     ]
    },
@@ -6340,7 +6340,7 @@
   "europe-ghana": [
    {
     "provider": "remitly",
-    "rate": 12.5161526503,
+    "rate": 12.4340629536,
     "feeFixed": 1.99,
     "feePct": 0,
     "payout": [
@@ -6351,36 +6351,71 @@
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T06:46:31.379580Z",
+    "checkedAt": "2026-12-16T16:47:04.626865Z",
     "source": "wise-feed",
     "country": "GH",
     "tiers": [
      {
       "amount": 100,
-      "rate": 12.5161526503,
+      "rate": 12.4340629536,
       "fee": 1.99
      },
      {
       "amount": 300,
-      "rate": 12.5161526503,
+      "rate": 12.4340629536,
       "fee": 1.99
      },
      {
       "amount": 500,
-      "rate": 12.5161526503,
+      "rate": 12.4340629536,
       "fee": 1.99
      },
      {
       "amount": 1000,
-      "rate": 12.5161526503,
+      "rate": 12.4340629536,
       "fee": 1.99
      }
     ]
    },
    {
+    "provider": "moneygram",
+    "rate": 12.8041567728,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T12:32:25.855362Z",
+    "source": "wise-feed",
+    "country": "GH",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 12.8041567728,
+      "fee": 0
+     },
+     {
+      "amount": 300,
+      "rate": 12.8041567728,
+      "fee": 0
+     },
+     {
+      "amount": 500,
+      "rate": 12.8041567728,
+      "fee": 0
+     },
+     {
+      "amount": 1000,
+      "rate": 12.8041567728,
+      "fee": 0
+     }
+    ]
+   },
+   {
     "provider": "wise",
-    "rate": 12.8436,
-    "feeFixed": 5.35,
+    "rate": 12.7619,
+    "feeFixed": 5,
     "feePct": 0,
     "payout": [
      "mobile",
@@ -6389,63 +6424,28 @@
     "speed": "Minutes",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T07:14:08Z",
+    "checkedAt": "2026-12-16T18:04:00Z",
     "source": "wise-feed",
     "tiers": [
      {
       "amount": 100,
-      "rate": 12.8436,
-      "fee": 3.14
+      "rate": 12.7619,
+      "fee": 3.02
      },
      {
       "amount": 300,
-      "rate": 12.8436,
-      "fee": 5.35
+      "rate": 12.7619,
+      "fee": 5
      },
      {
       "amount": 500,
-      "rate": 12.8436,
-      "fee": 7.56
+      "rate": 12.7619,
+      "fee": 6.98
      },
      {
       "amount": 1000,
-      "rate": 12.8436,
-      "fee": 13.11
-     }
-    ]
-   },
-   {
-    "provider": "moneygram",
-    "rate": 12.8361004767,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-15T12:32:38.095987Z",
-    "source": "wise-feed",
-    "country": "GH",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 12.8361004767,
-      "fee": 0
-     },
-     {
-      "amount": 300,
-      "rate": 12.8361004767,
-      "fee": 0
-     },
-     {
-      "amount": 500,
-      "rate": 12.8361004767,
-      "fee": 0
-     },
-     {
-      "amount": 1000,
-      "rate": 12.8361004767,
-      "fee": 0
+      "rate": 12.7619,
+      "fee": 11.93
      }
     ]
    },
@@ -6490,6 +6490,155 @@
   ],
   "europe-kenya": [
    {
+    "provider": "westernunion",
+    "rate": 132.6619105243,
+    "feeFixed": 1.99,
+    "feePct": 0,
+    "payout": [
+     "cash",
+     "bank"
+    ],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T17:02:32.905963Z",
+    "source": "wise-feed",
+    "country": "KE",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 132.6619105243,
+      "fee": 1.99
+     },
+     {
+      "amount": 300,
+      "rate": 132.6619105243,
+      "fee": 1.99
+     },
+     {
+      "amount": 500,
+      "rate": 132.6619105243,
+      "fee": 2.99
+     },
+     {
+      "amount": 1000,
+      "rate": 132.6619105243,
+      "fee": 2.99
+     }
+    ]
+   },
+   {
+    "provider": "wise",
+    "rate": 138.925,
+    "feeFixed": 5.68,
+    "feePct": 0,
+    "payout": [
+     "mobile",
+     "bank"
+    ],
+    "speed": "Minutes",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T18:04:01Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 138.918,
+      "fee": 3.55
+     },
+     {
+      "amount": 300,
+      "rate": 138.925,
+      "fee": 5.68
+     },
+     {
+      "amount": 500,
+      "rate": 138.918,
+      "fee": 7.82
+     },
+     {
+      "amount": 1000,
+      "rate": 138.918,
+      "fee": 13.16
+     }
+    ]
+   },
+   {
+    "provider": "remitly",
+    "rate": 134.4151853867,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "mobile",
+     "bank",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T16:47:31.297737Z",
+    "source": "wise-feed",
+    "country": "KE",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 134.4151853867,
+      "fee": 0
+     },
+     {
+      "amount": 300,
+      "rate": 134.4151853867,
+      "fee": 0
+     },
+     {
+      "amount": 500,
+      "rate": 134.4151853867,
+      "fee": 0
+     },
+     {
+      "amount": 1000,
+      "rate": 134.4151853867,
+      "fee": 0
+     }
+    ]
+   },
+   {
+    "provider": "skrill",
+    "rate": 132.4924392118,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T17:32:28.869046Z",
+    "source": "wise-feed",
+    "country": "KE",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 132.4924392118,
+      "fee": 0
+     },
+     {
+      "amount": 300,
+      "rate": 132.4924392118,
+      "fee": 0
+     },
+     {
+      "amount": 500,
+      "rate": 132.4924392118,
+      "fee": 0
+     },
+     {
+      "amount": 1000,
+      "rate": 132.4924392118,
+      "fee": 0
+     }
+    ]
+   },
+   {
     "provider": "xoom",
     "rate": 134.0887394771,
     "feeFixed": 2.99,
@@ -6518,11 +6667,13 @@
       "fee": 2.99
      }
     ]
-   },
+   }
+  ],
+  "europe-uganda": [
    {
     "provider": "remitly",
-    "rate": 135.2532452948,
-    "feeFixed": 0,
+    "rate": 4507.7013951687,
+    "feeFixed": 0.99,
     "feePct": 0,
     "payout": [
      "mobile",
@@ -6532,35 +6683,71 @@
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T06:46:58.956462Z",
+    "checkedAt": "2026-12-16T17:42:28.930641Z",
     "source": "wise-feed",
-    "country": "KE",
+    "country": "UG",
     "tiers": [
      {
       "amount": 100,
-      "rate": 135.2532452948,
-      "fee": 0
+      "rate": 4507.7013951687,
+      "fee": 0.99
      },
      {
       "amount": 300,
-      "rate": 135.2532452948,
-      "fee": 0
+      "rate": 4507.7013951687,
+      "fee": 0.99
      },
      {
       "amount": 500,
-      "rate": 135.2532452948,
-      "fee": 0
+      "rate": 4507.7013951687,
+      "fee": 0.99
      },
      {
       "amount": 1000,
-      "rate": 135.2532452948,
-      "fee": 0
+      "rate": 4507.7013951687,
+      "fee": 0.99
+     }
+    ]
+   },
+   {
+    "provider": "wise",
+    "rate": 4638.51,
+    "feeFixed": 6.34,
+    "feePct": 0,
+    "payout": [
+     "bank"
+    ],
+    "speed": "1–2 days",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T18:04:03Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 4638.51,
+      "fee": 3.17
+     },
+     {
+      "amount": 300,
+      "rate": 4638.51,
+      "fee": 6.34
+     },
+     {
+      "amount": 500,
+      "rate": 4638.51,
+      "fee": 9.54
+     },
+     {
+      "amount": 1000,
+      "rate": 4638.51,
+      "fee": 17.51
      }
     ]
    },
    {
     "provider": "westernunion",
-    "rate": 132.9793312,
+    "rate": 4523.1366055124,
     "feeFixed": 1.99,
     "feePct": 0,
     "payout": [
@@ -6570,106 +6757,32 @@
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T06:50:11.999805Z",
+    "checkedAt": "2026-12-16T17:10:47.553309Z",
     "source": "wise-feed",
-    "country": "KE",
+    "country": "UG",
     "tiers": [
      {
       "amount": 100,
-      "rate": 132.9793312,
-      "fee": 1.99
+      "rate": 4523.1366055124,
+      "fee": 0.99
      },
      {
       "amount": 300,
-      "rate": 132.9793312,
+      "rate": 4523.1366055124,
       "fee": 1.99
      },
      {
       "amount": 500,
-      "rate": 132.9793312,
+      "rate": 4523.1366055124,
       "fee": 2.99
      },
      {
       "amount": 1000,
-      "rate": 132.9793312,
+      "rate": 4523.1366055124,
       "fee": 2.99
      }
     ]
    },
-   {
-    "provider": "skrill",
-    "rate": 133.4039846607,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T06:31:13.329723Z",
-    "source": "wise-feed",
-    "country": "KE",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 133.4039846607,
-      "fee": 0
-     },
-     {
-      "amount": 300,
-      "rate": 133.4039846607,
-      "fee": 0
-     },
-     {
-      "amount": 500,
-      "rate": 133.4039846607,
-      "fee": 0
-     },
-     {
-      "amount": 1000,
-      "rate": 133.4039846607,
-      "fee": 0
-     }
-    ]
-   },
-   {
-    "provider": "wise",
-    "rate": 140.063,
-    "feeFixed": 5.68,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank"
-    ],
-    "speed": "Minutes",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T07:14:10Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 140.063,
-      "fee": 3.55
-     },
-     {
-      "amount": 300,
-      "rate": 140.063,
-      "fee": 5.68
-     },
-     {
-      "amount": 500,
-      "rate": 140.063,
-      "fee": 7.82
-     },
-     {
-      "amount": 1000,
-      "rate": 140.063,
-      "fee": 13.16
-     }
-    ]
-   }
-  ],
-  "europe-uganda": [
    {
     "provider": "xoom",
     "rate": 4489.144701102,
@@ -6704,159 +6817,179 @@
       "fee": 2.99
      }
     ]
-   },
-   {
-    "provider": "remitly",
-    "rate": 4526.8926049654,
-    "feeFixed": 0.99,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T06:42:16.402522Z",
-    "source": "wise-feed",
-    "country": "UG",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 4526.8926049654,
-      "fee": 0.99
-     },
-     {
-      "amount": 300,
-      "rate": 4526.8926049654,
-      "fee": 0.99
-     },
-     {
-      "amount": 500,
-      "rate": 4526.8926049654,
-      "fee": 0.99
-     },
-     {
-      "amount": 1000,
-      "rate": 4526.8926049654,
-      "fee": 0.99
-     }
-    ]
-   },
-   {
-    "provider": "wise",
-    "rate": 4663.46,
-    "feeFixed": 6.34,
-    "feePct": 0,
-    "payout": [
-     "bank"
-    ],
-    "speed": "Same day",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T07:14:11Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 4663.46,
-      "fee": 3.17
-     },
-     {
-      "amount": 300,
-      "rate": 4663.46,
-      "fee": 6.34
-     },
-     {
-      "amount": 500,
-      "rate": 4663.46,
-      "fee": 9.54
-     },
-     {
-      "amount": 1000,
-      "rate": 4663.46,
-      "fee": 17.51
-     }
-    ]
-   },
-   {
-    "provider": "westernunion",
-    "rate": 4535.9946313421,
-    "feeFixed": 1.99,
-    "feePct": 0,
-    "payout": [
-     "cash",
-     "bank"
-    ],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T06:56:12.895434Z",
-    "source": "wise-feed",
-    "country": "UG",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 4535.9946313421,
-      "fee": 0.99
-     },
-     {
-      "amount": 300,
-      "rate": 4535.9946313421,
-      "fee": 1.99
-     },
-     {
-      "amount": 500,
-      "rate": 4535.9946313421,
-      "fee": 2.99
-     },
-     {
-      "amount": 1000,
-      "rate": 4535.9946313421,
-      "fee": 2.99
-     }
-    ]
    }
   ],
   "europe-zambia": [
    {
     "provider": "wise",
-    "rate": 23.4401,
-    "feeFixed": 12.03,
+    "rate": 23.4668,
+    "feeFixed": 12.07,
     "feePct": 0,
     "payout": [],
     "speed": "1–2 days",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T07:14:13Z",
+    "checkedAt": "2026-12-16T18:04:05Z",
     "source": "wise-feed",
     "tiers": [
      {
       "amount": 100,
-      "rate": 23.4401,
-      "fee": 9.5
+      "rate": 23.4668,
+      "fee": 9.54
      },
      {
       "amount": 300,
-      "rate": 23.4401,
-      "fee": 12.03
+      "rate": 23.4668,
+      "fee": 12.07
      },
      {
       "amount": 500,
-      "rate": 23.4401,
-      "fee": 14.56
+      "rate": 23.4668,
+      "fee": 14.6
      },
      {
       "amount": 1000,
-      "rate": 23.4401,
-      "fee": 20.88
+      "rate": 23.4668,
+      "fee": 20.92
      }
     ]
    }
   ],
   "europe-zimbabwe": [],
   "europe-egypt": [
+   {
+    "provider": "ofx",
+    "rate": 55.441392724,
+    "feeFixed": 10,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T16:28:03.423003Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 300,
+      "rate": 55.441392724,
+      "fee": 10
+     },
+     {
+      "amount": 500,
+      "rate": 55.441392724,
+      "fee": 10
+     },
+     {
+      "amount": 1000,
+      "rate": 55.441392724,
+      "fee": 10
+     }
+    ]
+   },
+   {
+    "provider": "wise",
+    "rate": 57.807,
+    "feeFixed": 10.1,
+    "feePct": 0,
+    "payout": [],
+    "speed": "Same day",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T18:04:09Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 57.807,
+      "fee": 8.19
+     },
+     {
+      "amount": 300,
+      "rate": 57.807,
+      "fee": 10.1
+     },
+     {
+      "amount": 500,
+      "rate": 57.807,
+      "fee": 12
+     },
+     {
+      "amount": 1000,
+      "rate": 57.807,
+      "fee": 16.75
+     }
+    ]
+   },
+   {
+    "provider": "remitly",
+    "rate": 57.1877537383,
+    "feeFixed": 1.99,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T16:48:16.804641Z",
+    "source": "wise-feed",
+    "country": "EG",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 57.1877537383,
+      "fee": 1.99
+     },
+     {
+      "amount": 300,
+      "rate": 57.1877537383,
+      "fee": 1.99
+     },
+     {
+      "amount": 500,
+      "rate": 57.1877537383,
+      "fee": 1.99
+     },
+     {
+      "amount": 1000,
+      "rate": 57.1877537383,
+      "fee": 1.99
+     }
+    ]
+   },
+   {
+    "provider": "westernunion",
+    "rate": 55.3647179221,
+    "feeFixed": 1.99,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T16:56:47.038237Z",
+    "source": "wise-feed",
+    "country": "EG",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 55.3647179221,
+      "fee": 0.99
+     },
+     {
+      "amount": 300,
+      "rate": 55.3647179221,
+      "fee": 1.99
+     },
+     {
+      "amount": 500,
+      "rate": 55.3647179221,
+      "fee": 2.99
+     },
+     {
+      "amount": 1000,
+      "rate": 55.3647179221,
+      "fee": 2.99
+     }
+    ]
+   },
    {
     "provider": "xoom",
     "rate": 55.9452505998,
@@ -6891,173 +7024,173 @@
       "fee": 2.99
      }
     ]
-   },
-   {
-    "provider": "ofx",
-    "rate": 55.7398876175,
-    "feeFixed": 10,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T06:27:24.032867Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 300,
-      "rate": 55.7398876175,
-      "fee": 10
-     },
-     {
-      "amount": 500,
-      "rate": 55.7398876175,
-      "fee": 10
-     },
-     {
-      "amount": 1000,
-      "rate": 55.7398876175,
-      "fee": 10
-     }
-    ]
-   },
-   {
-    "provider": "westernunion",
-    "rate": 55.448673517,
-    "feeFixed": 1.99,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T06:46:15.717872Z",
-    "source": "wise-feed",
-    "country": "EG",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 55.448673517,
-      "fee": 0.99
-     },
-     {
-      "amount": 300,
-      "rate": 55.448673517,
-      "fee": 1.99
-     },
-     {
-      "amount": 500,
-      "rate": 55.448673517,
-      "fee": 2.99
-     },
-     {
-      "amount": 1000,
-      "rate": 55.448673517,
-      "fee": 2.99
-     }
-    ]
-   },
-   {
-    "provider": "wise",
-    "rate": 58.1518,
-    "feeFixed": 10.1,
-    "feePct": 0,
-    "payout": [],
-    "speed": "Same day",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T07:14:16Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 58.1518,
-      "fee": 8.19
-     },
-     {
-      "amount": 300,
-      "rate": 58.1518,
-      "fee": 10.1
-     },
-     {
-      "amount": 500,
-      "rate": 58.1518,
-      "fee": 12
-     },
-     {
-      "amount": 1000,
-      "rate": 58.1518,
-      "fee": 16.75
-     }
-    ]
-   },
-   {
-    "provider": "remitly",
-    "rate": 57.5010863096,
-    "feeFixed": 1.99,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T06:47:41.660447Z",
-    "source": "wise-feed",
-    "country": "EG",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 57.5010863096,
-      "fee": 1.99
-     },
-     {
-      "amount": 300,
-      "rate": 57.5010863096,
-      "fee": 1.99
-     },
-     {
-      "amount": 500,
-      "rate": 57.5010863096,
-      "fee": 1.99
-     },
-     {
-      "amount": 1000,
-      "rate": 57.5010863096,
-      "fee": 1.99
-     }
-    ]
    }
   ],
   "europe-morocco": [
    {
+    "provider": "wise",
+    "rate": 11.0055,
+    "feeFixed": 10.03,
+    "feePct": 0,
+    "payout": [],
+    "speed": "1–2 days",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T18:04:11Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 11.0055,
+      "fee": 6
+     },
+     {
+      "amount": 300,
+      "rate": 11.0055,
+      "fee": 10.03
+     },
+     {
+      "amount": 500,
+      "rate": 11.0055,
+      "fee": 14.07
+     },
+     {
+      "amount": 1000,
+      "rate": 11.006,
+      "fee": 24.16
+     }
+    ]
+   },
+   {
     "provider": "remitly",
-    "rate": 10.8855271514,
+    "rate": 10.8769378544,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T06:47:00.677762Z",
+    "checkedAt": "2026-12-16T16:47:32.672221Z",
     "source": "wise-feed",
     "country": "MA",
     "tiers": [
      {
       "amount": 100,
-      "rate": 10.8855271514,
+      "rate": 10.8769378544,
       "fee": 0
      },
      {
       "amount": 300,
-      "rate": 10.8855271514,
+      "rate": 10.8769378544,
       "fee": 0
      },
      {
       "amount": 500,
-      "rate": 10.9255474716,
+      "rate": 10.916926597,
       "fee": 0
      },
      {
       "amount": 1000,
-      "rate": 10.9255474716,
+      "rate": 10.916926597,
+      "fee": 0
+     }
+    ]
+   },
+   {
+    "provider": "westernunion",
+    "rate": 10.7581352002,
+    "feeFixed": 1.99,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T17:04:42.874329Z",
+    "source": "wise-feed",
+    "country": "MA",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 10.7581352002,
+      "fee": 0.99
+     },
+     {
+      "amount": 300,
+      "rate": 10.7581352002,
+      "fee": 1.99
+     },
+     {
+      "amount": 500,
+      "rate": 10.7581352002,
+      "fee": 2.99
+     },
+     {
+      "amount": 1000,
+      "rate": 10.7581352002,
+      "fee": 2.99
+     }
+    ]
+   },
+   {
+    "provider": "ofx",
+    "rate": 10.6894964708,
+    "feeFixed": 10,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T16:29:05.188564Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 300,
+      "rate": 10.6894964708,
+      "fee": 10
+     },
+     {
+      "amount": 500,
+      "rate": 10.6894964708,
+      "fee": 10
+     },
+     {
+      "amount": 1000,
+      "rate": 10.6894964708,
+      "fee": 10
+     }
+    ]
+   },
+   {
+    "provider": "moneygram",
+    "rate": 10.8687994344,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T12:33:27.495674Z",
+    "source": "wise-feed",
+    "country": "MA",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 10.8687994344,
+      "fee": 0
+     },
+     {
+      "amount": 300,
+      "rate": 10.8687994344,
+      "fee": 0
+     },
+     {
+      "amount": 500,
+      "rate": 10.8687994344,
+      "fee": 0
+     },
+     {
+      "amount": 1000,
+      "rate": 10.8687994344,
       "fee": 0
      }
     ]
@@ -7096,173 +7229,40 @@
       "fee": 0
      }
     ]
-   },
-   {
-    "provider": "wise",
-    "rate": 11.0275,
-    "feeFixed": 10.03,
-    "feePct": 0,
-    "payout": [],
-    "speed": "1–2 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T07:14:18Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 11.0275,
-      "fee": 6
-     },
-     {
-      "amount": 300,
-      "rate": 11.0275,
-      "fee": 10.03
-     },
-     {
-      "amount": 500,
-      "rate": 11.0275,
-      "fee": 14.07
-     },
-     {
-      "amount": 1000,
-      "rate": 11.0275,
-      "fee": 24.16
-     }
-    ]
-   },
-   {
-    "provider": "westernunion",
-    "rate": 10.7721382593,
-    "feeFixed": 1.99,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T06:51:42.107548Z",
-    "source": "wise-feed",
-    "country": "MA",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 10.7721382593,
-      "fee": 0.99
-     },
-     {
-      "amount": 300,
-      "rate": 10.7721382593,
-      "fee": 1.99
-     },
-     {
-      "amount": 500,
-      "rate": 10.7721382593,
-      "fee": 2.99
-     },
-     {
-      "amount": 1000,
-      "rate": 10.7721382593,
-      "fee": 2.99
-     }
-    ]
-   },
-   {
-    "provider": "ofx",
-    "rate": 10.7025638488,
-    "feeFixed": 10,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T06:28:22.865765Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 300,
-      "rate": 10.7025638488,
-      "fee": 10
-     },
-     {
-      "amount": 500,
-      "rate": 10.7025638488,
-      "fee": 10
-     },
-     {
-      "amount": 1000,
-      "rate": 10.7025638488,
-      "fee": 10
-     }
-    ]
-   },
-   {
-    "provider": "moneygram",
-    "rate": 10.8795501708,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-15T12:33:55.404143Z",
-    "source": "wise-feed",
-    "country": "MA",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 10.8795501708,
-      "fee": 0
-     },
-     {
-      "amount": 300,
-      "rate": 10.8795501708,
-      "fee": 0
-     },
-     {
-      "amount": 500,
-      "rate": 10.8795501708,
-      "fee": 0
-     },
-     {
-      "amount": 1000,
-      "rate": 10.8795501708,
-      "fee": 0
-     }
-    ]
    }
   ],
   "europe-senegal": [
    {
     "provider": "moneygram",
-    "rate": 656.0591014473,
+    "rate": 655.9361016406,
     "feeFixed": 1.49,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 300,
-    "checkedAt": "2026-12-15T12:35:40.905392Z",
+    "checkedAt": "2026-12-16T12:35:04.035242Z",
     "source": "wise-feed",
     "country": "SN",
     "tiers": [
      {
       "amount": 100,
-      "rate": 656.0591014473,
+      "rate": 655.9361016406,
       "fee": 1.49
      },
      {
       "amount": 300,
-      "rate": 656.0591014473,
+      "rate": 655.9361016406,
       "fee": 1.49
      },
      {
       "amount": 500,
-      "rate": 656.0591014473,
+      "rate": 655.9361016406,
       "fee": 1.49
      },
      {
       "amount": 1000,
-      "rate": 656.0591014473,
+      "rate": 655.9361016406,
       "fee": 1.49
      }
     ]
@@ -7307,8 +7307,42 @@
   "europe-mali": [],
   "europe-cameroon": [
    {
+    "provider": "wise",
+    "rate": 655.971,
+    "feeFixed": 4.57,
+    "feePct": 0,
+    "payout": [],
+    "speed": "7 days",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T18:04:17Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 655.971,
+      "fee": 2.77
+     },
+     {
+      "amount": 300,
+      "rate": 655.971,
+      "fee": 4.57
+     },
+     {
+      "amount": 500,
+      "rate": 655.971,
+      "fee": 6.37
+     },
+     {
+      "amount": 1000,
+      "rate": 655.971,
+      "fee": 10.89
+     }
+    ]
+   },
+   {
     "provider": "remitly",
-    "rate": 655.979000185,
+    "rate": 655.9020040036,
     "feeFixed": 1.99,
     "feePct": 0,
     "payout": [
@@ -7319,68 +7353,103 @@
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T06:47:10.717515Z",
+    "checkedAt": "2026-12-16T16:47:42.658465Z",
     "source": "wise-feed",
     "country": "CM",
     "tiers": [
      {
       "amount": 100,
-      "rate": 655.979000185,
+      "rate": 655.9020040036,
       "fee": 1.99
      },
      {
       "amount": 300,
-      "rate": 655.979000185,
+      "rate": 655.9020040036,
       "fee": 1.99
      },
      {
       "amount": 500,
-      "rate": 655.979000185,
+      "rate": 655.9020040036,
       "fee": 1.99
      },
      {
       "amount": 1000,
-      "rate": 655.979000185,
+      "rate": 655.9020040036,
       "fee": 1.99
-     }
-    ]
-   },
-   {
-    "provider": "wise",
-    "rate": 655.82,
-    "feeFixed": 4.57,
-    "feePct": 0,
-    "payout": [],
-    "speed": "6 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T07:14:25Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 655.82,
-      "fee": 2.77
-     },
-     {
-      "amount": 300,
-      "rate": 655.82,
-      "fee": 4.57
-     },
-     {
-      "amount": 500,
-      "rate": 655.82,
-      "fee": 6.37
-     },
-     {
-      "amount": 1000,
-      "rate": 655.82,
-      "fee": 10.89
      }
     ]
    }
   ],
   "europe-ethiopia": [
+   {
+    "provider": "wise",
+    "rate": 172.314,
+    "feeFixed": 12.07,
+    "feePct": 0,
+    "payout": [],
+    "speed": "7 days",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T18:04:19Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 172.314,
+      "fee": 9.54
+     },
+     {
+      "amount": 300,
+      "rate": 172.314,
+      "fee": 12.07
+     },
+     {
+      "amount": 500,
+      "rate": 172.314,
+      "fee": 14.6
+     },
+     {
+      "amount": 1000,
+      "rate": 172.314,
+      "fee": 20.92
+     }
+    ]
+   },
+   {
+    "provider": "westernunion",
+    "rate": 168.3534219235,
+    "feeFixed": 1.99,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T16:57:36.426585Z",
+    "source": "wise-feed",
+    "country": "ET",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 168.3534219235,
+      "fee": 0.99
+     },
+     {
+      "amount": 300,
+      "rate": 168.3534219235,
+      "fee": 1.99
+     },
+     {
+      "amount": 500,
+      "rate": 168.3534219235,
+      "fee": 2.99
+     },
+     {
+      "amount": 1000,
+      "rate": 168.3534219235,
+      "fee": 2.99
+     }
+    ]
+   },
    {
     "provider": "xoom",
     "rate": 168.6362166957,
@@ -7415,78 +7484,142 @@
       "fee": 2.99
      }
     ]
-   },
+   }
+  ],
+  "europe-southafrica": [
    {
-    "provider": "wise",
-    "rate": 173.534,
-    "feeFixed": 12.03,
-    "feePct": 0,
-    "payout": [],
-    "speed": "6 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T07:14:26Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 173.534,
-      "fee": 9.5
-     },
-     {
-      "amount": 300,
-      "rate": 173.534,
-      "fee": 12.03
-     },
-     {
-      "amount": 500,
-      "rate": 173.534,
-      "fee": 14.56
-     },
-     {
-      "amount": 1000,
-      "rate": 173.534,
-      "fee": 20.88
-     }
-    ]
-   },
-   {
-    "provider": "westernunion",
-    "rate": 168.8640748266,
-    "feeFixed": 1.99,
+    "provider": "remitly",
+    "rate": 18.7806991083,
+    "feeFixed": 5.99,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T06:46:51.694963Z",
+    "checkedAt": "2026-12-16T16:47:44.886018Z",
     "source": "wise-feed",
-    "country": "ET",
+    "country": "ZA",
     "tiers": [
      {
       "amount": 100,
-      "rate": 168.8640748266,
-      "fee": 0.99
+      "rate": 18.7806991083,
+      "fee": 5.99
      },
      {
       "amount": 300,
-      "rate": 168.8640748266,
-      "fee": 1.99
+      "rate": 18.7806991083,
+      "fee": 5.99
      },
      {
       "amount": 500,
-      "rate": 168.8640748266,
+      "rate": 18.7806991083,
+      "fee": 5.99
+     },
+     {
+      "amount": 1000,
+      "rate": 18.7806991083,
+      "fee": 5.99
+     }
+    ]
+   },
+   {
+    "provider": "wise",
+    "rate": 18.961,
+    "feeFixed": 4.87,
+    "feePct": 0,
+    "payout": [],
+    "speed": "1–2 days",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T18:04:21Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 18.961,
+      "fee": 3.7
+     },
+     {
+      "amount": 300,
+      "rate": 18.961,
+      "fee": 4.87
+     },
+     {
+      "amount": 500,
+      "rate": 18.961,
+      "fee": 6.05
+     },
+     {
+      "amount": 1000,
+      "rate": 18.961,
+      "fee": 8.97
+     }
+    ]
+   },
+   {
+    "provider": "westernunion",
+    "rate": 18.5851279733,
+    "feeFixed": 2.99,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T17:08:31.578516Z",
+    "source": "wise-feed",
+    "country": "ZA",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 18.5851279733,
+      "fee": 2.99
+     },
+     {
+      "amount": 300,
+      "rate": 18.5851279733,
+      "fee": 2.99
+     },
+     {
+      "amount": 500,
+      "rate": 18.5851279733,
       "fee": 2.99
      },
      {
       "amount": 1000,
-      "rate": 168.8640748266,
+      "rate": 18.5851279733,
       "fee": 2.99
      }
     ]
-   }
-  ],
-  "europe-southafrica": [
+   },
+   {
+    "provider": "ofx",
+    "rate": 18.5549701212,
+    "feeFixed": 10,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T16:31:19.003108Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 300,
+      "rate": 18.5549701212,
+      "fee": 10
+     },
+     {
+      "amount": 500,
+      "rate": 18.5549701212,
+      "fee": 10
+     },
+     {
+      "amount": 1000,
+      "rate": 18.5549701212,
+      "fee": 10
+     }
+    ]
+   },
    {
     "provider": "xoom",
     "rate": 18.3762379631,
@@ -7521,142 +7654,146 @@
       "fee": 2.99
      }
     ]
-   },
+   }
+  ],
+  "europe-tanzania": [
    {
     "provider": "remitly",
-    "rate": 18.7895060028,
-    "feeFixed": 5.99,
+    "rate": 2918.3334320503,
+    "feeFixed": 1.99,
     "feePct": 0,
-    "payout": [],
+    "payout": [
+     "mobile",
+     "bank",
+     "cash"
+    ],
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T06:47:12.800403Z",
+    "checkedAt": "2026-12-16T16:47:17.007703Z",
     "source": "wise-feed",
-    "country": "ZA",
+    "country": "TZ",
     "tiers": [
      {
       "amount": 100,
-      "rate": 18.7895060028,
-      "fee": 5.99
+      "rate": 2918.3334320503,
+      "fee": 1.99
      },
      {
       "amount": 300,
-      "rate": 18.7895060028,
-      "fee": 5.99
+      "rate": 2918.3334320503,
+      "fee": 1.99
      },
      {
       "amount": 500,
-      "rate": 18.7895060028,
-      "fee": 5.99
+      "rate": 2918.3334320503,
+      "fee": 1.99
      },
      {
       "amount": 1000,
-      "rate": 18.7895060028,
-      "fee": 5.99
+      "rate": 2918.3334320503,
+      "fee": 1.99
+     }
+    ]
+   },
+   {
+    "provider": "wise",
+    "rate": 2890.35,
+    "feeFixed": 5.52,
+    "feePct": 0,
+    "payout": [],
+    "speed": "1–2 days",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T18:04:23Z",
+    "source": "wise-feed",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 2890.35,
+      "fee": 2.93
+     },
+     {
+      "amount": 300,
+      "rate": 2890.35,
+      "fee": 5.52
+     },
+     {
+      "amount": 500,
+      "rate": 2890.35,
+      "fee": 8.11
+     },
+     {
+      "amount": 1000,
+      "rate": 2890.35,
+      "fee": 14.57
      }
     ]
    },
    {
     "provider": "westernunion",
-    "rate": 18.5394573134,
-    "feeFixed": 2.99,
+    "rate": 2743.2063016465,
+    "feeFixed": 1.99,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T06:54:29.018834Z",
+    "checkedAt": "2026-12-16T17:09:03.431676Z",
     "source": "wise-feed",
-    "country": "ZA",
+    "country": "TZ",
     "tiers": [
      {
       "amount": 100,
-      "rate": 18.5394573134,
-      "fee": 2.99
+      "rate": 2743.2063016465,
+      "fee": 0.99
      },
      {
       "amount": 300,
-      "rate": 18.5394573134,
-      "fee": 2.99
+      "rate": 2743.2063016465,
+      "fee": 1.99
      },
      {
       "amount": 500,
-      "rate": 18.5394573134,
+      "rate": 2743.2063016465,
       "fee": 2.99
      },
      {
       "amount": 1000,
-      "rate": 18.5394573134,
+      "rate": 2743.2063016465,
       "fee": 2.99
      }
     ]
    },
    {
     "provider": "ofx",
-    "rate": 18.569222377,
+    "rate": 2758.8825824766,
     "feeFixed": 10,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T06:30:36.139190Z",
+    "checkedAt": "2026-12-16T16:30:39.535334Z",
     "source": "wise-feed",
     "tiers": [
      {
       "amount": 300,
-      "rate": 18.569222377,
+      "rate": 2758.8825824766,
       "fee": 10
      },
      {
       "amount": 500,
-      "rate": 18.569222377,
+      "rate": 2758.8825824766,
       "fee": 10
      },
      {
       "amount": 1000,
-      "rate": 18.569222377,
+      "rate": 2758.8825824766,
       "fee": 10
      }
     ]
    },
-   {
-    "provider": "wise",
-    "rate": 18.9768,
-    "feeFixed": 4.87,
-    "feePct": 0,
-    "payout": [],
-    "speed": "1–2 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T07:14:28Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 18.9768,
-      "fee": 3.7
-     },
-     {
-      "amount": 300,
-      "rate": 18.9768,
-      "fee": 4.87
-     },
-     {
-      "amount": 500,
-      "rate": 18.9768,
-      "fee": 6.05
-     },
-     {
-      "amount": 1000,
-      "rate": 18.9768,
-      "fee": 8.97
-     }
-    ]
-   }
-  ],
-  "europe-tanzania": [
    {
     "provider": "xoom",
     "rate": 2807.8034149754,
@@ -7691,184 +7828,82 @@
       "fee": 2.99
      }
     ]
-   },
-   {
-    "provider": "westernunion",
-    "rate": 2747.283086647,
-    "feeFixed": 1.99,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T06:54:52.009252Z",
-    "source": "wise-feed",
-    "country": "TZ",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 2747.283086647,
-      "fee": 0.99
-     },
-     {
-      "amount": 300,
-      "rate": 2747.283086647,
-      "fee": 1.99
-     },
-     {
-      "amount": 500,
-      "rate": 2747.283086647,
-      "fee": 2.99
-     },
-     {
-      "amount": 1000,
-      "rate": 2747.283086647,
-      "fee": 2.99
-     }
-    ]
-   },
-   {
-    "provider": "remitly",
-    "rate": 2924.4926008043,
-    "feeFixed": 1.99,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T06:46:43.911663Z",
-    "source": "wise-feed",
-    "country": "TZ",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 2924.4926008043,
-      "fee": 1.99
-     },
-     {
-      "amount": 300,
-      "rate": 2924.4926008043,
-      "fee": 1.99
-     },
-     {
-      "amount": 500,
-      "rate": 2924.4926008043,
-      "fee": 1.99
-     },
-     {
-      "amount": 1000,
-      "rate": 2924.4926008043,
-      "fee": 1.99
-     }
-    ]
-   },
-   {
-    "provider": "ofx",
-    "rate": 2757.7018789652,
-    "feeFixed": 10,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T06:29:54.991514Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 300,
-      "rate": 2757.7018789652,
-      "fee": 10
-     },
-     {
-      "amount": 500,
-      "rate": 2757.7018789652,
-      "fee": 10
-     },
-     {
-      "amount": 1000,
-      "rate": 2757.7018789652,
-      "fee": 10
-     }
-    ]
-   },
-   {
-    "provider": "wise",
-    "rate": 2900.68,
-    "feeFixed": 8.59,
-    "feePct": 0,
-    "payout": [],
-    "speed": "Same day",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T07:14:30Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 2900.68,
-      "fee": 3.95
-     },
-     {
-      "amount": 300,
-      "rate": 2900.68,
-      "fee": 8.59
-     },
-     {
-      "amount": 500,
-      "rate": 2900.68,
-      "fee": 13.25
-     },
-     {
-      "amount": 1000,
-      "rate": 2900.68,
-      "fee": 24.87
-     }
-    ]
    }
   ],
   "europe-drc": [],
   "europe-rwanda": [
    {
-    "provider": "wise",
-    "rate": 1588.7,
-    "feeFixed": 15.19,
+    "provider": "westernunion",
+    "rate": 1540.1342115752,
+    "feeFixed": 1.99,
     "feePct": 0,
     "payout": [],
-    "speed": "6 days",
+    "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T07:14:33Z",
+    "checkedAt": "2026-12-16T17:07:38.804708Z",
+    "source": "wise-feed",
+    "country": "RW",
+    "tiers": [
+     {
+      "amount": 100,
+      "rate": 1528.2565698331,
+      "fee": 0.99
+     },
+     {
+      "amount": 300,
+      "rate": 1540.1342115752,
+      "fee": 1.99
+     },
+     {
+      "amount": 500,
+      "rate": 1540.1342115752,
+      "fee": 2.99
+     },
+     {
+      "amount": 1000,
+      "rate": 1540.1342115752,
+      "fee": 2.99
+     }
+    ]
+   },
+   {
+    "provider": "wise",
+    "rate": 1565.46,
+    "feeFixed": 12.07,
+    "feePct": 0,
+    "payout": [],
+    "speed": "7 days",
+    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "refAmount": 300,
+    "checkedAt": "2026-12-16T18:04:27Z",
     "source": "wise-feed",
     "tiers": [
      {
       "amount": 100,
-      "rate": 1588.7,
-      "fee": 10.5
+      "rate": 1565.46,
+      "fee": 9.54
      },
      {
       "amount": 300,
-      "rate": 1588.7,
-      "fee": 15.19
+      "rate": 1565.46,
+      "fee": 12.07
      },
      {
       "amount": 500,
-      "rate": 1588.7,
-      "fee": 19.88
+      "rate": 1565.46,
+      "fee": 14.6
      },
      {
       "amount": 1000,
-      "rate": 1588.7,
-      "fee": 31.59
+      "rate": 1565.46,
+      "fee": 20.92
      }
     ]
    },
    {
     "provider": "remitly",
-    "rate": 1520.0697084324,
+    "rate": 1509.9604384634,
     "feeFixed": 0.99,
     "feePct": 0,
     "payout": [
@@ -7879,64 +7914,29 @@
     "speed": "",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T06:46:19.008695Z",
+    "checkedAt": "2026-12-16T16:46:52.592534Z",
     "source": "wise-feed",
     "country": "RW",
     "tiers": [
      {
       "amount": 100,
-      "rate": 1520.0697084324,
+      "rate": 1509.9604384634,
       "fee": 0.99
      },
      {
       "amount": 300,
-      "rate": 1520.0697084324,
+      "rate": 1509.9604384634,
       "fee": 0.99
      },
      {
       "amount": 500,
-      "rate": 1520.0697084324,
+      "rate": 1509.9604384634,
       "fee": 0.99
      },
      {
       "amount": 1000,
-      "rate": 1520.0697084324,
+      "rate": 1509.9604384634,
       "fee": 0.99
-     }
-    ]
-   },
-   {
-    "provider": "westernunion",
-    "rate": 1547.3578002422,
-    "feeFixed": 1.99,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T06:53:48.924477Z",
-    "source": "wise-feed",
-    "country": "RW",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 1535.4244495585,
-      "fee": 0.99
-     },
-     {
-      "amount": 300,
-      "rate": 1547.3578002422,
-      "fee": 1.99
-     },
-     {
-      "amount": 500,
-      "rate": 1547.3578002422,
-      "fee": 2.99
-     },
-     {
-      "amount": 1000,
-      "rate": 1547.3578002422,
-      "fee": 2.99
      }
     ]
    },
@@ -8068,34 +8068,34 @@
   "uk-cameroon": [
    {
     "provider": "wise",
-    "rate": 781.221,
+    "rate": 783.16,
     "feeFixed": 3.31,
     "feePct": 0,
     "payout": [],
-    "speed": "6 days",
+    "speed": "7 days",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 250,
-    "checkedAt": "2026-12-16T07:12:59Z",
+    "checkedAt": "2026-12-16T18:02:46Z",
     "source": "wise-feed",
     "tiers": [
      {
       "amount": 100,
-      "rate": 781.221,
+      "rate": 783.16,
       "fee": 2.12
      },
      {
       "amount": 250,
-      "rate": 781.221,
+      "rate": 783.16,
       "fee": 3.31
      },
      {
       "amount": 500,
-      "rate": 781.221,
+      "rate": 783.16,
       "fee": 5.29
      },
      {
       "amount": 1000,
-      "rate": 781.221,
+      "rate": 783.16,
       "fee": 9.26
      }
     ]
@@ -8146,34 +8146,34 @@
   "us-cameroon": [
    {
     "provider": "wise",
-    "rate": 610.758,
+    "rate": 615.039,
     "feeFixed": 10.2,
     "feePct": 0,
     "payout": [],
     "speed": "7 days",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T07:12:30Z",
+    "checkedAt": "2026-12-16T18:02:15Z",
     "source": "wise-feed",
     "tiers": [
      {
       "amount": 100,
-      "rate": 610.758,
+      "rate": 615.039,
       "fee": 8.7
      },
      {
       "amount": 300,
-      "rate": 610.758,
+      "rate": 615.039,
       "fee": 10.2
      },
      {
       "amount": 500,
-      "rate": 610.758,
+      "rate": 615.039,
       "fee": 11.71
      },
      {
       "amount": 1000,
-      "rate": 610.758,
+      "rate": 615.039,
       "fee": 15.48
      }
     ]
@@ -8224,34 +8224,34 @@
   "canada-cameroon": [
    {
     "provider": "wise",
-    "rate": 422.789,
+    "rate": 424.407,
     "feeFixed": 6.84,
     "feePct": 0,
     "payout": [],
     "speed": "7 days",
     "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
     "refAmount": 400,
-    "checkedAt": "2026-12-16T07:13:27Z",
+    "checkedAt": "2026-12-16T18:03:16Z",
     "source": "wise-feed",
     "tiers": [
      {
       "amount": 200,
-      "rate": 422.789,
+      "rate": 424.407,
       "fee": 5.01
      },
      {
       "amount": 400,
-      "rate": 422.789,
+      "rate": 424.407,
       "fee": 6.84
      },
      {
       "amount": 1000,
-      "rate": 422.789,
+      "rate": 424.407,
       "fee": 12.31
      },
      {
       "amount": 2000,
-      "rate": 422.789,
+      "rate": 424.407,
       "fee": 21.42
      }
     ]
