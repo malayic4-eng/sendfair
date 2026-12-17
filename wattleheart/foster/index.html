@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foster a cavoodle · Wattleheart</title>
+  <meta name="description" content="Offer a short-term home. Food and vet care are covered in this example.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aboreto&family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="announce">Adoption contributions cover vet care. Every cavoodle is microchipped and vaccinated before they go home.</div>
+    <div class="bar">
+      <a class="logo" href="/">
+        <span class="logo-mark" aria-hidden="true">♡</span>
+        <span><strong>Wattleheart</strong><small>Cavoodle rescue</small></span>
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <div class="drop">
+          <button class="nav-link" aria-expanded="false">About us <span class="caret">▾</span></button>
+          <div class="drop-panel">
+            <a href="/about/">Our story</a>
+            <a href="/donate/">Donate</a>
+            <a href="/adoption-process/">Adoption process</a>
+            <a href="/faqs/">FAQs</a>
+            <a href="/refunds/">Settling-in promise</a>
+          </div>
+        </div>
+        <div class="drop">
+          <button class="nav-link" aria-expanded="false">Available <span class="caret">▾</span></button>
+          <div class="drop-panel">
+            <a href="/dogs/">All cavoodles</a>
+            <a href="/dogs/?sex=female">Female</a>
+            <a href="/dogs/?sex=male">Male</a>
+            <a href="/dogs/?status=reserved">Reserved</a>
+          </div>
+        </div>
+        <a href="/foster/" aria-current="page">Foster</a>
+        <a href="/surrender/">Surrender</a>
+        <a href="/stories/">Stories</a>
+        <div class="drop">
+          <button class="nav-link" aria-expanded="false">Breed <span class="caret">▾</span></button>
+          <div class="drop-panel">
+            <a href="/breed/">Breed profile</a>
+            <a href="/care/">Care guide</a>
+            <a href="/health/">Health</a>
+            <a href="/transport/">Transport</a>
+          </div>
+        </div>
+        <a href="/volunteer/">Volunteer</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <div class="bar-actions">
+        <button class="icon-btn" id="open-search" type="button" aria-label="Search dogs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <a class="btn" href="/dogs/">Meet the dogs</a>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <dialog class="search-dialog" id="search-dialog" aria-label="Search cavoodles">
+    <form method="dialog"><button class="btn btn-ghost" style="float:right">Close</button></form>
+    <h2 style="margin:0;font-size:28px">Find a cavoodle</h2>
+    <input id="search-input" type="search" placeholder="Name, state, coat or sex" aria-label="Search">
+    <div id="search-results"></div>
+  </dialog>
+  <main id="main"><section class="wrap page-hero"><p class="crumbs"><a href="/">Home</a> / Foster</p><h1>Foster a cavoodle</h1>
+    <p class="lede">Foster care is the difference between a kennel and a dog who knows what a kitchen sounds like. You do not have to keep them.</p></section>
+  <section class="section" style="padding-top:8px"><div class="wrap two">
+    <div class="prose">
+      <h2>What you provide</h2>
+      <ul><li>A safe sleep spot and a fenced area, or a plan for leash walks only</li><li>Company, house training, and a few photos a week</li><li>Honest notes: barking, chewing, cat chasing, fear of brooms</li></ul>
+      <h2>What we provide</h2>
+      <ul><li>Food, a lead, and a crate if you need one</li><li>Vet bills and a person to call</li><li>The next home, so you are not left holding the decision forever</li></ul>
+      <p>Many foster carers fall in love. That is allowed. You can apply to adopt the dog you are keeping, and we still check that the match is fair.</p>
+    </div>
+    <div>
+      <form class="form" data-simple-form="foster">
+  <label>Your name<input name="name" type="text" required><span class="field-error">Please complete this.</span></label><label>Email<input name="email" type="email" required><span class="field-error">Enter an email like name@example.com.</span></label><label>Phone<input name="phone" type="tel" required><span class="field-error">Enter a phone number with at least 8 digits.</span></label><label>State or territory<select name="state" required><option value="">Choose</option><option>NSW</option><option>VIC</option><option>QLD</option><option>WA</option><option>SA</option><option>TAS</option><option>ACT</option><option>NT</option></select><span class="field-error">Please complete this.</span></label><label>House, apartment, or other<select name="home" required><option value="">Choose</option><option>House</option><option>Apartment</option><option>Other</option></select><span class="field-error">Please complete this.</span></label><label>Who lives with you, and any pets<textarea name="note" required></textarea><span class="field-error">Please complete this.</span></label>
+  <button class="btn" type="submit">Offer to foster</button>
+</form>
+<div class="success-box"><h3>Saved on this device</h3><p>Reference <strong data-ref></strong>. This sample site does not email anyone. Your note stays in this browser.</p></div>
+    </div>
+  </div></section></main>
+  <footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <h3>Wattleheart</h3>
+      <p>A sample cavoodle rescue website for families across Australia. The dogs, fees and stories are examples. This is not a registered charity, and forms stay on your device.</p>
+    </div>
+    <div>
+      <h3>Meet</h3>
+      <ul>
+        <li><a href="/dogs/">Available cavoodles</a></li>
+        <li><a href="/adoption-process/">Adoption process</a></li>
+        <li><a href="/apply/">Apply to adopt</a></li>
+        <li><a href="/stories/">Success stories</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Help</h3>
+      <ul>
+        <li><a href="/foster/">Foster</a></li>
+        <li><a href="/surrender/">Surrender</a></li>
+        <li><a href="/volunteer/">Volunteer</a></li>
+        <li><a href="/donate/">Donate</a></li>
+        <li><a href="/transport/">Transport</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Learn</h3>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/breed/">Breed profile</a></li>
+        <li><a href="/care/">Care guide</a></li>
+        <li><a href="/health/">Health</a></li>
+        <li><a href="/faqs/">FAQs</a></li>
+        <li><a href="/credits/">Photo credits</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">Sample site inspired by the layout of an Australian cavoodle adoption centre. Not affiliated with that organisation. Photos are used under their Wikimedia Commons licences.</div>
+</footer>
+  <script src="/assets/dogs.js"></script>
+  <script src="/assets/site.js"></script>
+</body>
+</html>
