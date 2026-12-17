@@ -63,8 +63,9 @@ export function parseRemitly(json) {
   const e = json && json.estimate;
   if (!e || !e.exchange_rate) return null;
   const rate = num(e.exchange_rate.base_rate);
-  // Fee before any first-transfer discount, so returning customers aren't shown a waived fee.
-  const fee = (num(e.fee && e.fee.total_fee_amount) || 0) + (num(e.discount && e.discount.fee_discount_amount) || 0);
+  // total_fee_amount is already the full fee, before any first-transfer discount (Remitly charges
+  // send + fee - discount), so the discount must not be added: that doubled the fee until 18 Dec 2026.
+  const fee = num(e.fee && e.fee.total_fee_amount) || 0;
   if (!(rate > 0) || !(fee >= 0)) return null;
   return { rate, fee: Math.round(fee * 100) / 100, payIn: e.pay_in_method || "" };
 }
