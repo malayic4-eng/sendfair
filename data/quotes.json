@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17T22:55:43.320Z",
+ "updatedAt": "2026-12-17T22:58:56.000Z",
  "coverage": {
   "us-nigeria": [
    "wise",
@@ -377,80 +377,6 @@
  "quotes": {
   "us-nigeria": [
    {
-    "provider": "westernunion",
-    "rate": 1483.4083639703,
-    "feeFixed": 0.99,
-    "feePct": 0,
-    "payout": [
-     "cash",
-     "bank"
-    ],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-17T21:02:22.094786Z",
-    "source": "wise-feed",
-    "country": "NG",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 1483.4083639703,
-      "fee": 0.99
-     },
-     {
-      "amount": 300,
-      "rate": 1483.4083639703,
-      "fee": 0.99
-     },
-     {
-      "amount": 500,
-      "rate": 1483.4083639703,
-      "fee": 0
-     },
-     {
-      "amount": 1000,
-      "rate": 1483.4083639703,
-      "fee": 0
-     }
-    ]
-   },
-   {
-    "provider": "wise",
-    "rate": 1503.37,
-    "feeFixed": 8.63,
-    "feePct": 0,
-    "payout": [
-     "bank"
-    ],
-    "speed": "1–2 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-17T22:52:47Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 1503.37,
-      "fee": 7.61
-     },
-     {
-      "amount": 300,
-      "rate": 1503.37,
-      "fee": 8.63
-     },
-     {
-      "amount": 500,
-      "rate": 1503.37,
-      "fee": 9.64
-     },
-     {
-      "amount": 1000,
-      "rate": 1503.37,
-      "fee": 12.18
-     }
-    ]
-   },
-   {
     "provider": "xoom",
     "rate": 1402.3378922927,
     "feeFixed": 0,
@@ -481,22 +407,21 @@
     ]
    },
    {
-    "provider": "sendwave",
-    "rate": 1480.062,
-    "feeFixed": 0,
-    "feePct": 0,
+    "provider": "wise",
+    "rate": 1503.77,
+    "feeFixed": 1.02,
+    "feePct": 0.68,
     "payout": [
      "bank"
     ],
     "speed": "",
-    "note": "Standard rate; intro offers not included",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T15:57:00Z",
-    "country": "NG"
+    "checkedAt": "2026-12-17T22:42:00Z"
    },
    {
     "provider": "taptapsend",
-    "rate": 1480,
+    "rate": 1476,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -507,11 +432,25 @@
     "speed": "",
     "note": "From Taptap Send's website; no transfer fee shown",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T15:52:00Z"
+    "checkedAt": "2026-12-17T22:43:00Z"
+   },
+   {
+    "provider": "sendwave",
+    "rate": 1480.028,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "bank"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 300,
+    "checkedAt": "2026-12-17T22:49:00Z",
+    "country": "NG"
    },
    {
     "provider": "remitly",
-    "rate": 1474.21,
+    "rate": 1477.7,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -522,7 +461,22 @@
     "speed": "",
     "note": "Standard rate; new-customer offers not included",
     "refAmount": 1000,
-    "checkedAt": "2026-12-16T16:05:00Z",
+    "checkedAt": "2026-12-17T22:53:00Z",
+    "country": "NG"
+   },
+   {
+    "provider": "westernunion",
+    "rate": 1455.22,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "cash",
+     "bank"
+    ],
+    "speed": "",
+    "note": "From Western Union's online converter; may vary by payment and payout method",
+    "refAmount": 400,
+    "checkedAt": "2026-12-17T22:57:00Z",
     "country": "NG"
    }
   ],
@@ -530,81 +484,34 @@
    {
     "provider": "wise",
     "rate": 11.965,
-    "feeFixed": 11.39,
+    "feeFixed": 2.83,
+    "feePct": 1.02,
+    "payout": [
+     "mobile",
+     "bank"
+    ],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 300,
+    "checkedAt": "2026-12-17T22:42:00Z"
+   },
+   {
+    "provider": "taptapsend",
+    "rate": 11.98,
+    "feeFixed": 0,
     "feePct": 0,
     "payout": [
      "mobile",
      "bank"
     ],
-    "speed": "1–2 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-17T22:52:50Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 11.965,
-      "fee": 9.71
-     },
-     {
-      "amount": 300,
-      "rate": 11.965,
-      "fee": 11.39
-     },
-     {
-      "amount": 500,
-      "rate": 11.965,
-      "fee": 13.09
-     },
-     {
-      "amount": 1000,
-      "rate": 11.965,
-      "fee": 17.3
-     }
-    ]
-   },
-   {
-    "provider": "westernunion",
-    "rate": 10.9041624107,
-    "feeFixed": 0.99,
-    "feePct": 0,
-    "payout": [
-     "cash",
-     "bank"
-    ],
     "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "note": "From Taptap Send's website; no transfer fee shown",
     "refAmount": 300,
-    "checkedAt": "2026-12-15T09:05:11.508586Z",
-    "source": "wise-feed",
-    "country": "GH",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 10.7523989116,
-      "fee": 0.99
-     },
-     {
-      "amount": 300,
-      "rate": 10.9041624107,
-      "fee": 0.99
-     },
-     {
-      "amount": 500,
-      "rate": 10.9195688574,
-      "fee": 0.99
-     },
-     {
-      "amount": 1000,
-      "rate": 10.9195688574,
-      "fee": 0.99
-     }
-    ]
+    "checkedAt": "2026-12-17T22:43:00Z"
    },
    {
     "provider": "sendwave",
-    "rate": 11.97,
+    "rate": 11.98,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -613,26 +520,12 @@
     "speed": "",
     "note": "Standard rate; intro offers not included",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T15:57:00Z",
+    "checkedAt": "2026-12-17T22:49:00Z",
     "country": "GH"
    },
    {
-    "provider": "taptapsend",
-    "rate": 11.95,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank"
-    ],
-    "speed": "",
-    "note": "From Taptap Send's website; no transfer fee shown",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T15:52:00Z"
-   },
-   {
     "provider": "remitly",
-    "rate": 11.8024,
+    "rate": 11.8123,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -643,125 +536,26 @@
     "speed": "",
     "note": "Standard rate; new-customer offers not included",
     "refAmount": 1000,
-    "checkedAt": "2026-12-16T16:05:00Z",
+    "checkedAt": "2026-12-17T22:53:00Z",
     "country": "GH"
-   }
-  ],
-  "us-kenya": [
+   },
    {
     "provider": "westernunion",
-    "rate": 127.8067,
-    "feeFixed": 1.99,
+    "rate": 11.6325,
+    "feeFixed": 0,
     "feePct": 0,
     "payout": [
      "cash",
      "bank"
     ],
     "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-17T21:02:09.041714Z",
-    "source": "wise-feed",
-    "country": "KE",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 127.8067,
-      "fee": 1.99
-     },
-     {
-      "amount": 300,
-      "rate": 127.8067,
-      "fee": 1.99
-     },
-     {
-      "amount": 500,
-      "rate": 127.8067,
-      "fee": 1.99
-     },
-     {
-      "amount": 1000,
-      "rate": 127.8067,
-      "fee": 1.99
-     }
-    ]
-   },
-   {
-    "provider": "remitly",
-    "rate": 128.53,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-17T22:45:28.426055Z",
-    "source": "wise-feed",
-    "country": "KE",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 128.53,
-      "fee": 0
-     },
-     {
-      "amount": 300,
-      "rate": 128.53,
-      "fee": 0
-     },
-     {
-      "amount": 500,
-      "rate": 128.53,
-      "fee": 0
-     },
-     {
-      "amount": 1000,
-      "rate": 128.53,
-      "fee": 0
-     }
-    ]
-   },
-   {
-    "provider": "wise",
-    "rate": 130.375,
-    "feeFixed": 11.35,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank"
-    ],
-    "speed": "1–2 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-17T22:52:51Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 130.375,
-      "fee": 9.51
-     },
-     {
-      "amount": 300,
-      "rate": 130.375,
-      "fee": 11.35
-     },
-     {
-      "amount": 500,
-      "rate": 130.375,
-      "fee": 13.19
-     },
-     {
-      "amount": 1000,
-      "rate": 130.375,
-      "fee": 17.79
-     }
-    ]
-   },
+    "note": "From Western Union's online converter; may vary by payment and payout method",
+    "refAmount": 700,
+    "checkedAt": "2026-12-17T22:57:00Z",
+    "country": "GH"
+   }
+  ],
+  "us-kenya": [
    {
     "provider": "xoom",
     "rate": 125.2670299515,
@@ -793,19 +587,18 @@
     ]
    },
    {
-    "provider": "sendwave",
-    "rate": 128.62,
-    "feeFixed": 0.49,
-    "feePct": 0,
+    "provider": "wise",
+    "rate": 130.375,
+    "feeFixed": 2.54,
+    "feePct": 1.1,
     "payout": [
      "mobile",
      "bank"
     ],
     "speed": "",
-    "note": "Standard rate; intro offers not included",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T15:57:00Z",
-    "country": "KE"
+    "checkedAt": "2026-12-17T22:42:00Z"
    },
    {
     "provider": "taptapsend",
@@ -819,14 +612,27 @@
     "speed": "",
     "note": "From Taptap Send's website; no transfer fee shown",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T15:52:00Z"
-   }
-  ],
-  "us-uganda": [
+    "checkedAt": "2026-12-17T22:43:00Z"
+   },
+   {
+    "provider": "sendwave",
+    "rate": 128.749,
+    "feeFixed": 0.49,
+    "feePct": 0,
+    "payout": [
+     "mobile",
+     "bank"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 300,
+    "checkedAt": "2026-12-17T22:49:00Z",
+    "country": "KE"
+   },
    {
     "provider": "remitly",
-    "rate": 4248.65,
-    "feeFixed": 2.99,
+    "rate": 128.53,
+    "feeFixed": 0,
     "feePct": 0,
     "payout": [
      "mobile",
@@ -834,70 +640,28 @@
      "cash"
     ],
     "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-17T22:45:42.682728Z",
-    "source": "wise-feed",
-    "country": "UG",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 4248.65,
-      "fee": 2.99
-     },
-     {
-      "amount": 300,
-      "rate": 4248.65,
-      "fee": 2.99
-     },
-     {
-      "amount": 500,
-      "rate": 4248.65,
-      "fee": 2.99
-     },
-     {
-      "amount": 1000,
-      "rate": 4248.65,
-      "fee": 2.99
-     }
-    ]
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "checkedAt": "2026-12-17T22:53:00Z",
+    "country": "KE"
    },
    {
-    "provider": "wise",
-    "rate": 4335,
-    "feeFixed": 11.97,
+    "provider": "westernunion",
+    "rate": 129.1108,
+    "feeFixed": 0,
     "feePct": 0,
     "payout": [
+     "cash",
      "bank"
     ],
-    "speed": "4 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-17T22:52:54Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 4335,
-      "fee": 9.08
-     },
-     {
-      "amount": 300,
-      "rate": 4335,
-      "fee": 11.97
-     },
-     {
-      "amount": 500,
-      "rate": 4335,
-      "fee": 14.87
-     },
-     {
-      "amount": 1000,
-      "rate": 4335,
-      "fee": 22.11
-     }
-    ]
-   },
+    "speed": "",
+    "note": "From Western Union's online converter; may vary by payment and payout method",
+    "refAmount": 250,
+    "checkedAt": "2026-12-17T22:57:00Z",
+    "country": "KE"
+   }
+  ],
+  "us-uganda": [
    {
     "provider": "xoom",
     "rate": 4147.7953566733,
@@ -934,8 +698,34 @@
     ]
    },
    {
+    "provider": "wise",
+    "rate": 4335,
+    "feeFixed": 1.63,
+    "feePct": 1.64,
+    "payout": [
+     "bank"
+    ],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 300,
+    "checkedAt": "2026-12-17T22:42:00Z"
+   },
+   {
+    "provider": "taptapsend",
+    "rate": 4210.05,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "mobile"
+    ],
+    "speed": "",
+    "note": "From Taptap Send's website; no transfer fee shown",
+    "refAmount": 300,
+    "checkedAt": "2026-12-17T22:43:00Z"
+   },
+   {
     "provider": "sendwave",
-    "rate": 4324.055,
+    "rate": 4337.185,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -945,25 +735,28 @@
     "speed": "",
     "note": "Standard rate; intro offers not included",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T15:57:00Z",
+    "checkedAt": "2026-12-17T22:49:00Z",
     "country": "UG"
    },
    {
-    "provider": "taptapsend",
-    "rate": 4316,
-    "feeFixed": 0,
+    "provider": "remitly",
+    "rate": 4248.65,
+    "feeFixed": 2.99,
     "feePct": 0,
     "payout": [
-     "mobile"
+     "mobile",
+     "bank",
+     "cash"
     ],
     "speed": "",
-    "note": "From Taptap Send's website; no transfer fee shown",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T15:52:00Z"
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "checkedAt": "2026-12-17T22:53:00Z",
+    "country": "UG"
    },
    {
     "provider": "westernunion",
-    "rate": 4232.8676,
+    "rate": 4242.8582,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -973,47 +766,11 @@
     "speed": "",
     "note": "From Western Union's online converter; may vary by payment and payout method",
     "refAmount": 250,
-    "checkedAt": "2026-12-16T16:08:00Z",
+    "checkedAt": "2026-12-17T22:57:00Z",
     "country": "UG"
    }
   ],
   "uk-nigeria": [
-   {
-    "provider": "wise",
-    "rate": 1923.08,
-    "feeFixed": 1.97,
-    "feePct": 0,
-    "payout": [
-     "bank"
-    ],
-    "speed": "Minutes",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 250,
-    "checkedAt": "2026-12-17T22:53:22Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 1923.08,
-      "fee": 1.16
-     },
-     {
-      "amount": 250,
-      "rate": 1923.08,
-      "fee": 1.97
-     },
-     {
-      "amount": 500,
-      "rate": 1923.08,
-      "fee": 3.34
-     },
-     {
-      "amount": 1000,
-      "rate": 1923.08,
-      "fee": 6.07
-     }
-    ]
-   },
    {
     "provider": "xoom",
     "rate": 1793.892821062,
@@ -1083,22 +840,21 @@
     ]
    },
    {
-    "provider": "sendwave",
-    "rate": 1884.13,
-    "feeFixed": 0,
-    "feePct": 0,
+    "provider": "wise",
+    "rate": 1923.55,
+    "feeFixed": 0.58,
+    "feePct": 0.55,
     "payout": [
      "bank"
     ],
     "speed": "",
-    "note": "Standard rate; intro offers not included",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
     "refAmount": 250,
-    "checkedAt": "2026-12-16T15:53:00Z",
-    "country": "NG"
+    "checkedAt": "2026-12-17T22:42:00Z"
    },
    {
     "provider": "taptapsend",
-    "rate": 1902,
+    "rate": 1886,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -1109,11 +865,25 @@
     "speed": "",
     "note": "From Taptap Send's website; no transfer fee shown",
     "refAmount": 250,
-    "checkedAt": "2026-12-16T15:52:00Z"
+    "checkedAt": "2026-12-17T22:43:00Z"
+   },
+   {
+    "provider": "sendwave",
+    "rate": 1872.204,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "bank"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 250,
+    "checkedAt": "2026-12-17T22:49:00Z",
+    "country": "NG"
    },
    {
     "provider": "remitly",
-    "rate": 1902.95,
+    "rate": 1907.91,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -1124,13 +894,13 @@
     "speed": "",
     "note": "Standard rate; new-customer offers not included",
     "refAmount": 1000,
-    "checkedAt": "2026-12-16T16:01:00Z",
+    "checkedAt": "2026-12-17T22:53:00Z",
     "country": "NG"
    },
    {
     "provider": "worldremit",
     "variant": "Bank Transfer",
-    "rate": 1884.1307,
+    "rate": 1872.2049,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -1139,84 +909,10 @@
     "speed": "Within 2 working days",
     "note": "From WorldRemit's calculator; standard rate, first-transfer offers not included",
     "refAmount": 1000,
-    "checkedAt": "2026-12-16T16:01:00Z"
+    "checkedAt": "2026-12-17T22:47:00Z"
    }
   ],
   "uk-ghana": [
-   {
-    "provider": "worldremit",
-    "rate": 15.2649,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "bank"
-    ],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 250,
-    "checkedAt": "2026-12-17T22:40:49.675289Z",
-    "source": "wise-feed",
-    "country": "GH",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 15.2649,
-      "fee": 0
-     },
-     {
-      "amount": 250,
-      "rate": 15.2649,
-      "fee": 0
-     },
-     {
-      "amount": 500,
-      "rate": 15.2649,
-      "fee": 0
-     },
-     {
-      "amount": 1000,
-      "rate": 15.2577194274,
-      "fee": 0
-     }
-    ]
-   },
-   {
-    "provider": "wise",
-    "rate": 15.3062,
-    "feeFixed": 3.84,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank"
-    ],
-    "speed": "Minutes",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 250,
-    "checkedAt": "2026-12-17T22:53:24Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 15.3062,
-      "fee": 2.41
-     },
-     {
-      "amount": 250,
-      "rate": 15.3062,
-      "fee": 3.84
-     },
-     {
-      "amount": 500,
-      "rate": 15.3062,
-      "fee": 6.19
-     },
-     {
-      "amount": 1000,
-      "rate": 15.3062,
-      "fee": 10.88
-     }
-    ]
-   },
    {
     "provider": "westernunion",
     "rate": 15.3491876461,
@@ -1256,22 +952,22 @@
     ]
    },
    {
-    "provider": "sendwave",
-    "rate": 15.385,
-    "feeFixed": 0,
-    "feePct": 0,
+    "provider": "wise",
+    "rate": 15.305,
+    "feeFixed": 1.47,
+    "feePct": 0.92,
     "payout": [
-     "mobile"
+     "mobile",
+     "bank"
     ],
     "speed": "",
-    "note": "Standard rate; intro offers not included",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
     "refAmount": 250,
-    "checkedAt": "2026-12-16T15:53:00Z",
-    "country": "GH"
+    "checkedAt": "2026-12-17T22:42:00Z"
    },
    {
     "provider": "taptapsend",
-    "rate": 15.442,
+    "rate": 15.27,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -1281,11 +977,25 @@
     "speed": "",
     "note": "From Taptap Send's website; no transfer fee shown",
     "refAmount": 250,
-    "checkedAt": "2026-12-16T15:52:00Z"
+    "checkedAt": "2026-12-17T22:43:00Z"
+   },
+   {
+    "provider": "sendwave",
+    "rate": 15.264,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "mobile"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 250,
+    "checkedAt": "2026-12-17T22:49:00Z",
+    "country": "GH"
    },
    {
     "provider": "remitly",
-    "rate": 15.3451,
+    "rate": 15.2652,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -1296,87 +1006,25 @@
     "speed": "",
     "note": "Standard rate; new-customer offers not included",
     "refAmount": 1000,
-    "checkedAt": "2026-12-16T16:01:00Z",
+    "checkedAt": "2026-12-17T22:53:00Z",
     "country": "GH"
-   }
-  ],
-  "uk-kenya": [
-   {
-    "provider": "wise",
-    "rate": 166.782,
-    "feeFixed": 4.27,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank"
-    ],
-    "speed": "Minutes",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 250,
-    "checkedAt": "2026-12-17T22:53:26Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 166.782,
-      "fee": 2.82
-     },
-     {
-      "amount": 250,
-      "rate": 166.782,
-      "fee": 4.27
-     },
-     {
-      "amount": 500,
-      "rate": 166.782,
-      "fee": 6.66
-     },
-     {
-      "amount": 1000,
-      "rate": 166.782,
-      "fee": 11.48
-     }
-    ]
    },
    {
-    "provider": "remitly",
-    "rate": 163.8985472028,
+    "provider": "worldremit",
+    "variant": "Bank Transfer",
+    "rate": 15.2649,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
-     "mobile",
-     "bank",
-     "cash"
+     "bank"
     ],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 250,
-    "checkedAt": "2026-12-17T22:40:12.391692Z",
-    "source": "wise-feed",
-    "country": "KE",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 163.8985472028,
-      "fee": 0
-     },
-     {
-      "amount": 250,
-      "rate": 163.8985472028,
-      "fee": 0
-     },
-     {
-      "amount": 500,
-      "rate": 163.8985472028,
-      "fee": 0
-     },
-     {
-      "amount": 1000,
-      "rate": 163.8985472028,
-      "fee": 0
-     }
-    ]
-   },
+    "speed": "Within 2 working days",
+    "note": "From WorldRemit's calculator; standard rate, first-transfer offers not included",
+    "refAmount": 1000,
+    "checkedAt": "2026-12-17T22:47:00Z"
+   }
+  ],
+  "uk-kenya": [
    {
     "provider": "skrill",
     "rate": 158.8981703805,
@@ -1476,23 +1124,22 @@
     ]
    },
    {
-    "provider": "sendwave",
-    "rate": 164.796,
-    "feeFixed": 0,
-    "feePct": 0,
+    "provider": "wise",
+    "rate": 166.769,
+    "feeFixed": 1.86,
+    "feePct": 0.97,
     "payout": [
      "mobile",
      "bank"
     ],
     "speed": "",
-    "note": "Standard rate; intro offers not included",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
     "refAmount": 250,
-    "checkedAt": "2026-12-16T15:53:00Z",
-    "country": "KE"
+    "checkedAt": "2026-12-17T22:42:00Z"
    },
    {
     "provider": "taptapsend",
-    "rate": 166.5,
+    "rate": 166,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -1502,12 +1149,43 @@
     "speed": "",
     "note": "From Taptap Send's website; no transfer fee shown",
     "refAmount": 250,
-    "checkedAt": "2026-12-16T15:52:00Z"
+    "checkedAt": "2026-12-17T22:43:00Z"
+   },
+   {
+    "provider": "sendwave",
+    "rate": 165.18,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "mobile",
+     "bank"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 250,
+    "checkedAt": "2026-12-17T22:49:00Z",
+    "country": "KE"
+   },
+   {
+    "provider": "remitly",
+    "rate": 163.89,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "mobile",
+     "bank",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "checkedAt": "2026-12-17T22:53:00Z",
+    "country": "KE"
    },
    {
     "provider": "worldremit",
     "variant": "Debit Card Deposit",
-    "rate": 162.7216,
+    "rate": 162.2418,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -1516,85 +1194,10 @@
     "speed": "Within 1 hour",
     "note": "From WorldRemit's calculator; standard rate, first-transfer offers not included",
     "refAmount": 1000,
-    "checkedAt": "2026-12-16T16:01:00Z"
+    "checkedAt": "2026-12-17T22:47:00Z"
    }
   ],
   "uk-uganda": [
-   {
-    "provider": "wise",
-    "rate": 5545.55,
-    "feeFixed": 4.92,
-    "feePct": 0,
-    "payout": [
-     "bank"
-    ],
-    "speed": "1–2 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 250,
-    "checkedAt": "2026-12-17T22:53:27Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 5545.55,
-      "fee": 2.59
-     },
-     {
-      "amount": 250,
-      "rate": 5545.55,
-      "fee": 4.92
-     },
-     {
-      "amount": 500,
-      "rate": 5545.55,
-      "fee": 8.76
-     },
-     {
-      "amount": 1000,
-      "rate": 5545.55,
-      "fee": 16.5
-     }
-    ]
-   },
-   {
-    "provider": "remitly",
-    "rate": 5368.133724449,
-    "feeFixed": 0.99,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 250,
-    "checkedAt": "2026-12-17T22:40:25.464222Z",
-    "source": "wise-feed",
-    "country": "UG",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 5368.133724449,
-      "fee": 0.99
-     },
-     {
-      "amount": 250,
-      "rate": 5368.133724449,
-      "fee": 0.99
-     },
-     {
-      "amount": 500,
-      "rate": 5368.133724449,
-      "fee": 0.99
-     },
-     {
-      "amount": 1000,
-      "rate": 5368.133724449,
-      "fee": 0.99
-     }
-    ]
-   },
    {
     "provider": "xoom",
     "rate": 5348.2491396217,
@@ -1669,8 +1272,34 @@
     ]
    },
    {
+    "provider": "wise",
+    "rate": 5545.12,
+    "feeFixed": 1.04,
+    "feePct": 1.54,
+    "payout": [
+     "bank"
+    ],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 250,
+    "checkedAt": "2026-12-17T22:42:00Z"
+   },
+   {
+    "provider": "taptapsend",
+    "rate": 5283,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "mobile"
+    ],
+    "speed": "",
+    "note": "From Taptap Send's website; no transfer fee shown",
+    "refAmount": 250,
+    "checkedAt": "2026-12-17T22:43:00Z"
+   },
+   {
     "provider": "sendwave",
-    "rate": 5473.559,
+    "rate": 5497.486,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -1680,98 +1309,27 @@
     "speed": "",
     "note": "Standard rate; intro offers not included",
     "refAmount": 250,
-    "checkedAt": "2026-12-16T15:53:00Z",
+    "checkedAt": "2026-12-17T22:49:00Z",
     "country": "UG"
    },
    {
-    "provider": "taptapsend",
-    "rate": 5525,
-    "feeFixed": 0,
+    "provider": "remitly",
+    "rate": 5368.12,
+    "feeFixed": 0.99,
     "feePct": 0,
     "payout": [
-     "mobile"
+     "mobile",
+     "bank",
+     "cash"
     ],
     "speed": "",
-    "note": "From Taptap Send's website; no transfer fee shown",
-    "refAmount": 250,
-    "checkedAt": "2026-12-16T15:52:00Z"
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "checkedAt": "2026-12-17T22:53:00Z",
+    "country": "UG"
    }
   ],
   "canada-nigeria": [
-   {
-    "provider": "westernunion",
-    "rate": 996.5524946098,
-    "feeFixed": 1.99,
-    "feePct": 0,
-    "payout": [
-     "cash",
-     "bank"
-    ],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 400,
-    "checkedAt": "2026-12-17T22:29:36.966941Z",
-    "source": "wise-feed",
-    "country": "NG",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 993.4219632687,
-      "fee": 1.99
-     },
-     {
-      "amount": 400,
-      "rate": 996.5524946098,
-      "fee": 1.99
-     },
-     {
-      "amount": 1000,
-      "rate": 996.5524946098,
-      "fee": 1.99
-     },
-     {
-      "amount": 2000,
-      "rate": 996.5524946098,
-      "fee": 1.99
-     }
-    ]
-   },
-   {
-    "provider": "wise",
-    "rate": 1041.02,
-    "feeFixed": 4.73,
-    "feePct": 0,
-    "payout": [
-     "bank"
-    ],
-    "speed": "1–2 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 400,
-    "checkedAt": "2026-12-17T22:53:56Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 1041.02,
-      "fee": 3.4
-     },
-     {
-      "amount": 400,
-      "rate": 1041.02,
-      "fee": 4.73
-     },
-     {
-      "amount": 1000,
-      "rate": 1041.02,
-      "fee": 8.72
-     },
-     {
-      "amount": 2000,
-      "rate": 1041.02,
-      "fee": 15.38
-     }
-    ]
-   },
    {
     "provider": "xoom",
     "rate": 969.3346505579,
@@ -1803,18 +1361,17 @@
     ]
    },
    {
-    "provider": "sendwave",
-    "rate": 1010.397,
-    "feeFixed": 0,
-    "feePct": 0,
+    "provider": "wise",
+    "rate": 1041.69,
+    "feeFixed": 2.08,
+    "feePct": 0.68,
     "payout": [
      "bank"
     ],
     "speed": "",
-    "note": "Standard rate; intro offers not included",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
     "refAmount": 400,
-    "checkedAt": "2026-12-16T15:58:00Z",
-    "country": "NG"
+    "checkedAt": "2026-12-17T22:42:00Z"
    },
    {
     "provider": "taptapsend",
@@ -1829,11 +1386,25 @@
     "speed": "",
     "note": "From Taptap Send's website; no transfer fee shown",
     "refAmount": 400,
-    "checkedAt": "2026-12-16T15:52:00Z"
+    "checkedAt": "2026-12-17T22:43:00Z"
+   },
+   {
+    "provider": "sendwave",
+    "rate": 1003.675,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "bank"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 400,
+    "checkedAt": "2026-12-17T22:49:00Z",
+    "country": "NG"
    },
    {
     "provider": "remitly",
-    "rate": 1024.93,
+    "rate": 1028.99,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -1844,13 +1415,13 @@
     "speed": "",
     "note": "Standard rate; new-customer offers not included",
     "refAmount": 1000,
-    "checkedAt": "2026-12-16T16:05:00Z",
+    "checkedAt": "2026-12-17T22:53:00Z",
     "country": "NG"
    },
    {
     "provider": "worldremit",
     "variant": "Bank Transfer",
-    "rate": 1010.3975,
+    "rate": 1003.6758,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -1859,102 +1430,42 @@
     "speed": "Within 2 working days",
     "note": "From WorldRemit's calculator; standard rate, first-transfer offers not included",
     "refAmount": 1000,
-    "checkedAt": "2026-12-16T16:01:00Z"
-   }
-  ],
-  "canada-ghana": [
-   {
-    "provider": "wise",
-    "rate": 8.28572,
-    "feeFixed": 7.7,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank"
-    ],
-    "speed": "1–2 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 400,
-    "checkedAt": "2026-12-17T22:53:58Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 8.28572,
-      "fee": 5.58
-     },
-     {
-      "amount": 400,
-      "rate": 8.28572,
-      "fee": 7.7
-     },
-     {
-      "amount": 1000,
-      "rate": 8.28572,
-      "fee": 14.12
-     },
-     {
-      "amount": 2000,
-      "rate": 8.28572,
-      "fee": 24.81
-     }
-    ]
+    "checkedAt": "2026-12-17T22:47:00Z"
    },
    {
     "provider": "westernunion",
-    "rate": 8.0188523609,
-    "feeFixed": 1.99,
+    "rate": 1044.3937,
+    "feeFixed": 8,
     "feePct": 0,
     "payout": [
      "cash",
      "bank"
     ],
     "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 400,
-    "checkedAt": "2026-12-15T10:29:36.642830Z",
-    "source": "wise-feed",
-    "country": "GH",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 8.0188523609,
-      "fee": 1.99
-     },
-     {
-      "amount": 400,
-      "rate": 8.0188523609,
-      "fee": 1.99
-     },
-     {
-      "amount": 1000,
-      "rate": 8.0188523609,
-      "fee": 1.99
-     },
-     {
-      "amount": 2000,
-      "rate": 8.0188523609,
-      "fee": 1.99
-     }
-    ]
-   },
+    "note": "From Western Union's online converter; may vary by payment and payout method",
+    "refAmount": 100,
+    "checkedAt": "2026-12-17T22:57:00Z",
+    "country": "NG"
+   }
+  ],
+  "canada-ghana": [
    {
-    "provider": "sendwave",
-    "rate": 8.257,
-    "feeFixed": 0,
-    "feePct": 0,
+    "provider": "wise",
+    "rate": 8.2875,
+    "feeFixed": 3.31,
+    "feePct": 1.09,
     "payout": [
-     "mobile"
+     "mobile",
+     "bank"
     ],
     "speed": "",
-    "note": "Standard rate; intro offers not included",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
     "refAmount": 400,
-    "checkedAt": "2026-12-16T15:58:00Z",
-    "country": "GH"
+    "checkedAt": "2026-12-17T22:42:00Z"
    },
    {
     "provider": "taptapsend",
-    "rate": 8.29,
+    "rate": 8.275,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -1964,11 +1475,25 @@
     "speed": "",
     "note": "From Taptap Send's website; no transfer fee shown",
     "refAmount": 400,
-    "checkedAt": "2026-12-16T15:52:00Z"
+    "checkedAt": "2026-12-17T22:43:00Z"
+   },
+   {
+    "provider": "sendwave",
+    "rate": 8.272,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "mobile"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 400,
+    "checkedAt": "2026-12-17T22:49:00Z",
+    "country": "GH"
    },
    {
     "provider": "remitly",
-    "rate": 8.2087,
+    "rate": 8.2061,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -1979,13 +1504,13 @@
     "speed": "",
     "note": "Standard rate; new-customer offers not included",
     "refAmount": 1000,
-    "checkedAt": "2026-12-16T16:05:00Z",
+    "checkedAt": "2026-12-17T22:53:00Z",
     "country": "GH"
    },
    {
     "provider": "worldremit",
     "variant": "Bank Transfer",
-    "rate": 8.2576,
+    "rate": 8.2728,
     "feeFixed": 1.99,
     "feePct": 0,
     "payout": [
@@ -1994,52 +1519,11 @@
     "speed": "Within 2 working days",
     "note": "From WorldRemit's calculator; standard rate, first-transfer offers not included",
     "refAmount": 1000,
-    "checkedAt": "2026-12-16T16:01:00Z"
-   }
-  ],
-  "canada-kenya": [
-   {
-    "provider": "remitly",
-    "rate": 89.0838841316,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 400,
-    "checkedAt": "2026-12-17T22:40:57.573949Z",
-    "source": "wise-feed",
-    "country": "KE",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 89.0838841316,
-      "fee": 0
-     },
-     {
-      "amount": 400,
-      "rate": 89.0838841316,
-      "fee": 0
-     },
-     {
-      "amount": 1000,
-      "rate": 89.0838841316,
-      "fee": 0
-     },
-     {
-      "amount": 2000,
-      "rate": 89.0838841316,
-      "fee": 0
-     }
-    ]
+    "checkedAt": "2026-12-17T22:47:00Z"
    },
    {
     "provider": "westernunion",
-    "rate": 88.6107382027,
+    "rate": 8.1393,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -2047,71 +1531,13 @@
      "bank"
     ],
     "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 400,
-    "checkedAt": "2026-12-17T22:29:02.307683Z",
-    "source": "wise-feed",
-    "country": "KE",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 88.6107382027,
-      "fee": 0
-     },
-     {
-      "amount": 400,
-      "rate": 88.6107382027,
-      "fee": 0
-     },
-     {
-      "amount": 1000,
-      "rate": 88.6107382027,
-      "fee": 0
-     },
-     {
-      "amount": 2000,
-      "rate": 88.6107382027,
-      "fee": 0
-     }
-    ]
-   },
-   {
-    "provider": "wise",
-    "rate": 90.2843,
-    "feeFixed": 8.37,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank"
-    ],
-    "speed": "1–2 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 400,
-    "checkedAt": "2026-12-17T22:54:00Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 90.2843,
-      "fee": 6.22
-     },
-     {
-      "amount": 400,
-      "rate": 90.2843,
-      "fee": 8.37
-     },
-     {
-      "amount": 1000,
-      "rate": 90.2843,
-      "fee": 14.85
-     },
-     {
-      "amount": 2000,
-      "rate": 90.2843,
-      "fee": 25.63
-     }
-    ]
-   },
+    "note": "From Western Union's online converter; may vary by payment and payout method",
+    "refAmount": 100,
+    "checkedAt": "2026-12-17T22:57:00Z",
+    "country": "GH"
+   }
+  ],
+  "canada-kenya": [
    {
     "provider": "xoom",
     "rate": 85.92286121,
@@ -2138,19 +1564,18 @@
     ]
    },
    {
-    "provider": "sendwave",
-    "rate": 89.042,
-    "feeFixed": 0,
-    "feePct": 0,
+    "provider": "wise",
+    "rate": 90.303,
+    "feeFixed": 4.1,
+    "feePct": 1.09,
     "payout": [
      "mobile",
      "bank"
     ],
     "speed": "",
-    "note": "Standard rate; intro offers not included",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
     "refAmount": 400,
-    "checkedAt": "2026-12-16T15:58:00Z",
-    "country": "KE"
+    "checkedAt": "2026-12-17T22:42:00Z"
    },
    {
     "provider": "taptapsend",
@@ -2164,27 +1589,26 @@
     "speed": "",
     "note": "From Taptap Send's website; no transfer fee shown",
     "refAmount": 400,
-    "checkedAt": "2026-12-16T15:52:00Z"
+    "checkedAt": "2026-12-17T22:43:00Z"
    },
    {
-    "provider": "worldremit",
-    "variant": "Mobile Money",
-    "rate": 89.0423,
+    "provider": "sendwave",
+    "rate": 89.22,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
-     "mobile"
+     "mobile",
+     "bank"
     ],
-    "speed": "Within 5 minutes",
-    "note": "From WorldRemit's calculator; standard rate, first-transfer offers not included",
-    "refAmount": 1000,
-    "checkedAt": "2026-12-16T16:01:00Z"
-   }
-  ],
-  "canada-uganda": [
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 400,
+    "checkedAt": "2026-12-17T22:49:00Z",
+    "country": "KE"
+   },
    {
     "provider": "remitly",
-    "rate": 2968.3675912334,
+    "rate": 89.05,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -2193,63 +1617,28 @@
      "cash"
     ],
     "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 400,
-    "checkedAt": "2026-12-17T22:41:07.067849Z",
-    "source": "wise-feed",
-    "country": "UG",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 2968.3675912334,
-      "fee": 0
-     },
-     {
-      "amount": 400,
-      "rate": 2968.3675912334,
-      "fee": 0
-     },
-     {
-      "amount": 2000,
-      "rate": 2968.3675912334,
-      "fee": 0
-     }
-    ]
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "checkedAt": "2026-12-17T22:53:00Z",
+    "country": "KE"
    },
    {
-    "provider": "wise",
-    "rate": 3001.97,
-    "feeFixed": 9.48,
+    "provider": "worldremit",
+    "variant": "Mobile Money",
+    "rate": 89.2208,
+    "feeFixed": 0,
     "feePct": 0,
     "payout": [
-     "bank"
+     "mobile"
     ],
-    "speed": "1–2 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 400,
-    "checkedAt": "2026-12-17T22:54:02Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 3001.77,
-      "fee": 6.13
-     },
-     {
-      "amount": 400,
-      "rate": 3001.97,
-      "fee": 9.48
-     },
-     {
-      "amount": 2000,
-      "rate": 3001.77,
-      "fee": 36.03
-     }
-    ]
+    "speed": "Within 5 minutes",
+    "note": "From WorldRemit's calculator; standard rate, first-transfer offers not included",
+    "refAmount": 1000,
+    "checkedAt": "2026-12-17T22:47:00Z"
    },
    {
     "provider": "westernunion",
-    "rate": 2959.5154659017,
+    "rate": 89.4181,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -2257,29 +1646,13 @@
      "bank"
     ],
     "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 400,
-    "checkedAt": "2026-12-17T22:30:30.732870Z",
-    "source": "wise-feed",
-    "country": "UG",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 2959.5154659017,
-      "fee": 0.99
-     },
-     {
-      "amount": 400,
-      "rate": 2959.5154659017,
-      "fee": 0
-     },
-     {
-      "amount": 2000,
-      "rate": 2959.5154659017,
-      "fee": 0
-     }
-    ]
-   },
+    "note": "From Western Union's online converter; may vary by payment and payout method",
+    "refAmount": 100,
+    "checkedAt": "2026-12-17T22:57:00Z",
+    "country": "KE"
+   }
+  ],
+  "canada-uganda": [
    {
     "provider": "xoom",
     "rate": 2871.6353409996,
@@ -2316,8 +1689,34 @@
     ]
    },
    {
+    "provider": "wise",
+    "rate": 3003.01,
+    "feeFixed": 2.84,
+    "feePct": 1.71,
+    "payout": [
+     "bank"
+    ],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 400,
+    "checkedAt": "2026-12-17T22:42:00Z"
+   },
+   {
+    "provider": "taptapsend",
+    "rate": 2793.21,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "mobile"
+    ],
+    "speed": "",
+    "note": "From Taptap Send's website; no transfer fee shown",
+    "refAmount": 400,
+    "checkedAt": "2026-12-17T22:43:00Z"
+   },
+   {
     "provider": "sendwave",
-    "rate": 2970.036,
+    "rate": 2982.05,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -2327,130 +1726,12 @@
     "speed": "",
     "note": "Standard rate; intro offers not included",
     "refAmount": 400,
-    "checkedAt": "2026-12-16T15:58:00Z",
+    "checkedAt": "2026-12-17T22:49:00Z",
     "country": "UG"
    },
    {
-    "provider": "taptapsend",
-    "rate": 2979.27,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile"
-    ],
-    "speed": "",
-    "note": "From Taptap Send's website; no transfer fee shown",
-    "refAmount": 400,
-    "checkedAt": "2026-12-16T15:52:00Z"
-   },
-   {
-    "provider": "worldremit",
-    "variant": "Mobile Money",
-    "rate": 2970.0362,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile"
-    ],
-    "speed": "Within 5 minutes",
-    "note": "From WorldRemit's calculator; standard rate, first-transfer offers not included",
-    "refAmount": 1000,
-    "checkedAt": "2026-12-16T16:01:00Z"
-   }
-  ],
-  "australia-nigeria": [
-   {
-    "provider": "wise",
-    "rate": 969.021,
-    "feeFixed": 3.43,
-    "feePct": 0,
-    "payout": [
-     "bank"
-    ],
-    "speed": "Minutes",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 450,
-    "checkedAt": "2026-12-17T22:54:31Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 969.021,
-      "fee": 2.1
-     },
-     {
-      "amount": 450,
-      "rate": 969.021,
-      "fee": 3.43
-     },
-     {
-      "amount": 1000,
-      "rate": 969.021,
-      "fee": 6.32
-     },
-     {
-      "amount": 2000,
-      "rate": 969.021,
-      "fee": 11.6
-     }
-    ]
-   },
-   {
-    "provider": "westernunion",
-    "rate": 949.6722834443,
-    "feeFixed": 0.99,
-    "feePct": 0,
-    "payout": [
-     "cash",
-     "bank"
-    ],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 450,
-    "checkedAt": "2026-12-17T22:25:22.481374Z",
-    "source": "wise-feed",
-    "country": "NG",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 949.6722834443,
-      "fee": 0.99
-     },
-     {
-      "amount": 450,
-      "rate": 949.6722834443,
-      "fee": 0.99
-     },
-     {
-      "amount": 1000,
-      "rate": 950.6435170815,
-      "fee": 0.99
-     },
-     {
-      "amount": 2000,
-      "rate": 952.5859844527,
-      "fee": 0.99
-     }
-    ]
-   },
-   {
-    "provider": "taptapsend",
-    "rate": 970,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "bank",
-     "mobile",
-     "cash"
-    ],
-    "speed": "",
-    "note": "From Taptap Send's website; no transfer fee shown",
-    "refAmount": 450,
-    "checkedAt": "2026-12-16T15:52:00Z"
-   },
-   {
     "provider": "remitly",
-    "rate": 933.9,
+    "rate": 2968.36,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -2461,51 +1742,87 @@
     "speed": "",
     "note": "Standard rate; new-customer offers not included",
     "refAmount": 1000,
-    "checkedAt": "2026-12-16T16:05:00Z",
-    "country": "NG"
-   }
-  ],
-  "australia-ghana": [
+    "checkedAt": "2026-12-17T22:53:00Z",
+    "country": "UG"
+   },
    {
-    "provider": "wise",
-    "rate": 7.71264,
-    "feeFixed": 6.84,
+    "provider": "worldremit",
+    "variant": "Mobile Money",
+    "rate": 2982.0506,
+    "feeFixed": 0,
     "feePct": 0,
     "payout": [
-     "mobile",
-     "bank"
+     "mobile"
     ],
-    "speed": "Minutes",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 450,
-    "checkedAt": "2026-12-17T22:54:33Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 7.71264,
-      "fee": 4.44
-     },
-     {
-      "amount": 450,
-      "rate": 7.71264,
-      "fee": 6.84
-     },
-     {
-      "amount": 1000,
-      "rate": 7.71264,
-      "fee": 12.23
-     },
-     {
-      "amount": 2000,
-      "rate": 7.71264,
-      "fee": 21.74
-     }
-    ]
+    "speed": "Within 5 minutes",
+    "note": "From WorldRemit's calculator; standard rate, first-transfer offers not included",
+    "refAmount": 1000,
+    "checkedAt": "2026-12-17T22:47:00Z"
    },
    {
     "provider": "westernunion",
-    "rate": 7.6838,
+    "rate": 2978.79,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "cash",
+     "bank"
+    ],
+    "speed": "",
+    "note": "From Western Union's online converter; may vary by payment and payout method",
+    "refAmount": 100,
+    "checkedAt": "2026-12-17T22:57:00Z",
+    "country": "UG"
+   }
+  ],
+  "australia-nigeria": [
+   {
+    "provider": "wise",
+    "rate": 969.304,
+    "feeFixed": 1.07,
+    "feePct": 0.53,
+    "payout": [
+     "bank"
+    ],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 450,
+    "checkedAt": "2026-12-17T22:42:00Z"
+   },
+   {
+    "provider": "taptapsend",
+    "rate": 968,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "bank",
+     "mobile",
+     "cash"
+    ],
+    "speed": "",
+    "note": "From Taptap Send's website; no transfer fee shown",
+    "refAmount": 450,
+    "checkedAt": "2026-12-17T22:43:00Z"
+   },
+   {
+    "provider": "remitly",
+    "rate": 944.55,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "mobile",
+     "bank",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "checkedAt": "2026-12-17T22:53:00Z",
+    "country": "NG"
+   },
+   {
+    "provider": "westernunion",
+    "rate": 950.3297,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -2515,12 +1832,28 @@
     "speed": "",
     "note": "From Western Union's online converter; may vary by payment and payout method",
     "refAmount": 500,
-    "checkedAt": "2026-12-16T16:08:00Z",
-    "country": "GH"
+    "checkedAt": "2026-12-17T22:57:00Z",
+    "country": "NG"
+   }
+  ],
+  "australia-ghana": [
+   {
+    "provider": "wise",
+    "rate": 7.7126,
+    "feeFixed": 2.54,
+    "feePct": 0.92,
+    "payout": [
+     "mobile",
+     "bank"
+    ],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 450,
+    "checkedAt": "2026-12-17T22:42:00Z"
    },
    {
     "provider": "taptapsend",
-    "rate": 7.8,
+    "rate": 7.66,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -2530,11 +1863,11 @@
     "speed": "",
     "note": "From Taptap Send's website; no transfer fee shown",
     "refAmount": 450,
-    "checkedAt": "2026-12-16T15:52:00Z"
+    "checkedAt": "2026-12-17T22:43:00Z"
    },
    {
     "provider": "remitly",
-    "rate": 7.6037,
+    "rate": 7.5946,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -2545,13 +1878,13 @@
     "speed": "",
     "note": "Standard rate; new-customer offers not included",
     "refAmount": 1000,
-    "checkedAt": "2026-12-16T16:05:00Z",
+    "checkedAt": "2026-12-17T22:53:00Z",
     "country": "GH"
    },
    {
     "provider": "worldremit",
     "variant": "Bank Transfer",
-    "rate": 7.6553,
+    "rate": 7.7252,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -2560,49 +1893,25 @@
     "speed": "Within 2 working days",
     "note": "From WorldRemit's calculator; standard rate, first-transfer offers not included",
     "refAmount": 1000,
-    "checkedAt": "2026-12-16T16:01:00Z"
-   }
-  ],
-  "australia-kenya": [
+    "checkedAt": "2026-12-17T22:47:00Z"
+   },
    {
-    "provider": "remitly",
-    "rate": 83.156431685,
+    "provider": "westernunion",
+    "rate": 7.7443,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
-     "mobile",
-     "bank",
-     "cash"
+     "cash",
+     "bank"
     ],
     "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 450,
-    "checkedAt": "2026-12-17T22:40:34.985290Z",
-    "source": "wise-feed",
-    "country": "KE",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 83.156431685,
-      "fee": 0
-     },
-     {
-      "amount": 450,
-      "rate": 83.156431685,
-      "fee": 0
-     },
-     {
-      "amount": 1000,
-      "rate": 83.156431685,
-      "fee": 0
-     },
-     {
-      "amount": 2000,
-      "rate": 83.156431685,
-      "fee": 0
-     }
-    ]
-   },
+    "note": "From Western Union's online converter; may vary by payment and payout method",
+    "refAmount": 500,
+    "checkedAt": "2026-12-17T22:57:00Z",
+    "country": "GH"
+   }
+  ],
+  "australia-kenya": [
    {
     "provider": "westernunion",
     "rate": 81.3437192821,
@@ -2644,43 +1953,20 @@
    {
     "provider": "wise",
     "rate": 84.0397,
-    "feeFixed": 7.44,
-    "feePct": 0,
+    "feeFixed": 3.18,
+    "feePct": 0.96,
     "payout": [
      "mobile",
      "bank"
     ],
-    "speed": "Minutes",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
     "refAmount": 450,
-    "checkedAt": "2026-12-17T22:54:34Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 84.0397,
-      "fee": 5.09
-     },
-     {
-      "amount": 450,
-      "rate": 84.0397,
-      "fee": 7.44
-     },
-     {
-      "amount": 1000,
-      "rate": 84.0397,
-      "fee": 12.62
-     },
-     {
-      "amount": 2000,
-      "rate": 84.0397,
-      "fee": 22.03
-     }
-    ]
+    "checkedAt": "2026-12-17T22:42:00Z"
    },
    {
     "provider": "taptapsend",
-    "rate": 83.5,
+    "rate": 83,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -2690,14 +1976,12 @@
     "speed": "",
     "note": "From Taptap Send's website; no transfer fee shown",
     "refAmount": 450,
-    "checkedAt": "2026-12-16T15:52:00Z"
-   }
-  ],
-  "australia-uganda": [
+    "checkedAt": "2026-12-17T22:43:00Z"
+   },
    {
     "provider": "remitly",
-    "rate": 2751.976664671,
-    "feeFixed": 1.99,
+    "rate": 83.13,
+    "feeFixed": 0,
     "feePct": 0,
     "payout": [
      "mobile",
@@ -2705,70 +1989,13 @@
      "cash"
     ],
     "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 450,
-    "checkedAt": "2026-12-17T22:40:41.871725Z",
-    "source": "wise-feed",
-    "country": "UG",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 2750.566553803,
-      "fee": 1.99
-     },
-     {
-      "amount": 450,
-      "rate": 2751.976664671,
-      "fee": 1.99
-     },
-     {
-      "amount": 1000,
-      "rate": 2751.976664671,
-      "fee": 1.99
-     },
-     {
-      "amount": 2000,
-      "rate": 2753.3767748755,
-      "fee": 1.99
-     }
-    ]
-   },
-   {
-    "provider": "wise",
-    "rate": 2794.34,
-    "feeFixed": 8.88,
-    "feePct": 0,
-    "payout": [
-     "bank"
-    ],
-    "speed": "1–2 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 450,
-    "checkedAt": "2026-12-17T22:54:38Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 200,
-      "rate": 2794.34,
-      "fee": 4.95
-     },
-     {
-      "amount": 450,
-      "rate": 2794.34,
-      "fee": 8.88
-     },
-     {
-      "amount": 1000,
-      "rate": 2794.34,
-      "fee": 17.55
-     },
-     {
-      "amount": 2000,
-      "rate": 2794.34,
-      "fee": 33.3
-     }
-    ]
-   },
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "checkedAt": "2026-12-17T22:53:00Z",
+    "country": "KE"
+   }
+  ],
+  "australia-uganda": [
    {
     "provider": "westernunion",
     "rate": 2719.0425287215,
@@ -2808,8 +2035,21 @@
     ]
    },
    {
+    "provider": "wise",
+    "rate": 2794.34,
+    "feeFixed": 1.82,
+    "feePct": 1.55,
+    "payout": [
+     "bank"
+    ],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 450,
+    "checkedAt": "2026-12-17T22:42:00Z"
+   },
+   {
     "provider": "taptapsend",
-    "rate": 2752.43,
+    "rate": 2779,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -2818,7 +2058,23 @@
     "speed": "",
     "note": "From Taptap Send's website; no transfer fee shown",
     "refAmount": 450,
-    "checkedAt": "2026-12-16T15:52:00Z"
+    "checkedAt": "2026-12-17T22:43:00Z"
+   },
+   {
+    "provider": "remitly",
+    "rate": 2753.16,
+    "feeFixed": 1.99,
+    "feePct": 0,
+    "payout": [
+     "mobile",
+     "bank",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "checkedAt": "2026-12-17T22:53:00Z",
+    "country": "UG"
    }
   ],
   "uk-zambia": [
@@ -2857,49 +2113,6 @@
     ]
    },
    {
-    "provider": "sendwave",
-    "rate": 27.149,
-    "feeFixed": 0.99,
-    "feePct": 0,
-    "payout": [
-     "mobile"
-    ],
-    "speed": "",
-    "note": "Standard rate; intro offers not included",
-    "refAmount": 250,
-    "checkedAt": "2026-12-16T15:53:00Z",
-    "country": "ZM"
-   },
-   {
-    "provider": "taptapsend",
-    "rate": 27.56,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile"
-    ],
-    "speed": "",
-    "note": "From Taptap Send's website; no transfer fee shown",
-    "refAmount": 250,
-    "checkedAt": "2026-12-16T15:52:00Z"
-   },
-   {
-    "provider": "remitly",
-    "rate": 27.78,
-    "feeFixed": 1.99,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Standard rate; new-customer offers not included",
-    "refAmount": 1000,
-    "checkedAt": "2026-12-16T16:01:00Z",
-    "country": "ZM"
-   },
-   {
     "provider": "westernunion",
     "rate": 28.3524,
     "feeFixed": 2.99,
@@ -2913,6 +2126,63 @@
     "speed": "",
     "checkedAt": "2026-12-09T19:36:00Z",
     "country": "ZM"
+   },
+   {
+    "provider": "taptapsend",
+    "rate": 27.56,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "mobile"
+    ],
+    "speed": "",
+    "note": "From Taptap Send's website; no transfer fee shown",
+    "refAmount": 250,
+    "checkedAt": "2026-12-17T22:43:00Z"
+   },
+   {
+    "provider": "sendwave",
+    "rate": 27.185,
+    "feeFixed": 0.99,
+    "feePct": 0,
+    "payout": [
+     "mobile"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 250,
+    "checkedAt": "2026-12-17T22:49:00Z",
+    "country": "ZM"
+   },
+   {
+    "provider": "remitly",
+    "rate": 28.73,
+    "feeFixed": 1.99,
+    "feePct": 0,
+    "payout": [
+     "mobile",
+     "bank",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "checkedAt": "2026-12-17T22:53:00Z",
+    "country": "ZM"
+   },
+   {
+    "provider": "worldremit",
+    "variant": "Cash Pickup",
+    "rate": 27.1026,
+    "feeFixed": 1.99,
+    "feePct": 0,
+    "payout": [
+     "cash"
+    ],
+    "speed": "Within 5 minutes",
+    "note": "From WorldRemit's calculator; standard rate, first-transfer offers not included",
+    "refAmount": 250,
+    "checkedAt": "2026-12-17T22:47:00Z"
    }
   ],
   "canada-zambia": [
@@ -2951,22 +2221,8 @@
     ]
    },
    {
-    "provider": "sendwave",
-    "rate": 14.691,
-    "feeFixed": 0.99,
-    "feePct": 0,
-    "payout": [
-     "mobile"
-    ],
-    "speed": "",
-    "note": "Standard rate; intro offers not included",
-    "refAmount": 400,
-    "checkedAt": "2026-12-16T15:58:00Z",
-    "country": "ZM"
-   },
-   {
     "provider": "taptapsend",
-    "rate": 14.77,
+    "rate": 14.94,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -2975,11 +2231,25 @@
     "speed": "",
     "note": "From Taptap Send's website; no transfer fee shown",
     "refAmount": 400,
-    "checkedAt": "2026-12-16T15:52:00Z"
+    "checkedAt": "2026-12-17T22:43:00Z"
+   },
+   {
+    "provider": "sendwave",
+    "rate": 14.706,
+    "feeFixed": 0.99,
+    "feePct": 0,
+    "payout": [
+     "mobile"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 400,
+    "checkedAt": "2026-12-17T22:49:00Z",
+    "country": "ZM"
    },
    {
     "provider": "remitly",
-    "rate": 15.16,
+    "rate": 15.65,
     "feeFixed": 6.99,
     "feePct": 0,
     "payout": [
@@ -2990,28 +2260,13 @@
     "speed": "",
     "note": "Standard rate; new-customer offers not included",
     "refAmount": 1000,
-    "checkedAt": "2026-12-16T16:05:00Z",
-    "country": "ZM"
-   },
-   {
-    "provider": "westernunion",
-    "rate": 14.752,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "cash",
-     "bank"
-    ],
-    "note": "From Western Union's online converter; may vary by payment and payout method",
-    "refAmount": 100,
-    "speed": "",
-    "checkedAt": "2026-12-15T15:45:19Z",
+    "checkedAt": "2026-12-17T22:53:00Z",
     "country": "ZM"
    },
    {
     "provider": "worldremit",
     "variant": "Cash Pickup",
-    "rate": 14.3936,
+    "rate": 14.408,
     "feeFixed": 1.99,
     "feePct": 0,
     "payout": [
@@ -3020,7 +2275,22 @@
     "speed": "Within 5 minutes",
     "note": "From WorldRemit's calculator; standard rate, first-transfer offers not included",
     "refAmount": 1000,
-    "checkedAt": "2026-12-16T16:01:00Z"
+    "checkedAt": "2026-12-17T22:47:00Z"
+   },
+   {
+    "provider": "westernunion",
+    "rate": 14.9743,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "cash",
+     "bank"
+    ],
+    "speed": "",
+    "note": "From Western Union's online converter; may vary by payment and payout method",
+    "refAmount": 100,
+    "checkedAt": "2026-12-17T22:57:00Z",
+    "country": "ZM"
    }
   ],
   "australia-zambia": [
@@ -3059,35 +2329,6 @@
     ]
    },
    {
-    "provider": "taptapsend",
-    "rate": 13.72,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile"
-    ],
-    "speed": "",
-    "note": "From Taptap Send's website; no transfer fee shown",
-    "refAmount": 450,
-    "checkedAt": "2026-12-16T15:52:00Z"
-   },
-   {
-    "provider": "remitly",
-    "rate": 13.73,
-    "feeFixed": 2.99,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Standard rate; new-customer offers not included",
-    "refAmount": 1000,
-    "checkedAt": "2026-12-16T16:05:00Z",
-    "country": "ZM"
-   },
-   {
     "provider": "westernunion",
     "rate": 14.2825,
     "feeFixed": 0,
@@ -3103,9 +2344,38 @@
     "country": "ZM"
    },
    {
+    "provider": "taptapsend",
+    "rate": 13.8,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "mobile"
+    ],
+    "speed": "",
+    "note": "From Taptap Send's website; no transfer fee shown",
+    "refAmount": 450,
+    "checkedAt": "2026-12-17T22:43:00Z"
+   },
+   {
+    "provider": "remitly",
+    "rate": 13.93,
+    "feeFixed": 2.99,
+    "feePct": 0,
+    "payout": [
+     "mobile",
+     "bank",
+     "cash"
+    ],
+    "speed": "",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "checkedAt": "2026-12-17T22:53:00Z",
+    "country": "ZM"
+   },
+   {
     "provider": "worldremit",
     "variant": "Cash Pickup",
-    "rate": 13.3682,
+    "rate": 13.4792,
     "feeFixed": 3.99,
     "feePct": 0,
     "payout": [
@@ -3114,7 +2384,7 @@
     "speed": "Within 5 minutes",
     "note": "From WorldRemit's calculator; standard rate, first-transfer offers not included",
     "refAmount": 1000,
-    "checkedAt": "2026-12-16T16:01:00Z"
+    "checkedAt": "2026-12-17T22:47:00Z"
    }
   ],
   "us-zambia": [
@@ -3153,6 +2423,19 @@
     ]
    },
    {
+    "provider": "taptapsend",
+    "rate": 20.15,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "mobile"
+    ],
+    "speed": "",
+    "note": "From Taptap Send's website; no transfer fee shown",
+    "refAmount": 300,
+    "checkedAt": "2026-12-17T22:43:00Z"
+   },
+   {
     "provider": "sendwave",
     "rate": 21.225,
     "feeFixed": 1.99,
@@ -3163,25 +2446,12 @@
     "speed": "",
     "note": "Standard rate; intro offers not included",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T15:57:00Z",
+    "checkedAt": "2026-12-17T22:49:00Z",
     "country": "ZM"
    },
    {
-    "provider": "taptapsend",
-    "rate": 21.29,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile"
-    ],
-    "speed": "",
-    "note": "From Taptap Send's website; no transfer fee shown",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T15:52:00Z"
-   },
-   {
     "provider": "westernunion",
-    "rate": 21.3499,
+    "rate": 21.4229,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -3191,14 +2461,14 @@
     "speed": "",
     "note": "From Western Union's online converter; may vary by payment and payout method",
     "refAmount": 250,
-    "checkedAt": "2026-12-16T16:08:00Z",
+    "checkedAt": "2026-12-17T22:57:00Z",
     "country": "ZM"
    }
   ],
   "uk-zimbabwe": [
    {
     "provider": "sendwave",
-    "rate": 1.264,
+    "rate": 1.266,
     "feeFixed": 1.99,
     "feePct": 0,
     "payout": [
@@ -3207,7 +2477,7 @@
     "speed": "",
     "note": "Standard rate; intro offers not included",
     "refAmount": 250,
-    "checkedAt": "2026-12-16T15:53:00Z",
+    "checkedAt": "2026-12-17T22:49:00Z",
     "country": "ZW"
    }
   ],
@@ -3223,13 +2493,13 @@
     "speed": "",
     "note": "Standard rate; intro offers not included",
     "refAmount": 400,
-    "checkedAt": "2026-12-16T15:58:00Z",
+    "checkedAt": "2026-12-17T22:49:00Z",
     "country": "ZW"
    },
    {
     "provider": "worldremit",
     "variant": "Cash Pickup",
-    "rate": 0.6794,
+    "rate": 0.6801,
     "feeFixed": 1.99,
     "feePct": 0,
     "payout": [
@@ -3238,7 +2508,7 @@
     "speed": "Within 5 minutes",
     "note": "From WorldRemit's calculator; standard rate, first-transfer offers not included",
     "refAmount": 1000,
-    "checkedAt": "2026-12-16T16:01:00Z"
+    "checkedAt": "2026-12-17T22:47:00Z"
    }
   ],
   "australia-zimbabwe": [],
@@ -3584,40 +2854,6 @@
   ],
   "us-ethiopia": [
    {
-    "provider": "wise",
-    "rate": 161.428,
-    "feeFixed": 15.72,
-    "feePct": 0,
-    "payout": [],
-    "speed": "8 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-17T22:53:12Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 161.428,
-      "fee": 14.12
-     },
-     {
-      "amount": 300,
-      "rate": 161.428,
-      "fee": 15.72
-     },
-     {
-      "amount": 500,
-      "rate": 161.428,
-      "fee": 17.33
-     },
-     {
-      "amount": 1000,
-      "rate": 161.428,
-      "fee": 21.35
-     }
-    ]
-   },
-   {
     "provider": "westernunion",
     "rate": 161.4282,
     "feeFixed": 0.99,
@@ -3688,8 +2924,19 @@
     ]
    },
    {
+    "provider": "wise",
+    "rate": 161.428,
+    "feeFixed": 7.31,
+    "feePct": 0.98,
+    "payout": [],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 300,
+    "checkedAt": "2026-12-17T22:42:00Z"
+   },
+   {
     "provider": "remitly",
-    "rate": 159.83,
+    "rate": 159.74,
     "feeFixed": 1.99,
     "feePct": 0,
     "payout": [
@@ -3700,7 +2947,7 @@
     "speed": "",
     "note": "Standard rate; new-customer offers not included",
     "refAmount": 1000,
-    "checkedAt": "2026-12-16T16:05:00Z",
+    "checkedAt": "2026-12-17T22:53:00Z",
     "country": "ET"
    }
   ],
@@ -3876,45 +3123,6 @@
   ],
   "us-tanzania": [
    {
-    "provider": "remitly",
-    "rate": 2671.76,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-17T22:45:41.461423Z",
-    "source": "wise-feed",
-    "country": "TZ",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 2671.76,
-      "fee": 0
-     },
-     {
-      "amount": 300,
-      "rate": 2671.76,
-      "fee": 0
-     },
-     {
-      "amount": 500,
-      "rate": 2671.76,
-      "fee": 0
-     },
-     {
-      "amount": 1000,
-      "rate": 2671.76,
-      "fee": 0
-     }
-    ]
-   },
-   {
     "provider": "westernunion",
     "rate": 2685.556,
     "feeFixed": 0.99,
@@ -3946,40 +3154,6 @@
       "amount": 1000,
       "rate": 2685.556,
       "fee": 0.99
-     }
-    ]
-   },
-   {
-    "provider": "wise",
-    "rate": 2761,
-    "feeFixed": 16.06,
-    "feePct": 0,
-    "payout": [],
-    "speed": "1–2 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-17T22:53:16Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 2761,
-      "fee": 10.42
-     },
-     {
-      "amount": 300,
-      "rate": 2761,
-      "fee": 16.06
-     },
-     {
-      "amount": 500,
-      "rate": 2761,
-      "fee": 21.7
-     },
-     {
-      "amount": 1000,
-      "rate": 2761,
-      "fee": 35.79
      }
     ]
    },
@@ -4048,8 +3222,31 @@
     ]
    },
    {
+    "provider": "wise",
+    "rate": 2761,
+    "feeFixed": 1.7,
+    "feePct": 3.07,
+    "payout": [],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 300,
+    "checkedAt": "2026-12-17T22:42:00Z"
+   },
+   {
+    "provider": "taptapsend",
+    "rate": 2753.21,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "From Taptap Send's website; no transfer fee shown",
+    "refAmount": 300,
+    "checkedAt": "2026-12-17T22:43:00Z",
+    "country": "TZ"
+   },
+   {
     "provider": "sendwave",
-    "rate": 2710.239,
+    "rate": 2730.427,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -4058,19 +3255,23 @@
     "speed": "",
     "note": "Standard rate; intro offers not included",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T15:57:00Z",
+    "checkedAt": "2026-12-17T22:49:00Z",
     "country": "TZ"
    },
    {
-    "provider": "taptapsend",
-    "rate": 2745,
+    "provider": "remitly",
+    "rate": 2671.76,
     "feeFixed": 0,
     "feePct": 0,
-    "payout": [],
+    "payout": [
+     "mobile",
+     "bank",
+     "cash"
+    ],
     "speed": "",
-    "note": "From Taptap Send's website; no transfer fee shown",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T15:52:00Z",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "checkedAt": "2026-12-17T22:53:00Z",
     "country": "TZ"
    }
   ],
@@ -4111,40 +3312,6 @@
     ]
    },
    {
-    "provider": "wise",
-    "rate": 1472.61,
-    "feeFixed": 16.29,
-    "feePct": 0,
-    "payout": [],
-    "speed": "12 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 300,
-    "checkedAt": "2026-12-17T22:53:20Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 1472.61,
-      "fee": 14.28
-     },
-     {
-      "amount": 300,
-      "rate": 1472.61,
-      "fee": 16.29
-     },
-     {
-      "amount": 500,
-      "rate": 1472.61,
-      "fee": 18.28
-     },
-     {
-      "amount": 1000,
-      "rate": 1472.61,
-      "fee": 23.28
-     }
-    ]
-   },
-   {
     "provider": "xoom",
     "rate": 1408.5104816073,
     "feeFixed": 2.99,
@@ -4180,18 +3347,15 @@
     ]
    },
    {
-    "provider": "sendwave",
-    "rate": 1455.826,
-    "feeFixed": 0.99,
-    "feePct": 0,
-    "payout": [
-     "mobile"
-    ],
+    "provider": "wise",
+    "rate": 1472.61,
+    "feeFixed": 7.3,
+    "feePct": 1.18,
+    "payout": [],
     "speed": "",
-    "note": "Standard rate; intro offers not included",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T15:57:00Z",
-    "country": "RW"
+    "checkedAt": "2026-12-17T22:42:00Z"
    },
    {
     "provider": "taptapsend",
@@ -4202,12 +3366,26 @@
     "speed": "",
     "note": "From Taptap Send's website; no transfer fee shown",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T15:52:00Z",
+    "checkedAt": "2026-12-17T22:43:00Z",
+    "country": "RW"
+   },
+   {
+    "provider": "sendwave",
+    "rate": 1458.407,
+    "feeFixed": 0.99,
+    "feePct": 0,
+    "payout": [
+     "mobile"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 300,
+    "checkedAt": "2026-12-17T22:49:00Z",
     "country": "RW"
    },
    {
     "provider": "remitly",
-    "rate": 1445.65,
+    "rate": 1445.75,
     "feeFixed": 2.99,
     "feePct": 0,
     "payout": [
@@ -4218,7 +3396,7 @@
     "speed": "",
     "note": "Standard rate; new-customer offers not included",
     "refAmount": 1000,
-    "checkedAt": "2026-12-16T16:05:00Z",
+    "checkedAt": "2026-12-17T22:53:00Z",
     "country": "RW"
    }
   ],
@@ -4599,32 +3777,6 @@
     ]
    },
    {
-    "provider": "sendwave",
-    "rate": 766.999,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile"
-    ],
-    "speed": "",
-    "note": "Standard rate; intro offers not included",
-    "refAmount": 250,
-    "checkedAt": "2026-12-16T15:53:00Z",
-    "country": "SN"
-   },
-   {
-    "provider": "taptapsend",
-    "rate": 786,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "From Taptap Send's website; no transfer fee shown",
-    "refAmount": 250,
-    "checkedAt": "2026-12-16T15:52:00Z",
-    "country": "SN"
-   },
-   {
     "provider": "remitly",
     "rate": 765.13,
     "feeFixed": 0,
@@ -4639,12 +3791,22 @@
     "refAmount": 1000,
     "checkedAt": "2026-12-16T16:01:00Z",
     "country": "SN"
-   }
-  ],
-  "uk-ivorycoast": [
+   },
+   {
+    "provider": "taptapsend",
+    "rate": 785,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "From Taptap Send's website; no transfer fee shown",
+    "refAmount": 250,
+    "checkedAt": "2026-12-17T22:43:00Z",
+    "country": "SN"
+   },
    {
     "provider": "sendwave",
-    "rate": 766.999,
+    "rate": 766.677,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -4653,58 +3815,40 @@
     "speed": "",
     "note": "Standard rate; intro offers not included",
     "refAmount": 250,
-    "checkedAt": "2026-12-16T15:53:00Z",
-    "country": "CI"
-   },
+    "checkedAt": "2026-12-17T22:49:00Z",
+    "country": "SN"
+   }
+  ],
+  "uk-ivorycoast": [
    {
     "provider": "taptapsend",
-    "rate": 780,
+    "rate": 775,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "From Taptap Send's website; no transfer fee shown",
     "refAmount": 250,
-    "checkedAt": "2026-12-16T15:52:00Z",
+    "checkedAt": "2026-12-17T22:43:00Z",
+    "country": "CI"
+   },
+   {
+    "provider": "sendwave",
+    "rate": 766.677,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [
+     "mobile"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 250,
+    "checkedAt": "2026-12-17T22:49:00Z",
     "country": "CI"
    }
   ],
   "uk-mali": [],
   "uk-ethiopia": [
-   {
-    "provider": "wise",
-    "rate": 206.507,
-    "feeFixed": 9.53,
-    "feePct": 0,
-    "payout": [],
-    "speed": "7 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 250,
-    "checkedAt": "2026-12-17T22:53:46Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 206.507,
-      "fee": 7.81
-     },
-     {
-      "amount": 250,
-      "rate": 206.507,
-      "fee": 9.53
-     },
-     {
-      "amount": 500,
-      "rate": 206.507,
-      "fee": 12.42
-     },
-     {
-      "amount": 1000,
-      "rate": 206.507,
-      "fee": 18.21
-     }
-    ]
-   },
    {
     "provider": "xoom",
     "rate": 200.1596445396,
@@ -4776,8 +3920,19 @@
     ]
    },
    {
+    "provider": "wise",
+    "rate": 206.507,
+    "feeFixed": 6.71,
+    "feePct": 1.17,
+    "payout": [],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 250,
+    "checkedAt": "2026-12-17T22:42:00Z"
+   },
+   {
     "provider": "remitly",
-    "rate": 202.1,
+    "rate": 202.57,
     "feeFixed": 1.99,
     "feePct": 0,
     "payout": [
@@ -4788,7 +3943,7 @@
     "speed": "",
     "note": "Standard rate; new-customer offers not included",
     "refAmount": 1000,
-    "checkedAt": "2026-12-16T16:01:00Z",
+    "checkedAt": "2026-12-17T22:53:00Z",
     "country": "ET"
    }
   ],
@@ -4993,79 +4148,6 @@
     ]
    },
    {
-    "provider": "wise",
-    "rate": 3532.01,
-    "feeFixed": 8.36,
-    "feePct": 0,
-    "payout": [],
-    "speed": "1–2 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 250,
-    "checkedAt": "2026-12-17T22:53:50Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 3532.01,
-      "fee": 4.01
-     },
-     {
-      "amount": 250,
-      "rate": 3532.01,
-      "fee": 8.36
-     },
-     {
-      "amount": 500,
-      "rate": 3532.01,
-      "fee": 15.65
-     },
-     {
-      "amount": 1000,
-      "rate": 3532.01,
-      "fee": 30.2
-     }
-    ]
-   },
-   {
-    "provider": "remitly",
-    "rate": 3458.6013472776,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [
-     "mobile",
-     "bank",
-     "cash"
-    ],
-    "speed": "",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 250,
-    "checkedAt": "2026-12-17T22:40:24.720615Z",
-    "source": "wise-feed",
-    "country": "TZ",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 3458.6013472776,
-      "fee": 0
-     },
-     {
-      "amount": 250,
-      "rate": 3458.6013472776,
-      "fee": 0
-     },
-     {
-      "amount": 500,
-      "rate": 3458.6013472776,
-      "fee": 0
-     },
-     {
-      "amount": 1000,
-      "rate": 3458.6013472776,
-      "fee": 0
-     }
-    ]
-   },
-   {
     "provider": "xoom",
     "rate": 3352.5135,
     "feeFixed": 2.99,
@@ -5136,8 +4218,31 @@
     ]
    },
    {
+    "provider": "wise",
+    "rate": 3531.73,
+    "feeFixed": 1.12,
+    "feePct": 2.96,
+    "payout": [],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 250,
+    "checkedAt": "2026-12-17T22:42:00Z"
+   },
+   {
+    "provider": "taptapsend",
+    "rate": 3525.99,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "From Taptap Send's website; no transfer fee shown",
+    "refAmount": 250,
+    "checkedAt": "2026-12-17T22:43:00Z",
+    "country": "TZ"
+   },
+   {
     "provider": "sendwave",
-    "rate": 3459.938,
+    "rate": 3490.349,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -5146,58 +4251,28 @@
     "speed": "",
     "note": "Standard rate; intro offers not included",
     "refAmount": 250,
-    "checkedAt": "2026-12-16T15:53:00Z",
+    "checkedAt": "2026-12-17T22:49:00Z",
     "country": "TZ"
    },
    {
-    "provider": "taptapsend",
-    "rate": 3547.03,
+    "provider": "remitly",
+    "rate": 3458.34,
     "feeFixed": 0,
     "feePct": 0,
-    "payout": [],
-    "note": "From Taptap Send's website; no transfer fee shown",
+    "payout": [
+     "mobile",
+     "bank",
+     "cash"
+    ],
     "speed": "",
-    "refAmount": 250,
-    "checkedAt": "2026-12-11T11:55:00Z",
+    "note": "Standard rate; new-customer offers not included",
+    "refAmount": 1000,
+    "checkedAt": "2026-12-17T22:53:00Z",
     "country": "TZ"
    }
   ],
   "uk-drc": [],
   "uk-rwanda": [
-   {
-    "provider": "wise",
-    "rate": 1883.84,
-    "feeFixed": 10,
-    "feePct": 0,
-    "payout": [],
-    "speed": "7 days",
-    "note": "Updated automatically from Wise's comparison data; confirm on the provider's site",
-    "refAmount": 250,
-    "checkedAt": "2026-12-17T22:53:54Z",
-    "source": "wise-feed",
-    "tiers": [
-     {
-      "amount": 100,
-      "rate": 1883.84,
-      "fee": 7.99
-     },
-     {
-      "amount": 250,
-      "rate": 1883.84,
-      "fee": 10
-     },
-     {
-      "amount": 500,
-      "rate": 1883.84,
-      "fee": 13.38
-     },
-     {
-      "amount": 1000,
-      "rate": 1883.84,
-      "fee": 20.15
-     }
-    ]
-   },
    {
     "provider": "xoom",
     "rate": 1812.3000681645,
@@ -5269,8 +4344,31 @@
     ]
    },
    {
+    "provider": "wise",
+    "rate": 1883.84,
+    "feeFixed": 6.71,
+    "feePct": 1.37,
+    "payout": [],
+    "speed": "",
+    "note": "Fee read at two amounts from Wise's calculator: fixed part plus a percentage",
+    "refAmount": 250,
+    "checkedAt": "2026-12-17T22:42:00Z"
+   },
+   {
+    "provider": "taptapsend",
+    "rate": 1877.41,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "From Taptap Send's website; no transfer fee shown",
+    "refAmount": 250,
+    "checkedAt": "2026-12-17T22:43:00Z",
+    "country": "RW"
+   },
+   {
     "provider": "sendwave",
-    "rate": 1856.655,
+    "rate": 1862.422,
     "feeFixed": 0.99,
     "feePct": 0,
     "payout": [
@@ -5279,24 +4377,12 @@
     "speed": "",
     "note": "Standard rate; intro offers not included",
     "refAmount": 250,
-    "checkedAt": "2026-12-16T15:53:00Z",
-    "country": "RW"
-   },
-   {
-    "provider": "taptapsend",
-    "rate": 1875.87,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "From Taptap Send's website; no transfer fee shown",
-    "refAmount": 250,
-    "checkedAt": "2026-12-16T15:52:00Z",
+    "checkedAt": "2026-12-17T22:49:00Z",
     "country": "RW"
    },
    {
     "provider": "remitly",
-    "rate": 1840.39,
+    "rate": 1848.68,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [
@@ -5307,7 +4393,7 @@
     "speed": "",
     "note": "Standard rate; new-customer offers not included",
     "refAmount": 1000,
-    "checkedAt": "2026-12-16T16:01:00Z",
+    "checkedAt": "2026-12-17T22:53:00Z",
     "country": "RW"
    }
   ],
@@ -8791,32 +7877,6 @@
   ],
   "us-senegal": [
    {
-    "provider": "sendwave",
-    "rate": 594.319,
-    "feeFixed": 0.99,
-    "feePct": 0,
-    "payout": [
-     "mobile"
-    ],
-    "speed": "",
-    "note": "Standard rate; intro offers not included",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T15:57:00Z",
-    "country": "SN"
-   },
-   {
-    "provider": "taptapsend",
-    "rate": 598,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "From Taptap Send's website; no transfer fee shown",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T15:52:00Z",
-    "country": "SN"
-   },
-   {
     "provider": "remitly",
     "rate": 603.29,
     "feeFixed": 0,
@@ -8831,12 +7891,22 @@
     "refAmount": 1000,
     "checkedAt": "2026-12-16T16:05:00Z",
     "country": "SN"
-   }
-  ],
-  "us-ivorycoast": [
+   },
+   {
+    "provider": "taptapsend",
+    "rate": 597,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "From Taptap Send's website; no transfer fee shown",
+    "refAmount": 300,
+    "checkedAt": "2026-12-17T22:43:00Z",
+    "country": "SN"
+   },
    {
     "provider": "sendwave",
-    "rate": 589.54,
+    "rate": 593.281,
     "feeFixed": 0.99,
     "feePct": 0,
     "payout": [
@@ -8845,19 +7915,35 @@
     "speed": "",
     "note": "Standard rate; intro offers not included",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T15:57:00Z",
-    "country": "CI"
-   },
+    "checkedAt": "2026-12-17T22:49:00Z",
+    "country": "SN"
+   }
+  ],
+  "us-ivorycoast": [
    {
     "provider": "taptapsend",
-    "rate": 598,
+    "rate": 597,
     "feeFixed": 0,
     "feePct": 0,
     "payout": [],
     "speed": "",
     "note": "From Taptap Send's website; no transfer fee shown",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T15:52:00Z",
+    "checkedAt": "2026-12-17T22:43:00Z",
+    "country": "CI"
+   },
+   {
+    "provider": "sendwave",
+    "rate": 588.51,
+    "feeFixed": 0.99,
+    "feePct": 0,
+    "payout": [
+     "mobile"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 300,
+    "checkedAt": "2026-12-17T22:49:00Z",
     "country": "CI"
    }
   ],
@@ -8866,7 +7952,7 @@
    {
     "provider": "sendwave",
     "rate": 1,
-    "feeFixed": 2.99,
+    "feeFixed": 5.99,
     "feePct": 0,
     "payout": [
      "mobile"
@@ -8874,7 +7960,7 @@
     "speed": "",
     "note": "Standard rate; intro offers not included",
     "refAmount": 300,
-    "checkedAt": "2026-12-16T15:57:00Z",
+    "checkedAt": "2026-12-17T22:49:00Z",
     "country": "ZW"
    }
   ],
@@ -8914,32 +8000,6 @@
     ]
    },
    {
-    "provider": "sendwave",
-    "rate": 764.656,
-    "feeFixed": 0.99,
-    "feePct": 0,
-    "payout": [
-     "mobile"
-    ],
-    "speed": "",
-    "note": "Standard rate; intro offers not included",
-    "refAmount": 250,
-    "checkedAt": "2026-12-16T15:53:00Z",
-    "country": "CM"
-   },
-   {
-    "provider": "taptapsend",
-    "rate": 775,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "From Taptap Send's website; no transfer fee shown",
-    "refAmount": 250,
-    "checkedAt": "2026-12-16T15:52:00Z",
-    "country": "CM"
-   },
-   {
     "provider": "remitly",
     "rate": 749.27,
     "feeFixed": 0,
@@ -8953,6 +8013,32 @@
     ],
     "speed": "",
     "checkedAt": "2026-12-09T19:30:00Z",
+    "country": "CM"
+   },
+   {
+    "provider": "taptapsend",
+    "rate": 775,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "From Taptap Send's website; no transfer fee shown",
+    "refAmount": 250,
+    "checkedAt": "2026-12-17T22:43:00Z",
+    "country": "CM"
+   },
+   {
+    "provider": "sendwave",
+    "rate": 764.33,
+    "feeFixed": 0.99,
+    "feePct": 0,
+    "payout": [
+     "mobile"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 250,
+    "checkedAt": "2026-12-17T22:49:00Z",
     "country": "CM"
    }
   ],
@@ -8992,32 +8078,6 @@
     ]
    },
    {
-    "provider": "sendwave",
-    "rate": 600.451,
-    "feeFixed": 0.99,
-    "feePct": 0,
-    "payout": [
-     "mobile"
-    ],
-    "speed": "",
-    "note": "Standard rate; intro offers not included",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T15:57:00Z",
-    "country": "CM"
-   },
-   {
-    "provider": "taptapsend",
-    "rate": 600,
-    "feeFixed": 0,
-    "feePct": 0,
-    "payout": [],
-    "speed": "",
-    "note": "From Taptap Send's website; no transfer fee shown",
-    "refAmount": 300,
-    "checkedAt": "2026-12-16T15:52:00Z",
-    "country": "CM"
-   },
-   {
     "provider": "remitly",
     "rate": 604.54,
     "feeFixed": 2.99,
@@ -9031,6 +8091,32 @@
     ],
     "speed": "",
     "checkedAt": "2026-12-09T19:30:00Z",
+    "country": "CM"
+   },
+   {
+    "provider": "taptapsend",
+    "rate": 603,
+    "feeFixed": 0,
+    "feePct": 0,
+    "payout": [],
+    "speed": "",
+    "note": "From Taptap Send's website; no transfer fee shown",
+    "refAmount": 300,
+    "checkedAt": "2026-12-17T22:43:00Z",
+    "country": "CM"
+   },
+   {
+    "provider": "sendwave",
+    "rate": 599.397,
+    "feeFixed": 0.99,
+    "feePct": 0,
+    "payout": [
+     "mobile"
+    ],
+    "speed": "",
+    "note": "Standard rate; intro offers not included",
+    "refAmount": 300,
+    "checkedAt": "2026-12-17T22:49:00Z",
     "country": "CM"
    }
   ],
