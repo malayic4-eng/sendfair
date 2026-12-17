@@ -3,8 +3,11 @@ import assert from "node:assert/strict";
 import { parseRemitly, parseSendwave, pickJobs, sane, buildQuote, SEND, isDue } from "./fetch-remitly-sendwave.mjs";
 
 // Remitly: standard base_rate, never the promotional rate; fee before a first-transfer discount.
-const rm = { estimate: { exchange_rate: { base_rate: "1874.35", promotional_exchange_rate: "1906.21" }, fee: { total_fee_amount: "0.00" }, discount: { fee_discount_amount: "1.99" }, pay_in_method: "DEBIT" } };
+const rm = { estimate: { exchange_rate: { base_rate: "1874.35", promotional_exchange_rate: "1906.21" }, fee: { total_fee_amount: "1.99" }, discount: { fee_discount_amount: "1.99" }, pay_in_method: "DEBIT" } };
 assert.deepEqual(parseRemitly(rm), { rate: 1874.35, fee: 1.99, payIn: "DEBIT" });
+// Real answers from Remitly's UK page, 18 Dec 2026: Uganda shows "Fee 0.99, Fee discount -0.99"; Nigeria at 250 shows "Zero fees".
+assert.equal(parseRemitly({ estimate: { exchange_rate: { base_rate: "5368.12" }, fee: { total_fee_amount: "0.99" }, discount: { fee_discount_amount: "0.99" } } }).fee, 0.99);
+assert.equal(parseRemitly({ estimate: { exchange_rate: { base_rate: "1907.91" }, fee: { total_fee_amount: "0.00" }, discount: { fee_discount_amount: null } } }).fee, 0);
 assert.equal(parseRemitly([{ error_key: "NOT_ALLOWED" }]), null);
 // Sendwave: baseExchangeRate, not the intro (effective) rate.
 assert.deepEqual(parseSendwave({ baseExchangeRate: "167.75433", effectiveExchangeRate: "168.60021", baseFeeAmount: "0.00" }), { rate: 167.75433, fee: 0 });
