@@ -201,7 +201,8 @@ export function questionPage(q, deps) {
       ]
     : [
         { target: "calculator", label: `Open the ${ans.country.name} house calculator`, href: link(prefix, `cost-to-build/${q.country}/`) },
-        { target: "quote-check", label: "Check a builder's quote", href: link(prefix, "quote-check/") }
+        // Only while Quote Check takes quotes (deps.qcOpen false = closed).
+        ...(deps.qcOpen === false ? [] : [{ target: "quote-check", label: "Check a builder's quote", href: link(prefix, "quote-check/") }])
       ];
   const extra = ans.type === "send" ? sendDetail(ans) : buildDetail(ans, prefix);
   const ctaHtml = ctas.map((c, i) => `<a class="btn${i ? " btn-ghost" : ""}" href="${c.href}" data-qcta="${c.target}">${esc(c.label)}</a>`).join(" ");
