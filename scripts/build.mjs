@@ -1068,6 +1068,7 @@ function regionPage({ cid, c, rel, house, city, factor }) {
 ${crumbNav(prefix, trail)}
 <h1>${esc(h1)}</h1>
 <p class="lede">${esc(cityPara)}</p>
+${convertedNote(cid)}
 <div class="facts">
   <div><span class="k">Economy</span><span class="v num">${esc(plain(R.money(eco.total, c.currency)))}</span></div>
   <div><span class="k">Standard</span><span class="v num">${esc(plain(R.money(std.total, c.currency)))}</span></div>
@@ -2581,9 +2582,18 @@ const TEMPLATE_FAMILIES = [
   /^fr\//,                                                          // French copies of English route, rate and house pages
   /^guides\/best-way-to-send-money\//                               // monthly route guides: one template, about 87% the same wording
 ];
+// Pages that already bring visitors from Google stay in search even inside a hidden family
+// (Search Console, 11 Nov to 16 Dec 2026: each had clicks, or carries the clicked page's traffic).
+// The converted-price note still shows on the Zambia and Côte d'Ivoire pages.
+const SEARCH_KEEP = new Set([
+  "cost-to-build/zambia/", "cost-to-build/zambia/3-bedroom/", // 2 clicks, 102 impressions
+  "cost-to-build/ivorycoast/",                                // 1 click
+  "cost-to-build/nigeria/price-of-blocks/"                    // 1 click; Nigeria lists its own prices
+]);
 const hiddenPages = new Set();
 function hiddenFamily(rel) {
   rel = String(rel || "");
+  if (SEARCH_KEEP.has(rel)) return false;
   if (TEMPLATE_FAMILIES.some((re) => re.test(rel))) return true;
   const m = rel.match(/^(?:fr\/)?cost-to-build\/([^/]+)\//);
   return !!(m && HOUSE_CONVERTED.has(m[1]));
