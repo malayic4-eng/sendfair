@@ -164,7 +164,10 @@ ${waChannel()}
       [`Which apps pay to mobile money in ${r.name}?`, Object.keys(mobile).length ? `${joinList(Object.keys(mobile).map(pname))} paid out to mobile money in today's check.` : `None of today's checked services listed mobile money for ${r.name}.`],
       [`How is this list ranked?`, `By how often each service delivered the most money after fees and the exchange-rate margin, across all sending countries, over the last ${days.length} days of SendFair checks. No service pays to be ranked.`]
     ];
-    put(rel, { prefix,
+    // No mobile-money detail for this country in today's check: the page would only repeat the route tables,
+    // so it stays readable but out of search results and the sitemap (AdSense review, December 2026).
+    const noMobile = !Object.keys(payoutKnown).length || (r.payout && r.payout.mobile && !Object.keys(mobile).length);
+    put(rel, { prefix, noindex: noMobile ? "follow" : false,
       title: fitTitle([`Best apps to send money to ${r.name} (${MONTH_SHORT}): ranked`, `Best apps to send money to ${r.name} (${MONTH_SHORT})`, `Best apps to send money to ${r.name}`]),
       description: fitDescription([`${pname(top1)} topped the ranking for ${r.name} most often in the last ${days.length} days. Every app ranked by what actually arrives, with mobile money and ratings.`, `Apps ranked by what arrives in ${r.name} over the last ${days.length} days of checks.`]),
       jsonld: [faqLd(faqs), crumbs(trail)],
@@ -174,7 +177,6 @@ ${waChannel()}
 <p class="muted">"Days it gave the most" counts each sending country and day where the app delivered the most for a typical amount. Ties count for each app.</p>
 <h2>Compare today, by where you send from</h2>
 <ul class="route-links">${today.map((t) => `<li><a href="${link(prefix, corridorPath(t.s, r))}">${esc(t.s.label)} to ${esc(r.name)}</a></li>`).join("")}</ul>
-${G.deals.providers.some((p) => ids.includes(p.id) && p.offers.length) ? `<p>New customer? See <a href="${link(prefix, "deals/")}">current welcome offers</a>.</p>` : ""}
 <h2>Questions</h2>${faqBlock(faqs)}`) });
   }
 
@@ -205,7 +207,7 @@ ${G.deals.providers.some((p) => ids.includes(p.id) && p.offers.length) ? `<p>New
 <ul>${facts}</ul>
 <h2>What regulation does and doesn't do</h2>
 <p>A regulated firm must keep customers' money separate from its own and follow anti-fraud and identity checks. It can't stop you sending money to a scammer. If someone you haven't met asks you to send money, stop.</p>
-<p><a href="${link(prefix, "guides/send-money/avoid-transfer-scams/")}">How to avoid transfer scams</a> · <a href="${link(prefix, `providers/${g.id}/`)}">${esc(name)}'s rates on every route</a>${G.deals.providers.some((d) => d.id === g.id) ? ` · <a href="${link(prefix, `deals/${g.id}/`)}">${esc(name)} offers</a>` : ""}</p>
+<p><a href="${link(prefix, "guides/send-money/avoid-transfer-scams/")}">How to avoid transfer scams</a> · <a href="${link(prefix, `providers/${g.id}/`)}">${esc(name)}'s rates on every route</a></p>
 <h2>Questions</h2>${faqBlock(faqs)}`) });
   }
 
@@ -379,7 +381,6 @@ ${limText ? `<h2>Limits</h2><p>${esc(limText)}. A large transfer, such as a buil
 
   // ---------- Tools hub ----------
   const hubLinks = [
-    ["Money transfer promo codes and offers", "deals/"],
     ...G.wallets.wallets.filter((w) => receiverById[w.country]).map((w) => [`${w.name} charges calculator`, `tools/${w.id}-charges/`]),
     ["Bank codes and SWIFT codes", "bank-codes/"],
     ["How to receive money from abroad", "guides/receive-money/"],
@@ -390,7 +391,7 @@ ${limText ? `<h2>Limits</h2><p>${esc(limText)}. A large transfer, such as a buil
     ...SW_RECEIVERS.filter((x) => made.includes(`sw/tuma-pesa/${x}/`)).map((x) => [`Kiswahili: tuma pesa ${receiverById[x].name}`, `sw/tuma-pesa/${x}/`])
   ];
   put("tools/", { prefix: "../", title: `Free tools for sending money and building back home · ${config.siteName}`,
-    description: "Mobile money charges calculators, bank and SWIFT codes, promo codes, best apps, house costs by size, a printable cost list and diaspora mortgages.",
+    description: "Mobile money charges calculators, bank and SWIFT codes, best apps, house costs by size, a printable cost list and diaspora mortgages.",
     jsonld: [crumbs([[config.siteName, ""], ["Tools", "tools/"]])],
     body: article("../", [[config.siteName, ""], ["Tools", "tools/"]], `<h1>Free tools and guides</h1><p class="lede">Everything beyond the daily comparison, in one place.</p><ul class="route-links">${hubLinks.map(([t, rel]) => `<li><a href="${link("../", rel)}">${esc(t)}</a></li>`).join("")}</ul>`) });
   return made;
