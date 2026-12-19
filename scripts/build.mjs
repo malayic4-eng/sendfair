@@ -1675,6 +1675,8 @@ ${faqBlock(faqs)}
 function writeChristmasHub() {
   const d = new Date(NOW), y = d.getUTCMonth() === 0 && d.getUTCDate() <= 10 ? d.getUTCFullYear() - 1 : d.getUTCFullYear();
   const rel = "send-money-home-for-christmas/", prefix = "../";
+  // From 19 December (Nairobi) the send-by date has passed, so the opening line says to send now instead.
+  const nbo = new Date(NOW + 3 * 3600e3), lateXmas = nbo.getUTCMonth() === 11 && nbo.getUTCDate() >= 19;
   const rows = (config.priorityRoutes || []).map((k) => { const [a, b] = k.split("-"); const s = senderById[a], r = receiverById[b]; if (!s || !r) return null; const top = routeContext(s, r, prefix, config.defaultAmounts[s.currency]).rows.filter((x) => !x.stale)[0]; return top ? { s, r, top } : null; }).filter(Boolean);
   const faqs = [
     ["When should I send money for Christmas?", `Send by about 18 to 19 December ${y}. Banks and agents slow down around 25 and 26 December and 1 January, and some countries have other public holidays in December, such as Jamhuri Day (12 December) in Kenya.`],
@@ -1684,7 +1686,7 @@ function writeChristmasHub() {
   const body = `<section class="block page"><div class="wrap"><article class="prose wide">
 ${crumbNav(prefix, [[config.siteName, ""], ["Christmas", rel]])}
 <h1>Sending money home for Christmas ${y}</h1>
-<p class="lede"><strong>Send by about 18 to 19 December</strong> so the money arrives before the holidays, and compare first: on the busiest routes the best service gives noticeably more than the worst. Rates checked ${esc(dateLong)}.</p>
+<p class="lede">${lateXmas ? "<strong>Sending late?</strong> Banks and agents slow down on 25 and 26 December, so send as soon as you can, by mobile money or cash pickup where you can. Compare first" : "<strong>Send by about 18 to 19 December</strong> so the money arrives before the holidays, and compare first"}: on the busiest routes the best service gives noticeably more than the worst. Rates checked ${esc(dateLong)}.</p>
 <div class="table-wrap"><table class="rates-table"><caption>Best service today on the busiest routes</caption><thead><tr><th scope="col">Route</th><th scope="col">Best today</th><th scope="col" class="num">You pay in total</th><th scope="col" class="num">Arrives</th></tr></thead><tbody>${rows.map(({ s, r, top }) => `<tr><th scope="row"><a href="${link(prefix, corridorPath(s, r))}">${esc(capFirst(s.short))} to ${esc(r.name)}</a></th><td>${esc(top.p.name)}</td><td class="num">${esc(plain(R.money(config.defaultAmounts[s.currency], s.currency, 0)))}</td><td class="num top">${esc(plain(R.money(top.gets, r.currency)))}</td></tr>`).join("")}</tbody></table></div>
 <p><a class="btn" href="${link(prefix, "")}#corridors">Compare your own route</a> <a class="btn btn-ghost" href="${link(prefix, "")}#alerts">Free rate alert</a></p>
 ${waChannel()}
@@ -2528,7 +2530,9 @@ function seasonStrip(prefix, canonical) {
   const d = process.env.SEASON_DATE || new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
   const md = d.slice(5);
   let msg = null;
-  if (md >= "12-01" && md <= "12-24") msg = ["send-money-home-for-christmas/", "🎄 Sending money home for Christmas?", "Send by about 18 December and compare first"];
+  // Up to 18 December the strip gives the send-by date; after it, the date has passed, so it says to send now.
+  if (md >= "12-01" && md <= "12-18") msg = ["send-money-home-for-christmas/", "🎄 Sending money home for Christmas?", "Send by about 18 December and compare first"];
+  else if (md >= "12-19" && md <= "12-24") msg = ["send-money-home-for-christmas/", "🎄 Still sending for Christmas?", "Send today and compare first"];
   else if (md >= "12-26" || md <= "01-20") msg = ["school-fees/", "🎒 Paying January school fees from abroad?", "See what to send today, fee included"];
   if (!msg || (canonical || "").startsWith(msg[0])) return "";
   return `<div class="season-strip"><div class="wrap"><a href="${link(prefix, msg[0])}"><strong>${msg[1]}</strong> <span>${msg[2]} →</span></a></div></div>\n`;
