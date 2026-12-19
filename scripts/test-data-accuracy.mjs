@@ -363,6 +363,23 @@ await check("without tiers or country options, evaluate/payFor/rank give the sam
   assert.equal(r2[0].q.rate, 1800);
 });
 
+// ---------- House calculator: roof timber stays in proportion ----------
+// Until 19 Dec 2026 Kenya's truss rate (borrowed by 15 countries) made the timber 9-14% of every house and
+// four times the roof sheets in Kenya. A Kenyan supplier's guide puts trusses at 20-30% of a whole roof and
+// sheets at 30-45%. Other countries' sheets can be much cheaper (Nigeria's are thin aluzinc), so the sheet
+// comparison is for Kenya only; everywhere the timber stays under 8% of the standard 3-bedroom total.
+await check("roof timber stays in proportion on the standard 3-bedroom house", () => {
+  const BC = createRequire(import.meta.url)(path.join(ROOT, "src/build-cost.js"));
+  const costs = read("data/build-costs.json"), rates = read("data/midmarket.json").rates;
+  for (const id of Object.keys(costs.countries)) {
+    const est = BC.estimate(costs, id, 110, 1, rates, {}, {});
+    const timber = est.lines.find((l) => l.key === "timber"), roof = est.lines.find((l) => l.key === "roof");
+    if (!timber || !(timber.cost > 0)) continue;
+    assert.ok(timber.cost <= 0.08 * est.total, `${id}: timber is ${(100 * timber.cost / est.total).toFixed(1)}% of the house`);
+    if (id === "kenya") assert.ok(timber.cost <= 2 * roof.cost, `kenya: timber ${Math.round(timber.cost)} vs sheets ${Math.round(roof.cost)}`);
+  }
+});
+
 console.log(`data accuracy: ${n} checks, ${failed} failure(s)`);
 if (failed) process.exit(1);
 
