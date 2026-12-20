@@ -52,3 +52,12 @@ const retry = staleJobs(
   new Date("2026-12-20T19:00:00Z")
 );
 assert.deepEqual(retry.map((j) => j.provider + " " + j.route), ["remitly uk-nigeria"]);
+// A quote read two hours ago is still fresh: the next run must not scrape it again.
+assert.deepEqual(
+  staleJobs(
+    [{ provider: "sendwave", route: "uk-nigeria" }],
+    kept,
+    new Date("2026-12-20T20:32:00Z")
+  ).map((j) => j.provider + " " + j.route),
+  []
+);
