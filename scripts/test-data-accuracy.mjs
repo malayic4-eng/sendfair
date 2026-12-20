@@ -322,6 +322,17 @@ await check("deriveMidOverrides: every receiving currency Wise quoted, sender cu
   assert.equal(rates.USD, undefined);
 });
 
+await check("deriveMidOverrides: XOF follows the euro peg when Wise quoted no XOF", () => {
+  const mid = { base: "USD", rates: { USD: 1, EUR: 0.92, XOF: 600, NGN: 1354 } };
+  const feed = { wiseRates: {
+    "USD-KES": { rate: 130, collected: iso(1) },
+    "EUR-KES": { rate: 130 / 0.93, collected: iso(1) }
+  }, routes: {} };
+  const { rates } = deriveMidOverrides({ mid, feed, corridors, now: NOW });
+  near(rates.EUR, 0.93, 1e-4);
+  near(rates.XOF, rates.EUR * 655.957, 0.01);
+});
+
 await check("freshness: >6 h old or empty feed is a problem; fresh feed is fine", () => {
   assert.deepEqual(freshnessProblems({ feed: { updatedAt: iso(1), routes: { "uk-nigeria": { wise: {} } } }, now: NOW }), []);
   assert.equal(freshnessProblems({ feed: { updatedAt: iso(7), routes: { "uk-nigeria": { wise: {} } } }, now: NOW }).length, 1);

@@ -512,8 +512,9 @@
         (c.ssa && gain > 0 ? '<div class="bench"><span class="k">Best option vs the average</span><span class="v num gain">' + moneyHtml(gain, c.r.currency).replace("</span>", "</span>+") + '</span><span class="s">Extra that reaches home on this transfer.</span></div>' : "") +
         "</div>";
     }
-    if (c.pending && c.pending.length) {
-      html += '<p class="note pending-note">Also sends on this route, not priced in this check: ' +
+    // The empty state already lists every service to check. Repeating that list under it helps nobody.
+    if (c.rows.length && c.pending && c.pending.length) {
+      html += '<p class="note pending-note">These services also send on this route. We have no checked price for them today: ' +
         c.pending.map(function (p) { return '<a href="' + esc(c.hrefFor(p, c.key)) + '" target="_blank" rel="sponsored nofollow noopener">' + esc(p.name) + "</a>"; }).join(DOT) + ".</p>";
     }
     return html;

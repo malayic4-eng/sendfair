@@ -147,6 +147,14 @@ export function deriveMidOverrides({ mid, feed, corridors, now = Date.now(), max
     }
     if (est.length) { const v = median(est); if (within(x, v)) rates[x] = Number(v.toPrecision(7)); }
   }
+  // The West African CFA franc is pegged to the euro at 655.957. Wise's comparison feed often has no
+  // XOF quote, so without this the CFA pages keep yesterday's free-feed rate while other currencies
+  // follow Wise. Only derive it when the euro itself was refreshed from Wise.
+  if (!rates.XOF && rates.EUR > 0 && (corridors.receivers || []).some((r) => r.currency === "XOF")) {
+    const v = rates.EUR * 655.957;
+    log.push(`XOF: euro peg 655.957 × Wise EUR ${rates.EUR} = ${v.toPrecision(7)}`);
+    if (within("XOF", v)) rates.XOF = Number(v.toPrecision(7));
+  }
   return { rates, log };
 }
 
