@@ -22,7 +22,13 @@ const FONT_BUFFERS = ["src/fonts/figtree-latin-400-normal.ttf", "src/fonts/figtr
 let ready = false;
 async function png(svg, width = W) {
   if (!ready) { await initWasm(fs.readFileSync("node_modules/@resvg/resvg-wasm/index_bg.wasm")); ready = true; }
-  return new Resvg(svg, { fitTo: { mode: "width", value: width }, font: { fontBuffers: FONT_BUFFERS, defaultFontFamily: FONT } }).render().asPng();
+  // Free the WASM objects after each frame. Hundreds of 1920px frames otherwise exhaust resvg and crash with "unreachable".
+  const renderer = new Resvg(svg, { fitTo: { mode: "width", value: width }, font: { fontBuffers: FONT_BUFFERS, defaultFontFamily: FONT } });
+  const image = renderer.render();
+  const buf = Uint8Array.from(image.asPng());
+  image.free();
+  renderer.free();
+  return buf;
 }
 const t = (x, y, size, fill, txt, o = {}) => `<text x="${x}" y="${y}" font-family="${FONT}" font-size="${size}" font-weight="${o.bold ? 700 : 400}" fill="${fill}"${o.anchor ? ` text-anchor="${o.anchor}"` : ""}${o.opacity != null ? ` opacity="${o.opacity}"` : ""}${o.ls ? ` letter-spacing="${o.ls}"` : ""}>${txt}</text>`;
 const svg = (defs, body, w = W, h = H) => `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs>${defs}</defs>${body}</svg>`;

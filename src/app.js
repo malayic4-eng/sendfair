@@ -565,6 +565,9 @@
     if (cfg.clarity) extra.push("Clarity");
     if (cfg.adsenseClient) extra.push("Google ads");
     var lead = gaOn ? "We count visits with Google Analytics; choose Essential only to turn it off. " : "";
+    if (window.matchMedia && window.matchMedia("(max-width: 600px)").matches) {
+      return (gaOn ? "Visits are counted. " : "") + "Optional tools stay off until you accept.";
+    }
     return lead + "Optional tools: " + extra.join(", ") + ". Rates work without them.";
   }
   function setupConsentBar() {
@@ -581,11 +584,13 @@
       bar.className = "consent";
       bar.innerHTML = '<div class="wrap"><p>' + consentCopy(gaOn) + ' <a href="' + (root || "") + 'privacy/">Privacy</a></p><div class="consent-actions"><button type="button" data-c="essential">Essential only</button><button type="button" class="btn" data-c="all">Accept</button></div></div>';
       (document.body || document.documentElement).appendChild(bar);
+      document.body.classList.add("has-consent");
       bar.addEventListener("click", function (e) {
         var b = e.target.closest("[data-c]"); if (!b) return;
         var choice = b.getAttribute("data-c");
         try { localStorage.setItem("sf-consent", JSON.stringify(choice)); } catch (err) {}
         bar.remove();
+        document.body.classList.remove("has-consent");
         if (choice === "essential") { stripImpact(); stopAnalytics(); }
         if (choice === "all") {
           if (window.__sfGA && window.gtag) window.gtag("set", { allow_google_signals: true, allow_ad_personalization_signals: true });
@@ -893,7 +898,8 @@
     if (target !== undefined) { var top0 = rows.filter(function (x) { return !x.stale; })[0]; amount = top0 ? top0.pay : NaN; }
     var from = $("sf-from").value, coverage = S.coverage[k] && S.coverage[k].length ? S.coverage[k] : Object.keys(S.providers).filter(function (id) { var p = S.providers[id]; return !p.sendsFrom || p.sendsFrom.indexOf(from) > -1; });
     var ranked = {};
-    rows.forEach(function (x) { ranked[x.p.id] = 1; });
+    // Pending means "no checked price", not "hidden by the cash or mobile filter".
+    allRows.forEach(function (x) { ranked[x.p.id] = 1; });
     ["lemfi", "nala", "mukuru"].forEach(function (id) {
       var p = S.providers[id];
       if (p && (!p.sendsFrom || p.sendsFrom.indexOf(from) > -1) && coverage.indexOf(id) < 0) coverage = coverage.concat([id]);
@@ -955,6 +961,10 @@
     fillReportProviders(c);
     renderPhone(c);
     ensureFilters(c);
+    var filters = document.querySelector(".filters-row");
+    if (filters) filters.hidden = !c.anyQuotes;
+    var extra = document.querySelector(".extra-filters");
+    if (extra) extra.hidden = !c.anyQuotes;
     if (SF.alertSync) SF.alertSync(c);
     fixCopy(c);
   }
@@ -1017,6 +1027,34 @@
         li.innerHTML = "<strong>Compare in the app or at a branch.</strong> No service publishes an online price for this route yet, so there is no ranking to use. Open the services listed above and compare what they quote for your amount.";
       }
     });
+    // The heading is written for the page's starting amount. Follow the amount the visitor typed.
+    if (top && !c.target && c.amount > 0) {
+      var lead = R.leaders(c.rows);
+      var whoNow = lead.length > 1 ? R.names(lead) + " tie for the most" : top.p.name + " delivers the most";
+      var line = whoNow + " today: " + R.money(top.gets, c.r.currency).replace(/\u00a0/g, " ") + " for " + amt + ".";
+      var heroStrong = document.querySelector(".hero .lede strong");
+      if (heroStrong && /today:/.test(heroStrong.textContent)) heroStrong.textContent = line;
+      var summary = document.getElementById("sf-route-summary");
+      if (summary) summary.textContent = "For " + amt + ", " + (lead.length > 1 ? R.names(lead) + " tie" : top.p.name + " delivers the most") + " from " + c.s.short + " to " + c.r.name + ": " + R.money(top.gets, c.r.currency).replace(/\u00a0/g, " ") + ".";
+      var about = document.getElementById("sf-route-about");
+      if (about) {
+        // Always rewrite from the original sentence. A decimal such as 0.3% is not the end of the sentence.
+        if (!about.getAttribute("data-base")) about.setAttribute("data-base", about.textContent);
+        var base = about.getAttribute("data-base");
+        var getsNow = R.money(top.gets, c.r.currency).replace(/\u00a0/g, " ");
+        var cost = c.mid && c.s.currency !== c.r.currency ? 1 - top.gets / (c.amount * c.mid) : null;
+        var costTxt = cost == null ? "" : cost < 0 ? ", slightly more than the mid-market rate gives, usually a sign of a promotional rate" : ", " + (Math.round(cost * 1000) / 10).toFixed(1) + "% less than the mid-market rate gives";
+        var start = base.search(/For [A-Z]{3} |On the latest check /);
+        var sentence = base.indexOf("On the latest check ") === start
+          ? "On the latest check " + whoNow + " for " + amt + ", with " + getsNow + " arriving" + costTxt + "."
+          : "For " + amt + ", " + whoNow + ": " + getsNow + costTxt + ".";
+        if (start >= 0) {
+          var rest = base.slice(start);
+          var end = rest.search(/\. (?:Check |Before )/);
+          if (end >= 0) about.textContent = base.slice(0, start) + sentence + rest.slice(end + 1);
+        }
+      }
+    }
     fixAvatars();
   }
 
@@ -1031,7 +1069,16 @@
     var n = R.notice(c);
     $("sf-ph-title").textContent = n.title;
     $("sf-ph-text").innerHTML = n.text;
-    $("sf-ph-cap").innerHTML = n.cap;
+    var cap = $("sf-ph-cap");
+    if (cap) {
+      cap.innerHTML = n.cap || "";
+      cap.hidden = !n.cap;
+      var fig = cap.parentNode;
+      if (fig && fig.tagName === "FIGCAPTION") {
+        fig.textContent = n.cap ? "Example notification, not a real payment. It shows what today's best option would deliver: " : "Example notification, not a real payment.";
+        fig.appendChild(cap);
+      }
+    }
     var sig = n.title + n.text;
     if (lastNotice !== null && sig !== lastNotice) {
       var el = $("sf-notif");
