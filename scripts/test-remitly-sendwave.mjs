@@ -1,6 +1,6 @@
 // Tests for scripts/fetch-remitly-sendwave.mjs (parsing, route choice, sanity check).
 import assert from "node:assert/strict";
-import { parseRemitly, parseSendwave, pickJobs, sane, buildQuote, SEND, isDue } from "./fetch-remitly-sendwave.mjs";
+import { parseRemitly, parseSendwave, pickJobs, sane, buildQuote, SEND, isDue, staleJobs, keepPreviousQuotes } from "./fetch-remitly-sendwave.mjs";
 
 // Remitly: standard base_rate, never the promotional rate; fee before a first-transfer discount.
 const rm = { estimate: { exchange_rate: { base_rate: "1874.35", promotional_exchange_rate: "1906.21" }, fee: { total_fee_amount: "1.99" }, discount: { fee_discount_amount: "1.99" }, pay_in_method: "DEBIT" } };
@@ -39,3 +39,16 @@ console.log("fetch-remitly-sendwave: all tests passed");
 assert.equal(isDue("2026-11-29T06:10:00Z", new Date("2026-11-29T16:00:00Z")), false);
 assert.equal(isDue("2026-11-29T06:10:00Z", new Date("2026-11-29T17:20:00Z")), true);
 assert.equal(isDue(undefined, new Date()), true);
+// A failed Remitly read must keep the previous scrape, and that missing/old route is retried.
+const kept = keepPreviousQuotes(
+  { "uk-nigeria": [{ provider: "remitly", checkedAt: "2026-12-20T06:29:11.516Z", rate: 1902.95 }, { provider: "sendwave", checkedAt: "2026-12-20T06:29:14.766Z", rate: 1874.5 }] },
+  { "uk-nigeria": [{ provider: "sendwave", checkedAt: "2026-12-20T18:32:00.579Z", rate: 1874.5 }] }
+);
+assert.equal(kept["uk-nigeria"].find((q) => q.provider === "remitly").rate, 1902.95);
+assert.equal(kept["uk-nigeria"].find((q) => q.provider === "sendwave").checkedAt, "2026-12-20T18:32:00.579Z");
+const retry = staleJobs(
+  [{ provider: "remitly", route: "uk-nigeria" }, { provider: "sendwave", route: "uk-nigeria" }],
+  kept,
+  new Date("2026-12-20T19:00:00Z")
+);
+assert.deepEqual(retry.map((j) => j.provider + " " + j.route), ["remitly uk-nigeria"]);

@@ -2,6 +2,9 @@
 // stop going stale when the daily hand check can't run (it needs the owner's computer online).
 // Writes data/direct-quotes.json, which the build merges per route and per provider: a provider
 // that could not be read on a route keeps its previous quote there.
+// A failed read must also keep the last successful scrape in this file. Rewriting the file
+// with only this run's successes dropped Remitly UK–Nigeria on 20 Dec 2026 after a NOT_ALLOWED
+// reply, so the site fell back to a 17 Dec hand check and showed "Not rechecked today".
 //
 // Which routes: every route where data/quotes.json has a Remitly or Sendwave quote that does NOT
 // come from the Wise feed (the feed already refreshes those hourly), plus EXTRA below.
@@ -117,19 +120,49 @@ export function isDue(lastIso, now = new Date()) {
   return !Number.isFinite(t) || (now.getTime() - t) / 3600000 >= READ_EVERY_H;
 }
 
+// Jobs whose last saved scrape is missing or at least maxH hours old.
+export function staleJobs(jobs, prevQuotes, now = new Date(), maxH = READ_EVERY_H) {
+  const have = new Map();
+  for (const [route, list] of Object.entries(prevQuotes || {})) {
+    for (const q of list || []) have.set(`${q.provider}|${route}`, q.checkedAt);
+  }
+  return (jobs || []).filter((job) => {
+    const t = Date.parse(have.get(`${job.provider}|${job.route}`) || "");
+    return !Number.isFinite(t) || (now.getTime() - t) / 3600000 >= maxH;
+  });
+}
+
+// Keep the previous scrape for any route/provider this run did not refresh.
+export function keepPreviousQuotes(prevQuotes, freshQuotes) {
+  const out = {};
+  for (const [route, list] of Object.entries(prevQuotes || {})) out[route] = [...(list || [])];
+  for (const [route, list] of Object.entries(freshQuotes || {})) {
+    const ids = new Set((list || []).map((q) => q.provider));
+    out[route] = [...(list || []), ...((out[route] || []).filter((q) => !ids.has(q.provider)))];
+  }
+  return out;
+}
+
 async function main() {
-  const last = readOpt("data/direct-quotes.json", {}).updatedAt;
-  if (process.env.RS_FORCE !== "1" && !isDue(last)) {
+  const prevFile = readOpt("data/direct-quotes.json", { quotes: {} });
+  const last = prevFile.updatedAt;
+  const quotesFile = read("data/quotes.json");
+  const config = read("config.json");
+  const allJobs = pickJobs(quotesFile, config.defaultAmounts);
+  const retry = staleJobs(allJobs, prevFile.quotes);
+  const fullDue = process.env.RS_FORCE === "1" || isDue(last);
+  if (!fullDue && !retry.length) {
     console.log(`Remitly/Sendwave: last reading ${last} is under ${READ_EVERY_H} h old; nothing to do.`);
     return;
   }
   const { chromium } = await import("playwright");
-  const quotesFile = read("data/quotes.json");
-  const config = read("config.json");
   // Same mid-market reference the site shows: the free feed corrected with Wise's own rates.
   const midmarket = readOpt("data/midmarket.json", {});
   try { applyOverrides(midmarket, read("data/mid-overrides.json")); } catch {}
-  const jobs = pickJobs(quotesFile, config.defaultAmounts);
+  // A full read covers every job. Otherwise only retry routes whose last scrape is missing or old,
+  // so a Remitly rate-limit on one corridor is tried again on the next hourly run.
+  const jobs = fullDue ? allJobs : retry;
+  if (!fullDue) console.log(`Remitly/Sendwave: retrying ${jobs.length} route(s) whose last scrape is missing or ${READ_EVERY_H}+ h old.`);
   const prevOf = (job) => ((quotesFile.quotes || {})[job.route] || []).find((q) => q.provider === job.provider && !isFeed(q));
 
   const browser = await chromium.launch();
@@ -182,7 +215,8 @@ async function main() {
     process.exitCode = 1;
     return;
   }
-  fs.writeFileSync(path.join(ROOT, "data/direct-quotes.json"), JSON.stringify(out, null, 1) + "\n");
+  const saved = { updatedAt: out.updatedAt, quotes: keepPreviousQuotes(prevFile.quotes, out.quotes) };
+  fs.writeFileSync(path.join(ROOT, "data/direct-quotes.json"), JSON.stringify(saved, null, 1) + "\n");
   console.log(`Remitly/Sendwave: ${ok} of ${jobs.length} quotes read, ${failed.length} skipped.`);
 }
 
