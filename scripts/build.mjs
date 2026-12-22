@@ -578,10 +578,22 @@ function reportSection(ctx) {
 </div></section>`;
 }
 
+// Compact weekly rate email box for pages without the comparison tool (guide articles, monthly route
+// guides). With JavaScript it signs up through /api/alert (kind "weekly", handled in src/app.js); without
+// it, or while weekly emails aren't switched on, the address goes to the newsletter
+// (config.newsletterFormAction) as before.
+function weeklyForm(s, r, prefix) {
+  if (!config.newsletterFormAction) return "";
+  const opt = (list, sel, lab) => list.map((x) => `<option value="${x.id}"${x.id === sel ? " selected" : ""}>${esc(lab(x))}</option>`).join("");
+  const ts = config.turnstileSiteKey && !DEMO ? ` data-turnstile="${esc(config.turnstileSiteKey)}"` : "";
+  return `<form class="news-form sf-weekly" id="weekly" action="${esc(config.newsletterFormAction)}" method="post" data-api="${prefix}api/alert"${ts}${DEMO ? ' data-demo="1"' : ""} novalidate><h2>Free weekly rate email</h2><p>Every Monday: the service that gets the most to your country, after fees. Confirm your address first. Stop anytime.</p>${String(config.newsletterFormAction).includes("embed-subscribe") ? `<input type="hidden" name="embed" value="1">` : ""}<label class="label" for="sf-wk-email">Email</label><input id="sf-wk-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"><label class="label" for="sf-wk-from">Sending from</label><select id="sf-wk-from" class="wk-from">${opt(corridors.senders, s.id, (x) => x.label)}</select><label class="label" for="sf-wk-to">Sending to</label><select id="sf-wk-to" class="wk-to">${opt(corridors.receivers, r.id, (x) => x.name)}</select><div class="wk-ts"></div><button type="submit">Send me the weekly rate</button><p class="note wk-msg" role="status" aria-live="polite"></p><p class="note"><a href="${link(prefix, "privacy/")}">Privacy</a></p></form>`;
+}
+
 // One "Rate alerts" box for every page that has the comparison tool. Email + route, and an optional
-// target. With a target it posts to /api/alert (a one-off email when the route reaches it); without one,
-// or while /api/alert answers 503, it subscribes the address to the morning rate email
-// (config.newsletterFormAction). Without JavaScript the form posts the email to the newsletter only.
+// target. With a target it posts to /api/alert (a one-off email when the route reaches it); without one it
+// posts a weekly sign-up (kind "weekly": every Monday, the best service for the route). While /api/alert
+// answers 503 (email sending not switched on), it subscribes the address to the newsletter
+// (config.newsletterFormAction) instead. Without JavaScript the form posts the email to the newsletter only.
 function alerts(ctx, prefix = "") {
   const nl = config.newsletterFormAction || "";
   if (!nl && !config.whatsappChannelUrl && !DEMO) return "";
@@ -596,7 +608,7 @@ function alerts(ctx, prefix = "") {
   const opt = (list, sel, lab) => list.map((x) => `<option value="${x.id}" data-cur="${x.currency}"${x.id === sel ? " selected" : ""}>${esc(lab(x))}</option>`).join("");
   return `<section class="alerts" id="alerts"><div class="wrap">
 <h2>Rate alerts</h2>
-<p>Get our short morning rate email, or set a target and we email you once when the best service on your route reaches it. Unsubscribe anytime.</p>
+<p>Get a free email every Monday with the service that gets the most to your country, or set a target and we email you once when the best service on your route reaches it. Stop anytime.</p>
 <form class="alert-box" id="sf-alert-form"${nl ? ` action="${esc(nl)}" method="post"` : ""} data-api="${prefix}api/alert"${ts}${DEMO ? ' data-demo="1"' : ""} novalidate>${embed}
 <div class="ab-row">
 <label class="ab-field ab-email"><span>Email</span><input id="sf-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
@@ -606,12 +618,12 @@ function alerts(ctx, prefix = "") {
 <fieldset class="ab-target ab-js" hidden><legend>Optional: email me once when they'd receive at least this much</legend>
 <div class="ab-row">
 <label class="ab-field"><span>When I send <b id="sf-ab-scur">${s.currency}</b></span><input id="sf-ab-amount" type="number" min="1" step="any" inputmode="decimal" value="${amount}"></label>
-<label class="ab-field"><span>they'd receive at least <b id="sf-ab-rcur">${r.currency}</b></span><input id="sf-ab-target" type="number" min="1" step="any" inputmode="decimal" placeholder="${hint ? `e.g. ${hint}` : "Leave empty for the morning email"}"></label>
+<label class="ab-field"><span>they'd receive at least <b id="sf-ab-rcur">${r.currency}</b></span><input id="sf-ab-target" type="number" min="1" step="any" inputmode="decimal" placeholder="${hint ? `e.g. ${hint}` : "Leave empty for the weekly email"}"></label>
 </div>
-<div class="ab-ts" id="sf-ab-ts"></div>
 </fieldset>
+<div class="ab-ts" id="sf-ab-ts"></div>
 <div class="ab-row"><button type="submit">Get rate alerts</button></div>
-<p class="ab-note">No target: the morning rate email${config.emailProvider ? ` from ${esc(config.emailProvider)}` : ""}; you confirm your address first. With a target: one email when it is reached, after a confirmation email. <a href="${link(prefix, "privacy/")}">Privacy</a></p>
+<p class="ab-note">No target: the free weekly rate email for this route, every Monday. With a target: one email when it is reached. Either way you confirm your address first. <a href="${link(prefix, "privacy/")}">Privacy</a></p>
 <p class="af-msg" id="sf-alert-msg" role="status" aria-live="polite"></p>
 </form>${wa}
 </div></section>`;
@@ -942,7 +954,7 @@ function serviceGroups(prefix) {
       { id: "flying-home", href: link(prefix, "flying-home/"), name: "Book a flight", text: "Search flights between any cities, then book on Aviasales or Kiwi.com." }
     ] },
     { title: "Stay updated", items: [
-      { id: "alerts", href: link(prefix, "") + "#alerts", name: "Rate alerts", text: "One short message each morning with the best service for your route." }
+      { id: "alerts", href: link(prefix, "") + "#alerts", name: "Rate alerts", text: "A free email every Monday with the best service for your route." }
     ] }
   ];
 }
@@ -971,7 +983,7 @@ function serviceStrip(prefix) {
     ["send", link(prefix, "") + "#corridors", "Send money", "Compare what arrives"],
     ["build", link(prefix, "cost-to-build/"), "Build a house", `Cost in ${Object.keys(buildCosts.countries).length} countries`],
     QC_ON ? ["check", link(prefix, "quote-check/"), "Check a quote", "Is your builder fair?"] : ["rates", link(prefix, "rates/"), "Exchange rates", "Today's rate, every pair"],
-    ["alerts", link(prefix, "") + "#alerts", "Rate alerts", "Best service each morning"]
+    ["alerts", link(prefix, "") + "#alerts", "Rate alerts", "Best service every Monday"]
   ];
   return `<nav class="svc-strip" aria-label="SendFair services">${doors.map(([id, href, name, text]) => `<a class="svc-door svc-${id}" href="${href}"><strong>${name}</strong><span>${esc(text)}</span></a>`).join("")}</nav>`;
 }
@@ -1518,7 +1530,7 @@ function flyNote(r, prefix) {
   const more = [];
   if (buildCosts.countries[r.id]) more.push(`<a href="${link(prefix, `cost-to-build/${r.id}/`)}">Building in ${esc(r.name)}? Price the house</a>`);
   if (hasFlyPage(r)) more.push(`<a href="${link(prefix, flyPath(r))}">Book a flight to ${esc(r.name)}, plus airport pickup, car hire and an eSIM</a>`);
-  more.push(`<a href="${link(prefix, "") + "#alerts"}">Free morning rate alert</a>`);
+  more.push(`<a href="${link(prefix, "") + "#alerts"}">Free weekly rate email</a>`);
   return `<p class="fly-note also-note"><strong>Also on SendFair:</strong> ${more.join(" · ")}</p>`;
 }
 
@@ -3007,7 +3019,7 @@ const homeFaqs = [
 write("index.html", page({
   prefix: "", canonical: "", bodyOnly: PREVIEW, og: "home",
   title: PREVIEW ? config.siteName : `Compare money transfers to Africa | ${config.siteName}`,
-  description: `SendFair remittance comparison: see what actually arrives in ${corridors.receivers.length} African countries, after the fee and the exchange-rate margin. Price a house back home and get a free morning rate alert.`,
+  description: `SendFair remittance comparison: see what actually arrives in ${corridors.receivers.length} African countries, after the fee and the exchange-rate margin. Price a house back home and get a free weekly rate email.`,
   jsonld: [{ "@context": "https://schema.org", "@type": "WebSite", name: config.siteName, alternateName: "SendFair remittance comparison", url: site + "/", description: "SendFair is a remittance comparison for the African diaspora: compare money transfers to Africa by what arrives, then estimate the cost to build a house back home." },
     { "@context": "https://schema.org", "@type": "Organization", name: config.siteName, url: site + "/", logo: `${site}/icon-512.png`, email: config.contactEmail,
       ...(socialProfiles.length ? { sameAs: socialProfiles.map((s) => s.url) } : {}),
@@ -3692,7 +3704,7 @@ ${crumbNav(prefix, trail)}
 <h1>Best way to send money from ${esc(s.short)} to ${esc(r.name)} (${esc(monthName)})</h1>
 <p class="lede"><strong>${esc(answer)}</strong> Checked ${esc(dateLong)}.</p>
 <div class="table-wrap"><table class="rates-table"><caption>${esc(amt)} from ${esc(s.short)} to ${esc(r.name)}, best first</caption><thead><tr><th scope="col">Service</th><th scope="col" class="num">Arrives (${esc(r.currency)})</th><th scope="col" class="num">Fee</th><th scope="col" class="num">Rate</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>
-<p><a class="btn" href="${link(prefix, corridorPath(s, r))}">Compare your own amount</a> <a class="btn btn-ghost" href="${link(prefix, "")}#alerts">Get a free rate alert</a></p>
+<p><a class="btn" href="${link(prefix, corridorPath(s, r))}">Compare your own amount</a> <a class="btn btn-ghost" href="${config.newsletterFormAction ? "#weekly" : `${link(prefix, "")}#alerts`}">Get the free weekly rate email</a></p>
 <h2>${esc(monthName)} so far</h2>
 <p>${esc(monthLine)}</p>
 <h2>Five ways to get more to arrive</h2>
@@ -3703,6 +3715,7 @@ ${crumbNav(prefix, trail)}
 <li>Choose how it's paid out. Mobile money, bank deposit and cash pickup can be priced differently.</li>
 <li>Around public holidays, send a few days early: banks and agents can be slower.</li>
 </ol>
+${weeklyForm(s, r, prefix)}
 <h2>Sending for a house or a trip?</h2>
 <p><a href="${link(prefix, `cost-to-build/${r.id}/`)}">Price a house in ${esc(r.name)}</a>${hasFlyPage(r) ? ` · <a href="${link(prefix, flyPath(r))}">Flights home to ${esc(r.name)}</a>` : ""} · <a href="${link(prefix, "cost-to-build/stage-payments/")}">Plan payments to your builder</a></p>
 <h2>Questions</h2>
@@ -3832,7 +3845,8 @@ const hasAds = !!config.adsenseClient;
 const today = new Date(NOW).toISOString().slice(0, 10);
 const privacyItems = [
   `<li><strong>Your comparison choices.</strong> Your route, amount and payout choice are saved only in your own browser so the tool remembers them. They are not sent to us.</li>`,
-  config.newsletterFormAction ? `<li><strong>Morning rate email.</strong> If you use the Rate alerts box without a target (or while target alerts are not available), your email address is sent to ${esc(config.emailProvider || "our email service")}, which stores it to send the morning rate email. You confirm the address first, and every message has an unsubscribe link.</li>` : "",
+  `<li><strong>Weekly rate email.</strong> If you sign up for the free weekly rate email, we store your email address, the route and the amount you send, so we can email you every Monday with the best service for that route. We send a confirmation email first and nothing else until you confirm. Every weekly email has a link to stop them; stopping deletes your address. A sign-up you never confirm is deleted after 7 days, and a confirmed one after 12 months without a sent email. Emails are sent through Cloudflare's email service.</li>`,
+  config.newsletterFormAction ? `<li><strong>Newsletter.</strong> If our own weekly email is not available when you sign up, or your browser runs without JavaScript, your email address is sent to ${esc(config.emailProvider || "our email service")} instead, which stores it to send SendFair updates. You confirm the address first, and every message has an unsubscribe link.</li>` : "",
   `<li><strong>Target rate alerts.</strong> If you set a target in the Rate alerts box, we store your email address, the route, the amount and your target, so we can email you when it is reached. We send one confirmation email first and nothing else. Each alert is deleted once it fires, when you click the remove link in any of our emails, or after 12 months. Emails are sent by our email provider. To limit misuse we keep a one-way scrambled code made from your connection for two days${config.turnstileSiteKey ? ", and the form uses Cloudflare Turnstile to check that a person, not a bot, is signing up" : ""}.</li>`,
   `<li><strong>WhatsApp rate bot.</strong> If you message our WhatsApp number, we keep a one-way hash of your number and the alerts you ask for (route, amount and target). While an alert is active we also keep the number itself, because Meta needs it to deliver that message; sending "stop" deletes the number and the alerts. We reply only to messages you send, inside WhatsApp's 24-hour service window, and never send marketing broadcasts.</li>`,
   config.reportsEnabled ? `<li><strong>Delivery-time reports.</strong> When you report how long a transfer took, we store the route, the service and the time range only. To stop repeated reports we keep a one-way hash made from your connection for two days; it cannot be turned back into your IP address.</li>` : "",
@@ -4032,7 +4046,11 @@ function writeGuides() {
     const text = encodeURIComponent(title);
     return `<div class="share"><a href="https://wa.me/?text=${encodeURIComponent(title + " " + url)}" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=${u}" target="_blank" rel="noopener">LinkedIn</a><a href="https://twitter.com/intent/tweet?url=${u}&text=${text}" target="_blank" rel="noopener">X</a><a href="mailto:?subject=${text}&body=${u}">Email</a><button type="button" data-copy="${esc(url)}">Copy link</button><button type="button" data-save="${esc(urlPath)}" data-title="${esc(title)}">Save</button><span class="share-msg" aria-live="polite"></span></div>`;
   };
-  const newsForm = () => config.newsletterFormAction ? `<form class="news-form" action="${esc(config.newsletterFormAction)}" method="post"><h2>Morning rate</h2><p>One email. We ask you to confirm the address before the first message. Unsubscribe in every message.</p>${String(config.newsletterFormAction).includes("embed-subscribe") ? `<input type="hidden" name="embed" value="1">` : ""}<label class="label" for="sf-news-email">Email</label><input id="sf-news-email" name="email" type="email" required autocomplete="email"><button type="submit">Send me the rate</button></form>` : "";
+  // Weekly rate email box on guide articles: the route comes from the article's country tags when it has them.
+  const newsForm = (item, prefix) => {
+    const tags = new Set((item && item.tags) || []);
+    return weeklyForm(corridors.senders.find((x) => tags.has(x.id)) || S0, corridors.receivers.find((x) => tags.has(x.id)) || R0, prefix);
+  };
   const render = (item, prefix, crumbsItems, siblings) => {
     const isArticle = !!item.pillar;
     const steps = (item.steps || []).length ? `<h2 id="steps">Steps</h2><ol class="howto">${item.steps.map((s) => `<li><h3>${esc(s.name)}</h3><p>${esc(s.text)}</p></li>`).join("")}</ol>` : "";
@@ -4051,7 +4069,7 @@ function writeGuides() {
       ...(faqs.length ? [["questions", "Questions"]] : [])
     ];
     const toc = tocItems.length > 1 ? `<nav class="secnav" aria-label="On this page"><div class="wrap">${tocItems.map(([id, label]) => `<a href="#${esc(id)}">${esc(label)}</a>`).join("")}</div></nav>` : "";
-    const html = `${crumbNav(prefix, crumbsItems)}<h1>${esc(item.title)}</h1>${byline}${tags}<p class="lede">${inlineLinks(prefix, item.lede || "")}</p>${share}${steps}${sections}${isArticle ? newsForm() : ""}${more}${faqHtml}`;
+    const html = `${crumbNav(prefix, crumbsItems)}<h1>${esc(item.title)}</h1>${byline}${tags}<p class="lede">${inlineLinks(prefix, item.lede || "")}</p>${share}${steps}${sections}${isArticle ? newsForm(item, prefix) : ""}${more}${faqHtml}`;
     const rel = crumbsItems[crumbsItems.length - 1][1];
     const ld = [articleLd(item, rel), crumbs(crumbsItems)];
     if (item.steps && item.steps.length) ld.push(howToLd(item.seoTitle || item.title, item.seoDescription || item.description, item.steps));

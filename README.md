@@ -7,7 +7,7 @@ What the site offers (the homepage "Everything SendFair does" tiles):
 - **Send money:** compare transfers on every route, today's exchange rates (`/rates/`), and the monthly Remittance Cost Index (`/reports/`).
 - **Build a house:** the house cost calculator (`/cost-to-build/`) and Quote Check, the paid builder-quote review (`/quote-check/`, off until switched on).
 - **Book a flight:** search any city at `/flying-home/` (the address stays the same; the section is named Book a flight), with airport pickup, car hire and an eSIM on each country page.
-- **Stay updated:** rate alerts, by email and the WhatsApp rate bot.
+- **Stay updated:** a free weekly rate email, target rate alerts, and the WhatsApp rate bot.
 - Also: a short AI helper that answers from the site's own data, the embeddable rate widget (`/embed/widget`), question pages (`/questions/`) and French route pages (`/fr/`).
 
 Transfer services in `data/providers.json` (26): Wise, WorldRemit, Remitly, Sendwave, LemFi, Taptap Send, Afriex, NALA, Africhange, Mukuru, Western Union, MoneyGram, Ria Money Transfer, Instarem, XE Money Transfer, Skrill, Boss Money (US only), Xoom (PayPal), TransferGo, Paysend, Small World, Moneytrans, Mama Money, ACE Money Transfer, Sigue and OFX. Each one's `sendsFrom` lists which of the 5 sending regions it serves.
@@ -118,8 +118,17 @@ It appears, labelled Sponsored, under the calculator on that country's pages fro
 2. **Before turning ads on:** in AdSense open **Privacy & messaging** and publish the **European regulations** consent message. Google requires a certified consent message for visitors in the UK and Europe; its own one is free.
 3. Put your `ca-pub-…` ID into `config.json` → `adsenseClient`. The privacy page updates itself.
 
-### Rate alerts
-Create a free list on MailerLite or Buttondown. Put its form action URL in `newsletterFormAction` and its name (e.g. `MailerLite`) in `emailProvider`, so the privacy page names it. Or create a WhatsApp Channel and put its link in `whatsappChannelUrl`.
+### Rate alerts and the free weekly rate email
+The Rate alerts box (homepage and route pages) and the "Free weekly rate email" box (guide articles and the monthly route guides) sign people up through `/api/alert` (`functions/api/alert.js`):
+
+- **Weekly email** (no target): every Monday after the 11:30 Nairobi rate check, one email per person with the service that gets the most for their route and amount, the next best, and how the exchange rate moved on last week (`functions/api/weekly.js`). A missed Monday is caught up Tuesday or Wednesday. At most 150 are sent per run; the rest go in the next run.
+- **Target alert**: one email when the best service on the route reaches the amount they set.
+
+Both send a confirmation email first (double opt-in) and every email has a stop link plus one-click unsubscribe for mail apps. Confirm and stop pages need a button press, so mail scanners that open links can't confirm or remove anyone. Addresses live in the `SENDFAIR_KV` store (`alert:` keys); counts at `/api/alerts` with `Authorization: Bearer <STATS_KEY>`.
+
+**To switch it on** (Cloudflare dashboard, owner only): the Worker needs the **Workers Paid** plan ($5 a month; includes 3,000 emails a month, then $0.35 per 1,000) because the free plan only sends to verified addresses, and `sendfair.africa` must be onboarded under **Compute > Email Service > Email Sending** (it adds the DNS records itself, as the domain is on Cloudflare). Until then `/api/alert` answers 503 and the boxes send the address to the Buttondown list (`newsletterFormAction`) instead, as before. Test with `node scripts/test-weekly-alerts.mjs` (after a build).
+
+WhatsApp: the boxes also link the free WhatsApp Channel (`whatsappChannelUrl`). Sending weekly messages to people's own WhatsApp would need Meta-approved templates, which Meta charges for per message, so it isn't built.
 
 ---
 

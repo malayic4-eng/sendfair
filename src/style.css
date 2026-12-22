@@ -703,7 +703,8 @@ body.has-consent .ai-btn, body.has-consent .ai-panel { display: none; }
 .search-form { display: grid; gap: 8px; max-width: 36rem; margin: 12px 0 18px; }
 .search-form input, .search-form select { font: inherit; font-size: 1.05rem; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--page); color: var(--ink); }
 .news-form { display: grid; gap: 8px; max-width: 28rem; margin: 22px 0; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
-.news-form input { font: inherit; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 12px; }
+.news-form input, .news-form select { font: inherit; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--page); color: var(--ink); }
+.news-form .note { margin: 0; }
 .desk { width: 100%; border-collapse: collapse; font-size: .88rem; }
 .desk th, .desk td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .exit { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 18px; background: rgba(16, 20, 40, .45); }
