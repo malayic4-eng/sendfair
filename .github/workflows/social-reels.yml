@@ -44,6 +44,8 @@ jobs:
         run: npm ci
       - name: Install ffmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Test the post date
+        run: node scripts/test-post-date.mjs
       - name: Test the Reel pipeline
         run: node scripts/test-reel.mjs
       - name: Build today's plan

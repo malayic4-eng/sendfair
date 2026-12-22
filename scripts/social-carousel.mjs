@@ -15,7 +15,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
-import { nairobiDate, rotationState, countryOfRoute } from "./social-content.mjs";
+import { postDate, rotationState, countryOfRoute } from "./social-content.mjs";
 
 const require = createRequire(import.meta.url);
 const R = require("../src/rank.js");
@@ -193,7 +193,7 @@ function buildTopic(topic, date) {
 }
 
 export function buildCarouselPlan(now = new Date()) {
-  const date = nairobiDate(now);
+  const date = postDate(now);
   const topic = topicFor(date);
   if (!topic) return null;
   const t = buildTopic(topic, date);
@@ -282,7 +282,7 @@ async function render(plan) {
 
 // ---------- publish ----------
 async function publish() {
-  const date = nairobiDate();
+  const date = postDate();
   const dir = `data/social/carousels/${date}`;
   const m = read(`${dir}/manifest.json`);
   const logPath = "data/social/log.json";

@@ -33,6 +33,19 @@ const WDAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 export function nairobiDate(now = new Date()) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: schedule.timezone || "Africa/Nairobi", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
 }
+// The day a post belongs to. GitHub starts scheduled runs late (up to 6.5 hours seen in Dec 2026),
+// so the evening run sometimes starts after midnight Nairobi time. On 21 Dec 2026 it started at
+// 02:16 Nairobi, took 22 Dec's slot, and the 22 Dec evening run then had nothing new to post.
+// A scheduled run that starts before noon Nairobi time is the previous evening's run, so it posts
+// under the previous day. Manual runs keep the calendar day.
+export function postDate(now = new Date(), event = process.env.GITHUB_EVENT_NAME) {
+  const tz = schedule.timezone || "Africa/Nairobi";
+  if (event === "schedule") {
+    const hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", hourCycle: "h23" }).format(now));
+    if (hour < 12) return nairobiDate(new Date(new Date(now).getTime() - 12 * 3600000));
+  }
+  return nairobiDate(now);
+}
 function weekdayKey(dateStr) {
   const [y, m, d] = dateStr.split("-").map(Number);
   return WDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
@@ -713,7 +726,7 @@ export function frenchFor(template, reel) {
 }
 
 export function buildPlan(now = new Date(), forceTemplate = null) {
-  const date = nairobiDate(now);
+  const date = postDate(now);
   const index = dayIndex(date);
   PLAN_DATE = date;
   const templates = schedule.templates || ["route"];
