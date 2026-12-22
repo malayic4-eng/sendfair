@@ -3985,7 +3985,7 @@ function inlineLinks(prefix, text) {
   const safe = esc(text);
   return safe.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
     const external = href.startsWith("http");
-    const url = external ? esc(href) : link(prefix, href.replace(/^\//, ""));
+    const url = external ? href : link(prefix, href.replace(/^\//, ""));
     const extra = external ? ' target="_blank" rel="noopener"' : "";
     return `<a href="${url}"${extra}>${label}</a>`;
   });
