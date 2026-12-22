@@ -206,7 +206,9 @@ export function buildCarouselPlan(now = new Date()) {
   const share = t.building ? "Share this with someone building back home 🔁" : "Share this with someone who sends money home 🔁";
   const captions = {
     instagram: [head, swipe, `Full guide: ${url}?ref=ig (tap the link in bio 🔗)`, t.question, `${share}\n${FOLLOW}`, tagsC].join("\n\n"),
-    facebook: [head, swipe, `Full guide 👉 ${url}?ref=fb`, t.question, `${share}\n${FOLLOW}`, tagsC].join("\n\n")
+    // Facebook (22 Dec 2026): the link only in the first comment when schedule.fbLinkInComment is true,
+    // and no share/follow ask when schedule.fbShareFollowLines is false (both cut Facebook reach).
+    facebook: [head, swipe, schedule.fbLinkInComment === true ? "Full guide: link in the first comment 👇" : `Full guide 👉 ${url}?ref=fb`, t.question, schedule.fbShareFollowLines === false ? "" : `${share}\n${FOLLOW}`, tagsC].filter(Boolean).join("\n\n")
   };
   return { date, topic, template: `carousel-${topic}`, route: `${t.cid}-${topic}`, series, ...t, url, captions, comment: t.question, comments: { facebook: `Full guide 👉 ${url}?ref=fb\n\n${t.question}`.trim(), instagram: `Full guide 👉 ${url}?ref=ig\n\n${t.question}`.trim() } };
 }
@@ -318,7 +320,10 @@ async function publish() {
     } catch (e) { record({ platform: "instagram", type: "carousel", status: "failed", idem: kIg, error: String(e.message || e).slice(0, 300) }); }
   } else record({ platform: "instagram", type: "carousel", status: "skipped", idem: kIg, error: "no Instagram Business account" });
   // Facebook: a multi-photo post (each slide uploaded unpublished, then one feed post that attaches them).
-  if (posted(kFb)) console.log("[facebook] carousel already posted today; skipping.");
+  // schedule.fbCarousel false (22 Dec 2026, owner chose fewer Facebook posts): Facebook gets only the
+  // daily Reel, Reels being its best format; the carousel still goes to Instagram.
+  if (schedule.fbCarousel === false) console.log("[facebook] carousels are off for Facebook (schedule.fbCarousel); Instagram only.");
+  else if (posted(kFb)) console.log("[facebook] carousel already posted today; skipping.");
   else {
     try {
       const media = [];

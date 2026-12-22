@@ -751,7 +751,9 @@ export function buildPlan(now = new Date(), forceTemplate = null) {
   // Caption layout: "<emoji> <series> | <text>", a comment prompt, the share and follow ask
   // (Facebook's suggestions), then the hashtags.
   const follow = "Follow us everywhere: sendfair.africa/follow";
-  const ask = { instagram: `Share this with someone who sends money home 🔁\n${follow}`, facebook: `Share this with someone who sends money home 🔁\n${follow}`, tiktok: `Share with someone who sends money home 🔁\n${follow}`, youtube: `Share this with someone who sends money home 🔁\nFollow us everywhere: ${site}/follow/?ref=yt` };
+  // Facebook (22 Dec 2026, owner chose the reach fix): no share/follow ask on Facebook when
+  // schedule.fbShareFollowLines is false, since Facebook shows posts that ask for shares to fewer people.
+  const ask = { instagram: `Share this with someone who sends money home 🔁\n${follow}`, facebook: schedule.fbShareFollowLines === false ? "" : `Share this with someone who sends money home 🔁\n${follow}`, tiktok: `Share with someone who sends money home 🔁\n${follow}`, youtube: `Share this with someone who sends money home 🔁\nFollow us everywhere: ${site}/follow/?ref=yt` };
   const split = (c) => { const at = c.lastIndexOf("\n\n#"); return at >= 0 ? { body: c.slice(0, at), tags: c.slice(at + 2) } : { body: c, tags: "" }; };
   const parts = { ...reel.captions }; // the plain text per platform, before the layout below
   const compose = (k, extra = []) => {

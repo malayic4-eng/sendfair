@@ -4,7 +4,10 @@ on:
   schedule:
     # Owner's choice (9 Dec 2026): about 20:30 Nairobi (17:30 London, 12:30 New York), when the diaspora
     # is awake. Scheduled at 16:45 UTC because GitHub starts scheduled runs 30–90 minutes late.
-    - cron: "45 16 * * *"
+    # 22 Dec 2026 (owner chose the Facebook reach fix): GitHub has been starting scheduled runs 3–6
+    # hours late, so posts went out after 11 PM Nairobi. The run is now scheduled at ~16:45 Nairobi and
+    # waits until schedule.postNotBeforeUtc (17:15 UTC, 20:15 Nairobi) before it builds and posts.
+    - cron: "45 13 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -34,7 +37,18 @@ concurrency:
 jobs:
   reel:
     runs-on: ubuntu-latest
+    # The wait can be up to ~3.5 h, so the job needs more than the default limit's headroom.
+    timeout-minutes: 330
     steps:
+      # Scheduled runs only: wait until the posting time (manual runs start at once). Runs that GitHub
+      # starts late post straight away. Before checkout, so the rates and log are fresh when it posts.
+      - name: Wait for the posting time
+        if: ${{ github.event_name == 'schedule' }}
+        run: |
+          target=$(curl -sSf "https://raw.githubusercontent.com/${{ github.repository }}/main/data/social/schedule.json" | python3 -c 'import json,re,sys; t=str(json.load(sys.stdin).get("postNotBeforeUtc","17:15")); print(t if re.fullmatch(r"[01][0-9]:[0-5][0-9]|2[0-3]:[0-5][0-9]", t) else "17:15")' || echo "17:15")
+          now=$(date -u +%s); goal=$(date -u -d "today $target" +%s)
+          # Only from midday UTC on: a run that GitHub starts after midnight UTC posts at once.
+          if [ "$(date -u +%H)" -ge 12 ] && [ "$now" -lt "$goal" ]; then echo "Waiting $(( (goal-now)/60 )) min until $target UTC"; sleep $(( goal-now )); else echo "Already past $target UTC; posting now"; fi
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:

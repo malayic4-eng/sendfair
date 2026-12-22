@@ -84,7 +84,8 @@ async function fbReel(pt, description) {
   const start = await fetch(`https://graph.facebook.com/${version}/${pageId}/video_reels`, { method: "POST", body: new URLSearchParams({ upload_phase: "start", access_token: pt }) }).then((r) => r.json());
   if (!start.video_id || !start.upload_url) throw new Error(JSON.stringify(start.error || start));
   // Facebook gets the version with music when there is one (it can't add library music via the API).
-  const buf = fs.readFileSync(fs.existsSync(`${dir}/reel-music.mp4`) ? `${dir}/reel-music.mp4` : `${dir}/reel.mp4`);
+  // reel-fb.mp4 (22 Dec 2026): the version that opens with the owner's clip from assets/fb-opener.
+  const buf = fs.readFileSync(fs.existsSync(`${dir}/reel-fb.mp4`) ? `${dir}/reel-fb.mp4` : fs.existsSync(`${dir}/reel-music.mp4`) ? `${dir}/reel-music.mp4` : `${dir}/reel.mp4`);
   const up = await fetch(start.upload_url, { method: "POST", headers: { Authorization: `OAuth ${pt}`, offset: "0", file_size: String(buf.length), "Content-Type": "application/octet-stream" }, body: buf });
   if (!up.ok) throw new Error("upload " + up.status + " " + (await up.text()).slice(0, 200));
   const fin = await fetch(`https://graph.facebook.com/${version}/${pageId}/video_reels`, { method: "POST", body: new URLSearchParams({ upload_phase: "finish", video_id: start.video_id, video_state: "PUBLISHED", description, access_token: pt }) }).then((r) => r.json());
@@ -94,7 +95,8 @@ async function fbReel(pt, description) {
 }
 // Closed captions (Facebook can't auto-caption reels with no speech). Never fails the post.
 async function fbCaptions(videoId, pt) {
-  const file = `${dir}/captions.en_US.srt`;
+  // With the owner's opener the captions start later (captions-fb.en_US.srt, shifted to match).
+  const file = fs.existsSync(`${dir}/reel-fb.mp4`) && fs.existsSync(`${dir}/captions-fb.en_US.srt`) ? `${dir}/captions-fb.en_US.srt` : `${dir}/captions.en_US.srt`;
   if (!fs.existsSync(file)) return;
   for (let i = 0; i < 6; i++) {
     try {

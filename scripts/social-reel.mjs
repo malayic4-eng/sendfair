@@ -106,6 +106,38 @@ function countryOf(route) {
 }
 const hasFfmpeg = (() => { try { execFileSync("ffmpeg", ["-version"], { stdio: "ignore" }); return true; } catch { return false; } })();
 
+// ---------- Facebook opener (assets/fb-opener) ----------
+const OPENER_DIR = path.join(process.cwd(), "assets/fb-opener");
+const OPENER_MAX = 3; // seconds of the owner's clip that open the Facebook Reel
+function pickOpener(date) {
+  if (!fs.existsSync(OPENER_DIR)) return null;
+  const clips = fs.readdirSync(OPENER_DIR).filter((f) => /\.(mp4|mov|m4v)$/i.test(f)).sort();
+  if (!clips.length) return null;
+  const n = Math.floor(Date.parse(date + "T00:00:00Z") / 86400000);
+  return path.join(OPENER_DIR, clips[((n % clips.length) + clips.length) % clips.length]);
+}
+// Joins the opener (scaled and cropped to 1080x1920, at most OPENER_MAX s) and the Reel into
+// reel-fb.mp4. Returns the opener's length in seconds, or 0 if it couldn't be made.
+function buildFbReel(opener, base) {
+  try {
+    const probe = JSON.parse(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-show_entries", "stream=codec_type", "-of", "json", opener]).toString());
+    const secs = Math.min(OPENER_MAX, Number(probe.format.duration) || 0);
+    if (!(secs > 0.5)) return 0;
+    const hasAudio = (probe.streams || []).some((x) => x.codec_type === "audio");
+    const args = ["-y", "-t", secs.toFixed(2), "-i", opener, "-i", base];
+    if (!hasAudio) args.push("-f", "lavfi", "-t", secs.toFixed(2), "-i", "anullsrc=r=44100:cl=stereo");
+    const a0 = hasAudio ? "[0:a]" : "[2:a]";
+    const graph = `[0:v]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},fps=30,setsar=1,format=yuv420p[v0];[1:v]fps=30,setsar=1,format=yuv420p[v1];${a0}aresample=44100,aformat=channel_layouts=stereo[a0];[1:a]aresample=44100,aformat=channel_layouts=stereo[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]`;
+    execFileSync("ffmpeg", [...args, "-filter_complex", graph, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-maxrate", "8M", "-bufsize", "16M", "-profile:v", "high", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "reel-fb.mp4"], { cwd: OUT, stdio: "ignore" });
+    return secs;
+  } catch (e) { console.error("Facebook opener failed (Facebook gets the normal Reel):", e.message); try { fs.rmSync(path.join(OUT, "reel-fb.mp4"), { force: true }); } catch {} return 0; }
+}
+function shiftSrt(srt, offset) {
+  const toS = (t) => { const [h, m, rest] = t.split(":"); const [sec, ms] = rest.split(","); return +h * 3600 + +m * 60 + +sec + +ms / 1000; };
+  const fmt = (t) => { const ms = Math.round(t * 1000), h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60, sec = Math.floor(ms / 1000) % 60; return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")},${String(ms % 1000).padStart(3, "0")}`; };
+  return srt.replace(/(\d\d:\d\d:\d\d,\d{3}) --> (\d\d:\d\d:\d\d,\d{3})/g, (_, a, b) => `${fmt(toS(a) + offset)} --> ${fmt(toS(b) + offset)}`);
+}
+
 async function main() {
   fs.mkdirSync(path.join(OUT, "frames"), { recursive: true });
   const reel = plan.reel;
@@ -191,6 +223,20 @@ async function main() {
         // Punchier than before: louder, a little more bass and presence, compressed so it hits on phones.
         execFileSync("ffmpeg", ["-y", "-i", "reel.mp4", "-stream_loop", "-1", "-ss", String(trackStart(track, plan.date)), "-i", track, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", `bass=g=4:f=90,treble=g=2,acompressor=threshold=-18dB:ratio=3:attack=10:release=200,volume=1.1,alimiter=limit=0.95,afade=t=in:d=0.2,afade=t=out:st=${fadeOut}:d=1.2`, "-c:a", "aac", "-b:a", "160k", "-t", total.toFixed(2), "-movflags", "+faststart", "reel-music.mp4"], { cwd: OUT, stdio: "ignore" });
         console.log(`Reel with music: ${OUT}/reel-music.mp4 (${path.basename(track)} for ${cid})`);
+      }
+      // Facebook opener (22 Dec 2026, owner chose the Facebook reach fix): Facebook stops showing a Reel
+      // when the first seconds lose people, so when the owner has put a short clip of himself in
+      // assets/fb-opener/ (face or voice, e.g. "Before you send money home, watch this"), the Facebook
+      // version opens with it (first 3 s, one clip per day in turn). No clip = no change.
+      const opener = pickOpener(plan.date);
+      if (opener) {
+        const base = fs.existsSync(path.join(OUT, "reel-music.mp4")) ? "reel-music.mp4" : "reel.mp4";
+        const offset = buildFbReel(opener, base);
+        if (offset > 0) {
+          const srt = fs.readFileSync(path.join(OUT, "captions.en_US.srt"), "utf8");
+          fs.writeFileSync(path.join(OUT, "captions-fb.en_US.srt"), shiftSrt(srt, offset));
+          console.log(`Facebook version: ${OUT}/reel-fb.mp4 (opens with ${path.basename(opener)}, ${offset.toFixed(1)}s)`);
+        }
       }
     } catch (e) { console.error("ffmpeg failed:", e.message); }
   } else {
