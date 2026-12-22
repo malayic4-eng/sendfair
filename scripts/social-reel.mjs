@@ -13,7 +13,11 @@ import { THEMES, pickTheme } from "./reel-themes.mjs";
 const read = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const plan = read("data/social/plan.json");
 const schedule = plan.schedule || read("data/social/schedule.json");
-const OUT = `data/social/reels/${plan.date}`;
+// REEL_PLATFORM=facebook (22 Dec 2026): the Facebook Reel workflow renders its own copy into
+// data/social/reels/<date>/facebook/, in a look from schedule.reelThemes minus schedule.fbSkipThemes,
+// opened by the owner's clip when there is one. The normal run (all other platforms) is unchanged.
+const FB_ONLY = process.env.REEL_PLATFORM === "facebook";
+const OUT = FB_ONLY ? `data/social/reels/${plan.date}/facebook` : `data/social/reels/${plan.date}`;
 const W = 1080, H = 1920;
 
 // resvg-wasm cannot see system fonts, so the brand font ships with the repo (Figtree, SIL OFL 1.1,
@@ -151,7 +155,9 @@ async function main() {
     ...(reel.template === "material" ? { noBadge: true, lastNote: "the highest of these four, in dollars" } : {}),
     ...({ wallet: { lastNote: "more in the wallet than the lowest" }, "school-fees": { lastNote: "to send, fee included, best service today" }, "quote-check": { lastNote: "listed price, not a quote" } }[reel.template] || {}) };
   // A different look each day (schedule.reelThemes; REEL_THEME forces one for tests).
-  const theme = process.env.REEL_THEME || pickTheme(plan.date, schedule.reelThemes || read("data/social/schedule.json").reelThemes, reel.numbers);
+  const themeList = schedule.reelThemes || read("data/social/schedule.json").reelThemes;
+  const fbList = themeList.filter((t) => !(schedule.fbSkipThemes || []).includes(t));
+  const theme = process.env.REEL_THEME || pickTheme(plan.date, FB_ONLY && fbList.length ? fbList : themeList, reel.numbers);
   const L = THEMES[theme] || { hook: D.hookFrame, row: D.rowFrame, cta: D.ctaFrame };
   console.log(`Look: ${theme}`);
   // Hook: slow zoom over the photo (or the gradient), 2.4 s.
@@ -228,7 +234,7 @@ async function main() {
       // when the first seconds lose people, so when the owner has put a short clip of himself in
       // assets/fb-opener/ (face or voice, e.g. "Before you send money home, watch this"), the Facebook
       // version opens with it (first 3 s, one clip per day in turn). No clip = no change.
-      const opener = pickOpener(plan.date);
+      const opener = FB_ONLY ? pickOpener(plan.date) : null;
       if (opener) {
         const base = fs.existsSync(path.join(OUT, "reel-music.mp4")) ? "reel-music.mp4" : "reel.mp4";
         const offset = buildFbReel(opener, base);
@@ -291,7 +297,7 @@ async function main() {
   };
   fs.writeFileSync(path.join(OUT, "manifest.json"), JSON.stringify(manifest, null, 1) + "\n");
 
-  if (schedule.tiktok === false) {
+  if (schedule.tiktok === false && !FB_ONLY) {
     const tt = `data/social/tiktok/${plan.date}`;
     fs.mkdirSync(tt, { recursive: true });
     if (mp4) fs.copyFileSync(path.join(OUT, mp4), path.join(tt, "reel.mp4"));
