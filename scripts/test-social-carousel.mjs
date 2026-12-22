@@ -2,6 +2,8 @@
 // figures, captions with the follow line, the link in every caption and first comment.
 import { buildCarouselPlan, CAROUSEL_WEEK } from "./social-carousel.mjs";
 import { buildPlan, WEEK_PLAN } from "./social-content.mjs";
+import fs from "node:fs";
+const schedule = JSON.parse(fs.readFileSync("data/social/schedule.json", "utf8"));
 let n = 0; const fails = [];
 const ok = (c, m) => { n++; if (!c) { fails.push(m); console.error("FAIL: " + m); } };
 const days = ["2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-12-03", "2026-12-10", "2026-12-05"];
@@ -15,10 +17,13 @@ for (const d of days) {
   ok(total >= 3 && total <= 10, `${d} ${p.topic}: ${total} slides within 3–10`);
   const text = JSON.stringify(p);
   ok(!/undefined|NaN|null,"title"/.test(text), `${d} ${p.topic}: no undefined or NaN`);
-  ok(p.captions.instagram.includes("sendfair.africa/follow") && p.captions.facebook.includes("sendfair.africa/follow"), `${d} ${p.topic}: follow line`);
+  ok(p.captions.instagram.includes("sendfair.africa/follow"), `${d} ${p.topic}: Instagram follow line`);
+  // Facebook (22 Dec 2026): no share/follow ask while schedule.fbShareFollowLines is false.
+  ok(schedule.fbShareFollowLines === false ? !p.captions.facebook.includes("sendfair.africa/follow") && !p.captions.facebook.includes("Share this") : p.captions.facebook.includes("sendfair.africa/follow"), `${d} ${p.topic}: Facebook share/follow lines follow the schedule`);
   ok(/https:\/\/sendfair\.africa\/\S*\?ref=ig/.test(p.captions.instagram), `${d} ${p.topic}: Instagram caption carries the ?ref=ig link`);
   ok(p.comments && p.comments.facebook.includes("?ref=fb") && p.comments.instagram.includes("?ref=ig"), `${d} ${p.topic}: first comments carry the link`);
-  ok(p.captions.facebook.includes("https://sendfair.africa/"), `${d} ${p.topic}: Facebook caption links the page`);
+  // Facebook link: in the first comment only while schedule.fbLinkInComment is true, else in the caption.
+  ok(schedule.fbLinkInComment === true ? !/https?:\/\//.test(p.captions.facebook) && p.captions.facebook.includes("first comment") : p.captions.facebook.includes("https://sendfair.africa/"), `${d} ${p.topic}: Facebook caption link follows the schedule`);
   ok(!/-(\w+)$/.test(p.route) || !["kenya", "nigeria", "ghana"].includes(p.route.split("-")[1]), `${d}: carousel never takes a Reel country turn`);
 }
 ok(buildCarouselPlan(new Date("2026-12-03T06:00:00Z")).topic !== buildCarouselPlan(new Date("2026-12-10T06:00:00Z")).topic, "December Thursdays alternate flying home and Christmas");

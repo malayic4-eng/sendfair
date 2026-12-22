@@ -130,7 +130,10 @@ for (const template of templates) {
       const want = k === "facebook" ? `${manifest.series.emoji} ` : `${manifest.series.emoji} ${series} | `;
       if (!c.startsWith(want)) add(`${template} ${k} caption doesn't open with ${k === "facebook" ? "the emoji and headline" : "the series"}`);
       if (!manifest.question || !c.includes(manifest.question)) add(`${template} ${k} caption missing the question`);
-      if (c.indexOf(manifest.question) > c.indexOf("Follow us everywhere")) add(`${template} ${k} question not above the follow line`);
+      if (c.includes("Follow us everywhere") && c.indexOf(manifest.question) > c.indexOf("Follow us everywhere")) add(`${template} ${k} question not above the follow line`);
+      // Facebook (22 Dec 2026): no share/follow ask while schedule.fbShareFollowLines is false.
+      if (k === "facebook" && schedule.fbShareFollowLines === false && /Share this|Follow us everywhere/.test(c)) add(`${template} facebook caption still asks for shares or follows`);
+      if (k !== "facebook" && !c.includes("Follow us everywhere")) add(`${template} ${k} caption missing the follow line`);
     }
     const cover = pngSize(`data/social/reels/${plan.date}/cover.png`);
     if (cover.w !== 1080 || cover.h !== 1920) add(`${template} cover ${cover.w}x${cover.h}`);

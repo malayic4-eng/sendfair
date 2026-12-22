@@ -13,7 +13,14 @@ import { createHash } from "node:crypto";
 const read = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const plan = read("data/social/plan.json");
 const schedule = plan.schedule || read("data/social/schedule.json");
-const dir = `data/social/reels/${plan.date}`;
+// Facebook runs on its own (22 Dec 2026, owner: "separate what is sent on Facebook from the other
+// sites"). PUBLISH_PLATFORM=facebook: the Facebook Reel workflow, Facebook only, from its own render in
+// data/social/reels/<date>/facebook/. PUBLISH_PLATFORM=others: Instagram and TikTok only. Unset: "others"
+// when schedule.fbSeparateRun is true, else everything (the old single run).
+const ONLY = process.env.PUBLISH_PLATFORM || (schedule.fbSeparateRun === true ? "others" : "all");
+const FB_HERE = ONLY === "facebook" || ONLY === "all";
+const OTHERS_HERE = ONLY !== "facebook";
+const dir = ONLY === "facebook" ? `data/social/reels/${plan.date}/facebook` : `data/social/reels/${plan.date}`;
 const manifest = read(`${dir}/manifest.json`);
 const logPath = "data/social/log.json";
 let log = { attempts: [] };
@@ -84,7 +91,8 @@ async function fbReel(pt, description) {
   const start = await fetch(`https://graph.facebook.com/${version}/${pageId}/video_reels`, { method: "POST", body: new URLSearchParams({ upload_phase: "start", access_token: pt }) }).then((r) => r.json());
   if (!start.video_id || !start.upload_url) throw new Error(JSON.stringify(start.error || start));
   // Facebook gets the version with music when there is one (it can't add library music via the API).
-  const buf = fs.readFileSync(fs.existsSync(`${dir}/reel-music.mp4`) ? `${dir}/reel-music.mp4` : `${dir}/reel.mp4`);
+  // reel-fb.mp4 (22 Dec 2026): the version that opens with the owner's clip from assets/fb-opener.
+  const buf = fs.readFileSync(fs.existsSync(`${dir}/reel-fb.mp4`) ? `${dir}/reel-fb.mp4` : fs.existsSync(`${dir}/reel-music.mp4`) ? `${dir}/reel-music.mp4` : `${dir}/reel.mp4`);
   const up = await fetch(start.upload_url, { method: "POST", headers: { Authorization: `OAuth ${pt}`, offset: "0", file_size: String(buf.length), "Content-Type": "application/octet-stream" }, body: buf });
   if (!up.ok) throw new Error("upload " + up.status + " " + (await up.text()).slice(0, 200));
   const fin = await fetch(`https://graph.facebook.com/${version}/${pageId}/video_reels`, { method: "POST", body: new URLSearchParams({ upload_phase: "finish", video_id: start.video_id, video_state: "PUBLISHED", description, access_token: pt }) }).then((r) => r.json());
@@ -94,7 +102,8 @@ async function fbReel(pt, description) {
 }
 // Closed captions (Facebook can't auto-caption reels with no speech). Never fails the post.
 async function fbCaptions(videoId, pt) {
-  const file = `${dir}/captions.en_US.srt`;
+  // With the owner's opener the captions start later (captions-fb.en_US.srt, shifted to match).
+  const file = fs.existsSync(`${dir}/reel-fb.mp4`) && fs.existsSync(`${dir}/captions-fb.en_US.srt`) ? `${dir}/captions-fb.en_US.srt` : `${dir}/captions.en_US.srt`;
   if (!fs.existsSync(file)) return;
   for (let i = 0; i < 6; i++) {
     try {
@@ -322,17 +331,23 @@ async function main() {
   const kIg = idem("instagram"), kFb = idem("facebook");
   const reelCaption = { ...manifest.captions, instagram: igText(manifest.captions.instagram), facebook: fbText(manifest.captions.facebook) };
 
+  if (DRY && ONLY === "facebook") {
+    record({ platform: "facebook", type: "reel", status: "dry-run", idem: kFb, link: links.facebook || "" });
+    if (comments.facebook) record({ platform: "facebook", type: "comment", status: "dry-run", idem: idem("facebook-comment"), message: comments.facebook });
+    return;
+  }
   if (DRY) {
     if (plan.carousel) {
       record({ platform: "instagram", type: "carousel", status: "dry-run", idem: idem("instagram-carousel"), slides: ((manifest.carousel || {}).slides || []).length });
-      if (schedule.fbReelOnCarouselDays !== false) record({ platform: "facebook", type: "reel", status: "dry-run", idem: kFb, link: links.facebook || "" });
+      if (!FB_HERE) {}
+      else if (schedule.fbReelOnCarouselDays !== false) record({ platform: "facebook", type: "reel", status: "dry-run", idem: kFb, link: links.facebook || "" });
       else record({ platform: "facebook", type: "carousel", status: "dry-run", idem: idem("facebook-carousel"), note: "cover slide as a photo" });
     } else {
       record({ platform: "instagram", type: "reel", status: "dry-run", idem: kIg, trial: !!trialParams(), link: links.instagram || "" });
-      record({ platform: "facebook", type: "reel", status: "dry-run", idem: kFb, link: links.facebook || "" });
+      if (FB_HERE) record({ platform: "facebook", type: "reel", status: "dry-run", idem: kFb, link: links.facebook || "" });
     }
     if (comments.instagram) record({ platform: "instagram", type: "comment", status: "dry-run", idem: idem("instagram-comment"), message: comments.instagram });
-    if (comments.facebook) record({ platform: "facebook", type: "comment", status: "dry-run", idem: idem("facebook-comment"), message: comments.facebook });
+    if (comments.facebook && FB_HERE) record({ platform: "facebook", type: "comment", status: "dry-run", idem: idem("facebook-comment"), message: comments.facebook });
     record({ platform: "tiktok", type: "reel", status: "dry-run", idem: idem("tiktok") });
     if (plan.image) record({ platform: "instagram", type: "image", status: "dry-run", idem: idem("instagram-image") });
     return;
@@ -344,8 +359,16 @@ async function main() {
   // Idempotency is per platform: a rerun after a partial failure posts only what is still missing.
   const doneIg = posted(kIg), doneFb = posted(kFb);
   if (doneIg && doneFb) { console.log("Already posted today on Instagram and Facebook (idempotency); skipping."); }
-  if (!reelUrl || !coverUrl) { console.error("REEL_URL / COVER_URL are not set; the APIs need a public URL. Falling back."); }
+  if (OTHERS_HERE && (!reelUrl || !coverUrl)) { console.error("REEL_URL / COVER_URL are not set; the APIs need a public URL. Falling back."); }
 
+  if (OTHERS_HERE) await postOthers(igId, pt, kIg, reelCaption);
+  if (FB_HERE && process.env.FORCE_REEL !== "1") await postFacebook(pt, kFb, doneFb, reelCaption);
+  else if (!FB_HERE) console.log(`[facebook] posted by the separate Facebook Reel run (PUBLISH_PLATFORM=${ONLY}); skipping here.`);
+  if (OTHERS_HERE && process.env.FORCE_REEL !== "1") await postTiktok();
+}
+
+async function postOthers(igId, pt, kIg, reelCaption) {
+  const doneIg = posted(kIg);
   // Instagram Reel (not on carousel days, which post the carousel instead)
   if (plan.carousel) await postCarouselDay(igId, pt);
   else if (doneIg) console.log("[instagram] reel already posted today; skipping.");
@@ -360,9 +383,15 @@ async function main() {
     }
   } else { record({ platform: "instagram", type: "reel", status: "skipped", idem: kIg, error: "no Instagram Business account" }); }
   await firstComments("instagram", pt).catch((e) => console.log("[instagram] comments:", e.message));
-
   // FORCE_REEL=1 is a manual Instagram-only test: no Facebook, image or TikTok posts.
   if (process.env.FORCE_REEL === "1") { console.log("FORCE_REEL: Instagram Reel only; skipping Facebook, image and TikTok."); return; }
+  // Optional image post on Instagram on the configured weekdays.
+  if (plan.image && imageUrl && igId && !posted(idem("instagram-image"))) {
+    try { const id = await igImage(igId, pt, reelCaption.instagram); record({ platform: "instagram", type: "image", status: "posted", postId: id, idem: idem("instagram-image") }); } catch (e) { record({ platform: "instagram", type: "image", status: "failed", idem: idem("instagram-image"), error: String(e.message || e).slice(0, 300) }); }
+  }
+}
+
+async function postFacebook(pt, kFb, doneFb, reelCaption) {
 
   // Facebook Page Reel, every day. Reels reach far beyond followers on Facebook; a still photo does not.
   // On carousel days Instagram gets the carousel and Facebook still gets the Reel, unless
@@ -375,7 +404,8 @@ async function main() {
   else if (!fbReelToday) await postCarouselFb(pt);
   else if (doneFb) console.log("[facebook] reel already posted today; skipping.");
   else try {
-    if (!reelUrl) throw new Error("no public REEL_URL");
+    // Facebook uploads the file itself; only the old combined run insisted on the public URL.
+    if (!reelUrl && ONLY !== "facebook") throw new Error("no public REEL_URL");
     const id = await fbReel(pt, reelCaption.facebook);
     record({ platform: "facebook", type: "reel", status: "posted", postId: id, idem: kFb, link: links.facebook || "" });
   } catch (e) {
@@ -384,16 +414,14 @@ async function main() {
   }
 
   // Optional image post on the configured weekdays (still within maxPerDay).
-  // Image posts go to both Instagram and the Facebook Page on the image days.
-  if (plan.image && imageUrl && igId && !posted(idem("instagram-image"))) {
-    try { const id = await igImage(igId, pt, reelCaption.instagram); record({ platform: "instagram", type: "image", status: "posted", postId: id, idem: idem("instagram-image") }); } catch (e) { record({ platform: "instagram", type: "image", status: "failed", idem: idem("instagram-image"), error: String(e.message || e).slice(0, 300) }); }
-  }
   if (plan.image && imageUrl && !posted(idem("facebook-image"))) {
     try { const id = await fbImage(pt, reelCaption.facebook); record({ platform: "facebook", type: "image", status: "posted", postId: id, idem: idem("facebook-image") }); } catch (e) { record({ platform: "facebook", type: "image", status: "failed", idem: idem("facebook-image"), error: String(e.message || e).slice(0, 300) }); }
   }
 
   await firstComments("facebook", pt).catch((e) => console.log("[facebook] comments:", e.message));
+}
 
+async function postTiktok() {
   // TikTok
   if (posted(idem("tiktok"))) console.log("[tiktok] already posted today; skipping.");
   else try {

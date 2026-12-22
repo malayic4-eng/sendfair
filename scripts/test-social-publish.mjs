@@ -8,7 +8,10 @@
 //  - idempotency: a rerun posts nothing twice;
 //  - carousel days: Instagram carousel + comment, Facebook Reel + comment;
 //  - FORCE_REEL: Instagram only;
-//  - DRY_RUN logs and calls nothing.
+//  - DRY_RUN logs and calls nothing;
+//  - Facebook on its own (22 Dec 2026): PUBLISH_PLATFORM=others posts nothing to Facebook, and
+//    PUBLISH_PLATFORM=facebook posts only the Facebook Reel and its comment, from reels/<date>/facebook/.
+// The cases above it run with PUBLISH_PLATFORM=all (the old single run).
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -78,7 +81,7 @@ let runN = 0;
 async function run(dir, graph, env = {}) {
   const realFetch = globalThis.fetch;
   const saved = {};
-  const vars = { FB_PAGE_ID: "PAGE1", FB_PAGE_TOKEN: "USER_TOKEN", R2_PUBLIC_BASE: "https://r2.example", REEL_URL: "https://r2.example/reel.mp4", COVER_URL: "https://r2.example/cover.png", IMAGE_URL: "https://r2.example/image.png", COMMENT_RETRY_MS: "0", DRY_RUN: "0", FORCE_REEL: "0", TIKTOK_ACCESS_TOKEN: "", ...env };
+  const vars = { FB_PAGE_ID: "PAGE1", FB_PAGE_TOKEN: "USER_TOKEN", R2_PUBLIC_BASE: "https://r2.example", REEL_URL: "https://r2.example/reel.mp4", COVER_URL: "https://r2.example/cover.png", IMAGE_URL: "https://r2.example/image.png", COMMENT_RETRY_MS: "0", DRY_RUN: "0", FORCE_REEL: "0", TIKTOK_ACCESS_TOKEN: "", PUBLISH_PLATFORM: "all", ...env };
   for (const [k, v] of Object.entries(vars)) { saved[k] = process.env[k]; process.env[k] = v; }
   const log = console.log;
   console.log = () => {};
@@ -221,6 +224,41 @@ const linkInCommentNow = () => JSON.parse(fs.readFileSync("data/social/schedule.
   ok(fin && !URL_RE.test(linkInCommentNow() ? fin.body.description : "") && (linkInCommentNow() || !fin.body.description.includes("first comment")), "old manifest: Facebook description is consistent with where the link goes");
   const igCont = g.calls.find((c) => c.path.endsWith("/IG1/media") && c.body.media_type === "REELS");
   ok(igCont && igCont.body.caption.includes(plan.reel.links.instagram), "old manifest: Instagram caption keeps its link");
+}
+
+// 7. Facebook separated (22 Dec 2026): the Daily Reel run ("others") never touches Facebook.
+{
+  const { dir } = setup("2026-11-18T12:00:00Z", { carousel: false });
+  const g = fakeGraph();
+  const log = await run(dir, g, { PUBLISH_PLATFORM: "others" });
+  ok(!g.calls.some((c) => /video_reels|\/PAGE1\/photos|\/VID\d+\/comments/.test(c.path)), "others run: no Facebook Reel, photo or comment");
+  ok(log.some((a) => a.platform === "instagram" && a.type === "reel" && a.status === "posted"), "others run: Instagram Reel still posted");
+  ok(log.some((a) => a.platform === "tiktok"), "others run: TikTok still handled");
+  ok(!log.some((a) => a.platform === "facebook"), "others run: nothing logged for Facebook");
+}
+// 8. The Facebook Reel run: Facebook only, from its own folder, no public URL needed.
+{
+  const { dir, plan } = setup("2026-11-18T12:00:00Z", { carousel: false });
+  const src = path.join(dir, "data/social/reels", plan.date);
+  const fb = path.join(src, "facebook");
+  fs.mkdirSync(fb, { recursive: true });
+  fs.copyFileSync(path.join(src, "manifest.json"), path.join(fb, "manifest.json"));
+  fs.writeFileSync(path.join(fb, "reel-fb.mp4"), Buffer.alloc(4096, 2));
+  fs.rmSync(path.join(src, "manifest.json"));
+  const g = fakeGraph();
+  const log = await run(dir, g, { PUBLISH_PLATFORM: "facebook", REEL_URL: "", COVER_URL: "", IMAGE_URL: "" });
+  const up = g.calls.find((c) => c.host === "rupload.facebook.com");
+  ok(!!finishCall(g.calls) && !!up, "facebook run: Facebook Reel uploaded");
+  ok(!g.calls.some((c) => /\/IG1\//.test(c.path) || c.host === "open.tiktokapis.com"), "facebook run: no Instagram or TikTok call");
+  ok(log.some((a) => a.platform === "facebook" && a.type === "reel" && a.status === "posted"), "facebook run: Reel logged as posted");
+  ok(log.some((a) => a.platform === "facebook" && a.type === "comment" && a.status === "posted"), "facebook run: first comment with the link");
+  ok(!log.some((a) => a.platform !== "facebook"), "facebook run: nothing logged for other platforms");
+  const fin = finishCall(g.calls);
+  ok(fin && !URL_RE.test(fin.body.description) && !/Share this|Follow us everywhere/.test(fin.body.description), "facebook run: caption has no link and no share/follow lines");
+  // A rerun posts nothing twice.
+  const g2 = fakeGraph();
+  await run(dir, g2, { PUBLISH_PLATFORM: "facebook", REEL_URL: "", COVER_URL: "", IMAGE_URL: "" });
+  ok(!finishCall(g2.calls), "facebook run: rerun doesn't post again");
 }
 
 console.log(`social-publish test: ${checks - fails.length}/${checks} checks passed`);

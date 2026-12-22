@@ -121,7 +121,25 @@ export function formatTrends(trends) {
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+// Facebook warning (22 Dec 2026, owner chose the reach fix): Facebook views fell from tens per Reel to
+// 1–3 in mid-December and no report said so. Warn when this week's Facebook posts average under half
+// of the three weeks before, or under 10 views. Needs 3 measured posts this week.
+export function facebookAlert(posts7, posts28) {
+  const views = (p) => (p.metrics || {}).views ?? (p.metrics || {}).reach;
+  const fb = (list) => list.filter((p) => p.platform === "facebook" && p.type !== "comment" && Number.isFinite(views(p)));
+  const keys7 = new Set(posts7.map((p) => `${p.platform}:${p.postId}`));
+  const now = fb(posts7), before = fb(posts28.filter((p) => !keys7.has(`${p.platform}:${p.postId}`)));
+  if (now.length < 3) return null;
+  const avg = (l) => l.reduce((a, p) => a + views(p), 0) / l.length;
+  const a7 = avg(now), aBefore = before.length >= 3 ? avg(before) : null;
+  const dropped = aBefore != null && aBefore > 0 && a7 < aBefore / 2;
+  if (!dropped && a7 >= 10) return null;
+  const r = (x) => (x >= 10 ? Math.round(x) : Math.round(x * 10) / 10);
+  return `Facebook warning: this week's ${now.length} Facebook posts averaged ${r(a7)} views${aBefore != null ? `, against ${r(aBefore)} in the three weeks before` : ""}. Facebook is showing them to very few people. Check average watch time in Business Suite, and the Page status in the Professional dashboard.`;
+}
+
 export function performanceSection({ posts7, posts28, issues, weights, trends }) {
+  const fbWarn = facebookAlert(posts7, posts28);
   const typed = (list) => list.map((p) => ({ ...p, contentType: contentType(p.template) }));
   posts7 = typed(posts7); posts28 = typed(posts28);
   const fmt = (v) => (v == null ? "n/a" : Number(v).toLocaleString("en"));
@@ -138,17 +156,17 @@ export function performanceSection({ posts7, posts28, issues, weights, trends })
   if (w.length && weights.typeFloors) w.push(`minimum share: ${Object.entries(weights.typeFloors).map(([k, v]) => `${k} ${Math.round(v * 100)}%`).join(", ")}`);
   const trendItems = trends ? formatTrends(trends) : [];
 
-  let text = `\nWhat to do more of: ${more}\n\nTop posts this week:\n${top.map((t) => `${t.text}${t.url ? ` — ${t.url}` : ""}`).join("\n") || "No measured posts yet."}\n`;
+  let text = `${fbWarn ? `\n${fbWarn}\n` : ""}\nWhat to do more of: ${more}\n\nTop posts this week:\n${top.map((t) => `${t.text}${t.url ? ` — ${t.url}` : ""}`).join("\n") || "No measured posts yet."}\n`;
   for (const s of sections) text += `\n${s.title}:\n${s.rows.map((r) => `- ${r}`).join("\n") || "- no posts"}\n`;
   if (w.length) text += `\nTemplate weights for the next 4 weeks: ${w.join(", ")} (others 1.0)\n`;
   if (trendItems.length) text += `\nTrending in your niche:\n${trendItems.map((t) => `- ${t.text}${t.url ? ` — ${t.url}` : ""}`).join("\n")}\n`;
   if (issues.length) text += `\nMissing permissions or API errors (metrics may be incomplete):\n${issues.map((i) => `- ${i}`).join("\n")}\n`;
 
-  let html = `<p><strong>What to do more of:</strong> ${esc(more)}</p>`;
+  let html = (fbWarn ? `<p><strong>${esc(fbWarn)}</strong></p>` : "") + `<p><strong>What to do more of:</strong> ${esc(more)}</p>`;
   html += `<p><strong>Top posts this week</strong></p><ol>${top.map((t) => `<li>${esc(t.text.replace(/^\d+\.\s*/, ""))}${t.url ? ` — <a href="${esc(t.url)}">open</a>` : ""}</li>`).join("") || "<li>No measured posts yet.</li>"}</ol>`;
   for (const s of sections) html += `<p><strong>${esc(s.title)}</strong></p><ul>${s.rows.map((r) => `<li>${esc(r)}</li>`).join("") || "<li>no posts</li>"}</ul>`;
   if (w.length) html += `<p>Template weights for the next 4 weeks: ${esc(w.join(", "))} (others 1.0).</p>`;
   if (trendItems.length) html += `<p><strong>Trending in your niche</strong></p><ul>${trendItems.map((t) => `<li>${t.url ? `<a href="${esc(t.url)}">${esc(t.text)}</a>` : esc(t.text)}</li>`).join("")}</ul>`;
   if (issues.length) html += `<p><strong>Missing permissions or API errors</strong> (metrics may be incomplete):</p><ul>${issues.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
-  return { text, html, more, top };
+  return { text, html, more, top, fbWarn };
 }

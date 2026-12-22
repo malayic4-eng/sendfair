@@ -109,7 +109,8 @@ jobs:
         env:
           DRY_RUN: "1"
         run: node scripts/social-publish.mjs
-      - name: Publish to Instagram, Facebook and (if enabled) TikTok
+      # Facebook posts from its own workflow (facebook-reel.yml) while schedule.fbSeparateRun is true.
+      - name: Publish to Instagram and (if enabled) TikTok
         if: ${{ vars.R2_PUBLIC_BASE != '' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)) }}
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
