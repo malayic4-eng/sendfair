@@ -16,6 +16,7 @@ import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
 import { postDate, rotationState, countryOfRoute } from "./social-content.mjs";
+import { mode, slotTime, nairobiClock, now as clockNow, sleepUntil, queueToWorker, syncFromWorker, FB_LEAD_MS, QUEUE_LEAD_MS, MAX_WAIT_MS } from "./social-slot.mjs";
 
 const require = createRequire(import.meta.url);
 const R = require("../src/rank.js");
@@ -284,7 +285,7 @@ async function render(plan) {
 
 // ---------- publish ----------
 async function publish() {
-  const date = postDate();
+  const date = postDate(new Date(clockNow()));
   const dir = `data/social/carousels/${date}`;
   const m = read(`${dir}/manifest.json`);
   const logPath = "data/social/log.json";
@@ -296,7 +297,8 @@ async function publish() {
   const base = process.env.R2_PUBLIC_BASE || "";
   const urls = m.slidesFiles.map((f) => `${base}/social/${m.date}/carousel/${f}`);
   const idem = (k) => createHash("sha256").update(`${k}|${m.route}|${m.date}|${m.template}`).digest("hex").slice(0, 16);
-  const posted = (k) => (log.attempts || []).some((a) => a.idem === k && a.status === "posted");
+  // "queued"/"scheduled": handed over for 19:30 Nairobi (scripts/social-slot.mjs), so done for this run.
+  const posted = (k) => (log.attempts || []).some((a) => a.idem === k && ["posted", "queued", "scheduled"].includes(a.status));
   const record = (a) => { log.attempts.push({ at: new Date().toISOString(), date: m.date, template: m.template, route: m.route, ...a }); fs.writeFileSync(logPath, JSON.stringify(log, null, 1) + "\n"); console.log(`[${a.platform}] ${a.type}: ${a.status}${a.error ? " — " + a.error : ""}`); };
   const kIg = idem("instagram-carousel"), kFb = idem("facebook-carousel");
   if (DRY) { record({ platform: "instagram", type: "carousel", status: "dry-run", idem: kIg, slides: urls.length }); record({ platform: "facebook", type: "carousel", status: "dry-run", idem: kFb, slides: urls.length }); return; }
@@ -306,6 +308,12 @@ async function publish() {
   try { const acc = await g(`me/accounts?access_token=${token}`); const pg = (acc.data || []).find((x) => String(x.id) === String(pageId)); if (pg && pg.access_token) pt = pg.access_token; } catch (e) { console.log("page token lookup:", e.message); }
   let igId = process.env.IG_USER_ID || null;
   try { const d = await g(`${pageId}?fields=instagram_business_account&access_token=${pt}`); igId = (d.instagram_business_account && d.instagram_business_account.id) || igId; } catch {}
+  const cm = m.comments || { facebook: `Full guide 👉 ${m.url}?ref=fb\n\n${m.comment || ""}`.trim(), instagram: `Full guide 👉 ${m.url}?ref=ig\n\n${m.comment || ""}`.trim() };
+  // Owner (23 Dec 2026): every post goes out at 19:30 Nairobi. Bring in what the site published on
+  // earlier days first.
+  try { const n = await syncFromWorker(log, record, { pageId, token: pt, only: (a) => String(a.template || "").startsWith("carousel-") }); if (n) console.log(`Synced ${n} posts the site published at 19:30.`); } catch (e) { console.log("sync:", e.message); }
+  const slot = slotTime(m.date);
+  const sched = { scheduledFor: new Date(slot).toISOString() };
   const wait = async (id) => { for (let i = 0; i < 36; i++) { const st = await g(`${id}?fields=status_code&access_token=${pt}`); if (st.status_code === "FINISHED") return; if (st.status_code === "ERROR" || st.status_code === "EXPIRED") throw new Error(JSON.stringify(st)); await new Promise((r) => setTimeout(r, 5000)); } throw new Error("not finished " + id); };
   if (posted(kIg)) console.log("[instagram] carousel already posted today; skipping.");
   else if (igId) {
@@ -315,8 +323,20 @@ async function publish() {
       for (const c of children) await wait(c);
       const parent = await g(`${igId}/media`, { media_type: "CAROUSEL", children: children.join(","), caption: m.captions.instagram, access_token: pt });
       await wait(parent.id);
-      const pub = await g(`${igId}/media_publish`, { creation_id: parent.id, access_token: pt });
-      record({ platform: "instagram", type: "carousel", status: "posted", postId: pub.id, idem: kIg, slides: children.length });
+      // Instagram has no scheduling: the Worker publishes the ready container at 19:30:00 Nairobi.
+      let md = mode(m.date, QUEUE_LEAD_MS);
+      let queued = false;
+      if (md === "schedule") {
+        const q = await queueToWorker({ date: m.date, pageId, token: pt, items: [{ key: "instagram-carousel", platform: "instagram", action: "publish", igUserId: igId, creationId: parent.id, comment: cm.instagram || "" }] });
+        if (q.ok) { queued = true; record({ platform: "instagram", type: "carousel", status: "queued", idem: kIg, slotKey: "instagram-carousel", containerId: parent.id, slides: children.length, link: `${m.url}?ref=ig`, ...sched }); console.log(`[instagram] carousel ready; the site publishes it at ${nairobiClock(slot)} Nairobi.`); }
+        else if (slot - clockNow() > MAX_WAIT_MS) throw new Error(`${q.error}; too early to wait in this run, the next run tries again`);
+        else md = "wait";
+      }
+      if (!queued) {
+        if (md === "wait") { console.log(`[instagram] waiting until ${nairobiClock(slot)} Nairobi`); await sleepUntil(slot); }
+        const pub = await g(`${igId}/media_publish`, { creation_id: parent.id, access_token: pt });
+        record({ platform: "instagram", type: "carousel", status: "posted", postId: pub.id, idem: kIg, slides: children.length });
+      }
     } catch (e) { record({ platform: "instagram", type: "carousel", status: "failed", idem: kIg, error: String(e.message || e).slice(0, 300) }); }
   } else record({ platform: "instagram", type: "carousel", status: "skipped", idem: kIg, error: "no Instagram Business account" });
   // Facebook: a multi-photo post (each slide uploaded unpublished, then one feed post that attaches them).
@@ -330,13 +350,20 @@ async function publish() {
       for (const u of urls.slice(0, 10)) media.push((await g(`${pageId}/photos`, { url: u, published: "false", access_token: pt })).id);
       const body = { message: m.captions.facebook, access_token: pt };
       media.forEach((id, i) => { body[`attached_media[${i}]`] = JSON.stringify({ media_fbid: id }); });
+      // Facebook's own scheduler publishes it at 19:30 Nairobi (needs 10+ minutes' notice).
+      const md = mode(m.date, FB_LEAD_MS);
+      if (md === "wait") await sleepUntil(slot);
+      if (md === "schedule") Object.assign(body, { published: "false", scheduled_publish_time: String(Math.floor(slot / 1000)) });
       const post = await g(`${pageId}/feed`, body);
-      record({ platform: "facebook", type: "carousel", status: "posted", postId: post.id, idem: kFb, slides: media.length });
+      if (md === "schedule") {
+        record({ platform: "facebook", type: "carousel", status: "scheduled", postId: post.id, idem: kFb, slotKey: "facebook-carousel", slides: media.length, link: `${m.url}?ref=fb`, ...sched });
+        const q = await queueToWorker({ date: m.date, pageId, token: pt, items: [{ key: "facebook-carousel", platform: "facebook", action: "comment", objectId: post.id, comment: cm.facebook || "" }] });
+        if (!q.ok) console.log(`[facebook] ${q.error}; the first comment can't be added automatically.`);
+      } else record({ platform: "facebook", type: "carousel", status: "posted", postId: post.id, idem: kFb, slides: media.length });
     } catch (e) { record({ platform: "facebook", type: "carousel", status: "failed", idem: kFb, error: String(e.message || e).slice(0, 300) }); }
   }
   // First comment with the link under each carousel (owner's rule, 12 Dec 2026: every post and
   // comment carries the link). Keyed per post, so a rerun only adds a missing comment.
-  const cm = m.comments || { facebook: `Full guide 👉 ${m.url}?ref=fb\n\n${m.comment || ""}`.trim(), instagram: `Full guide 👉 ${m.url}?ref=ig\n\n${m.comment || ""}`.trim() };
   for (const a of (log.attempts || []).filter((x) => x.date === m.date && x.template === m.template && x.type === "carousel" && x.status === "posted" && x.postId)) {
     const k = createHash("sha256").update(`comment|${a.platform}|${a.idem}|${a.postId}`).digest("hex").slice(0, 16);
     if (posted(k) || !cm[a.platform]) continue;

@@ -4,14 +4,16 @@ name: Facebook Reel
 # Facebook Reels had fallen to 1–3 views each while Instagram kept 20–130, so Facebook gets its own
 # run: the day's Reel in a look from schedule.reelThemes minus schedule.fbSkipThemes (no BREAKING/LIVE
 # look), opened by the owner's clip from assets/fb-opener/ when there is one, the link only in the
-# first comment, no share/follow lines, posted at about 20:15 Nairobi. Instagram, TikTok, YouTube and
+# first comment, no share/follow lines. Posting time (owner, 23 Dec 2026): exactly 19:30 Nairobi; the
+# run uploads the Reel early and Facebook's own scheduler publishes it at 19:30 (scheduled_publish_time). Instagram, TikTok, YouTube and
 # the carousels stay in the Daily Reel and Service carousel workflows, exactly as before
 # (schedule.fbSeparateRun keeps Facebook out of those).
 on:
   schedule:
-    # GitHub has been starting scheduled runs 3–6 hours late, so this one is scheduled early and waits
-    # until schedule.postNotBeforeUtc (17:15 UTC, 20:15 Nairobi) before it builds and posts.
-    - cron: "45 13 * * *"
+    # GitHub starts scheduled runs late (3–6.5 h seen) or drops them, so there are four tries from
+    # 12:20 Nairobi; the first one uploads the Reel and schedules it with Facebook for 19:30 Nairobi
+    # (it needs 10+ minutes' notice). A run that is later than that posts straight away.
+    - cron: "20 9,11,13,15 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -22,29 +24,38 @@ on:
         description: Look to use instead of the day's turn (captions, meme, scrapbook); empty = the day's turn
         type: string
         default: ""
+      post_now:
+        description: Post straight away instead of at 19:30 Nairobi (every post normally goes out at 19:30)
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
-concurrency:
-  group: social-facebook
-  cancel-in-progress: false
-
 jobs:
-  facebook:
+  # Several runs a day (GitHub starts scheduled runs late or drops them); only the first one that
+  # finds the day's post not yet prepared does the work.
+  check:
     runs-on: ubuntu-latest
-    # The wait can be up to ~3.5 h.
-    timeout-minutes: 330
+    outputs:
+      go: ${{ steps.due.outputs.go }}
     steps:
-      # Scheduled runs only: wait until the posting time (manual runs start at once). A run that GitHub
-      # starts late posts straight away. Before checkout, so the rates and log are fresh when it posts.
-      - name: Wait for the posting time
-        if: ${{ github.event_name == 'schedule' }}
-        run: |
-          target=$(curl -sSf "https://raw.githubusercontent.com/${{ github.repository }}/main/data/social/schedule.json" | python3 -c 'import json,re,sys; t=str(json.load(sys.stdin).get("postNotBeforeUtc","17:15")); print(t if re.fullmatch(r"[01][0-9]:[0-5][0-9]|2[0-3]:[0-5][0-9]", t) else "17:15")' || echo "17:15")
-          now=$(date -u +%s); goal=$(date -u -d "today $target" +%s)
-          # Only from midday UTC on: a run that GitHub starts after midnight UTC posts at once.
-          if [ "$(date -u +%H)" -ge 12 ] && [ "$now" -lt "$goal" ]; then echo "Waiting $(( (goal-now)/60 )) min until $target UTC"; sleep $(( goal-now )); else echo "Already past $target UTC; posting now"; fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: due
+        run: node scripts/social-due.mjs facebook
+  facebook:
+    needs: check
+    if: ${{ needs.check.outputs.go == 'true' }}
+    runs-on: ubuntu-latest
+    # A run that starts a few minutes before 19:30 waits and posts on the minute itself.
+    timeout-minutes: 345
+    concurrency:
+      group: social-facebook
+      cancel-in-progress: false
+    steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -88,6 +99,7 @@ jobs:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           FB_GRAPH_VERSION: v22.0
           DRY_RUN: "0"
+          POST_NOW: ${{ github.event_name == 'workflow_dispatch' && inputs.post_now && '1' || '0' }}
         run: node scripts/social-publish.mjs
       - name: Keep the Facebook Reel (30 days)
         uses: actions/upload-artifact@v4
