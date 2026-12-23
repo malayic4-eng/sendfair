@@ -37,9 +37,10 @@ import sitePhotos from "../data/site-photos.json";
 import { parseImgPath, sourceUrl } from "./site-photos.mjs";
 import { handleSocialAdmin, callbackBounce } from "../functions/social/admin.js";
 import { runSocialCron, SOCIAL_CRON } from "../functions/social/post.js";
+import { handleQueue as socialQueue, runSlot } from "../functions/social/slot.js";
 
 // Automatic Reel posting to TikTok and YouTube Shorts (see /admin/social).
-const SOCIAL_OPTS = { base: (config.socialMediaBase || "").replace(/\/+$/, ""), site: config.siteUrl, tiktokAudited: !!config.tiktokAudited };
+const SOCIAL_OPTS = { base: (config.socialMediaBase || "").replace(/\/+$/, ""), site: config.siteUrl, tiktokAudited: !!config.tiktokAudited, postAtUtc: config.socialPostAtUtc || "16:30" };
 
 // The newest public YouTube Short we posted (from the Worker's own posting record), for the
 // "Today's Short" card on /follow/. Public data only: video id, date and the Reel cover on R2.
@@ -52,7 +53,9 @@ async function latestShort(env) {
       const date = new Date(now + 3 * 3600e3 - i * 86400e3).toISOString().slice(0, 10);
       let rec = null;
       try { rec = JSON.parse((await kv.get(`posted:youtube:${date}`)) || "null"); } catch {}
-      if (rec && rec.status === "posted" && rec.id && (rec.privacy || "public") === "public") {
+      // A Short uploaded ahead with publishAt counts once its publish time has passed.
+      const live = (rec && (rec.privacy || "public") === "public") || (rec && rec.privacy === "scheduled" && rec.publishAt && now >= Date.parse(rec.publishAt));
+      if (rec && rec.status === "posted" && rec.id && live) {
         return new Response(JSON.stringify({ id: rec.id, date, url: `https://www.youtube.com/shorts/${rec.id}`, cover: SOCIAL_OPTS.base ? `${SOCIAL_OPTS.base}/social/${date}/cover.png` : "" }), { headers: head });
       }
     }
@@ -270,6 +273,8 @@ export default {
     if (path === "/api/reports") return request.method === "POST" ? reports.onRequestPost(context) : reports.onRequestGet(context);
     if (path === "/api/stats" && request.method === "GET") return stats.onRequestGet(context);
     if (path === "/api/latest-short" && request.method === "GET") return latestShort(env);
+    // The day's prepared posts for 19:30 Nairobi, handed over by the social workflows (slot.js).
+    if (path === "/api/social/queue") return socialQueue(request, env, { postAtUtc: SOCIAL_OPTS.postAtUtc });
     if (path === "/api/build-survey") return request.method === "POST" ? buildSurvey.onRequestPost(context, Object.keys(buildCostsData.countries || {})) : new Response("Use POST.", { status: 405 });
     if (path === "/api/alert") return request.method === "POST" ? alert.onRequestPost(context) : new Response("Use POST.", { status: 405 });
     if (path === "/api/ask" && request.method === "POST") return ask.onRequestPost(context);
@@ -295,9 +300,15 @@ export default {
   // Daily, after the morning and evening rate checks: confirmation emails and rate alerts.
   // Quote Check also purges uploads, extracted data and reports after the retention period.
   async scheduled(event, env, ctx) {
-    // Every 20 minutes in the evening: post today's Reel to TikTok / YouTube once it exists.
+    // Every 20 minutes, 08:09–21:49 UTC: the 19:30 Nairobi posting slot (owner, 23 Dec 2026). The
+    // 16:29 tick waits to 16:30:00 and publishes Instagram, then YouTube / TikTok, then the first
+    // comments (slot.js); earlier ticks upload the YouTube Short ahead with publishAt; later ticks retry.
     if (event.cron === SOCIAL_CRON) {
-      ctx.waitUntil(runSocialCron(env, SOCIAL_OPTS).then((r) => console.log("social", JSON.stringify(r))).catch((e) => console.log("social failed", e && e.message)));
+      const now = Date.now();
+      const others = () => runSocialCron(env, { ...SOCIAL_OPTS, now: Date.now() });
+      ctx.waitUntil(runSlot(env, { now, afterPublish: others, postAtUtc: SOCIAL_OPTS.postAtUtc })
+        .then(async (r) => { if (r && r.slot === "before") r.social = await runSocialCron(env, { ...SOCIAL_OPTS, now }); console.log("social", JSON.stringify(r)); })
+        .catch((e) => console.log("social failed", e && e.message)));
       return;
     }
     // The 03:00 UTC run is only the Quote Check purge; rate alerts keep their two daily runs.
