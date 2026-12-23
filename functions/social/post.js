@@ -6,10 +6,16 @@ import {
   nairobiDate, getPosted, putPosted, getSettings, getTokens, putTokens, putJSON, getJSON,
   cleanError, LABEL, PLATFORMS, MAX_AUTO_ATTEMPTS, STALE_MS
 } from "./store.js";
+import { slotTime } from "./slot.js";
 
-// 20:00–23:40 Nairobi (17–20 UTC; to 20:59 UTC since the Reel moved to ~20:30 Nairobi, 9 Dec 2026): evening in the UK and Europe, afternoon in the US, when most of
-// the diaspora audience is online.
-export const SOCIAL_CRON = "*/20 17-20 * * *";
+// Every 20 minutes, 08:09–21:49 UTC (owner, 23 Dec 2026: every post at exactly 19:30 Nairobi =
+// config.socialPostAtUtc 16:30 UTC). Before the slot the only job is to upload the YouTube Short
+// with publishAt 16:30, so YouTube itself makes it public on the minute. The 16:29 tick waits to
+// 16:30:00 (slot.js) and then posts Instagram, TikTok and anything YouTube still needs; the ticks
+// after it retry what failed. TikTok has no scheduling, so it is only posted from 16:30.
+export const SOCIAL_CRON = "9,29,49 8-21 * * *";
+// Upload ahead with publishAt only when the slot is at least this far off.
+const YT_LEAD_MS = 15 * 60 * 1000;
 const TT = "https://open.tiktokapis.com";
 const MAX_SINGLE_CHUNK = 64 * 1024 * 1024;
 const sleepDefault = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -132,7 +138,8 @@ async function postYouTube(env, ctx) {
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": String(size) },
     body: JSON.stringify({
       snippet: { title, description: ytClean(cap.description, 4900), categoryId: "22", tags, defaultLanguage: cap.language || "en", defaultAudioLanguage: cap.language || "en" },
-      status: { privacyStatus: "public", selfDeclaredMadeForKids: false },
+      // publishAt (owner, 23 Dec 2026): YouTube keeps it private and makes it public at 19:30 Nairobi.
+      status: ctx.publishAt ? { privacyStatus: "private", publishAt: ctx.publishAt, selfDeclaredMadeForKids: false } : { privacyStatus: "public", selfDeclaredMadeForKids: false },
       ...(hasLoc ? { localizations: loc } : {})
     })
   });
@@ -152,10 +159,13 @@ async function postYouTube(env, ctx) {
     if (tok && tok.name !== channel) { tok.name = channel; await putTokens(kv, "youtube", tok); }
   }
   const privacy = (j.status && j.status.privacyStatus) || "public";
-  const extras = await youtubeExtras(env, { token, cap, base, date, fetchImpl, videoId: j.id, dir });
+  const scheduled = !!(ctx.publishAt && j.status && j.status.publishAt);
+  // A comment can't go on a video that isn't public yet: it waits for the publish time (retried then).
+  const extras = await youtubeExtras(env, { token, cap, base, date, fetchImpl, videoId: j.id, dir, only: scheduled ? EXTRA_STEPS.filter((x) => x !== "comment") : EXTRA_STEPS });
+  if (scheduled && extras && !extras.skipped && cap.comment) extras.comment = "pending: after the publish time";
   return {
-    id: j.id, url: cap.shorts === false ? `https://youtube.com/watch?v=${j.id}` : `https://youtube.com/shorts/${j.id}`, privacy, extras,
-    note: privacy === "public" ? "" : `YouTube set the video to ${privacy}. Unverified Google Cloud projects may only upload private videos until the project passes YouTube's API audit.`
+    id: j.id, url: cap.shorts === false ? `https://youtube.com/watch?v=${j.id}` : `https://youtube.com/shorts/${j.id}`, privacy: scheduled ? "scheduled" : privacy, ...(scheduled ? { publishAt: ctx.publishAt } : {}), extras,
+    note: scheduled ? `Goes public at ${ctx.publishAt.slice(11, 16)} UTC.` : privacy === "public" ? "" : `YouTube set the video to ${privacy}. Unverified Google Cloud projects may only upload private videos until the project passes YouTube's API audit.`
   };
 }
 
@@ -234,25 +244,30 @@ export async function youtubeExtras(env, { token, cap, base, date, fetchImpl, vi
   return out;
 }
 // Steps from an earlier run that failed (for example the comment, while YouTube was still processing).
-async function retryYouTubeExtras(env, { base, now, fetchImpl }) {
+// kind "youtube-weekly": the Sunday long video (its comment waits for the publish time too).
+async function retryYouTubeExtras(env, { base, now, fetchImpl, kind = "youtube" }) {
   const kv = env.SENDFAIR_KV;
   const date = nairobiDate(now);
-  const rec = await getPosted(kv, "youtube", date);
+  const rec = await getPosted(kv, kind, date);
   if (!rec || rec.status !== "posted" || !rec.id || !rec.extras || rec.extras.skipped) return "";
-  const failed = EXTRA_STEPS.filter((s) => String(rec.extras[s] || "").startsWith("failed"));
+  // A scheduled Short: its comment waits until a minute after it goes public.
+  if (rec.publishAt && now < Date.parse(rec.publishAt) + 60 * 1000) return "";
+  const failed = EXTRA_STEPS.filter((s) => /^(failed|pending)/.test(String(rec.extras[s] || "")));
   if (!failed.length || (rec.extraRetries || 0) >= 3) return "";
   let manifest;
-  try { manifest = await (await fetchImpl(`${base}/social/${date}/manifest.json?t=${now}`)).json(); } catch { return ""; }
+  const dir = kind === "youtube-weekly" ? `social/weekly/${date}` : `social/${date}`;
+  try { manifest = await (await fetchImpl(`${base}/${dir}/manifest.json?t=${now}`)).json(); } catch { return ""; }
   const token = await accessToken(kv, "youtube", { now, fetchImpl });
   if (!token) return "";
-  const again = await youtubeExtras(env, { token, cap: (manifest.captions && manifest.captions.youtube) || {}, base, date, fetchImpl, videoId: rec.id, only: failed });
-  await putPosted(kv, "youtube", date, { ...rec, extras: { ...rec.extras, ...again }, extraRetries: (rec.extraRetries || 0) + 1 });
+  const cap = kind === "youtube-weekly" ? manifest.youtube || {} : (manifest.captions && manifest.captions.youtube) || {};
+  const again = await youtubeExtras(env, { token, cap, base, date, fetchImpl, videoId: rec.id, only: failed, dir });
+  await putPosted(kv, kind, date, { ...rec, extras: { ...rec.extras, ...again }, extraRetries: (rec.extraRetries || 0) + 1 });
   return "extras retried: " + JSON.stringify(again);
 }
 
 // Runs one platform for today's Nairobi date. Returns {status, message}; status is one of
 // posted | failed | skipped. Never throws.
-export async function postPlatform(env, p, { manual = false, base, now = Date.now(), fetchImpl = fetch, sleep = sleepDefault, tiktokAudited = false } = {}) {
+export async function postPlatform(env, p, { manual = false, base, now = Date.now(), fetchImpl = fetch, sleep = sleepDefault, tiktokAudited = false, publishAt = "" } = {}) {
   const kv = env.SENDFAIR_KV;
   if (!kv) return { status: "skipped", message: "Storage (SENDFAIR_KV) is not connected." };
   if (!PLATFORMS.includes(p)) return { status: "skipped", message: "Unknown platform." };
@@ -295,7 +310,7 @@ export async function postPlatform(env, p, { manual = false, base, now = Date.no
   // Claim the day before any upload starts, so a parallel run can't post twice.
   await putPosted(kv, p, date, { status: "in-progress", attempts, startedAt: now, manual });
   try {
-    const out = await (p === "tiktok" ? postTikTok : postYouTube)(env, { token, manifest, base, date, fetchImpl, sleep, tiktokAudited });
+    const out = await (p === "tiktok" ? postTikTok : postYouTube)(env, { token, manifest, base, date, fetchImpl, sleep, tiktokAudited, publishAt: p === "youtube" ? publishAt : "" });
     await putPosted(kv, p, date, { status: "posted", attempts, manual, postedAt: Date.now(), ...out });
     return { status: "posted", message: `Posted to ${LABEL[p]}${out.note ? ". " + out.note : "."}` };
   } catch (e) {
@@ -307,7 +322,7 @@ export async function postPlatform(env, p, { manual = false, base, now = Date.no
 
 // Weekly long video (scripts/weekly-video.mjs, rendered on Sundays into social/weekly/<date>/):
 // uploaded once, the same evening window as the Shorts. Quiet when there is no video that day.
-export async function postYouTubeWeekly(env, { manual = false, base, now = Date.now(), fetchImpl = fetch, sleep = sleepDefault } = {}) {
+export async function postYouTubeWeekly(env, { manual = false, base, now = Date.now(), fetchImpl = fetch, sleep = sleepDefault, publishAt = "" } = {}) {
   const kv = env.SENDFAIR_KV;
   const date = nairobiDate(now);
   const rec = await getPosted(kv, "youtube-weekly", date);
@@ -325,7 +340,7 @@ export async function postYouTubeWeekly(env, { manual = false, base, now = Date.
   const attempts = ((rec && rec.attempts) || 0) + 1;
   await putPosted(kv, "youtube-weekly", date, { status: "in-progress", attempts, startedAt: now, manual });
   try {
-    const out = await postYouTube(env, { token, manifest, cap, base, date, fetchImpl, sleep, dir: `social/weekly/${date}`, videoNames: ["video.mp4"] });
+    const out = await postYouTube(env, { token, manifest, cap, base, date, fetchImpl, sleep, dir: `social/weekly/${date}`, videoNames: ["video.mp4"], publishAt });
     await putPosted(kv, "youtube-weekly", date, { status: "posted", attempts, manual, postedAt: Date.now(), ...out });
     return { status: "posted", message: `Weekly video posted to YouTube${out.note ? ". " + out.note : "."}` };
   } catch (e) {
@@ -339,18 +354,26 @@ export async function postYouTubeWeekly(env, { manual = false, base, now = Date.
 export async function runSocialCron(env, opts = {}) {
   const out = {};
   if (!env.SENDFAIR_KV) return out;
+  const now = opts.now || Date.now();
+  const slot = slotTime(nairobiDate(now), opts.postAtUtc);
+  // Before 19:30 Nairobi: only YouTube, uploaded ahead with publishAt (when there is time for it).
+  const before = now < slot;
+  const ahead = before && slot - now >= YT_LEAD_MS;
+  const publishAt = ahead ? new Date(slot).toISOString().replace(/\.\d{3}Z$/, "Z") : "";
   const settings = await getSettings(env.SENDFAIR_KV);
   for (const p of PLATFORMS) {
     if (!settings[p]) { out[p] = "off"; continue; }
     const tok = await getTokens(env.SENDFAIR_KV, p);
     if (!tok) { out[p] = "not connected"; continue; }
-    const r = await postPlatform(env, p, opts);
+    if (before && (p !== "youtube" || !ahead)) { out[p] = "waits for the posting time"; continue; }
+    const r = await postPlatform(env, p, { ...opts, publishAt });
     out[p] = r.status === "skipped" ? "skipped: " + r.message : r.status;
     if (p === "youtube") {
-      try { const w = await postYouTubeWeekly(env, opts); if (w.status !== "skipped") out["youtube-weekly"] = w.status + (w.status === "failed" ? ": " + w.message : ""); } catch (e) { out["youtube-weekly"] = "failed: " + cleanError(e); }
+      try { const w = await postYouTubeWeekly(env, { ...opts, publishAt }); if (w.status !== "skipped") out["youtube-weekly"] = w.status + (w.status === "failed" ? ": " + w.message : ""); } catch (e) { out["youtube-weekly"] = "failed: " + cleanError(e); }
     }
     if (p === "youtube" && r.status === "skipped") {
-      try { const x = await retryYouTubeExtras(env, { base: opts.base, now: opts.now || Date.now(), fetchImpl: opts.fetchImpl || fetch }); if (x) out[p] += "; " + x; } catch (e) { out[p] += "; extras retry failed: " + cleanError(e); }
+      try { const x = await retryYouTubeExtras(env, { base: opts.base, now, fetchImpl: opts.fetchImpl || fetch }); if (x) out[p] += "; " + x; } catch (e) { out[p] += "; extras retry failed: " + cleanError(e); }
+      try { const x = await retryYouTubeExtras(env, { base: opts.base, now, fetchImpl: opts.fetchImpl || fetch, kind: "youtube-weekly" }); if (x) out["youtube-weekly"] = x; } catch (e) { out["youtube-weekly"] = "extras retry failed: " + cleanError(e); }
     }
   }
   return out;
