@@ -367,6 +367,17 @@ function jsonldGraph(items) {
   const graph = list.map((item) => { const { "@context": _ctx, ...rest } = item; return rest; });
   return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>`;
 }
+// Pruned page families (owner's choice, 23 Dec 2026, after the visits audit). Google showed SendFair about
+// 1,000 times a day until 26 Nov 2026, then about 20 a day, right after its November core update hit sites
+// with large sets of templated pages. These families were already hidden ("noindex") and left out of the
+// sitemap, but they were still built and linked, so Google kept spending its visits on ~1,350 pages it
+// could not show. They are no longer built at all; the Worker sends their old addresses to the closest
+// page that exists (src/gone-redirects.mjs). Set a family back to false to build it again.
+//   amountPages: /send-money/<route>/<amount>/ (459) -> the route page with ?amount=
+//   compare: /compare/<a>-vs-<b>/ and /compare/<a>-vs-<b>/<route>/ (797) -> route page / provider review
+//   monthlyGuides: /guides/best-way-to-send-money/<route>/ (43) -> the route page
+//   questions: /questions/<slug>/ (55) -> the route, house cost or guides page
+const PRUNE = { amountPages: true, compare: true, monthlyGuides: true, questions: true };
 function head({ title, description, canonical, prefix, jsonld = [], noindex = false, og = "home", ogType = "website", alternates = [], extraCss = [] }) {
   // AdSense's ad script loads only after the visitor accepts optional cookies (see src/app.js), so the
   // reviewer can't see it. This meta tag (no script, no cookies) lets AdSense verify the site is ours.
@@ -479,7 +490,7 @@ function footer(prefix, lang) {
 <div><h2>${L.buildHouse}</h2><ul>${QC_ON ? `<li><a href="${link(prefix, "quote-check/")}">Quote Check</a></li>` : ""}<li><a href="${link(prefix, "cost-to-build/same-house/")}">${L.sameHouse}</a></li><li><a href="${link(prefix, "cost-to-build/material-prices/")}">${L.materialPrices}</a></li><li><a href="${link(prefix, fr ? "fr/cost-to-build/what-this-receipt-is/" : "cost-to-build/what-this-receipt-is/")}">${L.whatReceipt}</a></li>${fr ? Object.keys(buildCosts.countries || {}).filter((id) => FR_COST.has(id)).map((id) => `<li><a href="${link(prefix, `fr/cost-to-build/${id}/`)}">${esc(capFirst(frReceiver(receiverById[id] || { id, name: buildCosts.countries[id].name })))}</a></li>`).join("") : ""}<li><a href="${link(prefix, "cost-to-build/")}">${L.costToBuild}</a></li></ul></div>
 </div>
 ${footerSocials.length ? `<nav class="social" aria-label="Social media">${footerSocials.map((s) => `<a href="${esc(s.url)}" rel="noopener" target="_blank">${s.icon}<span>${s.name}</span></a>`).join("")}</nav>` : ""}
-<nav aria-label="${fr ? "Liens de pied de page" : "Footer"}"><a href="${link(prefix, "search/")}">${L.search}</a><a href="${link(prefix, "sitemap/")}">${L.allPages}</a><a href="${link(prefix, "reports/")}">${L.costIndex}</a><a href="${link(prefix, "guides/")}">${L.guides}</a>${fr ? "" : `<a href="${link(prefix, "tools/")}">Tools</a>`}${questions.some((q) => q.status === "live") ? `<a href="${link(prefix, "questions/")}">Questions</a>` : ""}<a href="${link(prefix, "flying-home/")}">${fr ? "Réserver un vol" : "Book a flight"}</a>${gulfSenders.length ? `<a href="${link(prefix, GULF_GUIDE)}">${L.fromGulf}</a>` : ""}${fr ? "" : `<a href="${link(prefix, "follow/")}">Follow us</a>`}<a href="${link(prefix, "about/")}">${L.about}</a><a href="${link(prefix, "contact/")}">${L.contact}</a><a href="${link(prefix, "methodology/")}">${L.howRank}</a><a href="${link(prefix, "disclosure/")}">${L.howMakeMoney}</a><a href="${link(prefix, "advertise/")}">${fr ? "Publicité" : "Advertise"}</a><a href="${link(prefix, "embed/")}">${L.embed}</a><a href="${link(prefix, "privacy/")}">${L.privacy}</a><a href="${link(prefix, "terms/")}">${L.terms}</a><a href="${link(prefix, "cookies/")}">${L.cookies}</a><a href="${link(prefix, "accessibility/")}">${L.accessibility}</a><button type="button" class="cookie-settings" id="sf-cookie-settings" hidden>${L.cookieSettings}</button><button type="button" class="install-btn" id="sf-install" hidden>${L.install}</button></nav>
+<nav aria-label="${fr ? "Liens de pied de page" : "Footer"}"><a href="${link(prefix, "search/")}">${L.search}</a><a href="${link(prefix, "sitemap/")}">${L.allPages}</a><a href="${link(prefix, "reports/")}">${L.costIndex}</a><a href="${link(prefix, "guides/")}">${L.guides}</a>${fr ? "" : `<a href="${link(prefix, "tools/")}">Tools</a>`}${!PRUNE.questions && questions.some((q) => q.status === "live") ? `<a href="${link(prefix, "questions/")}">Questions</a>` : ""}<a href="${link(prefix, "flying-home/")}">${fr ? "Réserver un vol" : "Book a flight"}</a>${gulfSenders.length ? `<a href="${link(prefix, GULF_GUIDE)}">${L.fromGulf}</a>` : ""}${fr ? "" : `<a href="${link(prefix, "follow/")}">Follow us</a>`}<a href="${link(prefix, "about/")}">${L.about}</a><a href="${link(prefix, "contact/")}">${L.contact}</a><a href="${link(prefix, "methodology/")}">${L.howRank}</a><a href="${link(prefix, "disclosure/")}">${L.howMakeMoney}</a><a href="${link(prefix, "advertise/")}">${fr ? "Publicité" : "Advertise"}</a><a href="${link(prefix, "embed/")}">${L.embed}</a><a href="${link(prefix, "privacy/")}">${L.privacy}</a><a href="${link(prefix, "terms/")}">${L.terms}</a><a href="${link(prefix, "cookies/")}">${L.cookies}</a><a href="${link(prefix, "accessibility/")}">${L.accessibility}</a><button type="button" class="cookie-settings" id="sf-cookie-settings" hidden>${L.cookieSettings}</button><button type="button" class="install-btn" id="sf-install" hidden>${L.install}</button></nav>
 <p>${L.disclaimer}</p>
 <p>${L.ratesBy} <a href="https://www.exchangerate-api.com" rel="noopener" target="_blank">ExchangeRate-API</a>.</p>
 <p>${L.copyright}</p>
@@ -958,6 +969,7 @@ const questionHasData = (q) => {
   return QUESTION_HAS_DATA.get(q.slug);
 };
 function peopleAlsoAsk({ prefix, country = null, sender = null, topic = "send", limit = 4 }) {
+  if (PRUNE.questions) return "";
   const live = questions.filter((q) => q.status === "live" && q.topic === topic && questionHasData(q));
   if (!live.length) return "";
   const list = relatedQuestions(live, { slug: "__people__", country, sender, topic }, limit);
@@ -2624,7 +2636,7 @@ function page({ prefix, title, description, canonical, body, jsonld, noindex, in
   const sf = {
     root: prefix, siteUrl: site, disclosureHref: link(prefix, "disclosure/"),
     routeUrl: link(prefix, "send-money/{from}-to-{to}/"),
-    config: { quickAmounts: STEP_AMOUNTS, amountPages: AMOUNT_PAGES, defaultAmounts: config.defaultAmounts, staleAfterHours: staleH, hideAfterHours: hideH, preferAutoAfterHours: config.preferAutoAfterHours, handLockHours: config.handLockHours, regionalAverageCost: config.regionalAverageCost,
+    config: { quickAmounts: STEP_AMOUNTS, amountPages: PRUNE.amountPages ? {} : AMOUNT_PAGES, defaultAmounts: config.defaultAmounts, staleAfterHours: staleH, hideAfterHours: hideH, preferAutoAfterHours: config.preferAutoAfterHours, handLockHours: config.handLockHours, regionalAverageCost: config.regionalAverageCost,
       trackClicks: !!config.trackClicks && !DEMO, reportsEnabled: !!config.reportsEnabled && !DEMO, demo: DEMO,
       ga4: config.ga4MeasurementId || "", gtm: config.gtmContainerId || "", clarity: config.clarityProjectId || "",
       impactSrc: config.impactSrc || "", adsenseClient: config.adsenseClient || "",
@@ -3112,7 +3124,7 @@ ${r.note ? `<p class="note">${esc(r.note)}</p>` : ""}
 ${walletLinks(r, prefix)}
 ${houseNote(r, prefix)}
 ${flyNote(r, prefix)}
-${(config.priorityRoutes || []).includes(`${s.id}-${r.id}`) && monthlyGuideOk(s, r) ? `<p class="fly-note"><a href="${link(prefix, `guides/best-way-to-send-money/${s.id}-to-${r.id}/`)}">This month's guide: the best way to send money from ${esc(s.short)} to ${esc(r.name)}</a></p>` : ""}
+${!PRUNE.monthlyGuides && (config.priorityRoutes || []).includes(`${s.id}-${r.id}`) && monthlyGuideOk(s, r) ? `<p class="fly-note"><a href="${link(prefix, `guides/best-way-to-send-money/${s.id}-to-${r.id}/`)}">This month's guide: the best way to send money from ${esc(s.short)} to ${esc(r.name)}</a></p>` : ""}
 <h2 id="tips">Good to know before you send</h2>
 <ul class="tips">${tipsFor(s, r).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
 ${s.region === "gulf" ? `<p class="note"><a href="${link(prefix, GULF_GUIDE)}">Exchange house, bank, wallet or app? How the ways of sending from the Gulf compare</a></p>` : ""}
@@ -3136,7 +3148,8 @@ ${peopleAlsoAsk({ prefix, country: r.id, sender: s.id, topic: "send" })}
 
 // Amount-specific landing pages: /send-money/<route>/<amount>/. Same data and ranking as the route
 // page, pre-filled with the amount. Every amount page is noindex (see below) and left out of the sitemap.
-for (const s of corridors.senders) {
+// Not built while PRUNE.amountPages is on.
+if (!PRUNE.amountPages) for (const s of corridors.senders) {
   const pageAmounts = AMOUNT_PAGES[s.currency];
   if (!pageAmounts) continue;
   for (const r of corridors.receivers) {
@@ -3224,8 +3237,8 @@ ${corridorGrid(prefix)}
 <section class="block"><div class="wrap"><div class="prose wide">
 <h2>Services we compare</h2>
 <ul class="route-links big">${providersWithQuotes().map((p) => `<li><a class="with-badge" href="${link(prefix, provPath(p))}">${R.badge(p)}${esc(p.name)} review</a></li>`).join("")}</ul>
-<h2>Head to head</h2>
-<ul class="route-links">${vsPairs().map(([a, b]) => `<li><a href="${link(prefix, vsPath(a, b))}">${esc(a.name)} vs ${esc(b.name)}</a></li>`).join("")}</ul>
+${PRUNE.compare ? "" : `<h2>Head to head</h2>
+<ul class="route-links">${vsPairs().map(([a, b]) => `<li><a href="${link(prefix, vsPath(a, b))}">${esc(a.name)} vs ${esc(b.name)}</a></li>`).join("")}</ul>`}
 <h2 id="rates-today">Exchange rates today</h2>
 <ul class="route-links">${ratePairs.map(({ s, r }) => `<li><a href="${link(prefix, ratePath(s, r))}">${s.currency} to ${r.currency}</a></li>`).join("")}</ul>
 <p><a class="btn btn-ghost" href="${link(prefix, "rates/")}">All exchange rates</a></p>
@@ -3390,8 +3403,8 @@ ${watch.length ? `<h2>Worth knowing</h2><ul class="tips">${watch.map((t) => `<li
 ${notes.length ? `<p class="note">${notes.map(esc).join(" ")}</p>` : ""}
 <p><a class="btn" href="${esc(hrefFor(prefix)(p, "provider-page"))}" target="_blank" rel="sponsored nofollow noopener">Go to ${esc(p.name)}</a></p>
 <p class="note">Sending the money to build? <a href="${link(prefix, "cost-to-build/")}">Estimate the cost of a house back home</a>, then come back here to see which service delivers the most of it.</p>
-<h2>${esc(p.name)} compared with</h2>
-<ul class="route-links">${others.filter((o) => vsPairs().some(([a, b]) => (a.id === p.id && b.id === o.id) || (b.id === p.id && a.id === o.id))).map((o) => { const [a, b] = vsPairs().find(([a, b]) => (a.id === p.id && b.id === o.id) || (b.id === p.id && a.id === o.id)); return `<li><a href="${link(prefix, vsPath(a, b))}">${esc(p.name)} vs ${esc(o.name)}</a></li>`; }).join("")}</ul>
+${PRUNE.compare ? "" : `<h2>${esc(p.name)} compared with</h2>
+<ul class="route-links">${others.filter((o) => vsPairs().some(([a, b]) => (a.id === p.id && b.id === o.id) || (b.id === p.id && a.id === o.id))).map((o) => { const [a, b] = vsPairs().find(([a, b]) => (a.id === p.id && b.id === o.id) || (b.id === p.id && a.id === o.id)); return `<li><a href="${link(prefix, vsPath(a, b))}">${esc(p.name)} vs ${esc(o.name)}</a></li>`; }).join("")}</ul>`}
 <h2>Questions about ${esc(p.name)}</h2>
 ${faqBlock(faqs)}
 </div></div></section>`;
@@ -3402,8 +3415,8 @@ ${faqBlock(faqs)}
   urls.push(rel);
 }
 
-// Head-to-head pages: "Wise vs Remitly"
-for (const [A, B] of vsPairs()) {
+// Head-to-head pages: "Wise vs Remitly". Not built while PRUNE.compare is on.
+if (!PRUNE.compare) for (const [A, B] of vsPairs()) {
   const rel = vsPath(A, B), prefix = "../../";
   const rows = [];
   for (const s of corridors.senders) for (const r of corridors.receivers) {
@@ -3473,8 +3486,8 @@ ${faqBlock(faqs)}
 }
 
 // Route-specific head-to-head pages: /compare/<a>-vs-<b>/<from>-to-<country>/. Only generated where
-// both providers have a live quote on that route.
-{
+// both providers have a live quote on that route. Not built while PRUNE.compare is on.
+if (!PRUNE.compare) {
   const cache = new Map();
   for (const s of corridors.senders) {
     for (const r of corridors.receivers) {
@@ -3647,7 +3660,7 @@ ${faqBlock(faqs)}
 }
 
 writeRatesIndex();
-writeMonthlyGuides();
+if (!PRUNE.monthlyGuides) writeMonthlyGuides();
 
 // Monthly "best way to send" guides for the busiest routes. Stable URL, month in the title, rebuilt
 // with every data update from today's ranking and this month's daily history (data/history.json).
@@ -3741,15 +3754,15 @@ ${crumbNav("../../", [[config.siteName, ""], ["Guides", "guides/"], ["Best way t
 // Question pages from data/questions.json: only live entries with data at build time.
 const questionsWithData = questions.filter((q) => q.status !== "live" || questionHasData(q));
 const questionDeps = { config, corridors, buildCosts, midmarket, quotes: quotesFile, providers, feed: wiseFeedData.routes, feedFile: wiseFeedData, now: NOW, site, questions: questionsWithData, qcOpen: QC_ON };
-for (const q of questions) {
+if (!PRUNE.questions) for (const q of questions) {
   if (q.status !== "live") continue;
   const data = questionPage(q, questionDeps);
   if (!data) { console.log(`Question skipped (no data): ${q.slug}`); continue; }
   write(data.canonical + "index.html", page({ prefix: data.prefix, canonical: data.canonical, title: data.title, description: data.description, jsonld: data.jsonld, body: data.body }));
   urls.push(data.canonical);
 }
-const questionsIdx = questionsIndex(questionsWithData, questionDeps);
-write("questions/index.html", page({ prefix: "../", canonical: "questions/", title: questionsIdx.title, description: questionsIdx.description, jsonld: questionsIdx.jsonld, noindex: questionsIdx.noindex, body: questionsIdx.body }));
+const questionsIdx = PRUNE.questions ? { liveCount: 0 } : questionsIndex(questionsWithData, questionDeps);
+if (!PRUNE.questions) write("questions/index.html", page({ prefix: "../", canonical: "questions/", title: questionsIdx.title, description: questionsIdx.description, jsonld: questionsIdx.jsonld, noindex: questionsIdx.noindex, body: questionsIdx.body }));
 if (questionsIdx.liveCount) urls.push("questions/");
 
 // Gulf guide: every Gulf route at a glance, and how the ways of sending compare (exchange houses, banks, wallets, apps, cash networks).
@@ -4242,9 +4255,10 @@ ${ke ? `- A simple 3-bedroom bungalow (110 m²) in Nairobi costs about ${plain(R
 - Paying a builder in stages from abroad: ${site}/cost-to-build/stage-payments/
 - Buying land safely from abroad (Kenya, Nigeria, Ghana): ${site}/guides/buying-land/
 
-## Short answers to common questions (figures from today's build)
+${PRUNE.questions ? "" : `## Short answers to common questions (figures from today's build)
 ${questionsWithData.filter((q) => q.status === "live").map((q) => { const d = questionPage(q, questionDeps); return d ? `- ${q.question} ${d.description} (${site}/${d.canonical})` : null; }).filter(Boolean).join("\n")}
 
+`}
 ## Compare every service, by receiving country
 ${corridors.receivers.map((r) => `- Send money to ${r.name}: ${site}/send-money-to/${r.id}/`).join("\n")}
 
@@ -4253,10 +4267,8 @@ ${Object.entries(buildCosts.countries).map(([id, c]) => `- Cost to build in ${c.
 - Each country page says which prices are published local prices and which are guides scaled from a neighbouring country.
 
 ## Other pages
-- All questions: ${site}/questions/
-- All routes: ${site}/send-money-to/
-- Monthly best-way-to-send guides: ${site}/guides/best-way-to-send-money/
-- Book a flight (any city, plus airport pickup and an eSIM on the country pages): ${site}/flying-home/
+${PRUNE.questions ? "" : `- All questions: ${site}/questions/\n`}- All routes: ${site}/send-money-to/
+${PRUNE.monthlyGuides ? "" : `- Monthly best-way-to-send guides: ${site}/guides/best-way-to-send-money/\n`}- Book a flight (any city, plus airport pickup and an eSIM on the country pages): ${site}/flying-home/
 - Remittance Cost Index (monthly, CC BY 4.0): ${site}/reports/
 - Contact: ${config.contactEmail || "hello@sendfair.africa"}
 `;

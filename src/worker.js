@@ -10,6 +10,7 @@ import * as go from "../functions/go/[provider].js";
 import * as alert from "../functions/api/alert.js";
 import * as buildSurvey from "../functions/api/build-survey.js";
 import buildCostsData from "../data/build-costs.json";
+import questionsData from "../data/questions.json";
 import * as ask from "../functions/api/ask.js";
 import * as plan from "../functions/api/plan.js";
 import * as whatsapp from "../functions/api/whatsapp.js";
@@ -201,12 +202,12 @@ async function adminGate(request, env, url) {
 // When one of those is missing, send visitors and Google to the closest page that does exist.
 async function goneRedirect(request, env, url, path) {
   if (request.method !== "GET" && request.method !== "HEAD") return null;
-  const targets = goneTarget(path);
+  const targets = goneTarget(path, { questions: questionsData });
   if (!targets) return null;
   const res = await env.ASSETS.fetch(request);
   if (res.status !== 404) return res;
   for (const t of targets) {
-    const probe = await env.ASSETS.fetch(new Request(url.origin + t, { method: "HEAD" }));
+    const probe = await env.ASSETS.fetch(new Request(url.origin + t.split("?")[0], { method: "HEAD" }));
     if (probe.ok) return new Response(null, { status: 301, headers: { Location: url.origin + t, "Cache-Control": "public, max-age=3600" } });
   }
   return res;
