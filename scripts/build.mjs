@@ -392,6 +392,9 @@ function head({ title, description, canonical, prefix, jsonld = [], noindex = fa
 <link rel="preload" href="${prefix}assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>${FONTS_INLINE.replace(/url\("fonts\//g, `url("${prefix}assets/fonts/`)}</style>`;
   if (hasOg && !fs.existsSync(path.join(ROOT, "src/og", og + ".png"))) og = "home";
+  // home.png shows the house calculator (the homepage since 24 Dec 2026); money pages keep the
+  // transfer-comparison picture, so a shared link shows what the page is about.
+  if (og === "home" && /^(fr\/)?(send-money-to|send-money|rates|reports|providers|compare|methodology|disclosure|embed|guides\/send-money|send-money-home-for-christmas)\//.test(canonical || "")) og = "money";
   const ogImg = hasOg ? `<meta property="og:image" content="${site}/og/${og}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">` : `<meta name="twitter:card" content="summary">`;
   description = clip(description, 158);
   return `<title>${esc(title)}</title>
@@ -1055,7 +1058,7 @@ function sizeTable(id, prefix) {
   if (!rows.length) return "";
   const three = rows.find((x) => x.h.id === "3");
   const sizePage = (n) => ["2", "3", "4"].includes(n) ? link(prefix, `cost-to-build/${id}/${n}-bedroom/`) : "";
-  const stageList = three ? three.e.stages.filter((g) => g.cost > 0).map((g) => `<li><strong>${esc(g.group)}:</strong> ${esc(plain(R.money(g.cost, three.e.currency)))} (${Math.round(g.cost / three.e.total * 100)}%)</li>`).join("") : "";
+  const stageList = three ? three.e.stages.filter((g) => g.cost > 0 || g.group === "Permits").map((g) => g.cost > 0 ? `<li><strong>${esc(g.group)}:</strong> ${esc(plain(R.money(g.cost, three.e.currency)))} (${Math.round(g.cost / three.e.total * 100)}%)</li>` : `<li><strong>${esc(g.group)}:</strong> no published fee, so not in the total</li>`).join("") : "";
   return `<section class="size-table" id="by-size">
 <h2>What a house costs in ${esc(c.name)}, by size</h2>
 <p>Bungalow on one floor, standard finish: materials, trade days and the building permit at the prices on this page, updated ${esc(BUILD_DATE)}. Land and the contractor's fee are not included. The pound, dollar and euro figures use today's mid-market rate.</p>
@@ -1070,7 +1073,7 @@ ${stageList ? `<p>For the 3-bedroom house, the money goes out in this order:</p>
 // same receipt as the calculator. Only countries whose total is mostly local prices are offered here.
 function houseHero(prefix, strip) {
   const rates = midmarket.rates || {};
-  const ids = Object.keys(buildCosts.countries).filter((id) => !HOUSE_CONVERTED.has(id));
+  const ids = Object.keys(buildCosts.countries);
   const day = new Date(NOW).toISOString().slice(0, 10);
   const liveGuide = (slug) => { try { return (read("data/guides.json").articles || []).some((a) => a.slug === slug && a.status !== "draft" && !(a.publishAt && a.publishAt > day)); } catch { return false; } };
   const SMALL = { kenya: "cost-of-a-single-room-or-bedsitter-in-kenya", ghana: "cost-to-build-a-chamber-and-hall-in-ghana" };
@@ -1080,9 +1083,11 @@ function houseHero(prefix, strip) {
     if (!est.every((e) => e && e.total > 0)) continue;
     const cur = est[0].currency;
     const f = Object.fromEntries(SENDER_CURS.filter((x) => x !== cur).map((x) => [x, fxAmount(1, cur, x)]).filter(([, v]) => v > 0));
-    data[id] = { n: buildCosts.countries[id].name, c: cur, t: est.map((e) => plain(R.money(e.total, e.currency))), v: est.map((e) => Math.round(e.total)), f, ...(SMALL[id] && liveGuide(SMALL[id]) ? { g: link(prefix, `guides/build-a-house/${SMALL[id]}/`) } : {}) };
+    data[id] = { n: buildCosts.countries[id].name, c: cur, t: est.map((e) => plain(R.money(e.total, e.currency))), v: est.map((e) => Math.round(e.total)), f, ...(HOUSE_CONVERTED.has(id) ? { x: 1 } : {}), ...(SMALL[id] && liveGuide(SMALL[id]) ? { g: link(prefix, `guides/build-a-house/${SMALL[id]}/`) } : {}) };
   }
-  const list = Object.keys(data).sort((a, b) => data[a].n.localeCompare(data[b].n));
+  const byName = (a, b) => data[a].n.localeCompare(data[b].n);
+  const list = Object.keys(data).filter((id) => !data[id].x).sort(byName);
+  const thin = Object.keys(data).filter((id) => data[id].x).sort(byName);
   const def = data.kenya ? "kenya" : list[0];
   const defH = buildCosts.houses.findIndex((h) => h.id === "3");
   const all = Object.keys(buildCosts.countries).length;
@@ -1091,7 +1096,7 @@ function houseHero(prefix, strip) {
 <div class="hero-copy"><h1>What will it cost to build your house back home?</h1><p class="lede">Price a house in ${all} African countries before you send money for it: blocks, cement, roof, finishes, labour (mason and fundi days) and the building permit, at local prices updated ${esc(BUILD_DATE)}. Land and the contractor's fee are not included.</p>${strip}</div>
 <div class="hero-side"><div class="quick-house" id="sf-qh">
 <label for="sf-qh-country">Where are you building?</label>
-<select id="sf-qh-country">${list.map((id) => `<option value="${id}"${id === def ? " selected" : ""}>${esc(data[id].n)}</option>`).join("")}</select>
+<select id="sf-qh-country">${list.map((id) => `<option value="${id}"${id === def ? " selected" : ""}>${esc(data[id].n)}</option>`).join("")}${thin.length ? `<optgroup label="Fewer local prices so far">${thin.map((id) => `<option value="${id}">${esc(data[id].n)}</option>`).join("")}</optgroup>` : ""}</select>
 <div class="size-picks" id="sf-qh-size" role="group" aria-label="House size">${buildCosts.houses.map((h, i) => `<button type="button" data-i="${i}" data-size="${h.id}" aria-pressed="${i === defH}">${h.id} bed<span>${h.m2} m²</span></button>`).join("")}</div>
 <p class="qh-out" aria-live="polite"><span class="k" id="sf-qh-k">${esc(buildCosts.houses[defH].name)} bungalow, about ${buildCosts.houses[defH].m2} m², ${esc(d0.n)}</span><strong class="num" id="sf-qh-total">${esc(d0.t[defH])}</strong><span class="qh-fx" id="sf-qh-fx">About ${esc(senderLine(d0.v[defH], d0.c))} at today's mid-market rate</span><span class="s">Materials, labour and the permit, standard finish, one floor.</span></p>
 <a class="btn" id="sf-qh-go" href="${link(prefix, `cost-to-build/${def}/`)}">See every cost line</a>
@@ -1106,7 +1111,7 @@ function budget(){var d=D[c.value];if(!d||!bi)return;var s=String(bi.value||"").
 var b=parseFloat(m[1])*(m[2]==="k"?1e3:m[2]?1e6:1);if(!(b>0)){bo.hidden=true;return;}var k=-1;for(var j=0;j<d.v.length;j++)if(d.v[j]<=b)k=j;var t;
 if(k<0){t="That is "+fmt(d.v[0]-b,d.c)+" short of the 1-bedroom house ("+d.t[0]+") on this receipt.";bo.innerHTML="";bo.appendChild(document.createTextNode(t));if(d.g){var a=document.createElement("a");a.href=d.g;a.textContent=c.value==="ghana"?"What a chamber and hall costs instead":"What a single room or bedsitter costs instead";bo.appendChild(document.createTextNode(" "));bo.appendChild(a);}}
 else{t="Covers the "+H[k][0]+"-bedroom house ("+d.t[k]+"), with "+fmt(b-d.v[k],d.c)+" left."+(k<d.v.length-1?" The "+H[k+1][0]+"-bedroom needs "+fmt(d.v[k+1]-b,d.c)+" more.":"");bo.textContent=t+" Land and the contractor's fee are extra.";}bo.hidden=false;}
-function draw(){var d=D[c.value];if(!d)return;var h=H[i];$("sf-qh-total").textContent=d.t[i];$("sf-qh-fx").textContent="About "+fx(d,d.v[i])+" at today's mid-market rate";$("sf-qh-k").textContent=h[1]+" bungalow, about "+h[2]+" m², "+d.n;$("sf-qh-go").href=R+c.value+"/"+(h[0]==="3"?"":"?size="+h[0]);$("sf-qh-cur").textContent=d.c;bi.placeholder="For example "+(Math.round(d.v[1]/1e5)*1e5).toLocaleString("en");budget();}
+function draw(){var d=D[c.value];if(!d)return;var h=H[i];$("sf-qh-total").textContent=d.t[i];$("sf-qh-fx").textContent="About "+fx(d,d.v[i])+" at today's mid-market rate";$("sf-qh-k").textContent=h[1]+" bungalow, about "+h[2]+" m², "+d.n+(d.x?" (most of this total uses other countries' prices for now)":"");$("sf-qh-go").href=R+c.value+"/"+(h[0]==="3"?"":"?size="+h[0]);$("sf-qh-cur").textContent=d.c;bi.placeholder="For example "+(Math.round(d.v[1]/1e5)*1e5).toLocaleString("en");budget();}
 c.addEventListener("change",draw);bi.addEventListener("input",budget);g.addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(!b)return;i=+b.getAttribute("data-i");g.querySelectorAll("[data-i]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});draw();});})();</script>
 </div>
 </div></section>`;
@@ -1127,13 +1132,17 @@ ${more > 0 ? `<p class="note"><a href="${link(prefix, "cost-to-build/")}#countri
 
 // Homepage: one short money section that hands over to the full comparison pages.
 function moneyMini(prefix) {
-  const top = homeCtx.rows.filter((x) => !x.stale)[0];
+  const fresh = homeCtx.rows.filter((x) => !x.stale);
+  const top = fresh[0];
+  const top3 = fresh.slice(0, 3);
   const routes = {};
   for (const s of corridors.senders) for (const r of corridors.receivers) routes[`${s.id}-${r.id}`] = link(prefix, corridorPath(s, r));
   const n = corridors.senders.length * corridors.receivers.length;
   return `<section class="block money-mini" id="send-money"><div class="wrap">
 <div class="section-head"><h2>Sending the money home? Compare what arrives</h2><p class="lede">We rank transfer services by what your family receives after the fee and the exchange-rate margin, so more of the money goes into the build. Commissions never change the order.</p></div>
-${top ? `<p class="mm-today">Today from ${esc(homeCtx.s.short)} to ${esc(homeCtx.r.name)}, <strong>${esc(top.p.name)}</strong> delivers the most: <strong>${esc(plain(R.money(top.gets, homeCtx.r.currency)))}</strong> for ${esc(plain(R.money(homeCtx.amount, homeCtx.s.currency, 0)))}.</p>` : ""}
+${top ? `<p class="mm-today">Today from ${esc(homeCtx.s.short)} to ${esc(homeCtx.r.name)}, for ${esc(plain(R.money(homeCtx.amount, homeCtx.s.currency, 0)))}, what arrives:</p>
+<ol class="mm-top">${top3.map((x) => `<li><span>${esc(x.p.name)}</span><strong class="num">${esc(plain(R.money(x.gets, homeCtx.r.currency)))}</strong></li>`).join("")}</ol>
+<p class="mm-more"><a href="${link(prefix, corridorPath(homeCtx.s, homeCtx.r))}">See all ${fresh.length} services from ${esc(homeCtx.s.short)} to ${esc(homeCtx.r.name)}, with fees and rates</a></p>` : ""}
 <form class="mm-form" id="sf-mm" action="${link(prefix, "send-money-to/")}" method="get">
 <label>Sending from <select id="sf-mm-from">${corridors.senders.map((s) => `<option value="${s.id}"${s.id === homeCtx.s.id ? " selected" : ""}>${esc(s.label)}</option>`).join("")}</select></label>
 <label>Sending to <select id="sf-mm-to">${corridors.receivers.map((r) => `<option value="${r.id}"${r.id === homeCtx.r.id ? " selected" : ""}>${esc(r.name)}</option>`).join("")}</select></label>
@@ -1345,7 +1354,7 @@ function writeReports() {
 ${crumbNav("../", [[config.siteName, ""], ["Remittance Cost Index", "reports/"]])}
 <h1>SendFair Remittance Cost Index</h1>
 <p class="lede">A monthly, citable measure of what a typical transfer to Africa actually costs after the fee and the exchange-rate margin, built from the rates we check every day. Published under CC BY 4.0; please cite “Source: SendFair (sendfair.africa)”.</p>
-${latest ? `<h2>Latest: ${esc(latest.label)}</h2><p>${esc(reportSummary(latest))}</p><p><a class="btn" href="${link("../", `reports/${latest.month}/`)}">Open the ${esc(latest.label)} report</a></p>` : "<p>No complete month of data yet. The first report appears on the 1st of the next month.</p>"}
+${latest ? `<h2>Latest: ${esc(latest.label)}</h2><p>${esc(reportSummary(latest))}</p><p><a class="btn" href="${link("../", `reports/${latest.month}/`)}">Open the ${esc(latest.label)} report</a></p>${(() => { const [yy, mm] = latest.month.split("-").map(Number); const next = new Date(Date.UTC(yy, mm, 1)), after = new Date(Date.UTC(yy, mm + 1, 1)); const f = (d, o) => d.toLocaleDateString("en-GB", { timeZone: "UTC", ...o }); return `<p class="note">The ${f(next, { month: "long", year: "numeric" })} index comes out once that month closes, from ${f(after, { day: "numeric", month: "long", year: "numeric" })}.</p>`; })()}` : "<p>No complete month of data yet. The first report appears on the 1st of the next month.</p>"}
 ${reports.length ? `<h2>All months</h2>
 <ul class="route-links">${reports.slice().reverse().map((r) => `<li><a href="${link("../", `reports/${r.month}/`)}">${esc(r.label)} — ${pct(r.index)}</a></li>`).join("")}</ul>` : ""}
 ${reports.length > 1 ? `<h2>The index over time</h2>${reportLineSvg(series)}` : ""}
@@ -1845,7 +1854,9 @@ function writeChristmasHub() {
   const nbo = new Date(NOW + 3 * 3600e3), lateXmas = nbo.getUTCMonth() === 11 && nbo.getUTCDate() >= 19;
   const rows = (config.priorityRoutes || []).map((k) => { const [a, b] = k.split("-"); const s = senderById[a], r = receiverById[b]; if (!s || !r) return null; const top = routeContext(s, r, prefix, config.defaultAmounts[s.currency]).rows.filter((x) => !x.stale)[0]; return top ? { s, r, top } : null; }).filter(Boolean);
   const faqs = [
-    ["When should I send money for Christmas?", `Send by about 18 to 19 December ${y}. Banks and agents slow down around 25 and 26 December and 1 January, and some countries have other public holidays in December, such as Jamhuri Day (12 December) in Kenya.`],
+    ["When should I send money for Christmas?", lateXmas
+      ? `If you are sending now, close to Christmas, send to mobile money, which is usually paid out on holidays too, or for cash pickup where agents are open. A bank deposit sent on 24, 25 or 26 December or around 1 January ${y + 1} may wait until the next working day. Check the arrival time the service shows before you pay.`
+      : `Send by about 18 to 19 December ${y}. Banks and agents slow down around 25 and 26 December and 1 January, and some countries have other public holidays in December, such as Jamhuri Day (12 December) in Kenya.`],
     ["Is it cheaper to send early?", "Not always: the rate moves daily. Set a free rate alert and send when the rate suits you, a few days before the money is needed."],
     ["What's the fastest way for money to arrive?", "Mobile money is usually the fastest payout. Bank deposits can take longer around holidays."]
   ];
@@ -3219,7 +3230,14 @@ for (const s of corridors.senders) {
     const noPrice = !top && !freshNames.length;
     const faqs = [
       [`What is the cheapest way to send money from ${s.short} to ${r.name} today?`, top ? `Today ${who}: ${plain(R.money(top.gets, r.currency))} for ${amt}, after fees and exchange-rate margins. The order changes from day to day, so check the ranking on this page before each transfer.` : noPrice ? `We have no checked online price for this route yet, so there is no ranking to use. Compare the services listed on this page in their apps or at a branch, and use the mid-market figure as a guide.` : `It changes from day to day. The ranking on this page shows which service delivers the most ${rCur} for the amount you enter, after the transfer fee and the exchange-rate markup.`],
-      ...(ctx.mid && s.currency !== r.currency ? [[`What is the ${s.currency} to ${r.currency} exchange rate today?`, `The mid-market rate is ${midTxt}.${top ? ` The best rate a transfer service offers today is ${R.rateStr(Math.max(...fresh.map((x) => x.ev.rate)))}, but the fee matters too, which is why we rank by the amount that arrives.` : ""}`]] : []),
+      ...(ctx.mid && s.currency !== r.currency ? [[`What is the ${s.currency} to ${r.currency} exchange rate today?`, `The mid-market rate is ${midTxt}.${top ? (() => {
+        // The highest exchange rate is not always the most money: a fee can cancel it out. Name both.
+        const hi = fresh.reduce((a, x) => (x.ev.rate > a.ev.rate ? x : a), fresh[0]);
+        const hiFee = hi.ev.fee > 0.005 ? `, with a ${plain(R.money(hi.ev.fee, s.currency, 2))} fee` : ", with no fee";
+        return hi.p.name === top.p.name
+          ? ` ${hi.p.name} gives the highest exchange rate today, ${R.rateStr(hi.ev.rate)}${hiFee}, and also delivers the most.`
+          : ` The highest exchange rate a service gives today is ${hi.p.name}'s ${R.rateStr(hi.ev.rate)}${hiFee}. ${top.p.name} delivers more, ${plain(R.money(top.gets, r.currency))} for ${amt}, because the fee matters too. That is why we rank by the amount that arrives.`;
+      })() : ""}`]] : []),
       ...(ctx.mid && s.currency !== r.currency ? [[`How much is ${amt} in ${rCur}?`, `At the mid-market rate, ${amt} is ${plain(R.money(ctx.amount * ctx.mid, r.currency))}.${top ? ` After fees and margins, the best transfer service today delivers ${plain(R.money(top.gets, r.currency))}.` : ""}`]] : []),
       ...(nets.length ? [[`Can I send money from ${s.short} to ${nets[0]} in ${r.name}?`, mobileProv.length ? `Yes. Of the services we checked today, ${joinList(mobileProv)} pay out to mobile money in ${r.name}${nets.length > 1 ? `, which covers ${joinList(nets)}` : ""}. Choose "Mobile money" above the ranking to compare only those.` : noPrice ? `Mobile money is one way to receive in ${r.name}, but we have no checked online price for this route yet, so this page cannot say which service pays out that way today.` : `Several services pay out to mobile money in ${r.name}. Choose "Mobile money" above the ranking to see which ones were checked today.`]] : []),
       [`How long does a transfer from ${s.short} to ${r.name} take?`, `Mobile money transfers usually arrive within minutes once the provider has verified your payment. Bank deposits take from a few minutes to two working days, and cash pickup is usually ready the same day. Your first transfer can take longer while the provider checks your identity.`],
@@ -4109,7 +4127,7 @@ for (const [rel, [title, desc, html, extraLd]] of Object.entries(trust)) {
 writeGuides();
 
 write("offline.html", page({ prefix: "/", canonical: null, rank: false, title: `You're offline · ${config.siteName}`, description: "No connection.", noindex: true, body: `<section class="block page"><div class="wrap"><article class="prose"><h1>You're offline</h1><p>SendFair needs a connection to show today's rates. A page you already opened can still appear, with the figures from that visit, not a new check.</p><p><a class="btn" href="/">Try again</a></p></article></div></section>` }));
-write("404.html", page({ prefix: "/", canonical: null, rank: false, title: `Page not found · ${config.siteName}`, description: "Page not found.", noindex: true, body: `<section class="block page"><div class="wrap"><article class="prose"><h1>That page isn't here</h1><p>The link may be old or mistyped.</p><p><a class="btn" href="/">Compare transfers</a> <a class="btn" href="/cost-to-build/">Cost to build a house</a></p></article></div></section>` }));
+write("404.html", page({ prefix: "/", canonical: null, rank: false, title: `Page not found · ${config.siteName}`, description: "Page not found.", noindex: true, body: `<section class="block page"><div class="wrap"><article class="prose"><h1>That page isn't here</h1><p>The link may be old or mistyped.</p><p><a class="btn" href="/cost-to-build/">Cost to build a house</a> <a class="btn" href="/send-money-to/">Compare transfers</a></p></article></div></section>` }));
 
 // Rate Desk (never indexed)
 fs.mkdirSync(path.join(OUT, "admin"), { recursive: true });

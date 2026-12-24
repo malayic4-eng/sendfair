@@ -331,7 +331,7 @@
     add("doorIn", "Internal doors", q.doorsIn, q.doorsIn + " internal doors", "doorIn", "each", "Windows and doors");
     add("doorOut", "External doors", q.doorsOut, q.doorsOut + " external door" + (q.doorsOut > 1 ? "s" : ""), "doorOut", "each", "Windows and doors");
     add("tiles", "Floor tiles", roundQty(q.tilesM2, 0), Math.round(q.tilesM2) + " m² of floor, including cutting waste", "tiles", "per m²", "Finishes");
-    add("wallTiles", "Wall tiles", roundQty(q.wallTilesM2, 0), Math.round(q.wallTilesM2) + " m² on bathroom and kitchen walls", "tiles", "per m²", "Finishes");
+    add("wallTiles", "Wall tiles", roundQty(q.wallTilesM2, 0), Math.round(q.wallTilesM2) + " m² on bathroom and kitchen walls, priced at the floor-tile rate because no separate wall-tile price is listed", "tiles", "per m²", "Finishes");
     add("ceiling", "Ceiling boards", roundQty(q.ceilingM2, 0), Math.round(q.ceilingM2) + " m² of board", "ceiling", "per m²", "Finishes");
     add("ceilingFrame", "Ceiling frame", roundQty(q.ceilingM2, 0), Math.round(q.ceilingM2) + " m² of metal channels, screws and jointing. Fixing labour is with the carpenter", "ceilingFrame", "per m²", "Finishes");
     add("paint", "Paint", roundQty(q.paintL, 0), Math.round(q.paintL) + " litres, primer and two coats inside and out", "paint", "per litre", "Finishes");
@@ -420,6 +420,13 @@
   var out = document.getElementById("sf-build-out");
   function getJSON(p) {
     return fetch(rootPath + p, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(p); return r.json(); });
+  }
+  // A unit price is shown to the cent below 1,000 when it isn't whole, so quantity × the shown price
+  // gives the line total (3080 kg × KES 122.54 = KES 377,423, not × KES 123).
+  function unitMoney(n, cur) {
+    if (!(n > 0)) return money(n, cur);
+    if (Math.abs(n) >= 1000 || Math.round(n * 100) % 100 === 0) return money(n, cur);
+    return cur + " " + Number(n).toLocaleString("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
   function money(n, cur) {
     if (!(n > 0) && n !== 0) return "–";
@@ -598,7 +605,7 @@
         var pickHtml = "";
         if (l.choices) {
           pickHtml = '<label class="build-pick">' + (lang === "fr" ? "Type" : "Type") + ' <select data-pick="' + esc(l.key) + '">' + l.choices.map(function (o) {
-            return '<option value="' + esc(o.id) + '"' + (o.id === l.choice ? " selected" : "") + ">" + esc(o.name) + " · " + esc(money(o.price, est.currency)) + (l.unitName ? " " + esc(l.unitName) : "") + "</option>";
+            return '<option value="' + esc(o.id) + '"' + (o.id === l.choice ? " selected" : "") + ">" + esc(o.name) + " · " + esc(unitMoney(o.price, est.currency)) + (l.unitName ? " " + esc(l.unitName) : "") + "</option>";
           }).join("") + "</select></label>";
         }
         return head + '<div class="build-line"><div><strong>' + esc(shownLabel(l)) + "</strong> " + tag + '<span class="build-qty">' + esc(l.qtyLabel) + "</span>" + pickHtml + '</div><div class="num">' + esc(cost) + "</div></div>";
@@ -640,7 +647,11 @@
       var month = est.total / 12;
       var monthSend = sendHref(month);
       var checks = stageCheck[lang] || stageCheck.en;
-      var stageHtml = est.stages.filter(function (g) { return g.cost > 0; }).map(function (g) {
+      var stageHtml = est.stages.filter(function (g) { return g.cost > 0 || g.group === "Permits"; }).map(function (g) {
+        if (!(g.cost > 0)) {
+          // No published permit fee for this country: say so, rather than drop the stage.
+          return '<div class="build-stage"><div><strong>' + esc(shownGroup(g.group)) + "</strong><span>" + esc(lang === "fr" ? "Aucun tarif publié pour ce pays : non compté dans le reçu. Demandez le montant au service d'urbanisme." : "No published fee for this country, so it is not in the receipt. Ask the planning office for the amount.") + '</span></div><div class="num">–</div></div>';
+        }
         var part = sendHref(g.cost);
         var pct = est.total > 0 ? Math.round(g.cost / est.total * 100) : 0;
         var linkWord = lang === "fr" ? "Envoyer cette étape" : "Send this stage";

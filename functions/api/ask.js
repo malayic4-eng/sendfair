@@ -22,7 +22,8 @@ function midRate(mid, a, b) {
 
 function rankRoute(list, extra, providers, amount, midr, now, hideH, refAmount) {
   const rows = R.rank({ ...extra, list, providers, amount, payout: "all", mid: midr || null, now, staleH: 36, hideH, refAmount });
-  return rows.slice(0, 5).map((x) => ({
+  // Same order as the route page: checked prices only, best first.
+  return rows.filter((x) => !x.stale).slice(0, 5).map((x) => ({
     name: x.p.name, rate: x.ev.rate, fee: x.ev.fee, gets: x.gets, payout: (x.q.payout || []).join(", ")
   }));
 }
@@ -63,6 +64,7 @@ function grounding(corridors, quotes, mid, buildCosts, config, det, providers, f
     const route = `${s.id}-${r.id}`;
     const midr = midRate(mid, s.currency, r.currency);
     const top = rankRoute((quotes.quotes || {})[route] || [], R.routeOpts(corridors, feed, route), providers, amount, midr, now, hideH, (config.defaultAmounts || {})[s.currency]);
+    det.route = { s, r, amount, midr, top };
     lines.push(`Route: ${s.label} to ${r.name} for ${amount} ${s.currency}.`);
     if (midr && s.currency !== r.currency) lines.push(`Mid-market rate: 1 ${s.currency} = ${midr.toFixed(4)} ${r.currency}.`);
     if (top.length) {
@@ -79,6 +81,16 @@ function grounding(corridors, quotes, mid, buildCosts, config, det, providers, f
     lines.push("The user is asking about building a house. Direct them to the house calculator at /cost-to-build/ and explain it prices materials, trade days and the permit, and excludes land and the contractor's fee.");
   }
   lines.push("No specific route detected. Ask the user for a route and amount, e.g. 'UK to Kenya for 250', or a country to build in.");
+  return lines.join("\n");
+}
+
+export function routeAnswer({ s, r, amount, midr, top }) {
+  const fee = (x) => (x.fee > 0.005 ? `${R.money(x.fee, s.currency, 2)} fee` : "no fee");
+  const lines = [`From ${s.short || s.label} to ${r.name}, for ${R.money(amount, s.currency, amount % 1 ? 2 : 0)}, on today's checked prices:`];
+  top.slice(0, 3).forEach((x, i) => lines.push(`${i + 1}. ${x.name}: ${R.money(x.gets, r.currency)} arrives (rate ${R.rateStr(x.rate)}, ${fee(x)})`));
+  if (midr && s.currency !== r.currency) lines.push(`The mid-market rate is 1 ${s.currency} = ${R.rateStr(midr)} ${r.currency}.`);
+  lines.push(`Every service, with payout methods: https://sendfair.africa/send-money/${s.id}-to-${r.id}/?amount=${amount}`);
+  lines.push("Rates move through the day, so check the final amount on the provider's own screen before you pay.");
   return lines.join("\n");
 }
 
@@ -126,6 +138,10 @@ export async function onRequestPost(context) {
   const hideH = (config || {}).hideAfterHours || 72;
   const det = detect(question);
   const g = grounding(corridors || { senders: [], receivers: [] }, quotes || { quotes: {} }, mid, buildCosts, config || {}, det, providers, feed, Date.now(), hideH, question);
+
+  // A question about a route gets its figures straight from the ranking, never from the language
+  // model, which mixed up services and currencies (24 Dec 2026 audit: "£41250 KES").
+  if (det.route && det.route.top.length) return json({ answer: routeAnswer(det.route) });
 
   if (!env.AI) {
     return json({ answer: "I can help with rates and house costs. Try asking about a specific route, for example: \"UK to Kenya for 250\", or \"how much to build a house in Nigeria\"." });
