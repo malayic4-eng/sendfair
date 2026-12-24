@@ -304,7 +304,7 @@ section.block + section.block { border-top: 1px solid var(--line); }
 .report label.opt { display: inline-flex; align-items: center; gap: 7px; border: 1.5px solid var(--line-strong); background: var(--surface); border-radius: 999px; padding: 8px 14px; cursor: pointer; font-size: .92rem; font-weight: 550; }
 .report label.opt:has(input:checked) { border-color: var(--link); background: color-mix(in srgb, var(--link) 8%, var(--surface)); }
 .report select { font: 650 1rem var(--font-body); color: var(--ink); background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 14px; padding: 11px 14px; min-height: 50px; max-width: 100%; }
-.report button, .btn, .alerts button, .alerts .btn-light {
+.report button, .btn, .alerts button, .alerts .btn-light, .news-form button {
   justify-self: start; display: inline-flex; align-items: center; text-decoration: none;
   font: 700 .98rem var(--font-body); padding: 12px 20px; border-radius: 999px; border: 0; background: var(--btn); color: var(--btn-ink); cursor: pointer;
 }
@@ -315,7 +315,7 @@ section.block + section.block { border-top: 1px solid var(--line); }
 .alerts p { color: var(--on-band-muted); max-width: 60ch; }
 .alerts form { display: flex; gap: 10px; flex-wrap: wrap; }
 .alerts input { flex: 1 1 240px; min-width: 0; font: 1rem var(--font-body); padding: 12px 16px; border-radius: 999px; border: 1.5px solid var(--line-strong); min-height: 50px; }
-.alerts button, .alerts .btn-light { background: var(--marigold); color: var(--marigold-ink); }
+.alerts button, .alerts .btn-light, .news-form button { background: var(--marigold); color: var(--marigold-ink); }
 
 /* Long-form pages */
 .prose { max-width: 42rem; display: grid; gap: 16px; }
