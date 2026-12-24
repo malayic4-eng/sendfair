@@ -22,6 +22,8 @@ Also: `/send-money-to/`, country pages, `/follow/` (one link to all socials, wit
 
 **Always white (owner's choice, 24 Nov 2026):** the site no longer follows the phone/computer dark mode; `src/style.css` has light colours only and the pages say `color-scheme: light`. Don't add a dark theme back. Same day: more space above the hero heading, the four "Best by" picks in a tidy 2×2 grid, guide cards with a small "GUIDE" label, and the flight search form on two rows (fields, then both search buttons) with no clipped text.
 
+**Story homepage (Dec 2026, owner: "a story that connects the home build, the sending money home and flying home"):** the homepage is one journey in three steps: 1 price the house (hero estimate; the 17 countries sit in one fold-out table with a single footnote for "fewer local prices"), 2 send the money (top three, the gap between best and lowest, picker), 3 fly home (the Book a flight search box). Picking a country in step 1 also sets step 2's "Sending to" and step 3's destination; step 2's "Sending from" sets the flight's starting city. A compact trust bar sits under the hero. The top menu is flat on every page (Build a house, Send money, Book a flight, Guides, Search, About); the Services dropdown is gone. Rates, the Cost Index and rate alerts are in the footer.
+
 Brand images: `brand/` (HD logo PNG/SVG, YouTube profile, banner, watermark), rendered by `node scripts/brand-assets.mjs`.
 
 ## Tech
