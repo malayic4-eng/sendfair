@@ -6,7 +6,7 @@
   function longDate(d, lang) {
     var t = new Date(String(d || "") + "T00:00:00Z");
     if (isNaN(t)) return String(d || "");
-    try { return t.toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); } catch (e) { return String(d); }
+    try { return t.toLocaleDateString(lang === "fr" ? "fr-FR" : lang === "sw" ? "sw-KE" : lang === "ar" ? "ar" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); } catch (e) { return String(d); }
   }
   function fx(amount, from, to, rates) {
     if (!(amount > 0) || !rates || !rates[from] || !rates[to]) return null;
@@ -457,7 +457,8 @@
   Promise.all([getJSON("data/build-costs.json"), getJSON("data/midmarket.json"), getJSON("data/corridors.json")]).then(function (res) {
     var data = res[0], rates = (res[1] && res[1].rates) || {}, corridors = res[2];
     var country = box.getAttribute("data-country") || "kenya";
-    var lang = box.getAttribute("data-lang") === "fr" ? "fr" : "en";
+    var lang = ["fr", "sw", "ar"].indexOf(box.getAttribute("data-lang")) >= 0 ? box.getAttribute("data-lang") : "en";
+    function ui(en, fr, sw, ar) { return lang === "fr" ? fr : lang === "sw" ? sw : lang === "ar" ? ar : en; }
     var frPage = { senegal: 1, ivorycoast: 1, mali: 1, cameroon: 1, drc: 1, rwanda: 1 };
     var frCountry = { senegal: "Sénégal", ivorycoast: "Côte d'Ivoire", mali: "Mali", cameroon: "Cameroun", drc: "RD Congo", rwanda: "Rwanda" };
     var frNote = {
@@ -511,12 +512,34 @@
         ["Un mur de soutènement", "Un terrain pentu peut en exiger un. Ce reçu ne le chiffre pas."],
         ["Le mouvement des prix", "Le ciment et l'acier peuvent bouger avant la fin d'un long chantier. Cette liste est celle du mois du contrôle."],
         ["L'emprunt", "Les intérêts d'un prêt ne sont pas dans le reçu."]
+      ],
+      sw: [
+        ["Uchunguzi wa udongo", "Swichi ya mwinuko ni posho ya mchanga na kokoto. Si uchunguzi wa udongo."],
+        ["Upimaji wa ardhi", "Alama na upimaji hubaki nje ya risiti."],
+        ["Maji zaidi ya tangi", "Risiti ina tangi moja. Kisima, pampu au muunganisho mrefu ni ziada."],
+        ["Umeme", "Muunganisho wa gridi, au sola pasipo gridi, hauko kwenye risiti."],
+        ["Ukuta wa kushikilia", "Kiwanja chenye mwinuko kinaweza kuhitaji. Risiti hii haiupigi bei."],
+        ["Mabadiliko ya bei", "Saruji na chuma vinaweza kubadilika kabla ya ujenzi mrefu kuisha. Orodha hii ni ya mwezi uliokaguliwa."],
+        ["Mkopo", "Riba ya mkopo haiko kwenye risiti."]
+      ],
+      ar: [
+        ["فحص التربة", "خيار المنحدر بدل تخطيط للرمل والحصى. ليس فحص تربة."],
+        ["مسح الأرض", "العلامات والمسح خارج الإيصال."],
+        ["ماء بعد الخزان", "الإيصال يحسب خزاناً واحداً. بئر أو مضخة أو توصيل طويل إضافي."],
+        ["الكهرباء", "توصيل الشبكة، أو الطاقة الشمسية بلا شبكة، ليس في الإيصال."],
+        ["جدار ساند", "القطعة المنحدرة قد تحتاجه. هذا الإيصال لا يسعّره."],
+        ["تغيّر الأسعار", "الإسمنت والحديد قد يتغيران قبل نهاية بناء طويل. هذه القائمة لشهر الفحص."],
+        ["الاقتراض", "فائدة القرض ليست في الإيصال."]
       ]
     };
     var lastCsv = "";
     var lastLink = "";
-    function shownGroup(name) { return lang === "fr" && frGroup[name] ? frGroup[name] : name; }
-    function shownLabel(l) { return lang === "fr" && frLine[l.key] ? frLine[l.key] : l.label; }
+    var swGroup = { "Structure": "Muundo", "Walls and roof": "Kuta na paa", "Windows and doors": "Madirisha na milango", "Finishes": "Umaliziaji", "Services": "Huduma", "Plot": "Kiwanja", "Labour": "Kazi", "Permits": "Vibali" };
+    var arGroup = { "Structure": "الهيكل", "Walls and roof": "الجدران والسقف", "Windows and doors": "النوافذ والأبواب", "Finishes": "التشطيب", "Services": "التمديدات", "Plot": "القطعة", "Labour": "العمالة", "Permits": "الرخص" };
+    var swLine = { cement: "Saruji", steel: "Chuma", ballast: "Kokoto", sand: "Mchanga", formwork: "Kalibu ya sakafu", blocks: "Matofali", roof: "Paa", timber: "Mbao za paa", gutter: "Mifereji", windows: "Madirisha", doorIn: "Milango ya ndani", doorOut: "Milango ya nje", tiles: "Vigae vya sakafu", wallTiles: "Vigae vya ukuta", ceiling: "Dari", ceilingFrame: "Fremu ya dari", paint: "Rangi", kitchen: "Jiko", wardrobe: "Kabati", elec: "Umeme", pipe: "Mabomba", wc: "Choo", basin: "Bafu la kunawa", shower: "Bafu", sink: "Sinki", tank: "Tangi", septic: "Shimo la maji taka", boundary: "Ukuta wa mpaka", gate: "Lango", mason: "Masons", hand: "Vibarua", carpenter: "Seremala", painter: "Mpiga rangi", spark: "Fundi umeme", plumber: "Fundi bomba" };
+    var arLine = { cement: "إسمنت", steel: "حديد", ballast: "حصى", sand: "رمل", formwork: "شدة البلاطة", blocks: "طوب", roof: "سقف", timber: "خشب السقف", gutter: "مزاريب", windows: "نوافذ", doorIn: "أبواب داخلية", doorOut: "أبواب خارجية", tiles: "بلاط أرضيات", wallTiles: "بلاط جدران", ceiling: "سقف داخلي", ceilingFrame: "هيكل السقف الداخلي", paint: "طلاء", kitchen: "مطبخ", wardrobe: "خزائن", elec: "كهرباء", pipe: "أنابيب", wc: "مرحاض", basin: "مغسلة", shower: "دش", sink: "حوض مطبخ", tank: "خزان", septic: "بيارة", boundary: "سور", gate: "بوابة", mason: "بناؤون", hand: "عمال", carpenter: "نجار", painter: "دهان", spark: "كهربائي", plumber: "سباك" };
+    function shownGroup(name) { return lang === "fr" && frGroup[name] ? frGroup[name] : lang === "sw" && swGroup[name] ? swGroup[name] : lang === "ar" && arGroup[name] ? arGroup[name] : name; }
+    function shownLabel(l) { return lang === "fr" && frLine[l.key] ? frLine[l.key] : lang === "sw" && swLine[l.key] ? swLine[l.key] : lang === "ar" && arLine[l.key] ? arLine[l.key] : l.label; }
     function csvCell(value) {
       var s = String(value == null ? "" : value);
       return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
@@ -593,15 +616,16 @@
       if (!est) { out.innerHTML = "<p>Choose a country we cover.</p>"; return; }
       var sent = sendHref(est.total);
       var s = sent.s;
-      var houseName = custom ? Math.round(area) + " m²" : (data.houses.filter(function (x) { return x.id === house; })[0] || {}).name;
-      var shape = storeys === 2 ? (lang === "fr" ? "maison à deux niveaux" : "maisonette, two floors") : (lang === "fr" ? "plain-pied" : "bungalow, one floor");
+      var houseRow = data.houses.filter(function (x) { return x.id === house; })[0] || {};
+      var houseName = custom ? Math.round(area) + " m²" : ui(houseRow.name || "", houseRow.name || "", (houseRow.id || "") + " vyumba", (houseRow.id || "") + " غرف");
+      var shape = storeys === 2 ? ui("maisonette, two floors", "maison à deux niveaux", "ghorofa mbili", "طابقان") : ui("bungalow, one floor", "plain-pied", "ghorofa moja", "طابق واحد");
       var lastGroup = "";
       var lines = est.lines.map(function (l) {
         var head = "";
         if (l.group && l.group !== lastGroup) { lastGroup = l.group; head = '<div class="build-group">' + esc(shownGroup(l.group)) + "</div>"; }
-        var tag = l.slab ? "" : l.cost > 0 ? (l.quoted ? '<span class="build-tag is-quoted">' + (lang === "fr" ? "Prix affiché" : "Listed price") + "</span>" : '<span class="build-tag is-guide">' + (lang === "fr" ? "Guide" : "Guide") + "</span>") : '<span class="build-tag">' + (lang === "fr" ? "Sans prix" : "No price") + "</span>";
+        var tag = l.slab ? "" : l.cost > 0 ? (l.quoted ? '<span class="build-tag is-quoted">' + ui("Listed price", "Prix affiché", "Bei iliyoorodheshwa", "سعر مدرج") + "</span>" : '<span class="build-tag is-guide">' + ui("Guide", "Guide", "Mwongozo", "دليل") + "</span>") : '<span class="build-tag">' + ui("No price", "Sans prix", "Hakuna bei", "بلا سعر") + "</span>";
         if (l.allIn && l.cost > 0) tag += '<span class="build-tag is-allin" title="' + esc(lang === "fr" ? "Tarif tout compris d'un entrepreneur : matériaux, main-d'œuvre, matériel et marge. Pas de main-d'œuvre à ajouter pour cette ligne." : "A contractor's all-in rate: materials, labour, equipment and margin. Don't add separate labour for this line.") + '">' + (lang === "fr" ? "Tout compris" : "All-in rate") + "</span>";
-        var cost = l.slab ? (lang === "fr" ? "Compris au-dessus" : "Included above") : l.cost > 0 ? money(l.cost, est.currency) : "–";
+        var cost = l.slab ? ui("Included above", "Compris au-dessus", "Imejumuishwa juu", "مشمول أعلاه") : l.cost > 0 ? money(l.cost, est.currency) : "–";
         var pickHtml = "";
         if (l.choices) {
           pickHtml = '<label class="build-pick">' + (lang === "fr" ? "Type" : "Type") + ' <select data-pick="' + esc(l.key) + '">' + l.choices.map(function (o) {
@@ -618,7 +642,7 @@
           sheetRows += '<tr class="sheet-group"><th colspan="4">' + esc(shownGroup(l.group)) + "</th></tr>";
         }
         var rate = l.unitPrice > 0 ? money(l.unitPrice, est.currency) + (l.unitName ? " " + l.unitName : "") : "–";
-        var cost = l.slab ? (lang === "fr" ? "Compris au-dessus" : "Included above") : l.cost > 0 ? money(l.cost, est.currency) : "–";
+        var cost = l.slab ? ui("Included above", "Compris au-dessus", "Imejumuishwa juu", "مشمول أعلاه") : l.cost > 0 ? money(l.cost, est.currency) : "–";
         sheetRows += "<tr><td>" + esc(shownLabel(l)) + "</td><td>" + esc(l.qtyLabel) + "</td><td class=\"num\">" + esc(rate) + "</td><td class=\"num\">" + esc(cost) + "</td></tr>";
       });
       var byKey = {};
@@ -638,12 +662,12 @@
         orderCsv.push("<li>" + esc(shownLabel(l)) + " <strong>" + esc(String(l.qty)) + "</strong> " + esc(unit) + "</li>");
       });
       var slabNote = byKey.roof && byKey.roof.slab ? (lang === "fr" ? " Toiture en dalle : pas de tôles dans cette liste." : " Concrete roof: no sheets on this list.") : "";
-      var orderTitle = lang === "fr" ? "À commander" : "Order list";
-      var orderLead = lang === "fr" ? "Les quantités de ce reçu, à envoyer à la personne sur le terrain. Ce n'est pas un devis." : "The quantities on this receipt, for the person on the plot. This is not a quote.";
+      var orderTitle = ui("Order list", "À commander", "Orodha ya kuagiza", "قائمة الطلب");
+      var orderLead = ui("The quantities on this receipt, for the person on the plot. This is not a quote.", "Les quantités de ce reçu, à envoyer à la personne sur le terrain. Ce n'est pas un devis.", "Kiasi kwenye risiti hii, kwa mtu aliye kiwanjani. Hii si nukuu.", "الكميات في هذا الإيصال، لمن هو في الموقع. هذا ليس عرض سعر.");
       var orderHtml = '<div class="build-order"><div class="build-group">' + orderTitle + "</div><p>" + esc(orderLead + slabNote) + "</p><ul>" + orderCsv.join("") + "</ul></div>";
       var bandHtml = est.band
-        ? '<div class="build-finish"><span class="k">' + (lang === "fr" ? "Fourchette publiée, entrepreneur inclus" : "Published whole-house band, includes a contractor") + '</span><strong class="num">' + esc(money(est.band.low, est.currency)) + " – " + esc(money(est.band.high, est.currency)) + '</strong><span class="s">' + esc(est.band.label) + ". " + esc(est.band.source) + "</span></div>"
-        : '<div class="build-finish"><span class="k">' + (lang === "fr" ? "Fourchette publiée" : "Published whole-house band") + '</span><strong class="num">' + (lang === "fr" ? "Aucune dans ce contrôle" : "No band in this check") + '</strong><span class="s">' + (lang === "fr" ? "Le reçu est le chiffre à rapprocher des sacs, des blocs et des jours. Le devis d'un entrepreneur sera au-dessus." : "The receipt is the figure you can match to bags, blocks and days. A contractor's quote will sit above it.") + "</span></div>";
+        ? '<div class="build-finish"><span class="k">' + ui("Published whole-house band, includes a contractor", "Fourchette publiée, entrepreneur inclus", "Kiwango kilichochapishwa cha nyumba nzima, mkandarasi yumo", "نطاق منشور للبيت كله، يشمل المقاول") + '</span><strong class="num">' + esc(money(est.band.low, est.currency)) + " – " + esc(money(est.band.high, est.currency)) + '</strong><span class="s">' + esc(est.band.label) + ". " + esc(est.band.source) + "</span></div>"
+        : '<div class="build-finish"><span class="k">' + ui("Published whole-house band", "Fourchette publiée", "Kiwango kilichochapishwa cha nyumba nzima", "نطاق منشور للبيت كله") + '</span><strong class="num">' + ui("No band in this check", "Aucune dans ce contrôle", "Hakuna kiwango katika ukaguzi huu", "لا نطاق في هذا الفحص") + '</strong><span class="s">' + ui("The receipt is the figure you can match to bags, blocks and days. A contractor's quote will sit above it.", "Le reçu est le chiffre à rapprocher des sacs, des blocs et des jours. Le devis d'un entrepreneur sera au-dessus.", "Risiti ndiyo takwimu unayoweza kulinganisha na magunia, matofali na siku. Nukuu ya mkandarasi itakuwa juu yake.", "الإيصال هو الرقم الذي تطابقه مع الأكياس والطوب والأيام. عرض المقاول سيكون أعلى منه.") + "</span></div>";
       var month = est.total / 12;
       var monthSend = sendHref(month);
       var checks = stageCheck[lang] || stageCheck.en;
@@ -686,17 +710,20 @@
       var leftItems = (leftOut[lang] || leftOut.en).map(function (row) {
         return "<li><strong>" + esc(row[0]) + ".</strong> " + esc(row[1]) + "</li>";
       }).join("");
-      var leftHtml = '<div class="build-left"><div class="build-group">' + (lang === "fr" ? "Hors du reçu" : "Left out of the receipt") + "</div><ul>" + leftItems + "</ul></div>";
+      var leftHtml = '<div class="build-left"><div class="build-group">' + ui("Left out of the receipt", "Hors du reçu", "Nje ya risiti", "خارج الإيصال") + "</div><ul>" + leftItems + "</ul></div>";
       var extraSend = "";
       if (extraSum > 0) {
         var both = sendHref(est.total + extraSum);
         if (both.s) extraSend = '<a class="btn btn-ghost" href="' + esc(both.href) + '">' + (lang === "fr" ? "Comparer un envoi qui couvre aussi ces marges" : "Compare a transfer that also covers those allowances") + "</a>";
       }
-      var setting = lang === "fr"
-        ? "Le standard est le prix affiché. Économie et luxe ne changent que le carrelage, la peinture, les portes, les fenêtres et les appareils. La structure, la main-d'œuvre et le permis restent au prix affiché. Une ligne choisie à la main reste celle que vous avez choisie. "
-        : "Standard is the listed price. Economy and luxury change tiles, paint, doors, windows and fittings only. Structure, labour and the permit stay on the listed price. A line you pick yourself stays as you picked it. ";
-      if (site === "steep") setting += lang === "fr" ? "Le sable et le gravier incluent une marge pour un terrain pentu ou un long transport. Une étude de sol reste nécessaire. " : "Sand and ballast include a planning allowance for a steep plot or a long haul. A soil test is still required. ";
-      var shareUrl = (location.origin || "") + (lang === "fr" ? "/fr" : "") + "/cost-to-build/" + country + "/" + pageQuery();
+      var setting = ui(
+        "Standard is the listed price. Economy and luxury change tiles, paint, doors, windows and fittings only. Structure, labour and the permit stay on the listed price. A line you pick yourself stays as you picked it. ",
+        "Le standard est le prix affiché. Économie et luxe ne changent que le carrelage, la peinture, les portes, les fenêtres et les appareils. La structure, la main-d'œuvre et le permis restent au prix affiché. Une ligne choisie à la main reste celle que vous avez choisie. ",
+        "Kawaida ni bei iliyoorodheshwa. Rahisi na anasa hubadilisha vigae, rangi, milango, madirisha na vifaa tu. Muundo, kazi na kibali hubaki kwenye bei iliyoorodheshwa. Mstari unaouchagua mwenyewe unabaki kama ulivyouchagua. ",
+        "القياسي هو السعر المدرج. الاقتصادي والفاخر يغيّران البلاط والطلاء والأبواب والنوافذ والتجهيزات فقط. الهيكل والعمالة والرخصة تبقى على السعر المدرج. السطر الذي تختاره يبقى كما اخترته. "
+      );
+      if (site === "steep") setting += ui("Sand and ballast include a planning allowance for a steep plot or a long haul. A soil test is still required. ", "Le sable et le gravier incluent une marge pour un terrain pentu ou un long transport. Une étude de sol reste nécessaire. ", "Mchanga na kokoto vina posho kwa kiwanja chenye mwinuko au usafiri mrefu. Uchunguzi wa udongo bado unahitajika. ", "الرمل والحصى يشملان بدل تخطيط لقطعة منحدرة أو نقل طويل. فحص التربة ما زال مطلوباً. ");
+      var shareUrl = (location.origin || "") + (lang === "fr" ? "/fr" : lang === "sw" ? "/sw" : lang === "ar" ? "/ar" : "") + "/cost-to-build/" + country + "/" + pageQuery();
       var placeName = lang === "fr" && frCountry[country] ? frCountry[country] : est.country.name;
       var orderMessage = (lang === "fr" ? "Liste SendFair, pas un devis. " : "SendFair order list, not a quote. ") + (houseName || "") + " " + shape + ", " + placeName + ", " + est.country.city + ". " + orderBits.join(". ") + "." + slabNote + (lang === "fr" ? " Rapprochez les bons de livraison de ces quantités. " : " Match the delivery notes to these quantities. ") + shareUrl;
       var share = (lang === "fr" ? "Une " : "A ") + (houseName || (lang === "fr" ? "maison" : "house")) + " " + shape + (lang === "fr" ? " en " : " in ") + placeName + (lang === "fr" ? " revient à environ " : " comes to about ") + money(est.total, est.currency) + (lang === "fr" ? " pour le bâti, sans le terrain ni la marge de l'entrepreneur, contrôle SendFair du " : " for the build, without land or the contractor's fee, on SendFair's ") + longDate(data.updated, lang) + (lang === "fr" ? ". Rapprochez les reçus des quantités avant d'envoyer. " : " check. Match the receipts to the quantities before you send. ") + shareUrl;
@@ -708,16 +735,16 @@
       csvRows.push(["Receipt total", "", "", est.currency, est.total]);
       csvRows.push(["Left out", "Land, the contractor's fee, contingency, architect and engineer", "", "", ""]);
       lastCsv = csvRows.map(function (row) { return row.map(csvCell).join(","); }).join("\n");
-      var listedWord = lang === "fr" ? " lignes au prix affiché, " : " lines from a published list, ";
-      var guideWord = lang === "fr" ? " guides." : " guides.";
-      var headK = lang === "fr" ? "Le reçu, sans le terrain ni la marge de l'entrepreneur" : "The receipt, without land or the contractor's fee";
-      var stageTitle = lang === "fr" ? "Quand l'argent sort" : "When the money goes out";
-      var sendK = lang === "fr" ? "Si vous envoyiez le reçu depuis " : "If you sent the receipt from ";
-      var sendS = lang === "fr" ? "Converti au taux de milieu de marché. Les frais de transfert sont en plus. Les marges restent hors de ce montant." : "Changed at the mid-market rate. Fees on the transfer are extra. The allowances stay out of this amount.";
-      var sendBtn = lang === "fr" ? "Comparer qui remet le plus" : "Compare who delivers the most";
-      var ask = lang === "fr" ? "Demandez des reçus qui correspondent aux sacs, aux blocs, aux fenêtres et aux jours ci-dessus. Une somme ronde sans quantités est la façon habituelle de gonfler un devis." : "Ask for receipts that match the bags, blocks, windows and days above. A round sum with no quantities is how a quote gets inflated.";
+      var listedWord = ui(" lines from a published list, ", " lignes au prix affiché, ", " mistari kutoka orodha iliyochapishwa, ", " بنود من قائمة منشورة، ");
+      var guideWord = ui(" guides.", " guides.", " miongozo.", " أدلة.");
+      var headK = ui("The receipt, without land or the contractor's fee", "Le reçu, sans le terrain ni la marge de l'entrepreneur", "Risiti, bila ardhi wala ada ya mkandarasi", "الإيصال، بلا أرض ولا أتعاب المقاول");
+      var stageTitle = ui("When the money goes out", "Quand l'argent sort", "Wakati pesa inapotoka", "متى يخرج المال");
+      var sendK = ui("If you sent the receipt from ", "Si vous envoyiez le reçu depuis ", "Ukituma risiti kutoka ", "إذا أرسلت مبلغ الإيصال من ");
+      var sendS = ui("Changed at the mid-market rate. Fees on the transfer are extra. The allowances stay out of this amount.", "Converti au taux de milieu de marché. Les frais de transfert sont en plus. Les marges restent hors de ce montant.", "Imebadilishwa kwa kiwango cha soko. Ada za uhamisho ni za ziada. Posho zinabaki nje ya kiasi hiki.", "محوّل بسعر السوق. رسوم التحويل إضافية. البدلات تبقى خارج هذا المبلغ.");
+      var sendBtn = ui("Compare who delivers the most", "Comparer qui remet le plus", "Linganisha anayefikisha zaidi", "قارن من يوصل أكثر");
+      var ask = ui("Ask for receipts that match the bags, blocks, windows and days above. A round sum with no quantities is how a quote gets inflated.", "Demandez des reçus qui correspondent aux sacs, aux blocs, aux fenêtres et aux jours ci-dessus. Une somme ronde sans quantités est la façon habituelle de gonfler un devis.", "Omba risiti zinazolingana na magunia, matofali, madirisha na siku hapo juu. Jumla ya mviringo bila kiasi ndiyo njia ya kawaida ya kuinua nukuu.", "اطلب إيصالات تطابق الأكياس والطوب والنوافذ والأيام أعلاه. مبلغ مستدير بلا كميات هو الطريقة المعتادة لتضخيم العرض.");
       var receiptPage = rootPath + (lang === "fr" ? "fr/" : "") + "cost-to-build/what-this-receipt-is/";
-      out.innerHTML = '<div class="build-head"><div class="build-total"><span class="k">' + esc(headK) + '</span><strong class="num">' + esc(money(est.total, est.currency)) + '</strong><span class="s">' + esc(houseName) + " · " + esc(shape) + " · " + Math.round(area) + " m² · about " + esc(money(Math.round(est.total / area), est.currency)) + " per m² · " + esc(placeName) + " · " + esc(est.country.city) + ". " + est.quotedLines + listedWord + est.guideLines + guideWord + " " + esc(setting) + "</span></div>" + bandHtml + "</div>" +
+      out.innerHTML = '<div class="build-head"><div class="build-total"><span class="k">' + esc(headK) + '</span><strong class="num">' + esc(money(est.total, est.currency)) + '</strong><span class="s">' + esc(houseName) + " · " + esc(shape) + " · " + Math.round(area) + " m² · " + ui("about ", "environ ", "takriban ", "حوالي ") + esc(money(Math.round(est.total / area), est.currency)) + ui(" per m² · ", " par m² · ", " kwa m² · ", " لكل م² · ") + esc(placeName) + " · " + esc(est.country.city) + ". " + est.quotedLines + listedWord + est.guideLines + guideWord + " " + esc(setting) + "</span></div>" + bandHtml + "</div>" +
         orderHtml +
         '<div class="build-stages"><div class="build-group">' + esc(stageTitle) + "</div>" + stageHtml + '<p class="build-month">' + esc(monthLine) + "</p></div>" +
         '<div class="build-lines">' + lines + "</div>" +
@@ -727,8 +754,8 @@
         '<p class="note">' + esc(lang === "fr" && frNote[country] ? frNote[country] : est.country.note) + "</p>" +
         '<div class="build-send"><div><span class="k">' + esc(sendK + (s ? s.name : "")) + '</span><strong class="num">' + esc(sent.amt ? money(sent.amt, s.currency) : "–") + '</strong><span class="s">' + esc(sendS) + '</span></div><a class="btn" href="' + esc(sent.href) + '">' + esc(sendBtn) + "</a>" + extraSend + "</div>" +
         '<p class="build-ask">' + esc(ask) + "</p>" +
-        '<p class="build-links"><button type="button" id="sf-build-print">' + (lang === "fr" ? "Imprimer ce reçu" : "Print this receipt") + '</button> <button type="button" id="sf-build-csv">' + (lang === "fr" ? "Télécharger le tableur" : "Download the spreadsheet") + '</button> <button type="button" id="sf-build-save">' + (lang === "fr" ? "Enregistrer et partager ce plan" : "Save & share this plan") + '</button> <a href="' + esc(rootPath + "cost-to-build/material-prices/") + '">' + (lang === "fr" ? "Prix des matériaux" : "Material prices") + '</a> <a href="' + esc(rootPath + "cost-to-build/same-house/") + '">' + (lang === "fr" ? "La même maison dans chaque pays" : "The same house in every country") + '</a> <a href="' + esc(receiptPage) + '">' + (lang === "fr" ? "Ce que ce reçu chiffre" : "What this receipt prices") + "</a></p>" +
-        '<div class="share"><a href="https://wa.me/?text=' + encodeURIComponent(orderMessage) + '" target="_blank" rel="noopener">' + (lang === "fr" ? "Envoyer la liste sur WhatsApp" : "Send the order list on WhatsApp") + '</a> <a href="https://wa.me/?text=' + encodeURIComponent(share) + '" target="_blank" rel="noopener">' + (lang === "fr" ? "Partager le total" : "Share the total") + '</a> <button type="button" id="sf-build-copy">' + (lang === "fr" ? "Copier le lien" : "Copy the link") + "</button></div>" +
+        '<p class="build-links"><button type="button" id="sf-build-print">' + ui("Print this receipt", "Imprimer ce reçu", "Chapisha risiti hii", "اطبع هذا الإيصال") + '</button> <button type="button" id="sf-build-csv">' + ui("Download the spreadsheet", "Télécharger le tableur", "Pakua lahajedwali", "نزّل الجدول") + '</button> <button type="button" id="sf-build-save">' + ui("Save & share this plan", "Enregistrer et partager ce plan", "Hifadhi na shiriki mpango huu", "احفظ وشارك هذه الخطة") + '</button> <a href="' + esc(rootPath + "cost-to-build/material-prices/") + '">' + ui("Material prices", "Prix des matériaux", "Bei za vifaa", "أسعار المواد") + '</a> <a href="' + esc(rootPath + "cost-to-build/same-house/") + '">' + ui("The same house in every country", "La même maison dans chaque pays", "Nyumba ile ile katika kila nchi", "البيت نفسه في كل دولة") + '</a> <a href="' + esc(receiptPage) + '">' + ui("What this receipt prices", "Ce que ce reçu chiffre", "Risiti hii inapiga bei gani", "ما الذي يسعّره هذا الإيصال") + "</a></p>" +
+        '<div class="share"><a href="https://wa.me/?text=' + encodeURIComponent(orderMessage) + '" target="_blank" rel="noopener">' + ui("Send the order list on WhatsApp", "Envoyer la liste sur WhatsApp", "Tuma orodha WhatsApp", "أرسل قائمة الطلب على واتساب") + '</a> <a href="https://wa.me/?text=' + encodeURIComponent(share) + '" target="_blank" rel="noopener">' + ui("Share the total", "Partager le total", "Shiriki jumla", "شارك المجموع") + '</a> <button type="button" id="sf-build-copy">' + ui("Copy the link", "Copier le lien", "Nakili kiungo", "انسخ الرابط") + "</button></div>" +
         '<details class="build-src"><summary>' + (lang === "fr" ? "D'où viennent les prix" : "Where the prices come from") + "</summary><ul>" + est.lines.filter(function (l) { return l.source; }).map(function (l) {
           return "<li><strong>" + esc(shownLabel(l)) + ".</strong> " + esc(l.source) + (l.url ? ' <a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + (lang === "fr" ? "Source" : "Source") + "</a>" : "") + "</li>";
         }).join("") + "</ul><p>" + (est.country.pricesDated ? esc((lang === "fr" ? "Prix relevés : " : "Prices dated ") + est.country.pricesDated + ". ") : "") + (lang === "fr" ? "Principaux prix mis à jour le " : "Main prices updated ") + esc(longDate(data.updated, lang)) + (data.lastFullCheck && data.lastFullCheck !== data.updated ? esc((lang === "fr" ? " ; autres lignes vérifiées le " : "; other lines last checked ") + longDate(data.lastFullCheck, lang)) : "") + (lang === "fr" ? ". Prochain contrôle le " : ". Next refresh ") + esc(longDate(data.nextReview, lang)) + ".</p></details>" + '<details class="build-src" id="sf-material-calc"><summary>' + (lang === "fr" ? "Calculateurs de matériaux" : "Material calculators") + '</summary><div class="mat-calc"><label>Concrete — floor area <input type="number" data-mat="conc-area" placeholder="m²" inputmode="decimal"> × thickness <input type="number" data-mat="conc-thick" value="0.15" step="0.01" inputmode="decimal"> m → <strong data-mat-out="conc">…</strong></label><label>Tile — floor area <input type="number" data-mat="tile-area" placeholder="m²" inputmode="decimal"> (10% waste) → <strong data-mat-out="tile">…</strong></label><label>Paint — wall area <input type="number" data-mat="paint-area" placeholder="m²" inputmode="decimal"> (2 coats) → <strong data-mat-out="paint">…</strong></label></div></details>' +
@@ -746,16 +773,16 @@
       return '<option value="' + id + '"' + (id === country ? " selected" : "") + ">" + esc(name) + "</option>";
     }).join("");
     var fromSel = document.getElementById("sf-build-from");
-    var fromId = qs.get("from") || "uk";
+    var fromId = qs.get("from") || (function () { try { var m = JSON.parse(localStorage.getItem("sf-send") || "null"); return m && m.from; } catch (e) {} return ""; })() || "uk";
     fromSel.innerHTML = corridors.senders.map(function (s) {
       return '<option value="' + s.id + '"' + (s.id === fromId ? " selected" : "") + ">" + esc(s.name) + "</option>";
     }).join("");
     var sizes = document.getElementById("sf-build-sizes");
     var frHouse = { "1": "1 chambre", "2": "2 chambres", "3": "3 chambres", "4": "4 chambres", "5": "5 chambres" };
     sizes.innerHTML = data.houses.map(function (h) {
-      var name = lang === "fr" && frHouse[h.id] ? frHouse[h.id] : h.name;
+      var name = lang === "fr" && frHouse[h.id] ? frHouse[h.id] : lang === "sw" ? h.id + " vyumba" : lang === "ar" ? h.id + " غرف" : h.name;
       return '<button type="button" data-house="' + h.id + '" aria-pressed="' + (h.id === house && !custom) + '">' + esc(name) + '<span>' + h.m2 + " m²</span></button>";
-    }).join("") + '<button type="button" data-house="custom" aria-pressed="' + custom + '">' + (lang === "fr" ? "Votre surface" : "Your size") + "</button>";
+    }).join("") + '<button type="button" data-house="custom" aria-pressed="' + custom + '">' + ui("Your size", "Votre surface", "Ukubwa wako", "مساحتك") + "</button>";
     document.getElementById("sf-build-custom").hidden = !custom;
     if (qs.get("m2")) document.getElementById("sf-build-m2").value = qs.get("m2");
     document.querySelectorAll("#sf-build-storey [data-storeys]").forEach(function (x) {
@@ -874,7 +901,7 @@
       }
       var copyBtn = e.target.closest("#sf-build-copy");
       if (copyBtn && lastLink) {
-        var done = function () { copyBtn.textContent = lang === "fr" ? "Lien copié" : "Link copied"; };
+        var done = function () { copyBtn.textContent = ui("Link copied", "Lien copié", "Kiungo kimenakiliwa", "نُسخ الرابط"); };
         var fallback = function () {
           var ta = document.createElement("textarea");
           ta.value = lastLink;
@@ -893,14 +920,14 @@
         new URLSearchParams(pageQuery().replace(/^\?/, "")).forEach(function (v, k) { stateObj[k] = v; });
         if (box.getAttribute("data-city")) stateObj.city = box.getAttribute("data-city");
         saveBtn.disabled = true;
-        saveBtn.textContent = lang === "fr" ? "Enregistrement…" : "Saving…";
+        saveBtn.textContent = ui("Saving…", "Enregistrement…", "Inahifadhi…", "جارٍ الحفظ…");
         fetch(rootPath + "api/plan", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ country: country, state: stateObj }) })
           .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
           .then(function (x) {
-            if (!x.ok) { saveBtn.disabled = false; saveBtn.textContent = (x.d && x.d.error) || (lang === "fr" ? "Échec — réessayez" : "Could not save — try again"); return; }
+            if (!x.ok) { saveBtn.disabled = false; saveBtn.textContent = (x.d && x.d.error) || ui("Could not save — try again", "Échec — réessayez", "Imeshindwa kuhifadhi — jaribu tena", "تعذّر الحفظ — أعد المحاولة"); return; }
             track("plan_saved", { country: country }, function () { location.href = "/cost-to-build/" + country + "/plan/" + x.d.id + "/"; });
           })
-          .catch(function () { saveBtn.disabled = false; saveBtn.textContent = lang === "fr" ? "Échec — vérifiez la connexion" : "Could not save — check your connection"; });
+          .catch(function () { saveBtn.disabled = false; saveBtn.textContent = ui("Could not save — check your connection", "Échec — vérifiez la connexion", "Imeshindwa kuhifadhi — angalia muunganisho", "تعذّر الحفظ — تحقق من الاتصال"); });
       }
     });
     draw();

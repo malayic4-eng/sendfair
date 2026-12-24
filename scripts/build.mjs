@@ -17,6 +17,7 @@ import { loadQuestions, questionPage, questionsIndex, relatedQuestions } from ".
 import { minifyJs, MINIFIED_JS } from "./minify-assets.mjs";
 import { imgTag } from "../src/site-photos.mjs";
 import { loadGrowthData, writeGrowthPages, moreLinksFor, LAYOUTS, HOUSE_SIZE_COUNTRIES } from "./growth-pages.mjs";
+import { writeNativePages } from "./native-pages.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
@@ -217,6 +218,15 @@ if (DEMO) {
 // Quotes read straight from providers' own sites (WorldRemit, extra providers, Remitly/Sendwave).
 mergeScraped(quotesFile, ROOT);
 const quotes = quotesFile.quotes || {};
+const payoutMethods = readOptional("data/payout-methods.json", { providers: {} });
+for (const [route, list] of Object.entries(quotes)) {
+  const recv = route.split("-").slice(1).join("-");
+  for (const q of list || []) {
+    if ((q.payout || []).length) continue;
+    const known = ((payoutMethods.providers || {})[q.provider] || {})[recv] || [];
+    if (known.length) q.payout = [...known];
+  }
+}
 const isAutoQ = (q) => q.source === "wise-feed" || q.source === "partner-feed" || q.source === "worldremit" || q.source === "scrape" || q.feed === true || /^Updated automatically|^From .+ partner feed/.test(q.note || "");
 const handCheckedRoutes = Object.entries(quotes).filter(([, list]) => (list || []).some((q) => !isAutoQ(q))).length;
 const wiseFeedData = readOptional("data/wise-feed.json", { routes: {} });
@@ -462,27 +472,40 @@ function fitTitle(list, max = 60) {
 }
 
 function header(prefix, lang, alternates = []) {
-  const fr = lang === "fr";
-  const alt = (alternates || []).find((a) => a.lang === (fr ? "en" : "fr"));
-  const altLink = alt ? `<a class="lang-switch" href="${esc(alt.href)}" hreflang="${alt.lang}" lang="${alt.lang}">${fr ? "English" : "Français"}</a>` : "";
+  const fr = lang === "fr", sw = lang === "sw", ar = lang === "ar";
+  const alt = (alternates || []).find((a) => a.lang === (lang === "en" ? "fr" : "en"));
+  const altHref = alt ? link(prefix, alt.lang === "en" ? "" : alt.lang === "fr" ? "fr/" : alt.lang === "sw" ? "sw/" : alt.lang === "ar" ? "ar/" : "") : "";
+  const altLink = alt ? `<a class="lang-switch" href="${esc(altHref)}" hreflang="${alt.lang}" lang="${alt.lang}">${lang === "en" ? "Français" : "English"}</a>` : "";
   const L = fr ? {
     allRoutes: t("nav.allRoutes"), buildHouse: t("nav.buildHouse"), guides: t("nav.guides"), search: t("nav.search"),
     embed: t("nav.embed"), howWeRank: t("nav.howWeRank"), about: t("nav.about"), language: t("nav.language"),
     translateNote: t("nav.translateNote"), privacy: t("nav.privacy")
+  } : sw ? {
+    allRoutes: "Tuma pesa", buildHouse: "Jenga nyumba", guides: "Miongozo", search: "Tafuta",
+    embed: "Kifaa cha viwango", howWeRank: "Jinsi tunavyopanga", about: "Kuhusu", language: "Lugha",
+    translateNote: "Tafsiri ya mashine na Google. Kiasi na majina ya huduma hubaki kama yalivyo.", privacy: "Faragha"
+  } : ar ? {
+    allRoutes: "أرسل مالاً", buildHouse: "ابنِ بيتاً", guides: "أدلة", search: "بحث",
+    embed: "أداة الأسعار", howWeRank: "كيف نرتّب", about: "من نحن", language: "اللغة",
+    translateNote: "ترجمة آلية من Google. المبالغ وأسماء الخدمات تبقى كما هي.", privacy: "الخصوصية"
   } : {
     allRoutes: "Send money", buildHouse: "Build a house", guides: "Guides", search: "Search",
     embed: "Rate widget for your site", howWeRank: "How we rank", about: "About", language: "Language",
-    translateNote: "Machine translation by Google. Amounts and service names stay as they are.", privacy: "Privacy"
+    translateNote: "Native pages exist in French, Kiswahili and Arabic. Other languages use Google Translate. Amounts and service names stay as they are.", privacy: "Privacy"
   };
+  const native = `<nav class="lang-native" aria-label="${L.language}"><a href="${link(prefix, "")}" hreflang="en" lang="en">English</a><a href="${link(prefix, "fr/")}" hreflang="fr" lang="fr">Français</a><a href="${link(prefix, "sw/")}" hreflang="sw" lang="sw">Kiswahili</a><a href="${link(prefix, "ar/")}" hreflang="ar" lang="ar">العربية</a></nav>`;
+  const home = lang === "fr" ? "fr/" : lang === "sw" ? "sw/" : lang === "ar" ? "ar/" : "";
+  const buildHref = lang === "fr" ? "fr/cost-to-build/" : lang === "sw" ? "sw/cost-to-build/" : lang === "ar" ? "ar/cost-to-build/" : "cost-to-build/";
+  const sendHref = lang === "fr" ? "fr/send-money-to/" : lang === "sw" ? "sw/tuma-pesa/kenya/" : lang === "ar" ? "ar/send-money-to/" : "send-money-to/";
   return `${DEMO ? `<div class="demo-banner"><div class="wrap"><strong>Preview with example figures.</strong> These rates are made up to show how the site works. The live site shows only quotes checked by hand.</div></div>` : ""}
 <header class="site-header"><div class="wrap">
-<a class="brand" href="${link(prefix, "")}">${logo}<span>SendFair</span></a>
-<nav class="site-nav" aria-label="${fr ? "Navigation principale" : "Main"}"><a href="${link(prefix, "cost-to-build/")}">${L.buildHouse}</a><a href="${link(prefix, "send-money-to/")}">${L.allRoutes}</a><div class="nav-svc"><button type="button" class="nav-svc-btn" id="sf-svc-btn" aria-expanded="false" aria-controls="sf-svc-menu">${fr ? "Services" : "Services"}<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-drop" id="sf-svc-menu">${serviceGroups(prefix).map((g) => `<div class="nav-drop-group"><span class="nav-drop-h">${esc(g.title)}</span>${g.items.map((it) => `<a href="${it.href}" data-svc="nav-${it.id}">${esc(it.name)}${it.tag ? ` <span class="svc-tag">${esc(it.tag)}</span>` : ""}</a>`).join("")}</div>`).join("")}</div></div><a href="${link(prefix, "guides/")}">${L.guides}</a><a href="${link(prefix, "search/")}">${L.search}</a><a href="${link(prefix, "about/")}">${L.about}</a>${altLink}<button type="button" class="lang-btn" id="sf-lang" aria-expanded="false" aria-controls="sf-lang-box" title="${fr ? "Traduire cette page" : "Translate this page"}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="lang-txt">${L.language}</span></button></nav>
-</div><div class="lang-box" id="sf-lang-box" hidden><div class="wrap"><div id="google_translate_element"></div><p class="lang-note">${L.translateNote} <a href="${link(prefix, "privacy/")}">${L.privacy}</a></p></div></div></header>`;
+<a class="brand" href="${link(prefix, home)}">${logo}<span>SendFair</span></a>
+<nav class="site-nav" aria-label="${fr ? "Navigation principale" : sw ? "Urambazaji" : ar ? "التنقل" : "Main"}"><a href="${link(prefix, buildHref)}">${L.buildHouse}</a><a href="${link(prefix, sendHref)}">${L.allRoutes}</a><div class="nav-svc"><button type="button" class="nav-svc-btn" id="sf-svc-btn" aria-expanded="false" aria-controls="sf-svc-menu">Services<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-drop" id="sf-svc-menu">${serviceGroups(prefix).map((g) => `<div class="nav-drop-group"><span class="nav-drop-h">${esc(g.title)}</span>${g.items.map((it) => `<a href="${it.href}" data-svc="nav-${it.id}">${esc(it.name)}${it.tag ? ` <span class="svc-tag">${esc(it.tag)}</span>` : ""}</a>`).join("")}</div>`).join("")}</div></div><a href="${link(prefix, "guides/")}">${L.guides}</a><a href="${link(prefix, "search/")}">${L.search}</a><a href="${link(prefix, "about/")}">${L.about}</a>${altLink}<button type="button" class="lang-btn" id="sf-lang" aria-expanded="false" aria-controls="sf-lang-box" title="${fr ? "Traduire cette page" : "Translate this page"}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="lang-txt">${L.language}</span></button></nav>
+</div><div class="lang-box" id="sf-lang-box" hidden><div class="wrap">${native}<div id="google_translate_element"></div><p class="lang-note">${L.translateNote} <a href="${link(prefix, "privacy/")}">${L.privacy}</a></p></div></div></header>`;
 }
 
 function footer(prefix, lang) {
-  const fr = lang === "fr";
+  const fr = lang === "fr", sw = lang === "sw", ar = lang === "ar";
   const L = fr ? {
     sendTo: t("footer.sendTo"), popularRoutes: t("footer.popularRoutes"), allCountries: t("footer.allCountries"), allRoutes: t("footer.allRoutes"), rateAlerts: t("footer.rateAlerts"), services: t("footer.services"), exchangeRates: t("footer.exchangeRates"),
     buildHouse: t("footer.buildHouse"), sameHouse: t("footer.sameHouse"), materialPrices: t("footer.materialPrices"), whatReceipt: t("footer.whatReceipt"),
@@ -492,6 +515,26 @@ function footer(prefix, lang) {
     cookies: t("footer.cookies"), accessibility: t("footer.accessibility"), embed: t("nav.embed"), cookieSettings: t("footer.cookieSettings"), install: t("footer.install"),
     disclaimer: t("footer.disclaimer"), ratesBy: t("footer.ratesBy"),
     copyright: t("footer.copyright", { legal: config.legalName || config.businessName || config.siteName, email: config.contactEmail })
+  } : sw ? {
+    sendTo: "Tuma pesa", popularRoutes: "Njia maarufu", allCountries: "Nchi zote", allRoutes: "Njia zote", rateAlerts: "Tahadhari za viwango", services: "Huduma", exchangeRates: "Viwango vya ubadilishaji",
+    buildHouse: "Jenga nyumba", sameHouse: "Nyumba ile ile, kila nchi", materialPrices: "Bei za vifaa", whatReceipt: "Risiti inapiga bei gani",
+    search: "Tafuta", allPages: "Kurasa zote", costIndex: "Kielezo cha gharama", guides: "Miongozo",
+    costToBuild: "Gharama ya kujenga nyumba", fromGulf: "Kutuma kutoka Ghuba", about: "Kuhusu", contact: "Mawasiliano",
+    howRank: "Jinsi tunavyopanga", howMakeMoney: "Jinsi tunavyopata pesa", privacy: "Faragha", terms: "Masharti",
+    cookies: "Vidakuzi", accessibility: "Ufikivu", embed: "Kifaa cha viwango", cookieSettings: "Mipangilio ya vidakuzi", install: "Ongeza SendFair kwenye skrini ya nyumbani",
+    disclaimer: "SendFair inalinganisha huduma za kutuma pesa na kukadiria gharama ya kujenga nyumba nyumbani. Hatutumi, kushikilia wala kubadilisha pesa, wala hatujengi nyumba. Viwango hubadilika siku nzima; thibitisha kiasi cha mwisho kwenye skrini ya mtoa huduma kabla ya kulipa.",
+    ratesBy: "Viwango vya soko kutoka",
+    copyright: `\u00a9 ${new Date(NOW).getUTCFullYear()} ${config.siteName}${(config.legalName || config.businessName) ? `, huduma ya ${esc(config.legalName || config.businessName)}` : ""}. Inaendeshwa kutoka Nairobi. Mawasiliano: <span class="email">${esc(config.contactEmail)}</span>`
+  } : ar ? {
+    sendTo: "أرسل مالاً", popularRoutes: "مسارات شائعة", allCountries: "كل الدول", allRoutes: "كل المسارات", rateAlerts: "تنبيهات الأسعار", services: "الخدمات", exchangeRates: "أسعار الصرف",
+    buildHouse: "ابنِ بيتاً", sameHouse: "البيت نفسه في كل دولة", materialPrices: "أسعار المواد", whatReceipt: "ما الذي تسعّره القائمة",
+    search: "بحث", allPages: "كل الصفحات", costIndex: "مؤشر تكلفة التحويل", guides: "أدلة",
+    costToBuild: "تكلفة بناء بيت", fromGulf: "الإرسال من الخليج", about: "من نحن", contact: "اتصل",
+    howRank: "كيف نرتّب", howMakeMoney: "كيف نكسب المال", privacy: "الخصوصية", terms: "الشروط",
+    cookies: "ملفات الارتباط", accessibility: "إمكانية الوصول", embed: "أداة الأسعار", cookieSettings: "إعدادات ملفات الارتباط", install: "أضف SendFair إلى الشاشة الرئيسية",
+    disclaimer: "تقارن SendFair خدمات تحويل الأموال وتقدّر تكلفة بناء بيت في الوطن. نحن لا نرسل المال ولا نحتفظ به ولا نصرفه، ولا نبني البيت. الأسعار تتغير خلال اليوم؛ أكّد المبلغ النهائي على شاشة الشركة قبل الدفع.",
+    ratesBy: "أسعار السوق المرجعية من",
+    copyright: `\u00a9 ${new Date(NOW).getUTCFullYear()} ${config.siteName}${(config.legalName || config.businessName) ? `، خدمة ${esc(config.legalName || config.businessName)}` : ""}. تُدار من نيروبي. للتواصل: <span class="email">${esc(config.contactEmail)}</span>`
   } : {
     sendTo: "Send money", popularRoutes: "Popular routes", allCountries: "All countries", allRoutes: "All routes", rateAlerts: "Rate alerts", services: "Services", exchangeRates: "Exchange rates",
     buildHouse: "Build a house", sameHouse: "Same house, every country", materialPrices: "Material prices", whatReceipt: "What the receipt prices",
@@ -503,15 +546,16 @@ function footer(prefix, lang) {
     ratesBy: "Mid-market reference rates by",
     copyright: `\u00a9 ${new Date(NOW).getUTCFullYear()} ${config.siteName}${(config.legalName || config.businessName) ? `, a ${esc(config.legalName || config.businessName)} service` : ""}${config.companyNumber ? ` (company no. ${esc(config.companyNumber)})` : ""}. Run independently from Nairobi${config.legalAddress ? `; ${esc(config.legalAddress)}` : ""}. Contact: <span class="email">${esc(config.contactEmail)}</span>`
   };
+  const home = lang === "fr" ? "fr/" : lang === "sw" ? "sw/" : lang === "ar" ? "ar/" : "";
   const FR_COST = new Set(["senegal", "ivorycoast", "mali", "cameroon", "drc", "rwanda"]);
   return `<footer class="site-footer"><div class="wrap">
-<a class="brand" href="${link(prefix, "")}">${logo}<span>SendFair</span></a>
+<a class="brand" href="${link(prefix, home)}">${logo}<span>SendFair</span></a>
 <div class="foot-cols">
-<div><h2>${L.buildHouse}</h2><ul>${QC_ON ? `<li><a href="${link(prefix, "quote-check/")}">Quote Check</a></li>` : ""}<li><a href="${link(prefix, "cost-to-build/same-house/")}">${L.sameHouse}</a></li><li><a href="${link(prefix, "cost-to-build/material-prices/")}">${L.materialPrices}</a></li><li><a href="${link(prefix, fr ? "fr/cost-to-build/what-this-receipt-is/" : "cost-to-build/what-this-receipt-is/")}">${L.whatReceipt}</a></li>${fr ? Object.keys(buildCosts.countries || {}).filter((id) => FR_COST.has(id)).map((id) => `<li><a href="${link(prefix, `fr/cost-to-build/${id}/`)}">${esc(capFirst(frReceiver(receiverById[id] || { id, name: buildCosts.countries[id].name })))}</a></li>`).join("") : ""}<li><a href="${link(prefix, "cost-to-build/")}">${L.costToBuild}</a></li></ul></div>
+<div><h2>${L.buildHouse}</h2><ul>${QC_ON ? `<li><a href="${link(prefix, "quote-check/")}">Quote Check</a></li>` : ""}<li><a href="${link(prefix, "cost-to-build/same-house/")}">${L.sameHouse}</a></li><li><a href="${link(prefix, "cost-to-build/material-prices/")}">${L.materialPrices}</a></li><li><a href="${link(prefix, fr ? "fr/cost-to-build/what-this-receipt-is/" : "cost-to-build/what-this-receipt-is/")}">${L.whatReceipt}</a></li>${fr ? Object.keys(buildCosts.countries || {}).filter((id) => FR_COST.has(id)).map((id) => `<li><a href="${link(prefix, `fr/cost-to-build/${id}/`)}">${esc(capFirst(frReceiver(receiverById[id] || { id, name: buildCosts.countries[id].name })))}</a></li>`).join("") : ""}<li><a href="${link(prefix, lang === "fr" ? "fr/cost-to-build/" : lang === "sw" ? "sw/cost-to-build/" : lang === "ar" ? "ar/cost-to-build/" : "cost-to-build/")}">${L.costToBuild}</a></li></ul></div>
 <div><h2>${L.sendTo}</h2><ul>${fr ? corridors.receivers.filter((r) => FR_RECEIVERS.has(r.id)).map((r) => `<li><a href="${link(prefix, frHubRel(r))}">${esc(capFirst(frReceiver(r)))}</a></li>`).join("") : ""}<li><a href="${link(prefix, "send-money-to/")}#countries">${L.allCountries}</a></li><li><a href="${link(prefix, "send-money-to/")}">${L.allRoutes}</a></li><li><a href="${link(prefix, "rates/")}">${L.exchangeRates}</a></li><li><a href="${link(prefix, "")}#alerts">${L.rateAlerts}</a></li></ul></div>
 </div>
 ${footerSocials.length ? `<nav class="social" aria-label="Social media">${footerSocials.map((s) => `<a href="${esc(s.url)}" rel="noopener" target="_blank">${s.icon}<span>${s.name}</span></a>`).join("")}</nav>` : ""}
-<nav aria-label="${fr ? "Liens de pied de page" : "Footer"}"><a href="${link(prefix, "search/")}">${L.search}</a><a href="${link(prefix, "sitemap/")}">${L.allPages}</a><a href="${link(prefix, "reports/")}">${L.costIndex}</a><a href="${link(prefix, "guides/")}">${L.guides}</a>${fr ? "" : `<a href="${link(prefix, "tools/")}">Tools</a>`}${!PRUNE.questions && questions.some((q) => q.status === "live") ? `<a href="${link(prefix, "questions/")}">Questions</a>` : ""}<a href="${link(prefix, "flying-home/")}">${fr ? "Réserver un vol" : "Book a flight"}</a>${gulfSenders.length ? `<a href="${link(prefix, GULF_GUIDE)}">${L.fromGulf}</a>` : ""}${fr ? "" : `<a href="${link(prefix, "follow/")}">Follow us</a>`}<a href="${link(prefix, "about/")}">${L.about}</a><a href="${link(prefix, "contact/")}">${L.contact}</a><a href="${link(prefix, "methodology/")}">${L.howRank}</a><a href="${link(prefix, "disclosure/")}">${L.howMakeMoney}</a><a href="${link(prefix, "advertise/")}">${fr ? "Publicité" : "Advertise"}</a><a href="${link(prefix, "embed/")}">${L.embed}</a><a href="${link(prefix, "privacy/")}">${L.privacy}</a><a href="${link(prefix, "terms/")}">${L.terms}</a><a href="${link(prefix, "cookies/")}">${L.cookies}</a><a href="${link(prefix, "accessibility/")}">${L.accessibility}</a><button type="button" class="cookie-settings" id="sf-cookie-settings" hidden>${L.cookieSettings}</button><button type="button" class="install-btn" id="sf-install" hidden>${L.install}</button></nav>
+<nav aria-label="${fr ? "Liens de pied de page" : sw ? "Viungo vya chini" : ar ? "روابط التذييل" : "Footer"}"><a href="${link(prefix, "search/")}">${L.search}</a><a href="${link(prefix, "sitemap/")}">${L.allPages}</a><a href="${link(prefix, "reports/")}">${L.costIndex}</a><a href="${link(prefix, "guides/")}">${L.guides}</a>${fr || sw || ar ? "" : `<a href="${link(prefix, "tools/")}">Tools</a>`}${!PRUNE.questions && questions.some((q) => q.status === "live") ? `<a href="${link(prefix, "questions/")}">Questions</a>` : ""}<a href="${link(prefix, "flying-home/")}">${fr ? "Réserver un vol" : sw ? "Weka ndege" : ar ? "احجز رحلة" : "Book a flight"}</a>${gulfSenders.length ? `<a href="${link(prefix, GULF_GUIDE)}">${L.fromGulf}</a>` : ""}${fr || sw || ar ? "" : `<a href="${link(prefix, "follow/")}">Follow us</a>`}<a href="${link(prefix, "about/")}">${L.about}</a><a href="${link(prefix, "contact/")}">${L.contact}</a><a href="${link(prefix, "methodology/")}">${L.howRank}</a><a href="${link(prefix, "disclosure/")}">${L.howMakeMoney}</a><a href="${link(prefix, "advertise/")}">${fr ? "Publicité" : sw ? "Tangaza" : ar ? "أعلن" : "Advertise"}</a><a href="${link(prefix, "embed/")}">${L.embed}</a><a href="${link(prefix, "privacy/")}">${L.privacy}</a><a href="${link(prefix, "terms/")}">${L.terms}</a><a href="${link(prefix, "cookies/")}">${L.cookies}</a><a href="${link(prefix, "accessibility/")}">${L.accessibility}</a><button type="button" class="cookie-settings" id="sf-cookie-settings" hidden>${L.cookieSettings}</button><button type="button" class="install-btn" id="sf-install" hidden>${L.install}</button></nav>
 <p>${L.disclaimer}</p>
 <p>${L.ratesBy} <a href="https://www.exchangerate-api.com" rel="noopener" target="_blank">ExchangeRate-API</a>.</p>
 <p>${L.copyright}</p>
@@ -671,28 +715,35 @@ function houseNote(r, prefix) {
 }
 
 function buildWidget(prefix, countryId, lang, opts = {}) {
-  const fr = lang === "fr";
+  const ui = {
+    en: { country: "Country", from: "Sending the money from", house: "House", bungalow: "Bungalow", maisonette: "Maisonette", houseHint: "Same floor area. A maisonette is two floors on a smaller footprint.", finish: "Finish", economy: "Economy", standard: "Standard", luxury: "Luxury", finishHint: "Standard is the listed price. Economy and luxury change tiles, paint, doors, windows and fittings only. Structure, labour and the permit stay on the listed price.", plot: "Plot", flat: "Flat, on a road", steep: "Steep or far", plotHint: "Steep or far adds a planning allowance to sand and ballast. A soil test is still required.", size: "House size", area: "Floor area, square metres", wait: "Working out the quantities…", quote: "Their lump sum, in this country's currency", paste: "Paste their figure", under: "Under the receipt. Off until you include them.", contingency: "10% contingency", contractor: "Contractor's fee, where a margin is published", professional: "Architect and engineer" },
+    fr: { country: "Pays", from: "Envoi depuis", house: "Maison", bungalow: "Plain-pied", maisonette: "Deux niveaux", houseHint: "Même surface. Deux niveaux, c'est la même surface sur une emprise plus petite.", finish: "Finition", economy: "Économie", standard: "Standard", luxury: "Luxe", finishHint: "Le standard est le prix affiché. Économie et luxe ne changent que le carrelage, la peinture, les portes, les fenêtres et les appareils. La structure, la main-d'œuvre et le permis restent au prix affiché.", plot: "Terrain", flat: "Plat, sur une route", steep: "Pentu ou loin", plotHint: "Pentu ou loin ajoute une marge sur le sable et le gravier. Une étude de sol reste nécessaire.", size: "Taille", area: "Surface, mètres carrés", wait: "Calcul des quantités…", quote: "Leur somme, dans la monnaie du pays", paste: "Collez leur chiffre", under: "Sous le reçu. Hors du total tant que vous ne les cochez pas.", contingency: "Imprévus de 10 %", contractor: "Marge de l'entrepreneur, là où elle est publiée", professional: "Architecte et ingénieur" },
+    sw: { country: "Nchi", from: "Kutuma pesa kutoka", house: "Nyumba", bungalow: "Ghorofa moja", maisonette: "Ghorofa mbili", houseHint: "Eneo lile lile. Ghorofa mbili ni eneo lile lile kwenye kiwanja kidogo.", finish: "Umaliziaji", economy: "Rahisi", standard: "Kawaida", luxury: "Anasa", finishHint: "Kawaida ni bei iliyoorodheshwa. Rahisi na anasa hubadilisha vigae, rangi, milango, madirisha na vifaa tu.", plot: "Kiwanja", flat: "Tambavu, kando ya barabara", steep: "Mwinuko au mbali", plotHint: "Mwinuko au mbali huongeza posho kwenye mchanga na kokoto. Uchunguzi wa udongo bado unahitajika.", size: "Ukubwa wa nyumba", area: "Eneo, mita za mraba", wait: "Inakokotoa kiasi…", quote: "Jumla yao, kwa sarafu ya nchi hii", paste: "Bandika takwimu yao", under: "Chini ya risiti. Nje ya jumla hadi uweke alama.", contingency: "Akiba ya 10%", contractor: "Ada ya mkandarasi, pale inapochapishwa", professional: "Mbunifu na mhandisi" },
+    ar: { country: "الدولة", from: "إرسال المال من", house: "البيت", bungalow: "طابق واحد", maisonette: "طابقان", houseHint: "نفس المساحة. الطابقان هما المساحة نفسها على قطعة أصغر.", finish: "التشطيب", economy: "اقتصادي", standard: "قياسي", luxury: "فاخر", finishHint: "القياسي هو السعر المدرج. الاقتصادي والفاخر يغيّران البلاط والطلاء والأبواب والنوافذ والتجهيزات فقط.", plot: "القطعة", flat: "مستوية على طريق", steep: "منحدرة أو بعيدة", plotHint: "المنحدرة أو البعيدة تضيف بدل تخطيط للرمل والحصى. فحص التربة ما زال مطلوباً.", size: "حجم البيت", area: "المساحة بالمتر المربع", wait: "جارٍ حساب الكميات…", quote: "مبلغهم بعملة هذه الدولة", paste: "الصق رقمهم", under: "تحت الإيصال. خارج المجموع حتى تختارها.", contingency: "احتياطي 10%", contractor: "أتعاب المقاول حيث نُشر الهامش", professional: "المهندس المعماري والمهندس" }
+  };
+  const L = ui[lang] || ui.en;
+  const code = ui[lang] ? lang : "en";
   const extra = `${opts.factor && opts.factor !== 1 ? ` data-factor="${opts.factor}"` : ""}${opts.size ? ` data-size="${esc(opts.size)}"` : ""}${opts.city ? ` data-city="${esc(opts.city)}"` : ""}`;
-  return `<div class="build-tool" id="sf-build" data-country="${esc(countryId)}" data-root="${prefix}" data-lang="${fr ? "fr" : "en"}"${extra}>
+  return `<div class="build-tool" id="sf-build" data-country="${esc(countryId)}" data-root="${prefix}" data-lang="${code}"${extra}>
 <div class="build-controls">
-  <label>${fr ? "Pays" : "Country"} <select id="sf-build-country"></select></label>
-  <label>${fr ? "Envoi depuis" : "Sending the money from"} <select id="sf-build-from"></select></label>
+  <label>${L.country} <select id="sf-build-country"></select></label>
+  <label>${L.from} <select id="sf-build-from"></select></label>
 </div>
 <div class="build-controls">
-  <div class="field"><span class="label" id="sf-storey-label">${fr ? "Maison" : "House"}</span><div class="payout-tabs" id="sf-build-storey" role="group" aria-labelledby="sf-storey-label"><button type="button" data-storeys="1" aria-pressed="true">${fr ? "Plain-pied" : "Bungalow"}</button><button type="button" data-storeys="2" aria-pressed="false">${fr ? "Deux niveaux" : "Maisonette"}</button></div><span class="hint">${fr ? "Même surface. Deux niveaux, c'est la même surface sur une emprise plus petite." : "Same floor area. A maisonette is two floors on a smaller footprint."}</span></div>
-  <div class="field"><span class="label" id="sf-finish-label">${fr ? "Finition" : "Finish"}</span><div class="payout-tabs" id="sf-build-finish" role="group" aria-labelledby="sf-finish-label"><button type="button" data-finish="economy">${fr ? "Économie" : "Economy"}</button><button type="button" data-finish="standard" aria-pressed="true">${fr ? "Standard" : "Standard"}</button><button type="button" data-finish="luxury">${fr ? "Luxe" : "Luxury"}</button></div><span class="hint">${fr ? "Le standard est le prix affiché. Économie et luxe ne changent que le carrelage, la peinture, les portes, les fenêtres et les appareils. La structure, la main-d'œuvre et le permis restent au prix affiché." : "Standard is the listed price. Economy and luxury change tiles, paint, doors, windows and fittings only. Structure, labour and the permit stay on the listed price."}</span></div>
-  <div class="field"><span class="label" id="sf-site-label">${fr ? "Terrain" : "Plot"}</span><div class="payout-tabs" id="sf-build-site" role="group" aria-labelledby="sf-site-label"><button type="button" data-site="flat" aria-pressed="true">${fr ? "Plat, sur une route" : "Flat, on a road"}</button><button type="button" data-site="steep">${fr ? "Pentu ou loin" : "Steep or far"}</button></div><span class="hint">${fr ? "Pentu ou loin ajoute une marge sur le sable et le gravier. Une étude de sol reste nécessaire." : "Steep or far adds a planning allowance to sand and ballast. A soil test is still required."}</span></div>
+  <div class="field"><span class="label" id="sf-storey-label">${L.house}</span><div class="payout-tabs" id="sf-build-storey" role="group" aria-labelledby="sf-storey-label"><button type="button" data-storeys="1" aria-pressed="true">${L.bungalow}</button><button type="button" data-storeys="2" aria-pressed="false">${L.maisonette}</button></div><span class="hint">${L.houseHint}</span></div>
+  <div class="field"><span class="label" id="sf-finish-label">${L.finish}</span><div class="payout-tabs" id="sf-build-finish" role="group" aria-labelledby="sf-finish-label"><button type="button" data-finish="economy">${L.economy}</button><button type="button" data-finish="standard" aria-pressed="true">${L.standard}</button><button type="button" data-finish="luxury">${L.luxury}</button></div><span class="hint">${L.finishHint}</span></div>
+  <div class="field"><span class="label" id="sf-site-label">${L.plot}</span><div class="payout-tabs" id="sf-build-site" role="group" aria-labelledby="sf-site-label"><button type="button" data-site="flat" aria-pressed="true">${L.flat}</button><button type="button" data-site="steep">${L.steep}</button></div><span class="hint">${L.plotHint}</span></div>
 </div>
-<div class="size-picks" id="sf-build-sizes" role="group" aria-label="${fr ? "Taille" : "House size"}"></div>
-<div id="sf-build-custom" hidden><label>${fr ? "Surface, mètres carrés" : "Floor area, square metres"} <input id="sf-build-m2" type="number" min="20" max="500" step="1" value="120"></label></div>
-<div id="sf-build-out"><p class="note">${fr ? "Calcul des quantités…" : "Working out the quantities…"}</p></div>
+<div class="size-picks" id="sf-build-sizes" role="group" aria-label="${L.size}"></div>
+<div id="sf-build-custom" hidden><label>${L.area} <input id="sf-build-m2" type="number" min="20" max="500" step="1" value="120"></label></div>
+<div id="sf-build-out"><p class="note">${L.wait}</p></div>
 <div class="build-side">
-  <label>${fr ? "Leur somme, dans la monnaie du pays" : "Their lump sum, in this country's currency"} <input id="sf-build-quote" inputmode="decimal" placeholder="${fr ? "Collez leur chiffre" : "Paste their figure"}" autocomplete="off"></label>
+  <label>${L.quote} <input id="sf-build-quote" inputmode="decimal" placeholder="${L.paste}" autocomplete="off"></label>
   <fieldset>
-    <legend>${fr ? "Sous le reçu. Hors du total tant que vous ne les cochez pas." : "Under the receipt. Off until you include them."}</legend>
-    <label><input id="sf-x-contingency" type="checkbox"> ${fr ? "Imprévus de 10 %" : "10% contingency"}</label>
-    <label><input id="sf-x-contractor" type="checkbox"> ${fr ? "Marge de l'entrepreneur, là où elle est publiée" : "Contractor's fee, where a margin is published"}</label>
-    <label><input id="sf-x-professional" type="checkbox"> ${fr ? "Architecte et ingénieur" : "Architect and engineer"}</label>
+    <legend>${L.under}</legend>
+    <label><input id="sf-x-contingency" type="checkbox"> ${L.contingency}</label>
+    <label><input id="sf-x-contractor" type="checkbox"> ${L.contractor}</label>
+    <label><input id="sf-x-professional" type="checkbox"> ${L.professional}</label>
   </fieldset>
 </div>
 </div>`;
@@ -1013,12 +1064,11 @@ function peopleAlsoAsk({ prefix, country = null, sender = null, topic = "send", 
 // Four big doors under the homepage headline, so every service shows above the fold.
 function serviceStrip(prefix) {
   const doors = [
-    ["build", link(prefix, "cost-to-build/"), "House calculator", `Cost in ${Object.keys(buildCosts.countries).length} countries`],
-    QC_ON ? ["check", link(prefix, "quote-check/"), "Check a quote", "Is your builder fair?"] : ["prices", link(prefix, "cost-to-build/material-prices/"), "Material prices", "Cement, blocks, roofing"],
-    ["guides", link(prefix, "guides/build-a-house/"), "Building guides", "Costs, permits, builders"],
-    ["send", link(prefix, "") + "#send-money", "Send money", "Compare what arrives"]
+    QC_ON ? ["check", link(prefix, "quote-check/"), "Check a quote"] : ["prices", link(prefix, "cost-to-build/material-prices/"), "Material prices"],
+    ["guides", link(prefix, "guides/build-a-house/"), "Building guides"],
+    ["send", link(prefix, "") + "#send-money", "Send money"]
   ];
-  return `<nav class="svc-strip" aria-label="SendFair services">${doors.map(([id, href, name, text]) => `<a class="svc-door svc-${id}" href="${href}"><strong>${name}</strong><span>${esc(text)}</span></a>`).join("")}</nav>`;
+  return `<nav class="svc-links" aria-label="Other SendFair services">${doors.map(([, href, name]) => `<a href="${href}">${name}</a>`).join("")}</nav>`;
 }
 
 function servicesHub(prefix) {
@@ -1073,7 +1123,7 @@ function fxAmount(amount, from, to) {
   const r = midmarket.rates || {};
   return r[from] > 0 && r[to] > 0 ? amount / r[from] * r[to] : null;
 }
-const SENDER_CURS = ["GBP", "USD", "EUR"];
+const SENDER_CURS = ["GBP", "USD", "EUR", "CAD", "AUD"];
 function senderLine(amount, cur) {
   const parts = SENDER_CURS.filter((c) => c !== cur).map((c) => { const v = fxAmount(amount, cur, c); return v ? plain(R.money(Math.round(v / 10) * 10, c, 0)) : ""; }).filter(Boolean);
   return parts.join(" · ");
@@ -1091,12 +1141,17 @@ function sizeTable(id, prefix) {
   const stageList = three ? three.e.stages.filter((g) => g.cost > 0 || g.group === "Permits").map((g) => g.cost > 0 ? `<li><strong>${esc(g.group)}:</strong> ${esc(plain(R.money(g.cost, three.e.currency)))} (${Math.round(g.cost / three.e.total * 100)}%)</li>` : `<li><strong>${esc(g.group)}:</strong> no published fee, so not in the total</li>`).join("") : "";
   return `<section class="size-table" id="by-size">
 <h2>What a house costs in ${esc(c.name)}, by size</h2>
-<p>Bungalow on one floor, standard finish: materials, trade days and the building permit at the prices on this page, updated ${esc(BUILD_DATE)}. Land and the contractor's fee are not included. The pound, dollar and euro figures use today's mid-market rate.</p>
+<p>Bungalow on one floor, standard finish: materials, trade days and the building permit at the prices on this page, updated ${esc(BUILD_DATE)}. Land and the contractor's fee are not included. The pound, dollar, euro, Canadian dollar and Australian dollar figures use today's mid-market rate.</p>
 <div class="table-wrap"><table class="rates-table"><thead><tr><th>House</th><th>Floor area</th><th>Total</th><th>Per m²</th><th>From abroad, about</th></tr></thead><tbody>
 ${rows.map(({ h, e }) => { const href = sizePage(h.id); const name = `${h.id}-bedroom`; return `<tr><td>${href ? `<a href="${href}">${name}</a>` : name}</td><td>${h.m2} m²</td><td class="num">${esc(plain(R.money(e.total, e.currency)))}</td><td class="num">${esc(plain(R.money(e.total / h.m2, e.currency)))}</td><td>${esc(senderLine(e.total, e.currency))}</td></tr>`; }).join("\n")}
 </tbody></table></div>
 ${stageList ? `<p>For the 3-bedroom house, the money goes out in this order:</p><ul class="stage-list">${stageList}</ul>` : ""}
 </section>`;
+}
+
+function receiptPreview(est) {
+  if (!est || !Array.isArray(est.lines)) return [];
+  return est.lines.filter((l) => l.cost > 0).sort((a, b) => b.cost - a.cost).slice(0, 3).map((l) => [l.label, plain(R.money(l.cost, est.currency))]);
 }
 
 // Homepage hero: a quick house estimate by country and size, totals worked out at build time on the
@@ -1113,7 +1168,7 @@ function houseHero(prefix, strip) {
     if (!est.every((e) => e && e.total > 0)) continue;
     const cur = est[0].currency;
     const f = Object.fromEntries(SENDER_CURS.filter((x) => x !== cur).map((x) => [x, fxAmount(1, cur, x)]).filter(([, v]) => v > 0));
-    data[id] = { n: buildCosts.countries[id].name, c: cur, t: est.map((e) => plain(R.money(e.total, e.currency))), v: est.map((e) => Math.round(e.total)), f, ...(HOUSE_CONVERTED.has(id) ? { x: 1 } : {}), ...(SMALL[id] && liveGuide(SMALL[id]) ? { g: link(prefix, `guides/build-a-house/${SMALL[id]}/`) } : {}) };
+    data[id] = { n: buildCosts.countries[id].name, c: cur, t: est.map((e) => plain(R.money(e.total, e.currency))), v: est.map((e) => Math.round(e.total)), f, p: est.map(receiptPreview), ...(HOUSE_CONVERTED.has(id) ? { x: 1 } : {}), ...(SMALL[id] && liveGuide(SMALL[id]) ? { g: link(prefix, `guides/build-a-house/${SMALL[id]}/`) } : {}) };
   }
   const byName = (a, b) => data[a].n.localeCompare(data[b].n);
   const list = Object.keys(data).filter((id) => !data[id].x).sort(byName);
@@ -1122,6 +1177,7 @@ function houseHero(prefix, strip) {
   const defH = buildCosts.houses.findIndex((h) => h.id === "3");
   const all = Object.keys(buildCosts.countries).length;
   const d0 = data[def];
+  const preview = (d0.p && d0.p[defH]) || [];
   return `<section class="hero house-hero"><div class="wrap hero-grid">
 <div class="hero-copy"><h1>What will it cost to build your house back home?</h1><p class="lede">Price a house in ${all} African countries before you send money for it: blocks, cement, roof, finishes, labour (mason and fundi days) and the building permit, at local prices updated ${esc(BUILD_DATE)}. Land and the contractor's fee are not included.</p>${strip}</div>
 <div class="hero-side"><div class="quick-house" id="sf-qh">
@@ -1129,20 +1185,23 @@ function houseHero(prefix, strip) {
 <select id="sf-qh-country">${list.map((id) => `<option value="${id}"${id === def ? " selected" : ""}>${esc(data[id].n)}</option>`).join("")}${thin.length ? `<optgroup label="Fewer local prices so far">${thin.map((id) => `<option value="${id}">${esc(data[id].n)}</option>`).join("")}</optgroup>` : ""}</select>
 <div class="size-picks" id="sf-qh-size" role="group" aria-label="House size">${buildCosts.houses.map((h, i) => `<button type="button" data-i="${i}" data-size="${h.id}" aria-pressed="${i === defH}">${h.id} bed<span>${h.m2} m²</span></button>`).join("")}</div>
 <p class="qh-out" aria-live="polite"><span class="k" id="sf-qh-k">${esc(buildCosts.houses[defH].name)} bungalow, about ${buildCosts.houses[defH].m2} m², ${esc(d0.n)}</span><strong class="num" id="sf-qh-total">${esc(d0.t[defH])}</strong><span class="qh-fx" id="sf-qh-fx">About ${esc(senderLine(d0.v[defH], d0.c))} at today's mid-market rate</span><span class="s">Materials, labour and the permit, standard finish, one floor.</span></p>
+<ul class="qh-receipt" id="sf-qh-receipt">${preview.map(([name, amt]) => `<li><span>${esc(name)}</span><strong class="num">${esc(amt)}</strong></li>`).join("")}</ul>
 <a class="btn" id="sf-qh-go" href="${link(prefix, `cost-to-build/${def}/`)}">See every cost line</a>
 <div class="qh-budget"><label for="sf-qh-budget">Have a budget? Enter it in <span id="sf-qh-cur">${esc(d0.c)}</span> to see what it builds</label><input id="sf-qh-budget" inputmode="decimal" autocomplete="off" placeholder="For example ${esc(Math.round(d0.v[1] / 100000) * 100000 > 0 ? (Math.round(d0.v[1] / 100000) * 100000).toLocaleString("en") : "")}"><p class="qh-bout" id="sf-qh-bout" aria-live="polite" hidden></p></div>
-<p class="qh-more"><a href="${link(prefix, "cost-to-build/")}#countries">All ${all} countries</a> · Change the roof, windows, tiles and finish on the next page.</p>
+<p class="qh-more"><a href="${link(prefix, "cost-to-build/")}#countries">All ${all} countries</a> · Change the roof, windows, tiles and finish on the next page. · <a id="sf-qh-save" href="${link(prefix, `cost-to-build/${def}/`)}">Save and share this plan</a></p>
 </div>
 <script>(function(){var D=${JSON.stringify(data).replace(/</g, "\\u003c")},H=${JSON.stringify(buildCosts.houses.map((h) => [h.id, h.name, h.m2]))},R=${JSON.stringify(link(prefix, "cost-to-build/"))},X=${JSON.stringify(SENDER_CURS)};
 var $=function(x){return document.getElementById(x);},c=$("sf-qh-country"),g=$("sf-qh-size"),bi=$("sf-qh-budget"),bo=$("sf-qh-bout"),i=${defH};if(!c||!g)return;
+try{var mem=JSON.parse(localStorage.getItem("sf-house")||"null");if(mem&&D[mem.country]){c.value=mem.country;if(mem.size>=0&&mem.size<H.length)i=+mem.size;}}catch(e){}
 function fmt(n,cur,r){n=r?Math.round(n/r)*r:Math.round(n);return cur+" "+n.toLocaleString("en");}
 function fx(d,v){return X.filter(function(k){return d.f[k];}).map(function(k){return fmt(v*d.f[k],k,10);}).join(" · ");}
 function budget(){var d=D[c.value];if(!d||!bi)return;var s=String(bi.value||"").toLowerCase().replace(/[,\\s]/g,"").replace(new RegExp("^"+d.c.toLowerCase()),"");var m=s.match(/^(\\d+(?:\\.\\d+)?)(k|m|million)?$/);if(!m){bo.hidden=true;return;}
 var b=parseFloat(m[1])*(m[2]==="k"?1e3:m[2]?1e6:1);if(!(b>0)){bo.hidden=true;return;}var k=-1;for(var j=0;j<d.v.length;j++)if(d.v[j]<=b)k=j;var t;
 if(k<0){t="That is "+fmt(d.v[0]-b,d.c)+" short of the 1-bedroom house ("+d.t[0]+") on this receipt.";bo.innerHTML="";bo.appendChild(document.createTextNode(t));if(d.g){var a=document.createElement("a");a.href=d.g;a.textContent=c.value==="ghana"?"What a chamber and hall costs instead":"What a single room or bedsitter costs instead";bo.appendChild(document.createTextNode(" "));bo.appendChild(a);}}
 else{t="Covers the "+H[k][0]+"-bedroom house ("+d.t[k]+"), with "+fmt(b-d.v[k],d.c)+" left."+(k<d.v.length-1?" The "+H[k+1][0]+"-bedroom needs "+fmt(d.v[k+1]-b,d.c)+" more.":"");bo.textContent=t+" Land and the contractor's fee are extra.";}bo.hidden=false;}
-function draw(){var d=D[c.value];if(!d)return;var h=H[i];$("sf-qh-total").textContent=d.t[i];$("sf-qh-fx").textContent="About "+fx(d,d.v[i])+" at today's mid-market rate";$("sf-qh-k").textContent=h[1]+" bungalow, about "+h[2]+" m², "+d.n+(d.x?" (most of this total uses other countries' prices for now)":"");$("sf-qh-go").href=R+c.value+"/"+(h[0]==="3"?"":"?size="+h[0]);$("sf-qh-cur").textContent=d.c;bi.placeholder="For example "+(Math.round(d.v[1]/1e5)*1e5).toLocaleString("en");budget();}
-c.addEventListener("change",draw);bi.addEventListener("input",budget);g.addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(!b)return;i=+b.getAttribute("data-i");g.querySelectorAll("[data-i]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});draw();});})();</script>
+function draw(){var d=D[c.value];if(!d)return;var h=H[i];$("sf-qh-total").textContent=d.t[i];$("sf-qh-fx").textContent="About "+fx(d,d.v[i])+" at today's mid-market rate";$("sf-qh-k").textContent=h[1]+" bungalow, about "+h[2]+" m², "+d.n+(d.x?" (most of this total uses other countries' prices for now)":"");$("sf-qh-go").href=R+c.value+"/"+(h[0]==="3"?"":"?size="+h[0]);if($("sf-qh-save"))$("sf-qh-save").href=$("sf-qh-go").href;$("sf-qh-cur").textContent=d.c;bi.placeholder="For example "+(Math.round(d.v[1]/1e5)*1e5).toLocaleString("en");var rec=$("sf-qh-receipt");if(rec){rec.innerHTML=(d.p&&d.p[i]||[]).map(function(row){return "<li><span>"+row[0]+"</span><strong class=\\"num\\">"+row[1]+"</strong></li>";}).join("");}try{var prev={};try{prev=JSON.parse(localStorage.getItem("sf-house")||"null")||{};}catch(err){}localStorage.setItem("sf-house",JSON.stringify({country:c.value,size:i,total:d.t[i],name:d.n,seen:prev.seen||Date.now()}));}catch(e){}budget();}
+c.addEventListener("change",draw);bi.addEventListener("input",budget);g.addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(!b)return;i=+b.getAttribute("data-i");g.querySelectorAll("[data-i]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});draw();});
+g.querySelectorAll("[data-i]").forEach(function(x){x.setAttribute("aria-pressed",String(+x.getAttribute("data-i")===i));});draw();})();</script>
 </div>
 </div></section>`;
 }
@@ -1150,14 +1209,28 @@ c.addEventListener("change",draw);bi.addEventListener("input",budget);g.addEvent
 // Homepage: the same 3-bedroom house in each country, as small cards with no photos.
 function countryGrid(prefix) {
   const rates = midmarket.rates || {};
-  const ids = Object.keys(buildCosts.countries).filter((id) => !HOUSE_CONVERTED.has(id)).sort((a, b) => buildCosts.countries[a].name.localeCompare(buildCosts.countries[b].name));
-  const cards = ids.map((id) => { const e = BC.estimate(buildCosts, id, 110, 1, rates); return e && e.total > 0 ? `<li><a class="cg-card" href="${link(prefix, `cost-to-build/${id}/`)}"><span class="cg-name">${esc(buildCosts.countries[id].name)}</span><strong class="num">${esc(plain(R.money(e.total, e.currency)))}</strong></a></li>` : ""; }).join("");
-  const more = Object.keys(buildCosts.countries).length - ids.length;
+  const ids = Object.keys(buildCosts.countries).sort((a, b) => buildCosts.countries[a].name.localeCompare(buildCosts.countries[b].name));
+  const cards = ids.map((id) => { const e = BC.estimate(buildCosts, id, 110, 1, rates); const thin = HOUSE_CONVERTED.has(id); return e && e.total > 0 ? `<li><a class="cg-card" href="${link(prefix, `cost-to-build/${id}/`)}"><span class="cg-name">${esc(buildCosts.countries[id].name)}</span><strong class="num">${esc(plain(R.money(e.total, e.currency)))}</strong>${thin ? `<span class="cg-thin">Fewer local prices so far</span>` : ""}</a></li>` : ""; }).join("");
   return `<section class="block" id="build-home"><div class="wrap">
-<div class="section-head"><h2>A 3-bedroom bungalow, country by country</h2><p class="lede">The same house, about 110 m² on one floor, priced with each country's own prices. Tap a country to see every cost line and change the roof, windows, tiles and finish.</p></div>
+<div class="section-head"><h2>A 3-bedroom bungalow, country by country</h2><p class="lede">The same house, about 110 m² on one floor, in all ${ids.length} countries. Tap a country to see every cost line and change the roof, windows, tiles and finish. Cards marked “Fewer local prices so far” still use some prices scaled from another country.</p></div>
 <ul class="country-grid">${cards}</ul>
-${more > 0 ? `<p class="note"><a href="${link(prefix, "cost-to-build/")}#countries">${more} more countries</a> have a calculator too, with fewer local prices so far.</p>` : ""}
 </div></section>`;
+}
+
+function trustStrip(prefix) {
+  return `<section class="block" id="trust"><div class="wrap">
+<ul class="trust-strip">
+<li><strong>Run from Nairobi</strong>${esc(config.legalName || config.businessName || "Continental Flow Ltd")}, founded by ${esc(config.founderName || "Dr Simiyu Malayi")}. No provider owns the ranking.</li>
+<li><strong>Prices dated</strong>House prices updated ${esc(BUILD_DATE)}. Transfer quotes show the time they were checked.</li>
+<li><strong>Ranked by what arrives</strong>The service that delivers the most money home ranks first. Commissions never change the order.</li>
+<li><strong>Corrections welcome</strong>If a figure does not match the provider, send the route, amount and a screenshot on the <a href="${link(prefix, "contact/")}">contact page</a>.</li>
+</ul>
+</div></section>`;
+}
+
+function returnHouse(prefix) {
+  return `<section class="block" id="sf-return-house" hidden><div class="wrap"><div class="return-house"><div><strong>Continue your house</strong><p class="note" id="sf-return-house-txt"></p></div><a class="btn" id="sf-return-house-go" href="${link(prefix, "cost-to-build/")}">Open the receipt</a></div></div></section>
+<script>(function(){try{var m=JSON.parse(localStorage.getItem("sf-house")||"null");if(!m||!m.country||!m.seen||Date.now()-m.seen<60000)return;var box=document.getElementById("sf-return-house");var t=document.getElementById("sf-return-house-txt");var a=document.getElementById("sf-return-house-go");if(!box||!t||!a)return;t.textContent=(m.name||m.country)+" · last total "+(m.total||"")+". Come back when the builder sends a new quote.";a.href=${JSON.stringify(link(prefix, "cost-to-build/"))}+m.country+"/";box.hidden=false;}catch(e){}})();</script>`;
 }
 
 // Homepage: one short money section that hands over to the full comparison pages.
@@ -1166,20 +1239,35 @@ function moneyMini(prefix) {
   const top = fresh[0];
   const top3 = fresh.slice(0, 3);
   const routes = {};
-  for (const s of corridors.senders) for (const r of corridors.receivers) routes[`${s.id}-${r.id}`] = link(prefix, corridorPath(s, r));
+  const tops = {};
+  for (const s of corridors.senders) for (const r of corridors.receivers) {
+    const key = `${s.id}-${r.id}`;
+    routes[key] = link(prefix, corridorPath(s, r));
+    const ctx = routeContext(s, r, prefix, config.defaultAmounts[s.currency]);
+    const rows = ctx.rows.filter((x) => !x.stale).slice(0, 3);
+    tops[key] = { short: s.short, name: r.name, amount: plain(R.money(ctx.amount, s.currency, 0)), n: ctx.rows.filter((x) => !x.stale).length, href: routes[key], rows: rows.map((x) => [x.p.name, plain(R.money(x.gets, r.currency))]) };
+  }
   const n = corridors.senders.length * corridors.receivers.length;
   return `<section class="block money-mini" id="send-money"><div class="wrap">
 <div class="section-head"><h2>Sending the money home? Compare what arrives</h2><p class="lede">We rank transfer services by what your family receives after the fee and the exchange-rate margin, so more of the money goes into the build. Commissions never change the order.</p></div>
-${top ? `<p class="mm-today">Today from ${esc(homeCtx.s.short)} to ${esc(homeCtx.r.name)}, for ${esc(plain(R.money(homeCtx.amount, homeCtx.s.currency, 0)))}, what arrives:</p>
-<ol class="mm-top">${top3.map((x) => `<li><span>${esc(x.p.name)}</span><strong class="num">${esc(plain(R.money(x.gets, homeCtx.r.currency)))}</strong></li>`).join("")}</ol>
-<p class="mm-more"><a href="${link(prefix, corridorPath(homeCtx.s, homeCtx.r))}">See all ${fresh.length} services from ${esc(homeCtx.s.short)} to ${esc(homeCtx.r.name)}, with fees and rates</a></p>` : ""}
+${top ? `<p class="mm-today" id="sf-mm-today">Today from ${esc(homeCtx.s.short)} to ${esc(homeCtx.r.name)}, for ${esc(plain(R.money(homeCtx.amount, homeCtx.s.currency, 0)))}, what arrives:</p>
+<ol class="mm-top" id="sf-mm-top">${top3.map((x) => `<li><span>${esc(x.p.name)}</span><strong class="num">${esc(plain(R.money(x.gets, homeCtx.r.currency)))}</strong></li>`).join("")}</ol>
+<p class="mm-more"><a id="sf-mm-more" href="${link(prefix, corridorPath(homeCtx.s, homeCtx.r))}">See all ${fresh.length} services from ${esc(homeCtx.s.short)} to ${esc(homeCtx.r.name)}, with fees and rates</a></p>` : ""}
 <form class="mm-form" id="sf-mm" action="${link(prefix, "send-money-to/")}" method="get">
 <label>Sending from <select id="sf-mm-from">${corridors.senders.map((s) => `<option value="${s.id}"${s.id === homeCtx.s.id ? " selected" : ""}>${esc(s.label)}</option>`).join("")}</select></label>
 <label>Sending to <select id="sf-mm-to">${corridors.receivers.map((r) => `<option value="${r.id}"${r.id === homeCtx.r.id ? " selected" : ""}>${esc(r.name)}</option>`).join("")}</select></label>
+<label>Amount <input id="sf-mm-amount" type="number" inputmode="decimal" min="1" step="any" value="${esc(String(homeCtx.amount))}"></label>
 <button class="btn" type="submit">Compare services</button>
 </form>
 <p class="mm-links"><a href="${link(prefix, "send-money-to/")}">Today's best on all ${n} routes</a> · <a href="${link(prefix, "rates/")}">Exchange rates</a> · <a href="${link(prefix, "guides/send-money/")}">Guides to sending money</a> · <a href="${link(prefix, "methodology/")}">How we rank</a></p>
-<script>(function(){var f=document.getElementById("sf-mm"),R=${JSON.stringify(routes)};if(!f)return;f.addEventListener("submit",function(e){var k=document.getElementById("sf-mm-from").value+"-"+document.getElementById("sf-mm-to").value;if(R[k]){e.preventDefault();location.href=R[k];}});})();</script>
+<p class="note">SendFair currently compares transfers from the UK, the US, Canada, Australia and Europe. Gulf routes are not ranked yet.</p>
+<script>(function(){var f=document.getElementById("sf-mm"),R=${JSON.stringify(routes)},T=${JSON.stringify(tops).replace(/</g, "\\u003c")},A=${JSON.stringify(Object.fromEntries(corridors.senders.map((s) => [s.id, config.defaultAmounts[s.currency] || 300])))};if(!f)return;var from=document.getElementById("sf-mm-from"),to=document.getElementById("sf-mm-to"),amt=document.getElementById("sf-mm-amount");
+try{var mem=JSON.parse(localStorage.getItem("sf-send")||"null");if(mem){if(mem.from&&from.querySelector('[value="'+mem.from+'"]'))from.value=mem.from;if(mem.to&&to.querySelector('[value="'+mem.to+'"]'))to.value=mem.to;if(mem.amount>0)amt.value=mem.amount;}}catch(e){}
+function save(){try{localStorage.setItem("sf-send",JSON.stringify({from:from.value,to:to.value,amount:parseFloat(amt.value)||A[from.value]||300}));}catch(e){}}
+function show(){var d=T[from.value+"-"+to.value];if(!d)return;var today=document.getElementById("sf-mm-today"),list=document.getElementById("sf-mm-top"),more=document.getElementById("sf-mm-more");if(today)today.textContent="Today from "+d.short+" to "+d.name+", for "+d.amount+", what arrives:";if(list)list.innerHTML=d.rows.map(function(row){return "<li><span>"+row[0]+"</span><strong class=\\"num\\">"+row[1]+"</strong></li>";}).join("");if(more){more.href=d.href;more.textContent="See all "+d.n+" services from "+d.short+" to "+d.name+", with fees and rates";}}
+from.addEventListener("change",function(){if(!(parseFloat(amt.value)>0))amt.value=A[from.value]||300;save();show();});to.addEventListener("change",function(){save();show();});amt.addEventListener("input",save);
+show();
+f.addEventListener("submit",function(e){var k=from.value+"-"+to.value;if(R[k]){e.preventDefault();save();var n=parseFloat(amt.value);location.href=R[k]+(n>0?"?amount="+encodeURIComponent(n):"");}});})();</script>
 </div></section>`;
 }
 
@@ -2285,7 +2373,8 @@ ${qr ? `<figure class="follow-qr"><img src="sendfair-follow-qr.svg" width="180" 
 }
 
 function writeBuildPages() {
-  const intro = `A receipt check for a simple house, including the finish, the plot works and the building permit: structure, block walls, roof, windows, doors, plaster, floor and wall tiles, a framed ceiling, paint, kitchen cupboards, wardrobes, wiring, plumbing, a basin, a shower, a kitchen sink, a septic tank, a boundary wall and a gate. The permit is that country's own published fee. On each line you can switch to another published type. Bungalow and maisonette are one floor and two floors of the same floor area. Standard finish is the listed price. Where a published whole-house band exists, it sits beside the receipt and includes a contractor. The plot of land and the contractor's fee are not in the receipt.`;
+  const intro = `Pick the country and the house size. The total is materials, trade days and the published permit. Land and the contractor's fee are not included.`;
+  const includes = `The receipt covers structure, block walls, roof, windows, doors, plaster, floor and wall tiles, a framed ceiling, paint, kitchen cupboards, wardrobes, wiring, plumbing, a basin, a shower, a kitchen sink, a septic tank, a boundary wall and a gate. The permit is that country's own published fee. On each line you can switch to another published type. Bungalow and maisonette are one floor and two floors of the same floor area. Standard finish is the listed price. Where a published whole-house band exists, it sits beside the receipt and includes a contractor.`;
   const faqs = [
     ["What does this cost include?", "Cement, steel, ballast, sand, blocks, roof sheets or a concrete slab, upper-floor formwork where there is a suspended slab, roof timber, gutters, windows, doors, floor tiles, wall tiles in the wet rooms, ceiling boards and their metal frame, primer and two coats of paint, kitchen cupboards, a fitted wardrobe in each bedroom, wiring, plumbing, a WC, a basin, a shower, a kitchen sink, a water tank, a septic tank, a boundary wall, a gate, the building permit published for that country, and the mason, labourer, carpenter, painter, electrician and plumber days. Materials use the same quantities everywhere. The permit does not: each country keeps its own fee, and a country with no published tariff is left unpriced rather than copied from somewhere else. Where a published list has more than one type, the menu on that line switches the price."],
     ["Can I choose the type of roof, windows or tiles?", "Yes. Roof sheets, blocks, windows, doors, tiles, ceiling boards, paint and several other lines have a menu. The first choice is the figure this page was checked with. Other choices are named types, or the ends of a published price range. A guide tag means the figure was scaled from another country, or that a box or sheet was turned into a price per square metre. Economy and luxury move only the finish lines. A line you pick yourself stays as you picked it."],
@@ -2301,8 +2390,10 @@ ${id ? photoBanner(id, "build") : ""}
 <h1>${id ? `Cost to build a house in ${esc(buildCosts.countries[id].name)}` : "House cost calculator"}</h1>
 <p class="lede">${esc(intro)}</p>
 ${id ? convertedNote(id) : ""}
-<p class="note">This receipt is materials, trade days and the published permit. Land and the contractor's fee are not included. Trade-day rates are published typical rates, not the legal minimum wage.</p>
 ${buildWidget(prefix, id || "kenya")}
+${!id ? `<script>(function(){try{var m=JSON.parse(localStorage.getItem("sf-house")||"null");if(m&&m.country&&m.country!=="kenya")location.replace(${JSON.stringify(link("../", "cost-to-build/"))}+m.country+"/");}catch(e){}})();</script>` : ""}
+<p class="note">This receipt is materials, trade days and the published permit. Land and the contractor's fee are not included. Trade-day rates are published typical rates, not the legal minimum wage.</p>
+<p>${esc(includes)}</p>
 ${quoteCheckInlineCta(prefix, id)}
 ${id ? sizeTable(id, prefix) : ""}
 ${id ? sponsorBox(id, prefix) : ""}
@@ -2444,7 +2535,7 @@ function writeFrenchHouses() {
 <nav class="crumbs" aria-label="Fil d'Ariane"><ol><li><a href="${link("../../../", "")}">SendFair</a></li><li><a href="${link("../../../", "cost-to-build/")}">Construire une maison</a></li><li aria-current="page">${esc(nameIn[id].replace(/^(au|en) /, ""))}</li></ol></nav>
 <h1>Coût pour construire une maison ${esc(nameIn[id])}</h1>
 <p class="lede">${esc(intro)}</p>
-<p>La navigation du site est en anglais. Cette page et le reçu sont en français. <a href="${link("../../../", en)}">Read this page in English</a>.</p>
+<p>Cette page et le reçu sont en français. <a href="${link("../../../", en)}">Read this page in English</a>.</p>
 ${buildWidget("../../../", id, "fr")}
 ${sponsorBox(id, "../../../", "fr")}
 <p class="build-links"><a href="${link("../../../", "cost-to-build/material-prices/")}">Prix des matériaux</a> <a href="${link("../../../", "cost-to-build/same-house/")}">La même maison</a> <a href="${link("../../../", "fr/cost-to-build/what-this-receipt-is/")}">Ce que ce reçu chiffre</a></p>
@@ -2757,7 +2848,9 @@ function seasonStrip(prefix, canonical) {
 // exempt. Promo-code pages (deals/) are short-lived offer lists, so they are always kept out.
 const THIN_MIN = 150;
 const THIN_EXEMPT = new Set(["", "about/", "contact/", "privacy/", "terms/", "cookies/", "accessibility/", "disclosure/", "methodology/", "advertise/", "follow/", "search/", "sitemap/", "quote-check/", "embed/",
-  "guides/", "reports/", "for-communities/", "downloads/building-from-abroad-checklist/"]);
+  "guides/", "reports/", "for-communities/", "downloads/building-from-abroad-checklist/",
+  "fr/", "sw/", "ar/", "fr/cost-to-build/", "sw/cost-to-build/", "ar/cost-to-build/",
+  "fr/send-money-to/", "ar/send-money-to/"]);
 // Section fronts (tools, bank codes, school fees, receive money, buying land, mortgages) are no longer
 // exempt: they are judged by the same 150-word rule as any other page (AdSense review, December 2026).
 const thinPages = new Set();
@@ -2805,21 +2898,29 @@ const TEMPLATE_FAMILIES = [
 const SEARCH_KEEP = new Set([
   "cost-to-build/zambia/", "cost-to-build/zambia/3-bedroom/", // 2 clicks, 102 impressions
   "cost-to-build/ivorycoast/",                                // 1 click
-  "cost-to-build/nigeria/price-of-blocks/"                    // 1 click; Nigeria lists its own prices
+  "cost-to-build/nigeria/price-of-blocks/",                   // 1 click; Nigeria lists its own prices
+  "fr/", "sw/", "ar/",
+  "fr/cost-to-build/", "sw/cost-to-build/", "ar/cost-to-build/",
+  "fr/send-money-to/", "ar/send-money-to/",
+  "sw/tuma-pesa/kenya/", "sw/tuma-pesa/tanzania/", "sw/tuma-pesa/uganda/"
 ]);
 const hiddenPages = new Set();
 function hiddenFamily(rel) {
   rel = String(rel || "");
   if (SEARCH_KEEP.has(rel)) return false;
+  if (/^(fr|sw|ar)\/?$/.test(rel) || /^(fr|sw|ar)\/cost-to-build\/(?:[^/]+\/)?$/.test(rel) || /^(fr|ar)\/send-money-to\/(?:[^/]+\/)?$/.test(rel) || /^sw\/tuma-pesa\/[^/]+\/$/.test(rel)) {
+    const m = rel.match(/cost-to-build\/([^/]+)\//);
+    return !!(m && HOUSE_CONVERTED.has(m[1]));
+  }
   if (TEMPLATE_FAMILIES.some((re) => re.test(rel))) return true;
   const m = rel.match(/^(?:fr\/)?cost-to-build\/([^/]+)\//);
   return !!(m && HOUSE_CONVERTED.has(m[1]));
 }
 function mainWords(html) {
   const t = String(html || "").replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/g, " ").replace(/<nav[^>]*class="crumbs"[\s\S]*?<\/nav>/g, " ").replace(/<[^>]+>/g, " ");
-  return (t.match(/[A-Za-zÀ-ÿ]{2,}/g) || []).length;
+  return (t.match(/[A-Za-zÀ-ÿ\u0600-\u06FF]{2,}/g) || []).length;
 }
-function page({ prefix, title, description, canonical, body, jsonld, noindex, init, bodyOnly, og, ogType, buildPage, lang = "en", alternates = [], rank = true, extraCss = [], extraJs = "" }) {
+function page({ prefix, title, description, canonical, body, jsonld, noindex, init, bodyOnly, og, ogType, buildPage, lang = "en", alternates = [], rank = true, extraCss = [], extraJs = "", bodyClass = "" }) {
   if (!noindex && canonical != null && !bodyOnly && !THIN_EXEMPT.has(canonical) && !buildPage && (String(canonical).startsWith("deals/") || String(canonical).startsWith("guides/author/") || mainWords(body) < THIN_MIN)) {
     noindex = "follow";
     thinPages.add(canonical);
@@ -2846,7 +2947,7 @@ function page({ prefix, title, description, canonical, body, jsonld, noindex, in
     ...(init || {})
   };
   const translate = `<script>(function(){var b=document.getElementById("sf-lang"),box=document.getElementById("sf-lang-box"),loaded=false;if(!b)return;
-function load(){if(loaded)return;loaded=true;window.sfTranslateInit=function(){new google.translate.TranslateElement({pageLanguage:"${["fr", "sw"].includes(lang) ? lang : "en"}",autoDisplay:false},"google_translate_element");};var s=document.createElement("script");s.src="https://translate.google.com/translate_a/element.js?cb=sfTranslateInit";s.async=true;document.head.appendChild(s);}
+function load(){if(loaded)return;loaded=true;window.sfTranslateInit=function(){new google.translate.TranslateElement({pageLanguage:"${["fr", "sw", "ar"].includes(lang) ? lang : "en"}",autoDisplay:false},"google_translate_element");};var s=document.createElement("script");s.src="https://translate.google.com/translate_a/element.js?cb=sfTranslateInit";s.async=true;document.head.appendChild(s);}
 b.addEventListener("click",function(){var open=box.hidden;box.hidden=!open;b.setAttribute("aria-expanded",String(open));if(open)load();});
 var m=document.cookie.match(/googtrans=.en.([a-zA-Z-]+)/);if(m&&m[1]!=="en")load();})();</script>`;
   const scripts = translate + adBoot() + `<script>window.SF=${JSON.stringify(sf)};</script>` +
@@ -2856,9 +2957,10 @@ var m=document.cookie.match(/googtrans=.en.([a-zA-Z-]+)/);if(m&&m[1]!=="en")load
     (extraJs ? `<script src="${prefix}assets/${extraJs}?v=${V[extraJs === "quote-check.js" ? "qcjs" : extraJs.replace(".js", "")] || ""}" defer></script>` : "") +
     (PREVIEW || DEMO ? "" : `<script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});addEventListener("beforeinstallprompt",function(e){e.preventDefault();var b=document.getElementById("sf-install");if(!b)return;b.hidden=false;b.onclick=function(){b.hidden=true;e.prompt();};});</script>`);
   const headStr = head({ title, description, canonical, prefix, jsonld, noindex, og, ogType, alternates, extraCss });
-  const bodyStr = `<a class="skip" href="#content">${lang === "fr" ? "Aller au contenu" : "Skip to content"}</a>\n${header(prefix, lang, alternates)}\n${lang === "fr" || noindex ? "" : seasonStrip(prefix, canonical)}<main id="content" tabindex="-1">${body}</main>\n${footer(prefix, lang)}\n${scripts}`;
+  const skip = lang === "fr" ? "Aller au contenu" : lang === "sw" ? "Ruka hadi maudhui" : lang === "ar" ? "تخطَّ إلى المحتوى" : "Skip to content";
+  const bodyStr = `<a class="skip" href="#content">${skip}</a>\n${header(prefix, lang, alternates)}\n${["fr", "sw", "ar"].includes(lang) || noindex ? "" : seasonStrip(prefix, canonical)}<main id="content" tabindex="-1">${body}</main>\n${footer(prefix, lang)}\n${scripts}`;
   if (bodyOnly) return `${headStr}\n${bodyStr}`;
-  return `<!doctype html>\n<html lang="${["fr", "sw"].includes(lang) ? lang : "en"}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n${headStr}\n</head>\n<body>\n${bodyStr}\n</body>\n</html>\n`;
+  return `<!doctype html>\n<html lang="${["fr", "sw", "ar"].includes(lang) ? lang : "en"}"${lang === "ar" ? ' dir="rtl"' : ""}>\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n${headStr}\n</head>\n<body${bodyClass ? ` class="${esc(bodyClass)}"` : ""}>\n${bodyStr}\n</body>\n</html>\n`;
 }
 
 function write(rel, content) {
@@ -3226,7 +3328,9 @@ write("index.html", page({
     faqLd(homeFaqs),
     { "@context": "https://schema.org", "@type": "OfferCatalog", name: "SendFair services", itemListElement: serviceGroups("").flatMap((g) => g.items).map((it) => ({ "@type": "Offer", price: 0, priceCurrency: "USD", itemOffered: { "@type": "Service", name: it.name, description: it.text, url: new URL(it.href.replace(/^\.?\/?/, ""), site + "/").toString(), provider: { "@type": "Organization", name: config.siteName } } })) },
     appLd("SendFair house cost calculator and transfer comparison", site + "/", "Estimate the cost to build a house back home in Africa, then compare money transfers by the amount that arrives.")],
-  body: houseHero("", serviceStrip("")) + countryGrid("") + guideTeaser("") + quoteCheckCard("", null) + moneyMini("") + `
+  bodyClass: "home-page",
+  alternates: [{ lang: "en", href: `${site}/` }, { lang: "fr", href: `${site}/fr/` }, { lang: "sw", href: `${site}/sw/` }, { lang: "ar", href: `${site}/ar/` }, { lang: "x-default", href: `${site}/` }],
+  body: houseHero("", serviceStrip("")) + returnHouse("") + countryGrid("") + moneyMini("") + trustStrip("") + guideTeaser("") + quoteCheckCard("", null) + `
 <section class="block"><div class="wrap"><div class="section-head"><h2>Questions</h2></div>
 ${faqBlock(homeFaqs)}
 </div></section>` + alerts(homeCtx, "")
@@ -4038,6 +4142,7 @@ const hasAds = !!config.adsenseClient;
 const today = new Date(NOW).toISOString().slice(0, 10);
 const privacyItems = [
   `<li><strong>Your comparison choices.</strong> Your route, amount and payout choice are saved only in your own browser so the tool remembers them. They are not sent to us.</li>`,
+  `<li><strong>Correction form.</strong> If you send a correction, we store the route or country, the amount, the payout method, your note and an optional email, so we can recheck the figure. We keep a one-way hash of your connection for two days to limit repeats. The note is not shown on the site.</li>`,
   `<li><strong>Weekly rate email.</strong> If you sign up for the free weekly rate email, we store your email address, the route and the amount you send, so we can email you every Monday with the best service for that route. We send a confirmation email first and nothing else until you confirm. Every weekly email has a link to stop them; stopping deletes your address. A sign-up you never confirm is deleted after 7 days, and a confirmed one after 12 months without a sent email. Emails are sent through Cloudflare's email service.</li>`,
   config.newsletterFormAction ? `<li><strong>Newsletter.</strong> If our own weekly email is not available when you sign up, or your browser runs without JavaScript, your email address is sent to ${esc(config.emailProvider || "our email service")} instead, which stores it to send SendFair updates. You confirm the address first, and every message has an unsubscribe link.</li>` : "",
   `<li><strong>Target rate alerts.</strong> If you set a target in the Rate alerts box, we store your email address, the route, the amount and your target, so we can email you when it is reached. We send one confirmation email first and nothing else. Each alert is deleted once it fires, when you click the remove link in any of our emails, or after 12 months. Emails are sent by our email provider. To limit misuse we keep a one-way scrambled code made from your connection for two days${config.turnstileSiteKey ? ", and the form uses Cloudflare Turnstile to check that a person, not a bot, is signing up" : ""}.</li>`,
@@ -4082,7 +4187,7 @@ const trust = {
 <h2>How the amount received is calculated</h2>
 <p>You enter the total you plan to pay. We take off the provider's fee and convert the rest at the provider's rate. Where the fee is a percentage, it is worked out on the amount sent.</p>
 <p>Total cost is the gap between that and converting your full amount at the mid-market rate with no fee.</p>
-<p>In the Gulf, VAT is charged on transfer fees in the UAE (5%), Oman (5%), Bahrain (10%) and Saudi Arabia (15%). We record fees there including VAT, because that is what you pay.</p>
+<p>SendFair currently ranks transfers from the UK, the US, Canada, Australia and Europe. Gulf routes are not ranked yet. When they are added, fees will be recorded including any VAT charged on the transfer fee, because that is what you pay.</p>
 <h2>Freshness</h2>
 <ul><li>A quote older than ${staleH} hours is marked "Not rechecked today", ranks below fresh quotes, and never gets the "Most money home" label.</li><li>A quote older than ${hideH} hours is removed from the ranking until it is checked again.</li><li>Mid-market reference rates come from ExchangeRate-API's free service, which updates once a day. We refresh our copy every few hours.</li></ul>
 <h2>What can differ on the provider's site</h2>
@@ -4140,7 +4245,19 @@ const trust = {
 <p>If something is hard to use, email <span class="email">${esc(config.contactEmail)}</span> and we will try to fix it.</p>`],
   "contact/": ["Contact SendFair", "How to contact SendFair to correct a rate or a house price, make a privacy request, report a provider update, or ask about a partnership.", `
 <h1>Contact</h1>
-<p>Email <span class="email">${esc(config.contactEmail)}</span>. That is the address for a wrong rate, a privacy request, a provider update and a partnership enquiry.</p>
+<p>Use the form for a wrong rate or house price. Email <span class="email">${esc(config.contactEmail)}</span> for a privacy request, a provider update or a partnership enquiry.</p>
+<form class="contact-form" id="sf-correct" action="/api/correct" method="post">
+<label>What is wrong? <select name="kind" required><option value="rate">A transfer quote</option><option value="house">A house price</option><option value="other">Something else</option></select></label>
+<label>Route or country <input name="route" maxlength="80" placeholder="UK to Kenya, or Kenya house"></label>
+<label>Amount <input name="amount" maxlength="40" placeholder="250 GBP, or the house total"></label>
+<label>Payout method <input name="payout" maxlength="40" placeholder="M-Pesa, bank or cash"></label>
+<label>What the provider or receipt showed <textarea name="note" rows="4" maxlength="800" required placeholder="The figure on SendFair, the figure you saw, and the time."></textarea></label>
+<label>Your email, if you want a reply <input name="email" type="email" maxlength="120" autocomplete="email"></label>
+<label class="hp" hidden>Website <input name="website" tabindex="-1" autocomplete="off"></label>
+<button class="btn" type="submit">Send the correction</button>
+<p class="note" id="sf-correct-msg" aria-live="polite"></p>
+</form>
+<script>(function(){var f=document.getElementById("sf-correct"),m=document.getElementById("sf-correct-msg");if(!f)return;f.addEventListener("submit",function(e){e.preventDefault();var d={};new FormData(f).forEach(function(v,k){d[k]=v;});m.textContent="Sending…";fetch("/api/correct",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});}).then(function(x){m.textContent=x.ok?"Thank you. We will recheck it.":(x.j&&x.j.error)||"Could not send. Email hello@sendfair.africa.";if(x.ok)f.reset();}).catch(function(){m.textContent="Could not send. Email hello@sendfair.africa.";});});})();</script>
 <h2>A rate that does not match</h2>
 <p>Send the route, the amount, the payout method and a screenshot of the provider's screen. The quote is rechecked, usually the same day. The <a href="${link("../", "guides/send-money/when-a-quote-looks-wrong/")}">guide on a wrong quote</a> lists what to include.</p>
 <h2>Privacy</h2>
@@ -4187,6 +4304,7 @@ writeEmbedPage();
 writeReports();
 writeFrenchPages();
 writeGrowthPages({ page, write, link, esc, plain, R, BC, buildCosts, midmarket, corridors, receiverById, senderById, providers, routeContext, history, config, site, urls, crumbs, faqLd, crumbNav, faqBlock, waChannel, fitTitle, fitDescription, joinList, dateLong, NOW, hubPath, corridorPath, MONTH_SHORT, coverage }, GROWTH);
+writeNativePages({ page, write, link, esc, plain, R, BC, buildCosts, midmarket, corridors, config, site, urls, buildWidget, BUILD_DATE, HOUSE_CONVERTED, routeContext, dateLong });
 
 function inlineLinks(prefix, text) {
   const safe = esc(text);

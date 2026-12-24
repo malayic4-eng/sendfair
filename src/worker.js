@@ -14,6 +14,7 @@ import buildCostsData from "../data/build-costs.json";
 import questionsData from "../data/questions.json";
 import * as ask from "../functions/api/ask.js";
 import * as plan from "../functions/api/plan.js";
+import * as correct from "../functions/api/correct.js";
 import * as whatsapp from "../functions/api/whatsapp.js";
 import * as quoteUpload from "../functions/quote-check/upload.js";
 import * as quoteStatus from "../functions/quote-check/status.js";
@@ -285,6 +286,7 @@ export default {
     if (path === "/api/alert/stop") return alert.onStop(context);
     if (path === "/api/alerts" && request.method === "GET") return alert.onStats(context);
     if (path === "/api/plan") return request.method === "POST" ? plan.onRequestPost(context) : plan.onRequest(context);
+    if (path === "/api/correct") return request.method === "POST" ? correct.onRequestPost(context) : correct.onRequest();
     if (path === "/api/whatsapp") return request.method === "GET" ? whatsapp.onVerify(context) : whatsapp.onWebhook(context);
     const pm = path.match(/^\/cost-to-build\/([a-z]+)\/plan\/([a-z0-9]{6,16})$/);
     if (pm && request.method === "GET") return planResponse(pm[1], pm[2], request, env);

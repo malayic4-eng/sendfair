@@ -142,6 +142,8 @@
       document.head.appendChild(s);
     }
     function applyLang(id) {
+      var native = { en: "/", fr: "/fr/", sw: "/sw/", ar: "/ar/" };
+      if (native[id] && (location.pathname === "/" || /^\/(fr|sw|ar)\/?$/.test(location.pathname))) { location.href = native[id]; return; }
       document.cookie = "googtrans=" + (id === "en" ? ";path=/;max-age=0" : "/en/" + id + ";path=/");
       if (id === "en") { location.hash = ""; location.reload(); return; }
       if (!allowOptional()) {
@@ -660,11 +662,13 @@
       box.appendChild(d);
       box.scrollTop = box.scrollHeight;
     }
-    btn.addEventListener("click", function () {
-      panel.hidden = !panel.hidden;
-      if (!panel.hidden) document.getElementById("sf-ai-input").focus();
-    });
-    document.getElementById("sf-ai-close").addEventListener("click", function () { panel.hidden = true; });
+    function setAiOpen(open) {
+      panel.hidden = !open;
+      document.body.classList.toggle("ai-open", open);
+      if (open) document.getElementById("sf-ai-input").focus();
+    }
+    btn.addEventListener("click", function () { setAiOpen(panel.hidden); });
+    document.getElementById("sf-ai-close").addEventListener("click", function () { setAiOpen(false); });
     document.getElementById("sf-ai-form").addEventListener("submit", function (e) {
       e.preventDefault();
       var input = document.getElementById("sf-ai-input");
