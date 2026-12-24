@@ -62,3 +62,9 @@ if (stale.length) {
 } else {
   console.log("No guide or house-price date is older than 90 days.");
 }
+
+const { spawnSync } = await import("node:child_process");
+const leader = spawnSync(process.execPath, [path.join(root, "scripts/leader-fresh.mjs")], { encoding: "utf8" });
+if (leader.stdout) process.stdout.write(leader.stdout);
+if (leader.stderr) process.stderr.write(leader.stderr);
+if (leader.status) process.exitCode = 1;

@@ -370,7 +370,7 @@
     else if (ref && shownAmt > 0 && Math.abs(shownAmt - ref) / ref > 0.15) bits.push('<span class="ref-txt" title="The rate and fee were read for this amount; they can differ for yours">checked for ' + esc(money(ref, c.s.currency, 0)) + "</span>");
     if (extra.length) bits.push('<span class="xtra">' + extra.join(DOT) + "</span>");
     var mark = fn ? ' <a class="fn" href="#sf-fn-' + fn + '" aria-label="Footnote ' + fn + ' about ' + esc(x.p.name) + '">' + fn + "</a>" : "";
-    return '<article class="result' + (top ? " best" : "") + (x.stale ? " is-stale" : "") + '">' +
+    return '<article class="result' + (top ? " best" : "") + (x.stale ? " is-stale" : "") + (!(x.q.payout || []).length ? " payout-unknown" : "") + '">' +
       '<div class="rank"' + (x.tied ? ' title="Tied"' : "") + ">" + (x.pos || i + 1) + (x.tied ? "=" : "") + "</div>" +
       '<div class="prov"><div class="prov-name notranslate">' + badge(x.p) + '<span>' + esc(x.p.name) + "</span>" + (x.q.variant ? '<span class="variant"' + (variantHint(x.q.variant) ? ' title="' + esc(variantHint(x.q.variant)) + '"' : "") + ">" + esc(x.q.variant) + "</span>" : "") +
       (top ? '<span class="chip best">' + (x.tied ? "Joint best" : c.target ? "Cheapest" : "Most money home") + "</span>" : "") + mark +

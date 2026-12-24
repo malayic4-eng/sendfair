@@ -185,3 +185,7 @@ jobs:
           OWNER_ALERT_FROM: ${{ secrets.OWNER_ALERT_FROM }}
           OWNER_ALERT_WEBHOOK: ${{ secrets.OWNER_ALERT_WEBHOOK }}
         run: node scripts/check-data-fresh.mjs
+      - name: Flag a ranking leader whose quote is older than later rows
+        if: ${{ always() }}
+        continue-on-error: true
+        run: node scripts/leader-fresh.mjs
