@@ -541,7 +541,7 @@
         var box = document.createElement("div");
         box.className = "exit";
         var embed = String(cfg.newsletter).indexOf("embed-subscribe") !== -1 ? "<input type=\"hidden\" name=\"embed\" value=\"1\">" : "";
-        box.innerHTML = "<form id=\"sf-exit-form\" action=\"" + escText(cfg.newsletter) + "\" method=\"post\"><h2>Before you go</h2><p>One morning email with the rate. We ask you to confirm the address first. Unsubscribe in every message.</p>" + embed + "<label class=\"label\" for=\"sf-exit-email\">Email</label><input id=\"sf-exit-email\" name=\"email\" type=\"email\" required><button type=\"submit\">Send me the rate</button> <button type=\"button\" data-exit-close>Not now</button></form>";
+        box.innerHTML = "<form id=\"sf-exit-form\" action=\"" + escText(cfg.newsletter) + "\" method=\"post\"><h2>Before you go</h2><p>SendFair rate updates by email. We ask you to confirm the address first. Unsubscribe in every message.</p>" + embed + "<label class=\"label\" for=\"sf-exit-email\">Email</label><input id=\"sf-exit-email\" name=\"email\" type=\"email\" required><button type=\"submit\">Send me the rate</button> <button type=\"button\" data-exit-close>Not now</button></form>";
         document.body.appendChild(box);
         box.addEventListener("click", function (ev) { if (ev.target === box || (ev.target.closest && ev.target.closest("[data-exit-close]"))) box.remove(); });
       });
@@ -825,8 +825,9 @@
 
   // These run on every page, before the comparison code below returns on pages without it.
   // Rate alerts box (one per page): email + route, optional target. With a target the alert is saved
-  // through /api/alert; without one, or while target alerts are unavailable (503), the address is
-  // subscribed to the morning rate email instead, and the visitor is told which one they got.
+  // through /api/alert; without one it is a weekly sign-up (kind "weekly") through the same endpoint.
+  // While /api/alert answers 503 (email sending not switched on), the address goes to the newsletter
+  // instead, and the visitor is told which one they got.
   (function () {
     var f = $("sf-alert-form");
     if (!f) return;
@@ -866,6 +867,7 @@
       document.head.appendChild(sc);
     }
     if (tgt) tgt.addEventListener("input", function () { if (tgt.value) loadTurnstile(); });
+    if ($("sf-email")) $("sf-email").addEventListener("focus", loadTurnstile);
     function newsletter(email) {
       if (!nl) return Promise.reject(new Error("no newsletter"));
       var fd = new URLSearchParams();
@@ -881,22 +883,24 @@
       var target = parseFloat(tgt && tgt.value), amount = parseFloat(amt && amt.value);
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = "Enter a valid email address."; $("sf-email").focus(); return; }
       if (demo) { msg.textContent = "Alerts are switched off in this preview."; return; }
-      var morning = "you'll get our morning rate email once you click the confirmation link we're sending to " + email + ".";
+      var later = "you'll get SendFair rate updates once you click the confirmation link we're sending to " + email + ".";
       function viaNewsletter(lead) {
-        if (!nl) { btn.disabled = false; msg.textContent = lead ? lead + " Please try again later." : "Add a target amount to set an alert."; return; }
+        if (!nl) { btn.disabled = false; msg.textContent = (lead || "Sign-up isn't available right now.") + " Please try again later."; return; }
         msg.textContent = "Signing you up…";
         newsletter(email).then(function () {
           btn.disabled = false;
-          msg.textContent = (lead ? lead + " Instead, " : "Almost done: ") + morning;
+          msg.textContent = (lead ? lead + " Instead, " : "Almost done: ") + later;
         }).catch(function () { postForm(); });
       }
+      var weekly = !(target > 0);
       btn.disabled = true;
-      if (!(target > 0)) { viaNewsletter(""); return; }
-      if (!(amount > 0)) { btn.disabled = false; msg.textContent = "Enter the amount you plan to send."; amt.focus(); return; }
-      var body = { route: from.value + "-" + to.value, email: email, amount: amount, target: target };
+      if (!weekly && !(amount > 0)) { btn.disabled = false; msg.textContent = "Enter the amount you plan to send."; amt.focus(); return; }
+      var body = weekly
+        ? { kind: "weekly", route: from.value + "-" + to.value, email: email, amount: amount > 0 ? amount : undefined }
+        : { route: from.value + "-" + to.value, email: email, amount: amount, target: target };
       if (siteKey) {
         var tk = window.turnstile && tsId !== null ? window.turnstile.getResponse(tsId) : "";
-        if (!tk) { btn.disabled = false; loadTurnstile(); msg.textContent = "Please complete the check below the target, then press the button again."; return; }
+        if (!tk) { btn.disabled = false; loadTurnstile(); msg.textContent = "Please complete the check below, then press the button again."; return; }
         body.turnstile = tk;
       }
       msg.textContent = "Saving…";
@@ -904,9 +908,14 @@
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, status: r.status, d: d }; }); })
         .then(function (x) {
           if (window.turnstile && tsId !== null) try { window.turnstile.reset(tsId); } catch (e) {}
-          if (x.status === 503) { viaNewsletter("Target alerts aren't switched on yet, so your target wasn't saved."); return; }
+          if (x.status === 503) { viaNewsletter(weekly ? "Our weekly email isn't switched on yet." : "Target alerts aren't switched on yet, so your target wasn't saved."); return; }
           btn.disabled = false;
           if (!x.ok) { msg.textContent = x.d.error || "Could not save your alert. Try again."; return; }
+          if (weekly) {
+            msg.textContent = x.d.already ? "You're already signed up for this route's weekly email." : "Check your email: click the link we sent to " + email + " to start your free weekly rate email.";
+            sfEvent("weekly_signup", { route: body.route });
+            return;
+          }
           msg.textContent = x.d.pending
             ? "Saved. We'll send a confirmation email to " + email + " within a day; click it to switch the alert on."
             : "Check your email: click the link we sent to " + email + " to switch the alert on. We'll email you once when the target is reached.";
@@ -937,6 +946,62 @@
   window.SF = SF;
   SF.track = sfEvent;
   SF.allowOptional = allowOptional;
+
+  // Weekly rate email box on guide articles (no comparison tool there). Signs up through /api/alert
+  // (kind "weekly"); while that answers 503 the address goes to the newsletter, as before.
+  (function () {
+    var f = document.querySelector("form.sf-weekly");
+    if (!f) return;
+    var msg = f.querySelector(".wk-msg"), btn = f.querySelector('button[type="submit"]');
+    var mail = f.querySelector('input[type="email"]'), from = f.querySelector(".wk-from"), to = f.querySelector(".wk-to");
+    var nl = f.getAttribute("action") || "", siteKey = f.getAttribute("data-turnstile") || "";
+    var tsId = null, tsLoading = false;
+    function loadTs() {
+      if (!siteKey || tsLoading || tsId !== null) return;
+      tsLoading = true;
+      window.sfWkTsReady = function () { try { tsId = window.turnstile.render(f.querySelector(".wk-ts"), { sitekey: siteKey }); } catch (e) {} };
+      var sc = document.createElement("script");
+      sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=sfWkTsReady";
+      sc.async = true; sc.defer = true;
+      document.head.appendChild(sc);
+    }
+    if (mail) mail.addEventListener("focus", loadTs);
+    function toNewsletter(email, lead) {
+      var fd = new URLSearchParams();
+      fd.append("email", email);
+      if (/embed-subscribe/.test(nl)) fd.append("embed", "1");
+      msg.textContent = "Signing you up…";
+      fetch(nl, { method: "POST", mode: "no-cors", body: fd }).then(function () {
+        btn.disabled = false;
+        msg.textContent = lead + " Instead, you'll get SendFair rate updates once you click the confirmation link we're sending to " + email + ".";
+      }).catch(function () { HTMLFormElement.prototype.submit.call(f); });
+    }
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var email = (mail.value || "").trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = "Enter a valid email address."; mail.focus(); return; }
+      if (f.getAttribute("data-demo") === "1") { msg.textContent = "Sign-up is switched off in this preview."; return; }
+      var body = { kind: "weekly", route: from.value + "-" + to.value, email: email };
+      if (siteKey) {
+        var tk = window.turnstile && tsId !== null ? window.turnstile.getResponse(tsId) : "";
+        if (!tk) { loadTs(); msg.textContent = "Please complete the check above the button, then press it again."; return; }
+        body.turnstile = tk;
+      }
+      btn.disabled = true;
+      msg.textContent = "Saving…";
+      fetch(f.getAttribute("data-api") || root + "api/alert", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, status: r.status, d: d }; }); })
+        .then(function (x) {
+          if (window.turnstile && tsId !== null) try { window.turnstile.reset(tsId); } catch (err) {}
+          if (x.status === 503 && nl) { toNewsletter(email, "Our weekly email isn't switched on yet."); return; }
+          btn.disabled = false;
+          if (!x.ok) { msg.textContent = x.d.error || "Could not sign you up. Try again."; return; }
+          msg.textContent = x.d.already ? "You're already signed up for this route's weekly email." : "Check your email: click the link we sent to " + email + " to start your free weekly rate email.";
+          sfEvent("weekly_signup", { route: body.route });
+        })
+        .catch(function () { btn.disabled = false; msg.textContent = "Could not sign you up. Check your connection and try again."; });
+    });
+  })();
 
   if (!$("sf-results") || !R) return;
 
