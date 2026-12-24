@@ -5,8 +5,15 @@ const CACHE = "sendfair-__VERSION__";
 const OFFLINE = "/offline";
 const SHELL = __SHELL__;
 
+// A response marked no-store is the wrong version of a file for its ?v= (see versionedAsset in
+// worker.js), so it is never kept. If one turns up while installing, the install fails and the
+// browser tries again on a later visit, rather than keeping the old file under the new name.
+const keepable = (res) => res.ok && !/no-store/i.test(res.headers.get("Cache-Control") || "");
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.all(SHELL.map((u) => fetch(u, { cache: "reload" }).then((res) => {
+    if (!keepable(res)) throw new Error("Not cached: " + u);
+    return c.put(u, res);
+  })))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
@@ -25,7 +32,7 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET" || url.origin !== location.origin || isLiveData(url)) return;
   if (isShellAsset(url)) {
     e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+      if (keepable(res)) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
       return res;
     })));
     return;
