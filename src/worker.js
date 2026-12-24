@@ -3,6 +3,7 @@
 // forward www to the main address, then handles /api/report, /api/reports, /api/stats and /go/<provider>. The handlers live in functions/.
 import * as report from "../functions/api/report.js";
 import { goneTarget } from "./gone-redirects.mjs";
+import { versionedAsset } from "./versioned-asset.mjs";
 export { goneTarget };
 import * as reports from "../functions/api/reports.js";
 import * as stats from "../functions/api/stats.js";
@@ -216,6 +217,7 @@ async function goneRedirect(request, env, url, path) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (/^\/assets\/[^/]+\.(css|js)$/.test(url.pathname)) return versionedAsset(request, env, url);
     // The Rate Desk is private: it asks for a password set in Cloudflare as the secret ADMIN_PASSWORD.
     // Sign-in is a normal page with a password box; a signed cookie then keeps the browser signed in for 7 days. Cloudflare Access also sits in front of /admin.
     if (/^\/admin(\/|$)/.test(url.pathname)) {
