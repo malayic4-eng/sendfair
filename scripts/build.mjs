@@ -456,7 +456,7 @@ function header(prefix, lang, alternates = []) {
   return `${DEMO ? `<div class="demo-banner"><div class="wrap"><strong>Preview with example figures.</strong> These rates are made up to show how the site works. The live site shows only quotes checked by hand.</div></div>` : ""}
 <header class="site-header"><div class="wrap">
 <a class="brand" href="${link(prefix, "")}">${logo}<span>SendFair</span></a>
-<nav class="site-nav" aria-label="${fr ? "Navigation principale" : "Main"}"><a href="${link(prefix, "send-money-to/")}">${L.allRoutes}</a><a href="${link(prefix, fr ? "cost-to-build/" : "cost-to-build/")}">${L.buildHouse}</a><div class="nav-svc"><button type="button" class="nav-svc-btn" id="sf-svc-btn" aria-expanded="false" aria-controls="sf-svc-menu">${fr ? "Services" : "Services"}<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-drop" id="sf-svc-menu">${serviceGroups(prefix).map((g) => `<div class="nav-drop-group"><span class="nav-drop-h">${esc(g.title)}</span>${g.items.map((it) => `<a href="${it.href}" data-svc="nav-${it.id}">${esc(it.name)}${it.tag ? ` <span class="svc-tag">${esc(it.tag)}</span>` : ""}</a>`).join("")}</div>`).join("")}</div></div><a href="${link(prefix, "guides/")}">${L.guides}</a><a href="${link(prefix, "search/")}">${L.search}</a><a href="${link(prefix, "methodology/")}">${L.howWeRank}</a><a href="${link(prefix, "about/")}">${L.about}</a>${altLink}<button type="button" class="lang-btn" id="sf-lang" aria-expanded="false" aria-controls="sf-lang-box" title="${fr ? "Traduire cette page" : "Translate this page"}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="lang-txt">${L.language}</span></button></nav>
+<nav class="site-nav" aria-label="${fr ? "Navigation principale" : "Main"}"><a href="${link(prefix, "cost-to-build/")}">${L.buildHouse}</a><a href="${link(prefix, "send-money-to/")}">${L.allRoutes}</a><div class="nav-svc"><button type="button" class="nav-svc-btn" id="sf-svc-btn" aria-expanded="false" aria-controls="sf-svc-menu">${fr ? "Services" : "Services"}<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-drop" id="sf-svc-menu">${serviceGroups(prefix).map((g) => `<div class="nav-drop-group"><span class="nav-drop-h">${esc(g.title)}</span>${g.items.map((it) => `<a href="${it.href}" data-svc="nav-${it.id}">${esc(it.name)}${it.tag ? ` <span class="svc-tag">${esc(it.tag)}</span>` : ""}</a>`).join("")}</div>`).join("")}</div></div><a href="${link(prefix, "guides/")}">${L.guides}</a><a href="${link(prefix, "search/")}">${L.search}</a><a href="${link(prefix, "methodology/")}">${L.howWeRank}</a><a href="${link(prefix, "about/")}">${L.about}</a>${altLink}<button type="button" class="lang-btn" id="sf-lang" aria-expanded="false" aria-controls="sf-lang-box" title="${fr ? "Traduire cette page" : "Translate this page"}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="lang-txt">${L.language}</span></button></nav>
 </div><div class="lang-box" id="sf-lang-box" hidden><div class="wrap"><div id="google_translate_element"></div><p class="lang-note">${L.translateNote} <a href="${link(prefix, "privacy/")}">${L.privacy}</a></p></div></div></header>`;
 }
 
@@ -486,8 +486,8 @@ function footer(prefix, lang) {
   return `<footer class="site-footer"><div class="wrap">
 <a class="brand" href="${link(prefix, "")}">${logo}<span>SendFair</span></a>
 <div class="foot-cols">
-<div><h2>${L.sendTo}</h2><ul>${fr ? corridors.receivers.filter((r) => FR_RECEIVERS.has(r.id)).map((r) => `<li><a href="${link(prefix, frHubRel(r))}">${esc(capFirst(frReceiver(r)))}</a></li>`).join("") : ""}<li><a href="${link(prefix, "send-money-to/")}#countries">${L.allCountries}</a></li><li><a href="${link(prefix, "send-money-to/")}">${L.allRoutes}</a></li><li><a href="${link(prefix, "rates/")}">${L.exchangeRates}</a></li><li><a href="${link(prefix, "")}#alerts">${L.rateAlerts}</a></li></ul></div>
 <div><h2>${L.buildHouse}</h2><ul>${QC_ON ? `<li><a href="${link(prefix, "quote-check/")}">Quote Check</a></li>` : ""}<li><a href="${link(prefix, "cost-to-build/same-house/")}">${L.sameHouse}</a></li><li><a href="${link(prefix, "cost-to-build/material-prices/")}">${L.materialPrices}</a></li><li><a href="${link(prefix, fr ? "fr/cost-to-build/what-this-receipt-is/" : "cost-to-build/what-this-receipt-is/")}">${L.whatReceipt}</a></li>${fr ? Object.keys(buildCosts.countries || {}).filter((id) => FR_COST.has(id)).map((id) => `<li><a href="${link(prefix, `fr/cost-to-build/${id}/`)}">${esc(capFirst(frReceiver(receiverById[id] || { id, name: buildCosts.countries[id].name })))}</a></li>`).join("") : ""}<li><a href="${link(prefix, "cost-to-build/")}">${L.costToBuild}</a></li></ul></div>
+<div><h2>${L.sendTo}</h2><ul>${fr ? corridors.receivers.filter((r) => FR_RECEIVERS.has(r.id)).map((r) => `<li><a href="${link(prefix, frHubRel(r))}">${esc(capFirst(frReceiver(r)))}</a></li>`).join("") : ""}<li><a href="${link(prefix, "send-money-to/")}#countries">${L.allCountries}</a></li><li><a href="${link(prefix, "send-money-to/")}">${L.allRoutes}</a></li><li><a href="${link(prefix, "rates/")}">${L.exchangeRates}</a></li><li><a href="${link(prefix, "")}#alerts">${L.rateAlerts}</a></li></ul></div>
 </div>
 ${footerSocials.length ? `<nav class="social" aria-label="Social media">${footerSocials.map((s) => `<a href="${esc(s.url)}" rel="noopener" target="_blank">${s.icon}<span>${s.name}</span></a>`).join("")}</nav>` : ""}
 <nav aria-label="${fr ? "Liens de pied de page" : "Footer"}"><a href="${link(prefix, "search/")}">${L.search}</a><a href="${link(prefix, "sitemap/")}">${L.allPages}</a><a href="${link(prefix, "reports/")}">${L.costIndex}</a><a href="${link(prefix, "guides/")}">${L.guides}</a>${fr ? "" : `<a href="${link(prefix, "tools/")}">Tools</a>`}${!PRUNE.questions && questions.some((q) => q.status === "live") ? `<a href="${link(prefix, "questions/")}">Questions</a>` : ""}<a href="${link(prefix, "flying-home/")}">${fr ? "Réserver un vol" : "Book a flight"}</a>${gulfSenders.length ? `<a href="${link(prefix, GULF_GUIDE)}">${L.fromGulf}</a>` : ""}${fr ? "" : `<a href="${link(prefix, "follow/")}">Follow us</a>`}<a href="${link(prefix, "about/")}">${L.about}</a><a href="${link(prefix, "contact/")}">${L.contact}</a><a href="${link(prefix, "methodology/")}">${L.howRank}</a><a href="${link(prefix, "disclosure/")}">${L.howMakeMoney}</a><a href="${link(prefix, "advertise/")}">${fr ? "Publicité" : "Advertise"}</a><a href="${link(prefix, "embed/")}">${L.embed}</a><a href="${link(prefix, "privacy/")}">${L.privacy}</a><a href="${link(prefix, "terms/")}">${L.terms}</a><a href="${link(prefix, "cookies/")}">${L.cookies}</a><a href="${link(prefix, "accessibility/")}">${L.accessibility}</a><button type="button" class="cookie-settings" id="sf-cookie-settings" hidden>${L.cookieSettings}</button><button type="button" class="install-btn" id="sf-install" hidden>${L.install}</button></nav>
@@ -518,11 +518,11 @@ function resultsHtml(ctx) {
   return routeHasPromo(ctx.key) ? html : html.replace(" (turn on first-transfer offers above if you are new)", "");
 }
 
-function tool({ heading, sub, ctx, after = "", strip = "" }) {
+function tool({ heading, sub, ctx, after = "", strip = "", level = "h1", id = "" }) {
   const baseQuick = STEP_AMOUNTS[ctx.s.currency] || [];
   const quickList = baseQuick.indexOf(ctx.amount) > -1 ? baseQuick : [...baseQuick, ctx.amount].sort((a, b) => a - b);
-  return `<section class="hero"><div class="wrap hero-grid">
-<div class="hero-copy"><h1>${heading}</h1><p class="lede">${sub}</p>${strip}</div>
+  return `<section class="hero"${id ? ` id="${id}"` : ""}><div class="wrap hero-grid">
+<div class="hero-copy"><${level}>${heading}</${level}><p class="lede">${sub}</p>${strip}</div>
 <div class="hero-side">${phone(ctx)}<div class="picks" id="sf-picks" aria-label="Best service by way of receiving">${R.picks(ctx)}</div></div>
 </div></section>
 <section class="sheet"><div class="wrap">
@@ -939,15 +939,15 @@ ${countryId ? `<p><a class="btn" href="${link(prefix, `cost-to-build/${countryId
 // "Everything SendFair does": one short tile per service, grouped, right under the comparison.
 function serviceGroups(prefix) {
   return [
-    { title: "Send money", items: [
-      { id: "compare", href: link(prefix, "") + "#corridors", name: "Compare transfers", text: "See which service delivers the most on your route, after fees and the rate markup." },
-      { id: "rates", href: link(prefix, "rates/"), name: "Exchange rates today", text: "Every currency pair, with today's mid-market rate and the 7-day change." },
-      { id: "index", href: link(prefix, "reports/"), name: "Remittance Cost Index", text: "What sending money home really costs, route by route, every month." }
-    ] },
     { title: "Build a house", items: [
       { id: "calculator", href: link(prefix, "cost-to-build/"), name: "House cost calculator", text: `Price walls, roof, finishes, labour and the permit in ${Object.keys(buildCosts.countries).length} countries.` },
       // Quote Check is listed only once it takes quotes: a menu item that says "Opens soon" is a dead end.
       ...(QC_ON ? [{ id: "quote-check", href: link(prefix, "quote-check/"), name: "Quote Check", text: "Is your builder's quote fair? We check it line by line against local prices." }] : [])
+    ] },
+    { title: "Send money", items: [
+      { id: "compare", href: link(prefix, "") + "#send-money", name: "Compare transfers", text: "See which service delivers the most on your route, after fees and the rate markup." },
+      { id: "rates", href: link(prefix, "rates/"), name: "Exchange rates today", text: "Every currency pair, with today's mid-market rate and the 7-day change." },
+      { id: "index", href: link(prefix, "reports/"), name: "Remittance Cost Index", text: "What sending money home really costs, route by route, every month." }
     ] },
     { title: "Book a flight", items: [
       { id: "flying-home", href: link(prefix, "flying-home/"), name: "Book a flight", text: "Search flights between any cities, then book on Aviasales or Kiwi.com." }
@@ -980,10 +980,10 @@ function peopleAlsoAsk({ prefix, country = null, sender = null, topic = "send", 
 // Four big doors under the homepage headline, so every service shows above the fold.
 function serviceStrip(prefix) {
   const doors = [
-    ["send", link(prefix, "") + "#corridors", "Send money", "Compare what arrives"],
-    ["build", link(prefix, "cost-to-build/"), "Build a house", `Cost in ${Object.keys(buildCosts.countries).length} countries`],
-    QC_ON ? ["check", link(prefix, "quote-check/"), "Check a quote", "Is your builder fair?"] : ["rates", link(prefix, "rates/"), "Exchange rates", "Today's rate, every pair"],
-    ["alerts", link(prefix, "") + "#alerts", "Rate alerts", "Best service each morning"]
+    ["build", link(prefix, "cost-to-build/"), "House calculator", `Cost in ${Object.keys(buildCosts.countries).length} countries`],
+    QC_ON ? ["check", link(prefix, "quote-check/"), "Check a quote", "Is your builder fair?"] : ["prices", link(prefix, "cost-to-build/material-prices/"), "Material prices", "Cement, blocks, roofing"],
+    ["guides", link(prefix, "guides/build-a-house/"), "Building guides", "Costs, permits, builders"],
+    ["send", link(prefix, "") + "#send-money", "Send money", "Compare what arrives"]
   ];
   return `<nav class="svc-strip" aria-label="SendFair services">${doors.map(([id, href, name, text]) => `<a class="svc-door svc-${id}" href="${href}"><strong>${name}</strong><span>${esc(text)}</span></a>`).join("")}</nav>`;
 }
@@ -1018,7 +1018,7 @@ function quoteCheckInlineCta(prefix, countryId) {
   return `<div class="build-card" style="margin:18px 0 0"><span class="k">Got a quote already?</span><strong>Check it line by line</strong><span class="s">SendFair Quote Check compares a builder's quote with the same local prices used here${countryId ? ` for ${esc(buildCosts.countries[countryId].name)}` : ""}. Free preview first.</span><p style="margin:8px 0 0"><a class="btn" href="${link(prefix, rel)}">Open Quote Check</a></p></div>`;
 }
 
-function buildTeaser(prefix) {
+function buildTeaser(prefix, heading = "What will your house cost back home?") {
   const rates = midmarket.rates || {};
   const picks = ["nigeria", "ghana", "kenya"].filter((id) => buildCosts.countries[id]);
   const cards = picks.map((id) => {
@@ -1028,10 +1028,42 @@ function buildTeaser(prefix) {
     return `<a class="build-card${ph ? " has-photo" : ""}" href="${link(prefix, `cost-to-build/${id}/`)}">${ph ? imgTag(ph.id, "wide", { alt: "", sizes: "(min-width: 1120px) 360px, (min-width: 860px) 31vw, calc(100vw - 36px)" }) : ""}<span class="k">3-bedroom bungalow, about 110 m² · ${esc(est.country.name)}</span><strong class="num">${esc(plain(R.money(est.total, est.currency)))}</strong><span class="s">Walls, roof, finishes, services, a septic tank and a boundary wall, in local currency. Land and the contractor's fee are not included.</span></a>`;
   }).join("");
   return `<section class="block" id="build-home"><div class="wrap">
-<div class="section-head"><h2>What will your house cost back home?</h2><p class="lede">Building is one of the main reasons people send money — and a round sum is where quotes get inflated. Price the walls, roof, finishes, trade days and the building permit before you send a lump sum. Pick the country, then switch the roof sheet, windows, doors, tiles, ceiling and paint. Land and the contractor's fee are not in the figure. Prices updated ${esc(BUILD_DATE)}.</p></div>
+<div class="section-head"><h2>${esc(heading)}</h2><p class="lede">Building is one of the main reasons people send money — and a round sum is where quotes get inflated. Price the walls, roof, finishes, trade days and the building permit before you send a lump sum. Pick the country, then switch the roof sheet, windows, doors, tiles, ceiling and paint. Land and the contractor's fee are not in the figure. Prices updated ${esc(BUILD_DATE)}.</p></div>
 <div class="build-tease">${cards}</div>
 ${(() => { const more = Object.keys(buildCosts.countries).filter((id) => !picks.includes(id) && !HOUSE_CONVERTED.has(id)); return more.length ? `<ul class="route-links">${more.map((id) => { const est = BC.estimate(buildCosts, id, 110, 1, rates); return `<li><a href="${link(prefix, `cost-to-build/${id}/`)}">${esc(buildCosts.countries[id].name)}${est && est.total > 0 ? `: ${esc(plain(R.money(est.total, est.currency)))}` : ""}</a></li>`; }).join("")}</ul>` : ""; })()}
 <p><a class="btn" href="${link(prefix, "cost-to-build/")}">Open the building calculator</a> <a class="btn btn-ghost" href="${link(prefix, "cost-to-build/")}#countries">All ${Object.keys(buildCosts.countries).length} countries</a></p>
+</div></section>`;
+}
+
+// Homepage hero: a quick house estimate by country and size, totals worked out at build time on the
+// same receipt as the calculator. Only countries whose total is mostly local prices are offered here.
+function houseHero(prefix, strip) {
+  const rates = midmarket.rates || {};
+  const ids = Object.keys(buildCosts.countries).filter((id) => !HOUSE_CONVERTED.has(id));
+  const data = {};
+  for (const id of ids) {
+    const t = buildCosts.houses.map((h) => { const e = BC.estimate(buildCosts, id, h.m2, 1, rates); return e && e.total > 0 ? plain(R.money(e.total, e.currency)) : ""; });
+    if (t.every(Boolean)) data[id] = { n: buildCosts.countries[id].name, t };
+  }
+  const list = Object.keys(data).sort((a, b) => data[a].n.localeCompare(data[b].n));
+  const def = data.kenya ? "kenya" : list[0];
+  const defH = buildCosts.houses.findIndex((h) => h.id === "3");
+  const all = Object.keys(buildCosts.countries).length;
+  return `<section class="hero house-hero"><div class="wrap hero-grid">
+<div class="hero-copy"><h1>What will it cost to build your house back home?</h1><p class="lede">Price a house in ${all} African countries before you send money for it: blocks, cement, roof, finishes, trade days and the building permit, at local prices updated ${esc(BUILD_DATE)}. Land and the contractor's fee are not included.</p>${strip}</div>
+<div class="hero-side"><div class="quick-house" id="sf-qh">
+<label for="sf-qh-country">Where are you building?</label>
+<select id="sf-qh-country">${list.map((id) => `<option value="${id}"${id === def ? " selected" : ""}>${esc(data[id].n)}</option>`).join("")}</select>
+<div class="size-picks" id="sf-qh-size" role="group" aria-label="House size">${buildCosts.houses.map((h, i) => `<button type="button" data-i="${i}" data-size="${h.id}" aria-pressed="${i === defH}">${h.id} bed<span>${h.m2} m²</span></button>`).join("")}</div>
+<p class="qh-out" aria-live="polite"><span class="k" id="sf-qh-k">${esc(buildCosts.houses[defH].name)} bungalow, about ${buildCosts.houses[defH].m2} m², ${esc(data[def].n)}</span><strong class="num" id="sf-qh-total">${esc(data[def].t[defH])}</strong><span class="s">Materials, trade days and the permit, standard finish, one floor.</span></p>
+<a class="btn" id="sf-qh-go" href="${link(prefix, `cost-to-build/${def}/`)}">See the full receipt</a>
+<p class="qh-more"><a href="${link(prefix, "cost-to-build/")}#countries">All ${all} countries</a> · Change the roof, windows, tiles and finish on the next page.</p>
+</div>
+<script>(function(){var D=${JSON.stringify(data).replace(/</g, "\\u003c")},H=${JSON.stringify(buildCosts.houses.map((h) => [h.id, h.name, h.m2]))},R=${JSON.stringify(link(prefix, "cost-to-build/"))};
+var c=document.getElementById("sf-qh-country"),g=document.getElementById("sf-qh-size"),i=${defH};if(!c||!g)return;
+function draw(){var d=D[c.value];if(!d)return;var h=H[i];document.getElementById("sf-qh-total").textContent=d.t[i];document.getElementById("sf-qh-k").textContent=h[1]+" bungalow, about "+h[2]+" m², "+d.n;document.getElementById("sf-qh-go").href=R+c.value+"/"+(h[0]==="3"?"":"?size="+h[0]);}
+c.addEventListener("change",draw);g.addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(!b)return;i=+b.getAttribute("data-i");g.querySelectorAll("[data-i]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});draw();});})();</script>
+</div>
 </div></section>`;
 }
 
@@ -3056,33 +3088,34 @@ const homeProof = quotedProviders > 1
 const yourRoutesHtml = `<section class="block your-routes" id="sf-your-routes" hidden><div class="wrap"><h2>Your routes</h2><div id="sf-your-routes-list"></div><p class="savings" id="sf-savings" hidden></p></div></section>`;
 const homeCtx = routeContext(S0, R0, "", config.defaultAmounts[S0.currency]);
 const homeFaqs = [
-  ["What does SendFair do?", "SendFair is a remittance comparison. It ranks money transfer services to Africa by the amount that arrives, after the fee and the exchange-rate markup. It also estimates what it costs to build a simple house in the country you send to, so a lump-sum quote can be checked against materials and trade days."],
-  ["Does SendFair send the money or build the house?", "No. We do not send, hold or exchange money, and we do not build houses. The ranking sends you to the provider to complete the transfer. The house figure is a receipt check, not a contractor's quote."],
-  ["How much does it cost to build a house back home?", "Open the house calculator, pick the country and the size, then choose the type of roof sheet, windows, doors, tiles, ceiling and paint. Land and the contractor's fee are not included, and every line shows its quantity and its source."],
+  ["What does SendFair do?", `SendFair helps Africans abroad build a house back home. It prices a simple house in ${Object.keys(buildCosts.countries).length} African countries, line by line, so a builder's lump-sum quote can be checked against materials, trade days and the permit. It also compares money transfer services by the amount that arrives, so more of the money reaches the build.`],
+  ["How much does it cost to build a house back home?", "Pick the country and the size at the top of this page for a first figure. The full receipt then lets you choose the type of roof sheet, windows, doors, tiles, ceiling and paint. Land and the contractor's fee are not included, and every line shows its quantity and its source."],
+  ["Does SendFair build the house or send the money?", "No. We do not build houses, and we do not send, hold or exchange money. The house figure is a receipt check, not a contractor's quote. The transfer ranking sends you to the provider to complete the transfer."],
   ["Do commissions change which service ranks first?", "No. The transfer ranking is sorted only by how much your family receives."]
 ];
 write("index.html", page({
   prefix: "", canonical: "", bodyOnly: PREVIEW, og: "home",
-  title: PREVIEW ? config.siteName : `Compare money transfers to Africa | ${config.siteName}`,
-  description: `SendFair remittance comparison: see what actually arrives in ${corridors.receivers.length} African countries, after the fee and the exchange-rate margin. Price a house back home and get a free morning rate alert.`,
-  jsonld: [{ "@context": "https://schema.org", "@type": "WebSite", name: config.siteName, alternateName: "SendFair remittance comparison", url: site + "/", description: "SendFair is a remittance comparison for the African diaspora: compare money transfers to Africa by what arrives, then estimate the cost to build a house back home." },
+  title: PREVIEW ? config.siteName : `Cost to build a house back home in Africa | ${config.siteName}`,
+  description: `Price a house in ${Object.keys(buildCosts.countries).length} African countries before you send money for it: materials, trade days and the permit, line by line. Then compare money transfers by what arrives.`,
+  jsonld: [{ "@context": "https://schema.org", "@type": "WebSite", name: config.siteName, alternateName: "SendFair house cost calculator", url: site + "/", description: "SendFair helps Africans abroad build a house back home: it prices a simple house in African countries line by line, and compares money transfers by what arrives." },
     { "@context": "https://schema.org", "@type": "Organization", name: config.siteName, url: site + "/", logo: `${site}/icon-512.png`, email: config.contactEmail,
       ...(socialProfiles.length ? { sameAs: socialProfiles.map((s) => s.url) } : {}),
       ...(config.legalName || config.businessName ? { legalName: config.legalName || config.businessName } : {}), ...(config.founderName ? { founder: { "@type": "Person", name: config.founderName } } : {}), areaServed: [...corridors.senders, ...corridors.receivers].map((x) => x.iso2) },
     faqLd(homeFaqs),
     { "@context": "https://schema.org", "@type": "OfferCatalog", name: "SendFair services", itemListElement: serviceGroups("").flatMap((g) => g.items).map((it) => ({ "@type": "Offer", price: 0, priceCurrency: "USD", itemOffered: { "@type": "Service", name: it.name, description: it.text, url: new URL(it.href.replace(/^\.?\/?/, ""), site + "/").toString(), provider: { "@type": "Organization", name: config.siteName } } })) },
-    appLd("SendFair transfer and house-build comparison", site + "/", "Compare money transfers to Africa by the amount that arrives, and estimate the cost to build a house back home."),
+    appLd("SendFair house cost calculator and transfer comparison", site + "/", "Estimate the cost to build a house back home in Africa, then compare money transfers by the amount that arrives."),
     howToLd("How the SendFair ranking works", "How a transfer is checked, calculated and ranked.", [
       { name: "We check each provider", text: "We record the rate and fee each service quotes on every route, how the money can be received, and when we checked." },
       { name: "We do the maths for your amount", text: "Fees come off what you pay and the rest converts at the provider's rate. That gives the amount that actually arrives." },
       { name: "Most money home ranks first", text: "Commissions never change the order. A service that pays us nothing can rank first." }
     ])],
-  body: yourRoutesHtml + tool({
+  body: houseHero("", serviceStrip("")) + buildTeaser("", "A 3-bedroom bungalow, country by country") + guideTeaser("") + quoteCheckCard("", null) + tool({
     ctx: homeCtx,
-    heading: "Compare money transfers to Africa",
-    sub: `See what your family actually receives, after the fee and the exchange-rate margin. If the money is for a house, the calculator further down prices the build. ${homeProof}`,
-    strip: serviceStrip("")
-  }) + buildTeaser("") + whereSending("") + servicesHub("") + quoteCheckCard("", null) + guideTeaser("") + `
+    level: "h2",
+    id: "send-money",
+    heading: "Sending the money home? Compare what arrives",
+    sub: `See what your family actually receives, after the fee and the exchange-rate margin, so more of it goes into the build. ${homeProof}`
+  }) + yourRoutesHtml + whereSending("") + servicesHub("") + `
 <section class="block steps-block"><div class="wrap">
 <div class="section-head"><h2>How the ranking works</h2></div>
 <ol class="steps">
@@ -4054,9 +4087,9 @@ function guideTeaser(prefix) {
   let guides;
   try { guides = read("data/guides.json"); } catch { return ""; }
   return `<section class="block" id="guides"><div class="wrap">
-<div class="section-head"><h2>Guides</h2><p class="lede">Short explanations next to the live comparison and the house calculator. The route page is the current check. A guide is how to read it.</p></div>
-<div class="guide-grid">${guides.pillars.map((p) => `<a class="guide-card" href="${link(prefix, `guides/${p.slug}/`)}"><span class="k">Guide</span><strong>${esc(p.title)}</strong><span class="s">${esc(p.description)}</span></a>`).join("")}</div>
-${(() => { const day = new Date(NOW).toISOString().slice(0, 10); const picks = ["how-many-bags-of-cement-for-a-house", "cost-to-build-a-house-in-uganda", "mason-and-fundi-day-rates", "cement-and-steel-prices-december-2026", "blocks-sand-and-ballast-prices"].map((slug) => (guides.articles || []).find((a) => a.slug === slug && a.status !== "draft" && !(a.publishAt && a.publishAt > day))).filter(Boolean); return picks.length ? `<h3>House costs people look up</h3><ul class="route-links">${picks.map((a) => `<li><a href="${link(prefix, `guides/${a.pillar}/${a.slug}/`)}">${esc(a.title)}</a></li>`).join("")}</ul>` : ""; })()}
+<div class="section-head"><h2>Guides for building back home</h2><p class="lede">What a house costs country by country, what materials and builders cost, and how to pay a builder from abroad. Every outside fact is linked to its source.</p></div>
+<div class="guide-grid">${[...guides.pillars].sort((a, b) => (b.slug === "build-a-house") - (a.slug === "build-a-house")).map((p) => `<a class="guide-card" href="${link(prefix, `guides/${p.slug}/`)}"><span class="k">Guide</span><strong>${esc(p.title)}</strong><span class="s">${esc(p.description)}</span></a>`).join("")}</div>
+${(() => { const day = new Date(NOW).toISOString().slice(0, 10); const picks = ["3-bedroom-house-cost-kenya", "cost-to-build-a-house-in-nigeria", "cost-to-build-a-house-in-ghana", "cost-to-build-a-house-in-uganda", "cost-to-build-a-house-in-south-africa", "how-many-bags-of-cement-for-a-house", "mason-and-fundi-day-rates", "cement-and-steel-prices-december-2026", "blocks-sand-and-ballast-prices"].map((slug) => (guides.articles || []).find((a) => a.slug === slug && a.status !== "draft" && !(a.publishAt && a.publishAt > day))).filter(Boolean); return picks.length ? `<h3>House costs people look up</h3><ul class="route-links">${picks.map((a) => `<li><a href="${link(prefix, `guides/${a.pillar}/${a.slug}/`)}">${esc(a.title)}</a></li>`).join("")}</ul>` : ""; })()}
 </div></section>`;
 }
 function tagLabel(tag) {
@@ -4285,7 +4318,7 @@ write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
   const ke = BC.estimate(buildCosts, "kenya", 110, 1, midmarket.rates || {});
   const txt = `# ${config.siteName}
 
-> SendFair (sendfair.africa) is an independent, free comparison site for Africans abroad. It compares money transfer services to ${corridors.receivers.length} African countries by the amount that actually arrives after fees and the exchange-rate margin, prices what it costs to build a house back home, and helps plan the trip home. Run by Continental Flow Ltd, Nairobi. No service can pay for a better ranking.
+> SendFair (sendfair.africa) is an independent, free site for Africans abroad who are building a house back home. It prices a simple house in ${Object.keys(buildCosts.countries).length} African countries line by line (materials, trade days and the permit, each with its source), publishes building guides, and compares money transfer services to ${corridors.receivers.length} African countries by the amount that actually arrives after fees and the exchange-rate margin. Run by Continental Flow Ltd, Nairobi. No service can pay for a better ranking.
 
 ## How the ranking works
 - Services are ranked only by the amount the recipient gets for the same amount sent, after the fee and the exchange-rate margin.
