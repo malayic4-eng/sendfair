@@ -298,16 +298,19 @@ function routeTitle(s, r, top) {
 }
 function guideDescription(a) {
   const strip = (t) => String(t || "").replace(/<[^>]+>/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/[*_`]+/g, "").replace(/\s+/g, " ").trim();
-  const sentencesOf = (t) => (t.match(/[^.!?]+[.!?]+/g) || []).map((x) => x.trim());
+  const sentencesOf = (t) => (t.match(/.+?[.!?]+(?=\s|$)/g) || []).map((x) => x.trim());
   const fit = (t, min) => { let out = ""; for (const sen of sentencesOf(t)) { const next = out ? out + " " + sen : sen; if (next.length > 155) break; out = next; } return out.length >= min ? out : ""; };
   const lead = [a.seoDescription, a.description, a.lede].map(strip).filter(Boolean);
   const body = [];
   for (const sec of a.sections || []) for (const p of sec.paragraphs || []) body.push(strip(p));
   // 1. The page's own summary, if it already fits.
-  for (const t of lead) if (t.length >= 90 && t.length <= 155) return t;
-  // 2. Whole sentences from the summary (an opening sentence of 90+ characters is enough).
+  // Bing flags descriptions much under 150 characters as too short, so a summary needs 120+.
+  for (const t of lead) if (t.length >= 120 && t.length <= 155) return t;
+  // 2. Whole sentences from the summary.
+  for (const t of lead) { const out = fit(t, 120); if (out) return out; }
+  // 3. A shorter summary: it describes the whole page, which a sentence from the middle of the body does not.
   for (const t of lead) { const out = fit(t, 90); if (out) return out; }
-  // 3. Whole sentences from the article body.
+  // 4. Whole sentences from the article body.
   for (const t of body) { const out = fit(t, 110); if (out) return out; }
   return clip(lead[0] || body[0] || "", 155);
 }
@@ -426,9 +429,24 @@ ${ads}${cfa}${impact}`;
 
 // Cut a description to fit search results: at a sentence end if one is close, else at a word, with an ellipsis.
 // First candidate that fits a search result without being cut off; otherwise the shortest, clipped.
+// Whole sentences from the start of t, up to max characters. A dot inside a number ("35.4") is not a sentence end.
+function sentencesUpTo(t, max) {
+  let out = "";
+  for (const sen of (String(t || "").match(/.+?[.!?]+(?=\s|$)/g) || []).map((x) => x.trim())) {
+    const next = out ? out + " " + sen : sen;
+    if (next.length > max) break;
+    out = next;
+  }
+  return out;
+}
+// First candidate that fits; else the longest whole-sentence start of a candidate (110+ characters); else the shortest, clipped.
 function fitDescription(list, max = 158) {
-  const ok = list.find((t) => t.length <= max);
-  return ok || clip(list.reduce((a, b) => (b.length < a.length ? b : a)), max);
+  for (const t of list) {
+    if (t.length <= max) return t;
+    const start = sentencesUpTo(t, max);
+    if (start.length >= 110) return start;
+  }
+  return clip(list.reduce((a, b) => (b.length < a.length ? b : a)), max);
 }
 function clip(t, max) {
   t = String(t || "");
@@ -1194,7 +1212,8 @@ function regionPage({ cid, c, rel, house, city, factor }) {
   if (house) trail.push([`${houseName} house`, rel]);
   const h1 = house ? `Cost to build a ${houseName} house in ${where} (${monthYear})` : `Cost to build a house in ${where} (${monthYear})`;
   const title = house ? fitTitle([`Cost to build a ${houseName} house in ${where} (${new Date(NOW).getUTCFullYear()})`, `${houseName} house cost in ${where} (${new Date(NOW).getUTCFullYear()})`, `Cost to build a ${houseName} house in ${where}`], 50) + " · SendFair" : fitTitle([`Cost to build a house in ${where} (${new Date(NOW).getUTCFullYear()})`, `Cost to build a house in ${where}`], 50) + " · SendFair";
-  const description = `${house ? houseName + " house" : "House"} in ${where}: economy ${plain(R.money(eco.total, c.currency))}, standard ${plain(R.money(std.total, c.currency))}, luxury ${plain(R.money(lux.total, c.currency))}. Itemised receipt and material prices updated ${BUILD_DATE}.`;
+  const priced = `${house ? houseName + " house" : "House"} in ${where}: economy ${plain(R.money(eco.total, c.currency))}, standard ${plain(R.money(std.total, c.currency))}, luxury ${plain(R.money(lux.total, c.currency))}.`;
+  const description = fitDescription([`${priced} Itemised receipt and material prices updated ${BUILD_DATE}.`, `${priced} Materials, labour and the permit, line by line.`, `${priced} Itemised, line by line.`, priced]);
   const body = `<section class="block page"><div class="wrap"><div class="prose wide">
 ${crumbNav(prefix, trail)}
 <h1>${esc(h1)}</h1>
@@ -1312,7 +1331,7 @@ draw();
   write(rel + "index.html", page({
     prefix, canonical: rel, rank: false, og: "home",
     title: `Free money transfer rate widget for your website · ${config.siteName}`,
-    description: "Add a free widget that shows the three services sending the most money home today, after fees. For diaspora blogs, associations, churches and community sites. No trackers.",
+    description: "A free widget that shows the three services sending the most money home today, after fees, for diaspora blogs, associations and churches. No trackers.",
     jsonld: [faqLd(faqs), crumbs([[config.siteName, ""], ["Rate widget", rel]])],
     body
   }));
@@ -1361,7 +1380,7 @@ ${reports.length > 1 ? `<h2>The index over time</h2>${reportLineSvg(series)}` : 
 ${(() => { const wb = latest ? latest.wbLabel : ((config.regionalAverageCost || {}).label || ""); return `<p class="note">${latest ? `The World Bank comparison uses ${esc(wb)}` : `Each monthly report will be compared with ${wb ? "the " + esc(wb) : "the World Bank's Remittance Prices Worldwide data"}`}: <a href="https://remittanceprices.worldbank.org/" target="_blank" rel="noopener">remittanceprices.worldbank.org</a>.</p>`; })()}
 </div></div></section>`;
   // Until the first monthly report exists the index page has nothing to cite, so it stays out of search and the sitemap.
-  write("reports/index.html", page({ prefix: "../", canonical: "reports/", noindex: !latest, rank: false, og: "home", title: `Remittance Cost Index · ${config.siteName}`, description: "A monthly measure of the cost of sending money to Africa, built from SendFair's checked rates. CC BY 4.0.", jsonld: [crumbs([[config.siteName, ""], ["Remittance Cost Index", "reports/"]])], body: indexBody }));
+  write("reports/index.html", page({ prefix: "../", canonical: "reports/", noindex: !latest, rank: false, og: "home", title: `Remittance Cost Index · ${config.siteName}`, description: "A monthly measure of what it costs to send money to Africa, built from the rates and fees SendFair checks each day. Free to reuse under CC BY 4.0.", jsonld: [crumbs([[config.siteName, ""], ["Remittance Cost Index", "reports/"]])], body: indexBody }));
   if (latest) urls.push("reports/");
   for (const r of reports) {
     const rel = `reports/${r.month}/`;
@@ -1839,7 +1858,7 @@ ${faqBlock(faqs)}
   }
   write(hubRel + "index.html", page({ prefix: "../../", canonical: hubRel, og: "home", rank: false,
     title: `Buying land back home safely: Kenya, Nigeria, Ghana · ${config.siteName}`,
-    description: "Step-by-step guides to checking and registering land in Kenya, Nigeria and Ghana when you live abroad.",
+    description: "Step-by-step guides to searching, checking and registering land in Kenya, Nigeria and Ghana when you live abroad, with the official fees and offices.",
     jsonld: [crumbs([[config.siteName, ""], ["Guides", "guides/"], ["Buying land", hubRel]])],
     body: `<section class="block page"><div class="wrap"><article class="prose wide">${crumbNav("../../", [[config.siteName, ""], ["Guides", "guides/"], ["Buying land", hubRel]])}<h1>Buying land back home safely</h1><p class="lede">An official search, a surveyor on site and your own lawyer stop most land fraud. Pick the country.</p><ul class="route-links big">${Object.entries(LAND_GUIDES).map(([id, g]) => `<li><a href="${link("../../", `${hubRel}${id}/`)}">${esc(g.name)}</a></li>`).join("")}</ul><h2>Five checks before you pay for land from abroad</h2><ol><li><strong>Search the title at the official land registry</strong> yourself or through your lawyer, not through the seller. The search shows the registered owner and any charge, caution or dispute on the plot.</li><li><strong>Send a licensed surveyor to the site</strong> to find the beacons and confirm that the plot on the ground is the plot on the title.</li><li><strong>Hire your own lawyer</strong>, not one introduced by the seller or the agent, to check the documents and draft the sale agreement.</li><li><strong>Pay into a traceable account</strong> in the name on the title or into your lawyer's client account, in stages that follow the paperwork. Avoid cash and payments to a third person.</li><li><strong>Keep every document</strong>: the search, the survey, the agreement, receipts and the transfer forms, until the title is registered in your name.</li></ol><p>Each country guide below gives the official office, the documents and the usual fees, with sources. They are general information, not legal advice.</p></article></div></section>` }));
   urls.push(hubRel);
@@ -1883,7 +1902,7 @@ ${faqBlock(faqs)}
 </article></div></section>`;
   write(rel + "index.html", page({ prefix, canonical: rel, og: "home", rank: false,
     title: `Sending money home for Christmas ${y}: best services · ${config.siteName}`,
-    description: `When to send money home for Christmas ${y}, and which service gives the most today on the busiest routes to Africa.`,
+    description: `When to send money home for Christmas ${y}, the cut-off times to watch, and which service gives the most today on the busiest routes to Africa.`,
     jsonld: [faqLd(faqs), crumbs([[config.siteName, ""], ["Christmas", rel]])], body }));
   urls.push(rel);
 }
@@ -1926,7 +1945,7 @@ ${faqBlock(faqs)}
   if (made.length) {
     write(hub + "index.html", page({ prefix: "../", canonical: hub, og: "home", rank: false,
       title: `Paying school fees in Africa from abroad · ${config.siteName}`,
-      description: "How to pay school fees from abroad, and how much to send to cover the fee with the best service today.",
+      description: "How to pay school fees from abroad without the school receiving less than the invoice: how much to send, the reference to use and the best service today.",
       jsonld: [crumbs([[config.siteName, ""], ["School fees", hub]])],
       body: `<section class="block page"><div class="wrap"><article class="prose wide">${crumbNav("../", [[config.siteName, ""], ["School fees", hub]])}<h1>Paying school fees from abroad</h1><p class="lede">Each country page works out how much to send so the school receives the full fee, using today's best-value service for that route.</p><h2>Tips before you pay</h2><ul><li><strong>Ask the school for an official invoice</strong> with its bank account name and number, and pay that account directly rather than a person.</li><li><strong>Check who pays the receiving charges.</strong> Some banks take a fee on incoming transfers, so the school may receive less than you sent. Ask the school or the bank how much to add.</li><li><strong>Put the pupil's name and admission number in the payment reference</strong>, and keep the transfer receipt until the school confirms payment.</li><li><strong>Send a few days early.</strong> Payments around the start of term are busy, and a bank transfer can take one to three working days.</li><li><strong>Compare the amount that arrives, not only the fee.</strong> The exchange rate usually costs more than the fee.</li></ul><h2>Pick the country</h2><ul class="route-links big">${made.map((r) => `<li><a href="${link("../", `${hub}${r.id}/`)}">${esc(r.name)}</a></li>`).join("")}</ul></article></div></section>` }));
     urls.push(hub);
@@ -2148,7 +2167,7 @@ ${faqBlock(faqs)}
 </div></div></section>`;
     write(rel + "index.html", page({ prefix, canonical: rel, rank: false, og: "home",
       title: fitTitle([`Book a flight to ${r.name}: fares, eSIM and money`, `Book a flight to ${r.name}`], 49) + ` · ${config.siteName}`,
-      description: fitDescription([`Search flights to ${portNames}, or any other city.`, `December booking tips, a travel eSIM and the cheapest way to have money ready when you land.`]),
+      description: fitDescription([`Search flights to ${portNames}, or any other city. Booking tips, a travel eSIM and the cheapest way to have money ready when you land.`, `Search flights to ${portNames}, or any other city. Booking tips, a travel eSIM and money ready for when you land.`, `Search flights to ${portNames}, or any other city.`]),
       jsonld: [faqLd(faqs), crumbs(trail)], body }));
     urls.push(rel);
   }
@@ -2628,7 +2647,7 @@ setBudget(false);render()})();
   write(rel + "index.html", page({
     prefix, canonical: rel, buildPage: false, rank: false, og: "home",
     title: `Pay your builder in stages: payment planner · ${config.siteName}`,
-    description: "Split a house budget in Africa into stages, see when each payment is due and what it is in pounds, dollars or euros, then compare the best transfer for that amount.",
+    description: "Split a house budget into building stages, see when each payment is due and what it is in pounds, dollars or euros, and the best transfer for each one.",
     jsonld: [faqLd(faqs), crumbs([[config.siteName, ""], ["Cost to build a house", "cost-to-build/"], ["Pay your builder in stages", rel]]), appLd("Builder payment planner", `${site}/${rel}`, "Plan stage payments for a house build in Africa and compare transfer costs for each payment.")],
     body
   }));
@@ -3187,7 +3206,7 @@ const homeFaqs = [
 write("index.html", page({
   prefix: "", canonical: "", bodyOnly: PREVIEW, og: "home", rank: false,
   title: PREVIEW ? config.siteName : `Cost to build a house back home in Africa | ${config.siteName}`,
-  description: `Price a house in ${Object.keys(buildCosts.countries).length} African countries before you send money for it: materials, labour and the permit, line by line. Then compare money transfers by what arrives.`,
+  description: `Price a house in ${Object.keys(buildCosts.countries).length} African countries before you send money for it: materials, labour and the permit, line by line. Then compare transfers by what arrives.`,
   jsonld: [{ "@context": "https://schema.org", "@type": "WebSite", name: config.siteName, alternateName: "SendFair house cost calculator", url: site + "/", description: "SendFair helps Africans abroad build a house back home: it prices a simple house in African countries line by line, and compares money transfers by what arrives." },
     { "@context": "https://schema.org", "@type": "Organization", name: config.siteName, url: site + "/", logo: `${site}/icon-512.png`, email: config.contactEmail,
       ...(socialProfiles.length ? { sameAs: socialProfiles.map((s) => s.url) } : {}),
@@ -3462,6 +3481,7 @@ ${guideList(prefix, [...guidesForCountry(r.id, "send-money"), ...guidesForCountr
       const best = l ? `Today from ${l.s.short}, ${l.top.p.name} delivers ${plain(R.money(l.top.gets, r.currency))} for ${plain(R.money(l.ctx.amount, l.s.currency, 0))}.` : "";
       return fitDescription([
         `${best} Compare every service sending money to ${r.name} by what arrives after fees and the exchange-rate margin.`.trim(),
+        `${best} Every service to ${r.name} ranked by what arrives after the fee and the exchange-rate margin.`.trim(),
         `${best} Compare every service to ${r.name} by what arrives after fees.`.trim(),
         `Compare every service that sends money to ${r.name}, ranked by what actually arrives after fees and the exchange-rate margin. Updated automatically.`
       ]);
@@ -3812,7 +3832,7 @@ ${faqBlock(faqs)}
 </div></div></section>`;
   write(rel + "index.html", page({ prefix, canonical: rel, og: slug(s, r), noindex: !pairHasData,
     title: fitTitle([`${s.currency} to ${r.currency} today: 1 ${s.currency} = ${R.rateStr(ctx.mid)} ${r.currency} | ${config.siteName}`, `${s.currency} to ${r.currency} rate today & best service | ${config.siteName}`], 62),
-    description: `${s.currency} to ${r.currency} today: 1 ${s.currency} = ${R.rateStr(ctx.mid)} ${r.currency}, the 30-day range and the best service for your amount. Checked ${dateLong}.`,
+    description: `${s.currency} to ${r.currency} today: 1 ${s.currency} = ${R.rateStr(ctx.mid)} ${r.currency}, the 30-day range and which service delivers the most for your amount after fees. Checked ${dateLong}.`,
     jsonld: [faqLd(faqs), crumbs(trail), rateLd, dsLd],
     alternates: hasFrRatePage(s, r) ? [{ lang: "en", href: `${site}/${rel}` }, { lang: "fr", href: `${site}/${frRateRel(s, r)}` }, { lang: "x-default", href: `${site}/${rel}` }] : [],
     body }));
@@ -4040,7 +4060,7 @@ const trust = {
 <h2>Corrections</h2>
 <p>If a figure here doesn't match what a provider shows you, tell us with the route, the amount and a screenshot if you can. We recheck it and fix the page, usually the same day.</p>
 <h2>Contact</h2><p>Corrections, partnership enquiries and provider updates: <a href="${link("../", "contact/")}">the contact page</a>.</p>`],
-  "methodology/": ["How we rank", "How SendFair ranks transfers by the amount that arrives, where the quotes come from, and how the house-cost estimate is built.", `
+  "methodology/": ["How we rank", "How SendFair builds each house-cost estimate line by line, ranks transfers by the amount that arrives, and where every price and quote comes from.", `
 <h1>How we rank</h1>
 <h2>What we collect</h2>
 <ul><li>The exchange rate each provider quotes on each route, and the amount we checked it for.</li><li>The transfer fee: a fixed amount, a percentage, or both.</li><li>The ways the money can be received (mobile money, bank, cash pickup). Where a provider's rate differs by payout method, we record each one separately.</li><li>The typical delivery time and when we checked.</li></ul>
@@ -4104,7 +4124,7 @@ const trust = {
 <ul><li>Every page has one clear heading, a "skip to content" link, and text alternatives for images.</li><li>All controls can be used with a keyboard and are labelled.</li><li>Rates are given as text, not only colour.</li><li>Text is styled for strong contrast.</li></ul>
 <h2>Tell us</h2>
 <p>If something is hard to use, email <span class="email">${esc(config.contactEmail)}</span> and we will try to fix it.</p>`],
-  "contact/": ["Contact SendFair", "How to contact SendFair to correct a rate, make a privacy request, report a provider update, or ask about a partnership.", `
+  "contact/": ["Contact SendFair", "How to contact SendFair to correct a rate or a house price, make a privacy request, report a provider update, or ask about a partnership.", `
 <h1>Contact</h1>
 <p>Email <span class="email">${esc(config.contactEmail)}</span>. That is the address for a wrong rate, a privacy request, a provider update and a partnership enquiry.</p>
 <h2>A rate that does not match</h2>
@@ -4255,7 +4275,7 @@ function writeGuides() {
   const savedHtml = `<div id="sf-saved" hidden><h2>Saved on this device</h2><ul class="route-links" id="sf-saved-list"></ul></div>`;
   write(indexRel + "index.html", page({
     prefix: "../", canonical: indexRel, rank: false, title: `Guides · ${config.siteName}`,
-    description: "Guides that explain how to compare a transfer by the amount that arrives and how to read the house-cost calculator.",
+    description: "Plain guides to building a house back home and sending the money for it: how to check a builder's quote, read the calculator and compare transfers.",
     jsonld: [crumbs([[config.siteName, ""], ["Guides", indexRel]])],
     body: `<section class="block page"><div class="wrap"><article class="prose wide">${insertContentAds(`${crumbNav("../", [[config.siteName, ""], ["Guides", indexRel]])}<h1>Guides</h1><p class="lede">Two subjects: comparing a transfer by the amount that arrives, and checking what a house back home costs to build. Each article links to the live page that holds the current figures.</p>${savedHtml}<div class="guide-grid">${pillarCards}</div>${latestHtml}${linkedHtml}`)}</article></div></section>`
   }));
@@ -4332,7 +4352,7 @@ function writeGuides() {
   write("data/search.json", JSON.stringify({ items: searchItems }));
   write("search/index.html", page({
     prefix: "../", canonical: "search/", rank: false, title: `Search · ${config.siteName}`,
-    description: "Search SendFair guides, house costs and receiving countries. The words you type stay in this browser and are not sent to us.",
+    description: "Search SendFair's house costs, guides and receiving countries in one box. The words you type stay in this browser and are never sent to us.",
     jsonld: [crumbs([[config.siteName, ""], ["Search", "search/"]])],
     body: `<section class="block page"><div class="wrap"><article class="prose wide">${crumbNav("../", [[config.siteName, ""], ["Search", "search/"]])}<h1>Search</h1><p class="lede">Guides, house-cost pages and receiving countries. A search is saved only in this browser.</p><form id="sf-search" class="search-form" role="search"><label class="label" for="sf-q">Search</label><input id="sf-q" name="q" type="search" autocomplete="off"><label class="label" for="sf-search-section">Section</label><select id="sf-search-section"><option value="">All</option><option value="guide">Guides</option><option value="house">House costs</option><option value="money">Send money</option></select><button type="submit">Search</button></form><p id="sf-search-suggest" class="tag-row"></p><div id="sf-search-out"></div></article></div></section>`
   }));
@@ -4377,7 +4397,7 @@ function writeHtmlSitemap() {
   }).join("");
   write("sitemap/index.html", page({
     prefix: "../", canonical: "sitemap/", rank: false, title: `All pages · ${config.siteName}`,
-    description: "The index of every public SendFair page: money transfer routes, house-build costs, guides and the pages about the site.",
+    description: "The index of every public SendFair page: house-build costs for 17 countries, money transfer routes, guides, tools and the pages about the site.",
     jsonld: [crumbs([[config.siteName, ""], ["All pages", "sitemap/"]])],
     body: `<section class="block page"><div class="wrap"><article class="prose wide">${crumbNav("../", [[config.siteName, ""], ["All pages", "sitemap/"]])}<h1>All pages</h1><p class="lede">The public pages on SendFair. The machine-readable list is <a href="${site}/sitemap.xml">sitemap.xml</a>.</p>${body}</article></div></section>`
   }));
