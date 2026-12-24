@@ -1028,8 +1028,9 @@ function buildTeaser(prefix) {
     return `<a class="build-card${ph ? " has-photo" : ""}" href="${link(prefix, `cost-to-build/${id}/`)}">${ph ? imgTag(ph.id, "wide", { alt: "", sizes: "(min-width: 1120px) 360px, (min-width: 860px) 31vw, calc(100vw - 36px)" }) : ""}<span class="k">3-bedroom bungalow, about 110 m² · ${esc(est.country.name)}</span><strong class="num">${esc(plain(R.money(est.total, est.currency)))}</strong><span class="s">Walls, roof, finishes, services, a septic tank and a boundary wall, in local currency. Land and the contractor's fee are not included.</span></a>`;
   }).join("");
   return `<section class="block" id="build-home"><div class="wrap">
-<div class="section-head"><h2>Build a house back home</h2><p class="lede">Building is one of the main reasons people send money — and a round sum is where quotes get inflated. Price the walls, roof, finishes, trade days and the building permit before you send a lump sum. Pick the country, then switch the roof sheet, windows, doors, tiles, ceiling and paint. Land and the contractor's fee are not in the figure. Prices updated ${esc(BUILD_DATE)}.</p></div>
+<div class="section-head"><h2>What will your house cost back home?</h2><p class="lede">Building is one of the main reasons people send money — and a round sum is where quotes get inflated. Price the walls, roof, finishes, trade days and the building permit before you send a lump sum. Pick the country, then switch the roof sheet, windows, doors, tiles, ceiling and paint. Land and the contractor's fee are not in the figure. Prices updated ${esc(BUILD_DATE)}.</p></div>
 <div class="build-tease">${cards}</div>
+${(() => { const more = Object.keys(buildCosts.countries).filter((id) => !picks.includes(id) && !HOUSE_CONVERTED.has(id)); return more.length ? `<ul class="route-links">${more.map((id) => { const est = BC.estimate(buildCosts, id, 110, 1, rates); return `<li><a href="${link(prefix, `cost-to-build/${id}/`)}">${esc(buildCosts.countries[id].name)}${est && est.total > 0 ? `: ${esc(plain(R.money(est.total, est.currency)))}` : ""}</a></li>`; }).join("")}</ul>` : ""; })()}
 <p><a class="btn" href="${link(prefix, "cost-to-build/")}">Open the building calculator</a> <a class="btn btn-ghost" href="${link(prefix, "cost-to-build/")}#countries">All ${Object.keys(buildCosts.countries).length} countries</a></p>
 </div></section>`;
 }
@@ -1525,6 +1526,49 @@ function sponsorBox(cid, prefix, lang) {
 </aside>`;
 }
 
+// Guides for one country (visibility, 24 Dec 2026). Country calculators, country hubs and route pages linked
+// to none of the deep guides about that country, so Google and readers met them only through the guides
+// index. Articles are matched by their country tag; general building guides fill the list to `min`.
+let GUIDE_ARTICLES = null;
+function liveGuideArticles() {
+  if (GUIDE_ARTICLES) return GUIDE_ARTICLES;
+  const day = new Date(NOW).toISOString().slice(0, 10);
+  let g = {};
+  try { g = read("data/guides.json"); } catch { g = {}; }
+  GUIDE_ARTICLES = (g.articles || []).filter((a) => a && a.status !== "draft" && !(a.publishAt && a.publishAt > day));
+  return GUIDE_ARTICLES;
+}
+const BC_IDS = new Set(Object.keys(buildCosts.countries || {}));
+const GENERAL_BUILD_GUIDES = ["how-many-bags-of-cement-for-a-house", "check-a-contractor-quote", "fund-a-house-build-from-abroad", "avoid-overpaying-a-contractor", "mason-and-fundi-day-rates", "roofing-sheet-prices"];
+function guidesForCountry(cid, pillar, min = 0) {
+  const all = liveGuideArticles().filter((a) => !pillar || a.pillar === pillar);
+  const own = all.filter((a) => (a.tags || []).includes(cid));
+  // Guides written about one country first (the tag list names only it, or the slug names it).
+  const score = (x) => (x.slug.includes(cid) ? 0 : (x.tags || []).filter((t) => BC_IDS.has(t)).length === 1 ? 1 : 2);
+  own.sort((a, b) => score(a) - score(b) || String(b.updated || "").localeCompare(String(a.updated || "")));
+  const out = [...own];
+  if (out.length < min && pillar === "build-a-house") {
+    for (const slug of GENERAL_BUILD_GUIDES) {
+      if (out.length >= min) break;
+      const a = all.find((x) => x.slug === slug);
+      if (a && !out.includes(a)) out.push(a);
+    }
+  }
+  return out;
+}
+function guideList(prefix, list, heading) {
+  if (!list.length) return "";
+  return `<h2>${esc(heading)}</h2><ul class="route-links">${list.map((a) => `<li><a href="${link(prefix, `guides/${a.pillar}/${a.slug}/`)}">${esc(a.title)}</a></li>`).join("")}</ul>`;
+}
+
+const SENDER_IDS = new Set((corridors.senders || []).map((x) => x.id));
+function routeGuideNote(s, r, prefix) {
+  // A sending guide written for another sending country (for example Canada) is left off this route.
+  const send = guidesForCountry(r.id, "send-money").find((a) => !(a.tags || []).some((t) => SENDER_IDS.has(t) && t !== s.id));
+  const picks = [send, guidesForCountry(r.id, "build-a-house")[0]].filter(Boolean);
+  if (!picks.length) return "";
+  return `<p class="note"><strong>Guides for ${esc(r.name)}:</strong> ${picks.map((a) => `<a href="${link(prefix, `guides/${a.pillar}/${a.slug}/`)}">${esc(a.title)}</a>`).join(" · ")}</p>`;
+}
 // Short pointer from transfer pages to the flying-home page for that country.
 function flyNote(r, prefix) {
   const more = [];
@@ -2114,6 +2158,7 @@ ${id ? sponsorBox(id, prefix) : ""}
 ${id && ["senegal", "ivorycoast", "mali", "cameroon", "drc", "rwanda"].includes(id) ? `<p><a href="${link(prefix, `fr/cost-to-build/${id}/`)}">Lire cette page en français</a></p>` : ""}
 ${id ? `<h2>By size</h2><ul class="route-links">${[2, 3, 4].map((n) => `<li><a href="${link(prefix, `cost-to-build/${id}/${n}-bedroom/`)}">${n}-bedroom house</a></li>`).join("")}</ul>` : ""}
 ${id && materialAvail(id).length ? `<h2>Material prices in ${esc(buildCosts.countries[id].name)}</h2><ul class="route-links">${materialAvail(id).map((m) => `<li><a href="${link(prefix, `cost-to-build/${id}/${m.slug}/`)}">${esc(capFirst(m.name))}</a></li>`).join("")}</ul>` : ""}
+${id ? guideList(prefix, guidesForCountry(id, "build-a-house", 4), `Guides for building in ${buildCosts.countries[id].name}`) : ""}
 <p><a href="${link(prefix, "cost-to-build/survey/")}">Built back home? Tell us what it cost (2-minute survey)</a></p>
 <p><a href="${link(prefix, "downloads/building-from-abroad-checklist/")}"><strong>Free checklist: building back home from abroad</strong></a> · <a href="${link(prefix, "cost-to-build/stage-payments/")}">Plan payments to your builder, stage by stage</a>${id && LAND_GUIDES[id] ? ` · <a href="${link(prefix, `guides/buying-land/${id}/`)}">Buying land in ${esc(LAND_GUIDES[id].name)} safely</a>` : ""}</p>
 ${id ? (() => { const rc = regionalFactors.countries[id]; const filled = rc ? Object.entries(rc.cities || {}).filter(([, city]) => city.factor > 0) : []; return filled.length ? `<h2>By city</h2><ul class="route-links">${filled.map(([slug, city]) => `<li><a href="${link(prefix, `cost-to-build/${id}/${slug}/`)}">${esc(city.name)}</a></li>`).join("")}</ul>` : ""; })() : ""}
@@ -3037,7 +3082,7 @@ write("index.html", page({
     heading: "Compare money transfers to Africa",
     sub: `See what your family actually receives, after the fee and the exchange-rate margin. If the money is for a house, the calculator further down prices the build. ${homeProof}`,
     strip: serviceStrip("")
-  }) + whereSending("") + servicesHub("") + buildTeaser("") + quoteCheckCard("", null) + guideTeaser("") + `
+  }) + buildTeaser("") + whereSending("") + servicesHub("") + quoteCheckCard("", null) + guideTeaser("") + `
 <section class="block steps-block"><div class="wrap">
 <div class="section-head"><h2>How the ranking works</h2></div>
 <ol class="steps">
@@ -3123,6 +3168,7 @@ ${s.currency !== r.currency ? `<p class="note"><a href="${link(prefix, `rates/${
 ${r.note ? `<p class="note">${esc(r.note)}</p>` : ""}
 ${walletLinks(r, prefix)}
 ${houseNote(r, prefix)}
+${routeGuideNote(s, r, prefix)}
 ${flyNote(r, prefix)}
 ${!PRUNE.monthlyGuides && (config.priorityRoutes || []).includes(`${s.id}-${r.id}`) && monthlyGuideOk(s, r) ? `<p class="fly-note"><a href="${link(prefix, `guides/best-way-to-send-money/${s.id}-to-${r.id}/`)}">This month's guide: the best way to send money from ${esc(s.short)} to ${esc(r.name)}</a></p>` : ""}
 <h2 id="tips">Good to know before you send</h2>
@@ -3290,6 +3336,7 @@ ${flyNote(r, prefix)}
 <ul class="tips">${[...(TIPS[r.id] || []), ...TIPS_ALL].map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
 <h2>Questions</h2>
 ${faqBlock(faqs)}
+${guideList(prefix, [...guidesForCountry(r.id, "send-money"), ...guidesForCountry(r.id, "build-a-house")].slice(0, 6), `Guides for ${r.name}`)}
 <h2>More for ${esc(r.name)}</h2>
 <ul class="route-links">${moreLinksFor(GROWTH, r.id, { bestApps: new Set(corridors.senders.filter((s) => s.region !== "gulf").flatMap((s) => routeContext(s, r, prefix, config.defaultAmounts[s.currency]).rows.filter((x) => !x.stale).map((x) => x.p.id))).size >= 2 }).map(([t, rel]) => `<li><a href="${link(prefix, rel)}">${esc(t)}</a></li>`).join("")}</ul>
 <h2>Compare a route</h2>
@@ -4259,11 +4306,14 @@ ${PRUNE.questions ? "" : `## Short answers to common questions (figures from tod
 ${questionsWithData.filter((q) => q.status === "live").map((q) => { const d = questionPage(q, questionDeps); return d ? `- ${q.question} ${d.description} (${site}/${d.canonical})` : null; }).filter(Boolean).join("\n")}
 
 `}
+## Guides (written by SendFair, every outside fact linked to its source)
+${liveGuideArticles().slice().sort((a, b) => (a.pillar === b.pillar ? 0 : a.pillar === "build-a-house" ? -1 : 1) || String(b.updated || "").localeCompare(String(a.updated || ""))).map((a) => `- ${a.title}: ${site}/guides/${a.pillar}/${a.slug}/`).join("\n")}
+
 ## Compare every service, by receiving country
 ${corridors.receivers.map((r) => `- Send money to ${r.name}: ${site}/send-money-to/${r.id}/`).join("\n")}
 
 ## House cost calculator, by country
-${Object.entries(buildCosts.countries).map(([id, c]) => `- Cost to build in ${c.name} (${c.city || c.name}): ${site}/cost-to-build/${id}/`).join("\n")}
+${Object.entries(buildCosts.countries).map(([id, c]) => { const est = HOUSE_CONVERTED.has(id) ? null : BC.estimate(buildCosts, id, 110, 1, midmarket.rates || {}); return `- Cost to build in ${c.name} (${c.city || c.name})${est && est.total > 0 ? `: a 3-bedroom bungalow comes to about ${plain(R.money(est.total, est.currency))} on prices updated ${BUILD_DATE}` : ""}: ${site}/cost-to-build/${id}/`; }).join("\n")}
 - Each country page says which prices are published local prices and which are guides scaled from a neighbouring country.
 
 ## Other pages
