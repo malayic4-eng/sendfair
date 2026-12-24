@@ -22,3 +22,12 @@ for (const [u, h, want] of cases) {
 }
 console.log(`ask origin: ${cases.length} cases, ${bad} failure(s)`);
 if (bad) process.exit(1);
+
+// Route answers come from the ranking, with the currency on every figure (24 Dec 2026 audit).
+import { routeAnswer } from "../functions/api/ask.js";
+const ans = routeAnswer({ s: { id: "uk", label: "UK", short: "the UK", currency: "GBP" }, r: { id: "kenya", name: "Kenya", currency: "KES" }, amount: 250, midr: 166.16, top: [{ name: "Taptap Send", gets: 41250, rate: 165, fee: 0 }, { name: "Wise", gets: 40831, rate: 166.164, fee: 4.27 }] });
+const want = ["From the UK to Kenya, for GBP 250", "1. Taptap Send: KES 41,250 arrives (rate 165.00, no fee)", "2. Wise: KES 40,831 arrives (rate 166.16, GBP 4.27 fee)", "/send-money/uk-to-kenya/?amount=250"];
+const flat = ans.replace(/\s/g, " ");
+const miss = want.filter((w) => !flat.includes(w));
+console.log(miss.length ? "FAIL route answer missing: " + miss.join(" | ") + "\n" + JSON.stringify(ans) : "ok route answer");
+if (miss.length) process.exit(1);
