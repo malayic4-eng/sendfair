@@ -9,6 +9,7 @@ import { createHash } from "node:crypto";
 import { Resvg, initWasm } from "@resvg/resvg-wasm";
 import * as D from "./reel-design.mjs";
 import { THEMES, pickTheme } from "./reel-themes.mjs";
+import { pickOpener } from "./fb-opener.mjs";
 
 const read = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const plan = read("data/social/plan.json");
@@ -113,13 +114,6 @@ const hasFfmpeg = (() => { try { execFileSync("ffmpeg", ["-version"], { stdio: "
 // ---------- Facebook opener (assets/fb-opener) ----------
 const OPENER_DIR = path.join(process.cwd(), "assets/fb-opener");
 const OPENER_MAX = 3; // seconds of the owner's clip that open the Facebook Reel
-function pickOpener(date) {
-  if (!fs.existsSync(OPENER_DIR)) return null;
-  const clips = fs.readdirSync(OPENER_DIR).filter((f) => /\.(mp4|mov|m4v)$/i.test(f)).sort();
-  if (!clips.length) return null;
-  const n = Math.floor(Date.parse(date + "T00:00:00Z") / 86400000);
-  return path.join(OPENER_DIR, clips[((n % clips.length) + clips.length) % clips.length]);
-}
 // Joins the opener (scaled and cropped to 1080x1920, at most OPENER_MAX s) and the Reel into
 // reel-fb.mp4. Returns the opener's length in seconds, or 0 if it couldn't be made.
 function buildFbReel(opener, base) {
@@ -233,8 +227,9 @@ async function main() {
       // Facebook opener (22 Dec 2026, owner chose the Facebook reach fix): Facebook stops showing a Reel
       // when the first seconds lose people, so when the owner has put a short clip of himself in
       // assets/fb-opener/ (face or voice, e.g. "Before you send money home, watch this"), the Facebook
-      // version opens with it (first 3 s, one clip per day in turn). No clip = no change.
-      const opener = FB_ONLY ? pickOpener(plan.date) : null;
+      // version opens with it (first 3 s). Clips are matched to the day's topic by file name
+      // (money-, house-, material-; anything else = any day), see scripts/fb-opener.mjs. No clip = no change.
+      const opener = FB_ONLY ? pickOpener(OPENER_DIR, plan.date, reel.template) : null;
       if (opener) {
         const base = fs.existsSync(path.join(OUT, "reel-music.mp4")) ? "reel-music.mp4" : "reel.mp4";
         const offset = buildFbReel(opener, base);
