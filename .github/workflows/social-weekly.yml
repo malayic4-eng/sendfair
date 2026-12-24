@@ -18,6 +18,13 @@ jobs:
           node-version: 20
       - name: Test the report and weights logic
         run: node scripts/test-social-weekly.mjs
+      # Posts go out at 19:30 Nairobi from the Worker (23 Dec 2026); bring their post ids into the log first.
+      - name: Bring in the posts the site published at 19:30
+        continue-on-error: true
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: node scripts/social-sync-slot.mjs
       - name: Send the weekly summary
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}

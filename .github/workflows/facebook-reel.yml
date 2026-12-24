@@ -1,0 +1,112 @@
+name: Facebook Reel
+
+# Facebook only (owner, 22 Dec 2026: "separate what is sent on Facebook from the other sites").
+# Facebook Reels had fallen to 1–3 views each while Instagram kept 20–130, so Facebook gets its own
+# run: the day's Reel in a look from schedule.reelThemes minus schedule.fbSkipThemes (no BREAKING/LIVE
+# look), opened by the owner's clip from assets/fb-opener/ when there is one, the link only in the
+# first comment, no share/follow lines. Posting time (owner, 23 Dec 2026): exactly 19:30 Nairobi; the
+# run uploads the Reel early and Facebook's own scheduler publishes it at 19:30 (scheduled_publish_time). Instagram, TikTok, YouTube and
+# the carousels stay in the Daily Reel and Service carousel workflows, exactly as before
+# (schedule.fbSeparateRun keeps Facebook out of those).
+on:
+  schedule:
+    # GitHub starts scheduled runs late (3–6.5 h seen) or drops them, so there are four tries from
+    # 12:20 Nairobi; the first one uploads the Reel and schedules it with Facebook for 19:30 Nairobi
+    # (it needs 10+ minutes' notice). A run that is later than that posts straight away.
+    - cron: "20 9,11,13,15 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Render and log, do not publish
+        type: boolean
+        default: true
+      look:
+        description: Look to use instead of the day's turn (captions, meme, scrapbook); empty = the day's turn
+        type: string
+        default: ""
+      post_now:
+        description: Post straight away instead of at 19:30 Nairobi (every post normally goes out at 19:30)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  # Several runs a day (GitHub starts scheduled runs late or drops them); only the first one that
+  # finds the day's post not yet prepared does the work.
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.due.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: due
+        run: node scripts/social-due.mjs facebook
+  facebook:
+    needs: check
+    if: ${{ needs.check.outputs.go == 'true' }}
+    runs-on: ubuntu-latest
+    # A run that starts a few minutes before 19:30 waits and posts on the minute itself.
+    timeout-minutes: 345
+    concurrency:
+      group: social-facebook
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm ci
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Test the post date
+        run: node scripts/test-post-date.mjs
+      - name: Build today's plan
+        run: node scripts/social-content.mjs
+      - name: Download background photos (Unsplash)
+        run: node scripts/fetch-reel-photos.mjs
+      - name: Download music beds
+        continue-on-error: true
+        run: |
+          mkdir -p assets/music
+          node -e 'for (const t of require("./data/social/music.json").tracks) console.log(t.file + " " + t.url)' | while read f u; do
+            curl -sSfL --retry 2 -o "assets/music/$f" "$u" && echo "music: $f" || echo "music: could not download $f"
+          done
+      - name: Render the Facebook Reel
+        env:
+          REEL_PLATFORM: facebook
+          REEL_THEME: ${{ github.event_name == 'workflow_dispatch' && inputs.look || '' }}
+        run: node scripts/social-reel.mjs
+      - name: Read the date
+        id: date
+        run: echo "date=$(node -e 'console.log(require("./data/social/plan.json").date)')" >> "$GITHUB_OUTPUT"
+      - name: Publish to Facebook (dry run)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        env:
+          PUBLISH_PLATFORM: facebook
+          DRY_RUN: "1"
+        run: node scripts/social-publish.mjs
+      - name: Publish to Facebook
+        if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) }}
+        env:
+          PUBLISH_PLATFORM: facebook
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_GRAPH_VERSION: v22.0
+          DRY_RUN: "0"
+          POST_NOW: ${{ github.event_name == 'workflow_dispatch' && inputs.post_now && '1' || '0' }}
+        run: node scripts/social-publish.mjs
+      - name: Keep the Facebook Reel (30 days)
+        uses: actions/upload-artifact@v4
+        with:
+          name: facebook-reel-${{ steps.date.outputs.date }}
+          path: data/social/reels/${{ steps.date.outputs.date }}/facebook/
+          retention-days: 30
+      - name: Commit the social log
+        if: always()
+        run: scripts/save-social-log.sh "Update social log (automatic)"

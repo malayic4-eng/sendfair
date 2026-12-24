@@ -2,9 +2,11 @@ name: Daily Reel
 
 on:
   schedule:
-    # Owner's choice (9 Dec 2026): about 20:30 Nairobi (17:30 London, 12:30 New York), when the diaspora
-    # is awake. Scheduled at 16:45 UTC because GitHub starts scheduled runs 30–90 minutes late.
-    - cron: "45 16 * * *"
+    # Owner (23 Dec 2026): every post goes out at exactly 19:30 Nairobi (16:30 UTC, config.socialPostAtUtc).
+    # These runs only prepare the Reel: Instagram's container is handed to the Worker, which publishes
+    # it at 19:30:00 (scripts/social-slot.mjs, functions/social/slot.js). Four tries from 12:10 Nairobi,
+    # because GitHub starts scheduled runs late (3–6.5 h seen) or drops them; the first one does the work.
+    - cron: "10 9,11,13,15 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -23,17 +25,37 @@ on:
         description: Look to use instead of the day's turn (captions, meme, news, scrapbook); empty = the day's turn
         type: string
         default: ""
+      post_now:
+        description: Post straight away instead of at 19:30 Nairobi (every post normally goes out at 19:30)
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
-concurrency:
-  group: social-reels
-  cancel-in-progress: false
-
 jobs:
-  reel:
+  # Several runs a day (GitHub starts scheduled runs late or drops them); only the first one that
+  # finds the day's post not yet prepared does the work.
+  check:
     runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.due.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: due
+        run: node scripts/social-due.mjs reel
+  reel:
+    needs: check
+    if: ${{ needs.check.outputs.go == 'true' }}
+    runs-on: ubuntu-latest
+    # A run that starts a few minutes before 19:30 waits and posts on the minute itself.
+    timeout-minutes: 345
+    concurrency:
+      group: social-reels
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -44,6 +66,8 @@ jobs:
         run: npm ci
       - name: Install ffmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Test the post date
+        run: node scripts/test-post-date.mjs
       - name: Test the Reel pipeline
         run: node scripts/test-reel.mjs
       - name: Build today's plan
@@ -93,6 +117,7 @@ jobs:
           # Instagram fetches the video from this address, so make sure it is really there.
           curl -sfI "${{ vars.R2_PUBLIC_BASE }}/social/$D/reel.mp4" | grep -i -E "^(HTTP|content-type|content-length)"
           if ls data/social/reels/$D/carousel-*.jpg >/dev/null 2>&1; then curl -sfI "${{ vars.R2_PUBLIC_BASE }}/social/$D/carousel-1.jpg" | grep -i -E "^(HTTP|content-type)"; fi
+      # Pinterest has no posting time here: the script pins only when the run is at or after 19:30.
       - name: Pin to Pinterest (does nothing until the Pinterest secrets are set)
         if: ${{ vars.R2_PUBLIC_BASE != '' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)) }}
         continue-on-error: true
@@ -107,7 +132,8 @@ jobs:
         env:
           DRY_RUN: "1"
         run: node scripts/social-publish.mjs
-      - name: Publish to Instagram, Facebook and (if enabled) TikTok
+      # Facebook posts from its own workflow (facebook-reel.yml) while schedule.fbSeparateRun is true.
+      - name: Publish to Instagram and (if enabled) TikTok
         if: ${{ vars.R2_PUBLIC_BASE != '' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)) }}
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
@@ -122,6 +148,7 @@ jobs:
           FORCE_REEL: ${{ github.event_name == 'workflow_dispatch' && inputs.force_reel && '1' || '0' }}
           REPOST: ${{ github.event_name == 'workflow_dispatch' && inputs.repost && '1' || '0' }}
           REPOST_TAG: ${{ github.run_id }}
+          POST_NOW: ${{ github.event_name == 'workflow_dispatch' && inputs.post_now && '1' || '0' }}
         run: node scripts/social-publish.mjs
       - name: Keep the Reel for hand-posting (30 days)
         uses: actions/upload-artifact@v4

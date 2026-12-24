@@ -64,6 +64,9 @@ async function boardId(token, key) {
 
 async function main() {
   if (!id || !secret || !refresh) { console.log("pinterest: not set up (PINTEREST_APP_ID / PINTEREST_APP_SECRET / PINTEREST_REFRESH_TOKEN missing); skipped"); return; }
+  // Every post goes out at 19:30 Nairobi (owner, 23 Dec 2026). Pinterest has no scheduling in this
+  // setup, so it only pins from a run at or after 19:30; earlier runs skip it.
+  { const { mode } = await import("./social-slot.mjs"); const d = JSON.parse(fs.readFileSync("data/social/plan.json", "utf8")).date; if (mode(d, 0) !== "now") { console.log("pinterest: before 19:30 Nairobi; not pinned from this run"); return; } }
   if (!base) { console.log("pinterest: R2_PUBLIC_BASE missing; skipped"); return; }
   const plan = JSON.parse(fs.readFileSync("data/social/plan.json", "utf8"));
   const p = pinFor(plan, base);

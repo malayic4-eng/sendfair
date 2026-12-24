@@ -6,7 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import { run } from "./social-weekly.mjs";
 import { computeWeights, pickTemplate, withFloors, contentType, MIN_W, MAX_W } from "./social-weights.mjs";
-import { rankBy, formatTrends, performanceSection } from "./social-analytics.mjs";
+import { rankBy, formatTrends, performanceSection, facebookAlert } from "./social-analytics.mjs";
 
 const checks = [];
 const ok = (name, cond) => checks.push([name, !!cond]);
@@ -145,6 +145,21 @@ const sec = performanceSection({ posts7: [], posts28: [], issues: [], weights: n
 ok("html escapes trend text", sec.html.includes("&lt;script&gt;") && !sec.html.includes("<script>"));
 
 fs.rmSync(root, { recursive: true, force: true });
+// Facebook warning (22 Dec 2026): mid-December numbers (Reels at 13–30 views, then 1–3) trigger it.
+{
+  const P = (date, postId, views, platform = "facebook", type = "reel") => ({ date, platform, type, postId, metrics: { views } });
+  const before = [P("2026-11-30", "a", 18), P("2026-12-01", "b", 25), P("2026-12-03", "c", 30), P("2026-12-05", "d", 13)];
+  const week = [P("2026-12-17", "e", 3), P("2026-12-18", "f", 2), P("2026-12-19", "g", 1), P("2026-12-20", "h", 1), P("2026-12-20", "i", 120, "instagram")];
+  const w = facebookAlert(week, [...before, ...week]);
+  ok("Facebook warning fires when views fall under half", w && w.includes("averaged 1.8 views") && w.includes("against 22"));
+  ok("Facebook warning ignores Instagram", w && !w.includes("120"));
+  const healthy = [P("2026-12-17", "e", 40), P("2026-12-18", "f", 35), P("2026-12-19", "g", 30)];
+  ok("no Facebook warning when views hold", facebookAlert(healthy, [...before, ...healthy]) === null);
+  ok("no Facebook warning with under 3 posts this week", facebookAlert(week.slice(0, 2), [...before, ...week.slice(0, 2)]) === null);
+  const sec = performanceSection({ posts7: week, posts28: [...before, ...week], issues: [], weights: null, trends: null });
+  ok("Facebook warning leads the report", sec.text.trim().startsWith("Facebook warning") && sec.html.startsWith("<p><strong>Facebook warning"));
+}
+
 let bad = 0;
 for (const [name, pass] of checks) if (!pass) { bad++; console.log("FAIL:", name); }
 console.log(`social weekly test: ${checks.length - bad}/${checks.length} checks passed`);
