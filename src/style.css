@@ -319,6 +319,7 @@ section.block + section.block { border-top: 1px solid var(--line); }
 
 /* Long-form pages */
 .prose { max-width: 42rem; display: grid; gap: 16px; }
+.prose > * { min-width: 0; }
 .prose h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: 6px; }
 .prose h2 { margin-top: 18px; font-size: clamp(1.35rem, 2.6vw, 1.7rem); }
 .prose ul { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
@@ -952,7 +953,7 @@ body.has-consent .ai-btn, body.has-consent .ai-panel { display: none; }
 .qh-budget label { font-size: .8rem; font-weight: 650; color: var(--muted); }
 .qh-budget input { font: 650 1rem var(--font-body); color: var(--ink); background: var(--paper); border: 1.5px solid var(--line-strong); border-radius: 12px; padding: 8px 12px; min-height: 44px; width: 100%; }
 .qh-bout { margin: 0; font-size: .86rem; line-height: 1.4; }
-.size-table { margin-top: 22px; }
+.size-table { margin-top: 22px; min-width: 0; }
 .size-table .stage-list { margin: 6px 0 0; padding-left: 1.2em; }
 /* Homepage tidy-up (24 Dec 2026): small country cards, short money section, 2x2 service doors on phones */
 .country-grid { list-style: none; margin: 0 0 10px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
@@ -965,9 +966,21 @@ body.has-consent .ai-btn, body.has-consent .ai-panel { display: none; }
 .mm-form label { display: grid; gap: 4px; font-size: .8rem; font-weight: 650; color: var(--muted); min-width: 0; }
 .mm-form select { font: 650 1rem var(--font-body); color: var(--ink); background: var(--paper); border: 1.5px solid var(--line-strong); border-radius: 12px; padding: 8px 12px; min-height: 44px; }
 .mm-links { font-size: .88rem; color: var(--muted); }
+.mm-today { margin: 0 0 8px; color: var(--muted); }
+.mm-top { list-style: none; margin: 0 0 8px; padding: 0; max-width: 30rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); counter-reset: mm; }
+.mm-top li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; border-top: 1px solid var(--line); counter-increment: mm; }
+.mm-top li:first-child { border-top: 0; font-weight: 650; }
+.mm-top li span::before { content: counter(mm) ". "; color: var(--muted); }
+.mm-more { margin: 0 0 18px; font-size: .92rem; }
 @media (max-width: 600px) {
   .house-hero .svc-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; }
   .country-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mm-form label, .mm-form .btn { flex: 1 1 100%; }
   .mm-form select { width: 100%; }
+}
+/* Ask SendFair on a phone opens as a sheet along the bottom, so it doesn't sit over the page's controls. */
+@media (max-width: 600px) {
+  .ai-panel { left: 0; right: 0; bottom: 0; width: 100%; max-height: 85vh; border-radius: 16px 16px 0 0; }
+  .ai-msgs { height: auto; min-height: 200px; flex: 1 1 auto; }
+  .site-header.is-open ~ .ai-btn, body:has(.site-header.is-open) .ai-btn { display: none; }
 }

@@ -362,7 +362,7 @@
     var bits = (x.q.variant ? ['<span class="variant-sub">' + esc(x.q.variant) + "</span>"] : []).concat(["Rate " + rateStr(x.ev.rate), feeStr(tier ? { feeFixed: x.ev.feeFixed, feePct: 0 } : x.q, c.s.currency)]);
     var extra = [];
     if (x.q.speed) extra.push(esc(x.q.speed));
-    if (how) extra.push(how);
+    extra.push(how || "Payout not listed");
     if (rep && rep.n >= 3) extra.push("usually arrives " + esc(rep.typical));
     if (checked) extra.push(checked + (isAuto(x.q) ? " (auto)" : " (hand-checked)"));
     var ref = Number(x.q.refAmount) || 0, shownAmt = x.pay || c.amount;

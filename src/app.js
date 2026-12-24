@@ -528,8 +528,15 @@
       });
     }
     if (cfg.newsletter && window.matchMedia("(min-width: 900px)").matches) {
+      // Only a real leave: the pointer leaves through the top of the window after 30 seconds on the
+      // page, never while the cookie choice is still on screen, and never over a field in use.
+      var arrived = Date.now();
       document.addEventListener("mouseout", function (e) {
-        if (e.clientY > 8 || e.relatedTarget) return;
+        if (e.clientY > 0 || e.relatedTarget) return;
+        if (Date.now() - arrived < 30000) return;
+        if (document.querySelector(".consent")) return;
+        var ae = document.activeElement;
+        if (ae && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)) return;
         try { if (sessionStorage.getItem("sf-exit")) return; sessionStorage.setItem("sf-exit", "1"); } catch (err) { return; }
         var box = document.createElement("div");
         box.className = "exit";

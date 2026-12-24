@@ -200,7 +200,7 @@ ${waChannel()}
     ];
     put(rel, { prefix,
       title: fitTitle([`Is ${name} safe? Licences and ratings (${year})`, `Is ${name} safe and legit? (${year})`]) + ` · ${config.siteName}`,
-      description: fitDescription([`Is ${name} safe? ${g.ukEntity} is FCA-regulated (ref ${g.fcaRef}). Licences, ratings and how to avoid scams when sending money to Africa.`, `Is ${name} safe? Its licences, ratings and scam tips.`]),
+      description: fitDescription([`Is ${name} safe? ${g.ukEntity} is FCA-regulated (ref ${g.fcaRef}). Licences, ratings and how to avoid scams when sending money to Africa.`, `Is ${name} safe? Who licenses it, its app ratings and how to spot scams when you send money to Africa. Checked ${new Date(G.regulators.checked + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}.`, `Is ${name} safe? Who licenses it, its app ratings and how to spot scams when you send money to Africa.`, `Is ${name} safe? Its licences, ratings and scam tips.`]),
       jsonld: [faqLd(faqs), crumbs(trail)],
       body: article(prefix, trail, `<h1>Is ${esc(name)} safe?</h1>
 <p class="lede"><strong>Yes, ${esc(name)} is a licensed and regulated money transfer service.</strong> Here is who regulates it, with links to check for yourself. Checked ${esc(G.regulators.checked)}.</p>
@@ -307,7 +307,7 @@ ${limText ? `<h2>Limits</h2><p>${esc(limText)}. A large transfer, such as a buil
     ];
     put(rel, { prefix,
       title: fitTitle([`${r.name} bank codes and SWIFT codes (${year})`, `${r.name} bank codes (${year})`]) + ` · ${config.siteName}`,
-      description: fitDescription([`${d.banks.length} ${r.name} banks with their official bank codes and ${nSwift} confirmed SWIFT codes, from the central bank and the banks' own sites. What you need to send to a bank account.`, `${r.name} bank codes and SWIFT codes from official sources.`]),
+      description: fitDescription([`${d.banks.length} ${r.name} banks with their official bank codes and ${nSwift} confirmed SWIFT codes, from the central bank and the banks' own sites. What you need to send to a bank account.`, `${d.banks.length} ${r.name} banks with their official bank codes and ${nSwift} confirmed SWIFT codes, from the central bank and the banks' own sites.`, `${r.name} bank codes and SWIFT codes from official sources.`]),
       jsonld: [faqLd(faqs), crumbs(trail)],
       body: article(prefix, trail, `<h1>${esc(r.name)} bank codes and SWIFT codes</h1>
 <p class="lede"><strong>${esc(howTo)}</strong> Codes are from official sources, checked ${esc(G.banks.checked)}. Always confirm the details with the person you're paying.</p>
@@ -337,7 +337,7 @@ ${limText ? `<h2>Limits</h2><p>${esc(limText)}. A large transfer, such as a buil
     const rowsHtml = lines.map((l) => `<tr><td>${esc(l.group)}</td><th scope="row">${esc(l.label)}</th><td>${esc(l.unitName)}</td><td>${esc(money(l.unitPrice, est.currency, 0))}</td><td>${esc(tag(l))}</td><td class="blank"></td><td class="blank"></td></tr>`).join("");
     put(rel, { prefix,
       title: fitTitle([`Free house building cost list for ${co.name} (printable)`, `House cost list for ${co.name}`]) + ` · ${config.siteName}`,
-      description: fitDescription([`A free printable and spreadsheet list of ${lines.length} building items with ${co.name} listed prices, and blank columns for your builder's quantities and prices. Spot an overpriced line.`, `Free ${co.name} building cost list to compare with your builder's quote.`]),
+      description: fitDescription([`A free printable and spreadsheet list of ${lines.length} building items with ${co.name} listed prices, and blank columns for your builder's quantities and prices. Spot an overpriced line.`, `A free printable and spreadsheet list of ${lines.length} building items with ${co.name} prices, and blank columns to compare your builder's quote line by line.`, `Free ${co.name} building cost list to compare with your builder's quote.`]),
       jsonld: [crumbs(trail)],
       body: article(prefix, trail, `<h1>House building cost list for ${esc(co.name)}</h1>
 <p class="lede"><strong>Give this list to your builder and ask them to fill in their quantities and prices.</strong> Then compare each line with the listed price. ${lines.length} items, prices updated ${esc(new Date(buildCosts.updated + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }))}. Quantities are left blank on purpose: they come from your drawings, not from us.</p>
@@ -363,7 +363,7 @@ ${limText ? `<h2>Limits</h2><p>${esc(limText)}. A large transfer, such as a buil
     ];
     put(rel, { prefix,
       title: fitTitle([`Diaspora mortgages in ${r.name} compared (${year})`, `${r.name} diaspora mortgages (${year})`]) + ` · ${config.siteName}`,
-      description: fitDescription([`${list.length} home loans for ${r.name}ns living abroad compared: loan size, term, published rates and currencies, from each lender's own page.`, `${r.name} diaspora mortgages compared from lenders' own pages.`]),
+      description: fitDescription([`${list.length} home loans for ${({ kenya: "Kenyans", nigeria: "Nigerians", ghana: "Ghanaians" })[rid] || `people from ${r.name}`} living abroad compared: loan size, term, published rates and currencies, from each lender's own page.`, `${r.name} diaspora mortgages compared from lenders' own pages.`]),
       jsonld: [faqLd(faqs), crumbs(trail)],
       body: article(prefix, trail, `<h1>Diaspora mortgages in ${esc(r.name)}</h1>
 <p class="lede"><strong>${list.length} home-loan products for people living abroad</strong>, from each lender's own website, checked ${esc(G.mortgages.checked)}. ${withRate.length * 2 > list.length ? "Published rates are a starting point" : "Most lenders don't publish a rate"}: ask for a written quote and compare the total cost.</p>
@@ -375,7 +375,7 @@ ${limText ? `<h2>Limits</h2><p>${esc(limText)}. A large transfer, such as a buil
 <p class="muted">Not financial advice. Terms change; the lender's own page and written offer are what count.</p>`) });
   }
   put("guides/diaspora-mortgages/", { prefix: "../../", title: `Diaspora mortgages: Kenya, Nigeria, Ghana compared · ${config.siteName}`,
-    description: "Home loans for Africans living abroad in Kenya, Nigeria and Ghana, compared from each lender's own page.",
+    description: "Home loans for Africans abroad who want to buy or build in Kenya, Nigeria or Ghana, compared on rates, terms and currency from each lender's own page.",
     jsonld: [crumbs([[config.siteName, ""], ["Guides", "guides/"], ["Diaspora mortgages", "guides/diaspora-mortgages/"]])],
     body: article("../../", [[config.siteName, ""], ["Guides", "guides/"], ["Diaspora mortgages", "guides/diaspora-mortgages/"]], `<h1>Diaspora mortgages</h1><p class="lede">Home loans for people living abroad, compared country by country from each lender's own page.</p><h2>What to compare</h2><ul><li><strong>The interest rate and whether it is fixed or variable.</strong> Many loans back home are variable, so the instalment can rise.</li><li><strong>The loan currency.</strong> A loan in local currency is cheaper to repay when that currency falls against the one you earn in, and dearer when it rises. A loan in dollars, pounds or euros removes that risk but is offered by fewer lenders.</li><li><strong>The deposit and the longest term.</strong> Lenders usually ask for a share of the price up front.</li><li><strong>What they need from abroad</strong>: proof of income, residence, bank statements and often a local representative.</li><li><strong>All the fees</strong>: arrangement, valuation, legal and insurance costs, not only the rate.</li></ul><p>Figures come from each lender's own published page and can change. This is general information, not financial advice; ask the lender for a written offer.</p><h2>Pick the country</h2><ul class="route-links">${mCountries.map((x) => `<li><a href="${link("../../", `guides/diaspora-mortgages/${x}/`)}">${esc(receiverById[x].name)}</a></li>`).join("")}</ul>`) });
 
