@@ -6,11 +6,27 @@ export function writeNativePages(c) {
   const houses = buildCosts.houses || [];
   const defH = Math.max(0, houses.findIndex((h) => h.id === "3"));
 
+  // Country, sending-country and month names in the page's own language (25 Dec 2026: the French and
+  // Arabic homepages showed these in English).
+  const NAMES = {
+    fr: { nigeria: "Nigeria", ghana: "Ghana", kenya: "Kenya", uganda: "Ouganda", zambia: "Zambie", zimbabwe: "Zimbabwe", egypt: "Égypte", morocco: "Maroc", senegal: "Sénégal", ivorycoast: "Côte d'Ivoire", mali: "Mali", cameroon: "Cameroun", ethiopia: "Éthiopie", southafrica: "Afrique du Sud", tanzania: "Tanzanie", drc: "RD Congo", rwanda: "Rwanda",
+      us: "États-Unis", uk: "Royaume-Uni", canada: "Canada", australia: "Australie", europe: "Europe" },
+    ar: { nigeria: "نيجيريا", ghana: "غانا", kenya: "كينيا", uganda: "أوغندا", zambia: "زامبيا", zimbabwe: "زيمبابوي", egypt: "مصر", morocco: "المغرب", senegal: "السنغال", ivorycoast: "ساحل العاج", mali: "مالي", cameroon: "الكاميرون", ethiopia: "إثيوبيا", southafrica: "جنوب أفريقيا", tanzania: "تنزانيا", drc: "الكونغو الديمقراطية", rwanda: "رواندا",
+      us: "الولايات المتحدة", uk: "المملكة المتحدة", canada: "كندا", australia: "أستراليا", europe: "أوروبا" }
+  };
+  const MONTHS = {
+    fr: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+    sw: ["Januari", "Februari", "Machi", "Aprili", "Mei", "Juni", "Julai", "Agosti", "Septemba", "Oktoba", "Novemba", "Desemba"],
+    ar: ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+  };
+  const EN_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const dateIn = (lang, d) => String(d).replace(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/, (m) => (MONTHS[lang] || EN_MONTHS)[EN_MONTHS.indexOf(m)]);
+  const nameIn = (lang, id, fallback) => (NAMES[lang] && NAMES[lang][id]) || fallback;
   const copy = {
     fr: {
       prefixHome: "../", prefixTool: "../../", prefixCountry: "../../../",
       h1: "Combien coûtera la maison au pays ?",
-      lede: `Chiffrez une maison dans ${countries.length} pays africains avant d'envoyer l'argent : blocs, ciment, toiture, finitions, main-d'œuvre et permis, aux prix locaux mis à jour le ${BUILD_DATE}. Le terrain et la marge de l'entrepreneur ne sont pas inclus.`,
+      lede: `Chiffrez une maison dans ${countries.length} pays africains avant d'envoyer l'argent : blocs, ciment, toiture, finitions, main-d'œuvre et permis, aux prix locaux mis à jour le ${dateIn("fr", BUILD_DATE)}. Le terrain et la marge de l'entrepreneur ne sont pas inclus.`,
       where: "Où construisez-vous ?", size: "Taille de la maison", go: "Voir chaque ligne",
       thin: "Moins de prix locaux pour l'instant", all: "Toutes les maisons",
       sendH: "Vous envoyez l'argent ? Comparez ce qui arrive",
@@ -20,7 +36,7 @@ export function writeNativePages(c) {
       trustH: "Qui publie ces chiffres",
       trust: [
         ["Depuis Nairobi", `${config.legalName || "Continental Flow Ltd"}, fondé par ${config.founderName || "Dr Simiyu Malayi"}. Aucun prestataire ne possède le classement.`],
-        ["Prix datés", `Prix de maison mis à jour le ${BUILD_DATE}. Chaque devis de transfert montre l'heure du contrôle.`],
+        ["Prix datés", `Prix de maison mis à jour le ${dateIn("fr", BUILD_DATE)}. Chaque devis de transfert montre l'heure du contrôle.`],
         ["Classé selon ce qui arrive", "Le service qui remet le plus d'argent arrive en premier. Les commissions ne changent pas l'ordre."],
         ["Corrections", "Si un chiffre ne correspond pas, envoyez la route, le montant et une capture depuis la page Contact."]
       ],
@@ -36,7 +52,7 @@ export function writeNativePages(c) {
     sw: {
       prefixHome: "../", prefixTool: "../../", prefixCountry: "../../../",
       h1: "Itagharimu kiasi gani kujenga nyumba nyumbani?",
-      lede: `Piga bei ya nyumba katika nchi ${countries.length} za Afrika kabla ya kutuma pesa: matofali, saruji, paa, umaliziaji, kazi na kibali, kwa bei za mahali zilizosasishwa ${BUILD_DATE}. Ardhi na ada ya mkandarasi hazimo.`,
+      lede: `Piga bei ya nyumba katika nchi ${countries.length} za Afrika kabla ya kutuma pesa: matofali, saruji, paa, umaliziaji, kazi na kibali, kwa bei za mahali zilizosasishwa ${dateIn("sw", BUILD_DATE)}. Ardhi na ada ya mkandarasi hazimo.`,
       where: "Unajenga wapi?", size: "Ukubwa wa nyumba", go: "Ona kila mstari wa gharama",
       thin: "Bei chache za mahali kwa sasa", all: "Nyumba zote",
       sendH: "Unatuma pesa nyumbani? Linganisha kinachofika",
@@ -46,7 +62,7 @@ export function writeNativePages(c) {
       trustH: "Nani anachapisha takwimu hizi",
       trust: [
         ["Kutoka Nairobi", `${config.legalName || "Continental Flow Ltd"}, iliyoanzishwa na ${config.founderName || "Dr Simiyu Malayi"}. Hakuna mtoa huduma anayemiliki upangaji.`],
-        ["Bei zenye tarehe", `Bei za nyumba zimesasishwa ${BUILD_DATE}. Kila nukuu ya uhamisho inaonyesha saa iliyokaguliwa.`],
+        ["Bei zenye tarehe", `Bei za nyumba zimesasishwa ${dateIn("sw", BUILD_DATE)}. Kila nukuu ya uhamisho inaonyesha saa iliyokaguliwa.`],
         ["Imepangwa kwa kinachofika", "Huduma inayofikisha pesa nyingi zaidi iko juu. Kamisheni hazibadilishi mpangilio."],
         ["Masahihisho", "Ikiwa takwimu hailingani, tuma njia, kiasi na picha ya skrini kupitia ukurasa wa Mawasiliano."]
       ],
@@ -62,7 +78,7 @@ export function writeNativePages(c) {
     ar: {
       prefixHome: "../", prefixTool: "../../", prefixCountry: "../../../",
       h1: "كم سيكلف بناء بيتك في الوطن؟",
-      lede: `سعّر بيتاً في ${countries.length} دولة أفريقية قبل أن ترسل المال: الطوب والإسمنت والسقف والتشطيب والعمالة ورخصة البناء، بأسعار محلية حُدّثت في ${BUILD_DATE}. الأرض وأتعاب المقاول غير مشمولة.`,
+      lede: `سعّر بيتاً في ${countries.length} دولة أفريقية قبل أن ترسل المال: الطوب والإسمنت والسقف والتشطيب والعمالة ورخصة البناء، بأسعار محلية حُدّثت في ${dateIn("ar", BUILD_DATE)}. الأرض وأتعاب المقاول غير مشمولة.`,
       where: "أين تبني؟", size: "حجم البيت", go: "اعرض كل بنود التكلفة",
       thin: "أسعار محلية أقل حتى الآن", all: "كل البيوت",
       sendH: "هل ترسل المال إلى الوطن؟ قارن ما يصل",
@@ -72,7 +88,7 @@ export function writeNativePages(c) {
       trustH: "من ينشر هذه الأرقام",
       trust: [
         ["من نيروبي", `${config.legalName || "Continental Flow Ltd"}، أسسها ${config.founderName || "Dr Simiyu Malayi"}. لا تملك أي شركة تحويل الترتيب.`],
-        ["أسعار مؤرخة", `حُدّثت أسعار البيوت في ${BUILD_DATE}. كل عرض تحويل يظهر وقت التحقق.`],
+        ["أسعار مؤرخة", `حُدّثت أسعار البيوت في ${dateIn("ar", BUILD_DATE)}. كل عرض تحويل يظهر وقت التحقق.`],
         ["الترتيب حسب ما يصل", "الخدمة التي توصل أكبر مبلغ تأتي أولاً. العمولات لا تغيّر الترتيب."],
         ["التصحيحات", "إذا لم يطابق رقم ما تراه، أرسل المسار والمبلغ ولقطة شاشة من صفحة الاتصال."]
       ],
@@ -92,17 +108,29 @@ export function writeNativePages(c) {
     if (!est.every((e) => e && e.total > 0)) return null;
     return { n: buildCosts.countries[id].name, t: est.map((e) => plain(R.money(e.total, e.currency))), thin: HOUSE_CONVERTED.has(id) };
   };
+  const FAQ = {
+    fr: [["SendFair construit-il la maison ou envoie-t-il l'argent ?", "Non. SendFair chiffre une maison ligne par ligne et compare les services de transfert selon le montant qui arrive. Nous ne construisons pas, et nous n'envoyons, ne gardons ni ne changeons d'argent."],
+      ["Que comprend le prix de la maison ?", "Les matériaux, les jours de métier et le permis publié, avec une finition standard. Le terrain et la marge de l'entrepreneur ne sont pas inclus."],
+      ["Les commissions changent-elles le classement ?", "Non. Le service qui remet le plus d'argent arrive en premier."]],
+    ar: [["هل تبني SendFair البيت أو ترسل المال؟", "لا. تسعّر SendFair البيت بنداً بنداً وتقارن خدمات التحويل حسب المبلغ الذي يصل. نحن لا نبني، ولا نرسل المال ولا نحتفظ به ولا نصرفه."],
+      ["ماذا يشمل سعر البيت؟", "المواد وأيام العمل ورخصة البناء المنشورة، بتشطيب عادي. الأرض وأتعاب المقاول غير مشمولة."],
+      ["هل تغيّر العمولات الترتيب؟", "لا. الخدمة التي توصل أكبر مبلغ تأتي أولاً."]]
+  };
 
   for (const lang of ["fr", "sw", "ar"]) {
     const L = copy[lang];
-    const data = Object.fromEntries(countries.map((id) => [id, houseBits(id)]).filter(([, v]) => v));
+    const data = Object.fromEntries(countries.map((id) => [id, houseBits(id)]).filter(([, v]) => v).map(([id, v]) => [id, { ...v, n: nameIn(lang, id, v.n) }]));
+    const coll = lang === "ar" ? "ar" : lang === "fr" ? "fr" : "en";
     const def = data.kenya ? "kenya" : Object.keys(data)[0];
     const d0 = data[def];
     const alts = [{ lang: "en", href: `${site}/` }, { lang: "fr", href: `${site}/fr/` }, { lang: "sw", href: `${site}/sw/` }, { lang: "ar", href: `${site}/ar/` }, { lang: "x-default", href: `${site}/` }];
-    const options = Object.keys(data).sort((a, b) => data[a].n.localeCompare(data[b].n)).map((id) => `<option value="${id}"${id === def ? " selected" : ""}>${esc(data[id].n)}${data[id].thin ? ` (${esc(L.thin)})` : ""}</option>`).join("");
-    const cards = Object.keys(data).sort((a, b) => data[a].n.localeCompare(data[b].n)).map((id) => {
+    const sorted = Object.keys(data).sort((a, b) => data[a].n.localeCompare(data[b].n, coll));
+    const opt = (id) => `<option value="${id}"${id === def ? " selected" : ""}>${esc(data[id].n)}</option>`;
+    const thinIds = sorted.filter((id) => data[id].thin);
+    const options = sorted.filter((id) => !data[id].thin).map(opt).join("") + (thinIds.length ? `<optgroup label="${esc(L.thin)}">${thinIds.map(opt).join("")}</optgroup>` : "");
+    const cards = sorted.map((id) => {
       const e = BC.estimate(buildCosts, id, 110, 1, rates);
-      return `<li><a class="cg-card" href="${link(L.prefixHome, `${lang}/cost-to-build/${id}/`)}"><span class="cg-name">${esc(data[id].n)}</span><strong class="num">${esc(plain(R.money(e.total, e.currency)))}</strong>${data[id].thin ? `<span class="cg-thin">${esc(L.thin)}</span>` : ""}</a></li>`;
+      return `<li><a class="cg-card" href="${link(L.prefixHome, `${lang}/cost-to-build/${id}/`)}"><span class="cg-name">${esc(data[id].n)}${data[id].thin ? " *" : ""}</span><strong class="num">${esc(plain(R.money(e.total, e.currency)))}</strong></a></li>`;
     }).join("");
     const homeCtx = routeContext(corridors.senders.find((s) => s.id === "uk") || corridors.senders[0], corridors.receivers.find((r) => r.id === "kenya") || corridors.receivers[0], L.prefixHome, config.defaultAmounts.GBP);
     const fresh = homeCtx.rows.filter((x) => !x.stale).slice(0, 3);
@@ -136,13 +164,13 @@ c.addEventListener("change",draw);g.addEventListener("click",function(e){var b=e
 </div></div></section>
 <section class="block" id="sf-return-house" hidden><div class="wrap"><div class="return-house"><div><strong>${esc(L.retH)}</strong><p class="note" id="sf-return-house-txt"></p></div><a class="btn" id="sf-return-house-go" href="${link(L.prefixHome, `${lang}/cost-to-build/`)}">${esc(L.retGo)}</a></div></div></section>
 <script>(function(){try{var m=JSON.parse(localStorage.getItem("sf-house")||"null");if(!m||!m.country||!m.seen||Date.now()-m.seen<60000)return;var box=document.getElementById("sf-return-house");var t=document.getElementById("sf-return-house-txt");var a=document.getElementById("sf-return-house-go");if(!box||!t||!a)return;t.textContent=(m.name||m.country)+" · "+(m.total||"")+". ${L.retNote.replace(/'/g, "\\'")}";a.href=${JSON.stringify(link(L.prefixHome, `${lang}/cost-to-build/`))}+m.country+"/";box.hidden=false;}catch(e){}})();</script>
-<section class="block" id="build-home"><div class="wrap"><div class="section-head"><h2>${esc(L.all)}</h2></div><ul class="country-grid">${cards}</ul></div></section>
+<section class="block" id="build-home"><div class="wrap"><div class="section-head"><h2>${esc(L.all)}</h2></div><ul class="country-grid">${cards}</ul>${thinIds.length ? `<p class="note">* ${esc(L.thin)}</p>` : ""}</div></section>
 <section class="block money-mini" id="send-money"><div class="wrap">
 <div class="section-head"><h2>${esc(L.sendH)}</h2><p class="lede">${esc(L.sendLede)}</p></div>
 ${fresh.length ? `<ol class="mm-top">${fresh.map((x) => `<li><span>${esc(x.p.name)}</span><strong class="num">${esc(plain(R.money(x.gets, homeCtx.r.currency)))}</strong></li>`).join("")}</ol>` : ""}
 <form class="mm-form" id="sf-mm" action="${link(L.prefixHome, lang === "sw" ? "sw/tuma-pesa/kenya/" : lang === "ar" ? "ar/send-money-to/" : "fr/send-money-to/")}" method="get">
-<label>${esc(L.from)} <select id="sf-mm-from">${corridors.senders.map((s) => `<option value="${s.id}"${s.id === "uk" ? " selected" : ""}>${esc(s.label)}</option>`).join("")}</select></label>
-<label>${esc(L.to)} <select id="sf-mm-to">${corridors.receivers.map((r) => `<option value="${r.id}"${r.id === "kenya" ? " selected" : ""}>${esc(r.name)}</option>`).join("")}</select></label>
+<label>${esc(L.from)} <select id="sf-mm-from">${corridors.senders.map((s) => `<option value="${s.id}"${s.id === "uk" ? " selected" : ""}>${esc(nameIn(lang, s.id, s.label))}</option>`).join("")}</select></label>
+<label>${esc(L.to)} <select id="sf-mm-to">${corridors.receivers.map((r) => `<option value="${r.id}"${r.id === "kenya" ? " selected" : ""}>${esc(nameIn(lang, r.id, r.name))}</option>`).join("")}</select></label>
 <label>${esc(L.amount)} <input id="sf-mm-amount" type="number" inputmode="decimal" min="1" step="any" value="${esc(String(homeCtx.amount))}"></label>
 <button class="btn" type="submit">${esc(L.compare)}</button>
 </form>
@@ -151,7 +179,8 @@ ${fresh.length ? `<ol class="mm-top">${fresh.map((x) => `<li><span>${esc(x.p.nam
 try{var mem=JSON.parse(localStorage.getItem("sf-send")||"null");if(mem){if(mem.from)from.value=mem.from;if(mem.to)to.value=mem.to;if(mem.amount>0)amt.value=mem.amount;}}catch(e){}
 f.addEventListener("submit",function(e){var k=from.value+"-"+to.value;if(R[k]){e.preventDefault();try{localStorage.setItem("sf-send",JSON.stringify({from:from.value,to:to.value,amount:parseFloat(amt.value)||250}));}catch(err){}var n=parseFloat(amt.value);location.href=R[k]+(n>0?"?amount="+encodeURIComponent(n):"");}});})();</script>
 </div></section>
-<section class="block"><div class="wrap"><div class="section-head"><h2>${esc(L.trustH)}</h2></div><ul class="trust-strip">${L.trust.map(([h, t]) => `<li><strong>${esc(h)}</strong>${esc(t)}</li>`).join("")}</ul><p class="lede">${esc(L.lede)}</p></div></section>`
+<section class="block"><div class="wrap"><div class="section-head"><h2>${esc(L.trustH)}</h2></div><ul class="trust-strip">${L.trust.map(([h, t]) => `<li><strong>${esc(h)}</strong>${esc(t)}</li>`).join("")}</ul></div></section>${FAQ[lang] ? `
+<section class="block"><div class="wrap"><div class="section-head"><h2>${lang === "fr" ? "Questions" : "أسئلة"}</h2></div><div class="faq">${FAQ[lang].map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></div></section>` : ""}`
     }));
     urls.push(`${lang}/`);
 

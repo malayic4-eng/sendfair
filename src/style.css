@@ -1198,3 +1198,49 @@ html[dir="rtl"] .tool-list a::after { right: auto; left: 14px; content: "‹"; }
   .fly-form input[type="date"] { font-size: .88rem; padding: 8px 8px; }
 }
 @media (max-width: 600px) { .fly-form .btn:not(.btn-alt) { grid-column: auto; align-self: end; } }
+/* House receipt folded by group: name, number of lines and the group's total; tap to open */
+.build-grp { border-bottom: 1px solid var(--line); }
+.build-grp:last-child { border-bottom: 0; }
+.build-grp > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 12px; align-items: center; padding: 13px 14px; background: var(--paper); }
+.build-grp > summary::-webkit-details-marker { display: none; }
+.build-grp > summary .bg-name { font: 700 .98rem var(--font-display); color: var(--ink); }
+.build-grp > summary .bg-n { font-size: .8rem; color: var(--muted); }
+.build-grp > summary .num { font-size: .98rem; }
+.build-grp > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin: -4px 2px 0 0; grid-column: 4; }
+.build-grp[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.build-grp[open] > summary { border-bottom: 1px solid var(--line); }
+.build-grp > summary { grid-template-columns: minmax(0, 1fr) auto auto 12px; }
+.build-grp .build-line:last-child { border-bottom: 0; }
+.build-order > summary { cursor: pointer; list-style: none; border-bottom: 0; background: none; padding: 2px 0; }
+.build-order > summary::-webkit-details-marker { display: none; }
+.build-order > summary::after { content: " +"; }
+.build-order[open] > summary::after { content: " –"; }
+@media (max-width: 600px) { .build-grp > summary .bg-n { display: none; } }
+.mp-pick { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 4px; }
+.mp-pick label { font-weight: 700; }
+.mp-pick select { font: 650 1rem var(--font-body); color: var(--ink); background: var(--paper); border: 1.5px solid var(--line-strong); border-radius: 12px; padding: 8px 12px; min-height: 44px; min-width: 14rem; }
+.mp-country[hidden] { display: none; }
+/* Jump list at the top of long guides */
+.in-guide details { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); margin: 6px 0 14px; }
+.in-guide summary { cursor: pointer; padding: 12px 16px; font-weight: 700; color: var(--link); }
+.in-guide ol { margin: 0 0 12px; padding: 0 16px 0 36px; display: grid; gap: 6px; }
+.in-guide a { text-decoration: none; }
+.in-guide a:hover { text-decoration: underline; }
+/* Homepage step photos (25 Dec 2026): a small photo on each step card, a larger one beside steps 2
+   and 3, and the finished house beside the headline on computers. */
+.j-photo { overflow: hidden; padding: 0; background: rgba(255, 255, 255, .15); }
+.j-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ch-photo { margin: 6px 0 0; }
+.ch-photo { max-width: 460px; }
+.ch-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 18px; box-shadow: 0 10px 30px rgba(20, 24, 70, .12); }
+.ch-photo figcaption { margin-top: 6px; font-size: .78rem; color: var(--muted); }
+.ch-photo figcaption a { color: inherit; }
+.hero-photo { margin-top: 22px; max-width: 520px; }
+.hero-photo img { aspect-ratio: 16 / 9; box-shadow: 0 14px 40px rgba(0, 0, 0, .35); border: 1px solid rgba(255, 255, 255, .16); }
+.hero-photo figcaption { color: rgba(255, 255, 255, .7); }
+@media (max-width: 900px) {
+  .hero-photo { display: none; }
+  .ch-photo { order: -1; margin: 0; max-width: none; }
+  .ch-photo img { aspect-ratio: 16 / 7; border-radius: 16px; }
+  .ch-photo figcaption { display: none; }
+}

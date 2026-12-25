@@ -8,6 +8,25 @@
   var S = { corridors: null, providers: {}, quotes: {}, coverage: {}, quotesUpdated: null, mid: null, reports: {}, payout: "all", payIn: "all", promo: false, mode: "pay", feed: {} };
   var $ = function (id) { return document.getElementById(id); };
 
+  // Folded sections (<details>): a link to something inside one opens it first, so "#tips" or a
+  // footnote link never lands on a closed box. Also runs for a #hash in the address on arrival.
+  function openFor(id) {
+    var t = id && document.getElementById(id);
+    if (!t) return;
+    if (t.tagName === "DETAILS") t.open = true;
+    for (var d = t.parentElement; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    var inner = t.querySelector && t.querySelector(":scope > details");
+    if (inner) inner.open = true;
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (!a) return;
+    var h = a.getAttribute("href"), i = h.indexOf("#");
+    if (i > 0 && h.slice(0, i) !== location.pathname && h.slice(0, i) !== "") return;
+    openFor(decodeURIComponent(h.slice(i + 1)));
+  });
+  if (location.hash) openFor(decodeURIComponent(location.hash.slice(1)));
+
   // Exchange-rate pages: simple converter at the mid-market rate.
   var conv = $("sf-conv");
   if (conv) {

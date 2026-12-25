@@ -418,6 +418,7 @@
   var rootPath = box.getAttribute("data-root") || "";
   var regionFactor = parseFloat(box.getAttribute("data-factor")) || 1;
   var out = document.getElementById("sf-build-out");
+  var openGroups = {};
   function getJSON(p) {
     return fetch(rootPath + p, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(p); return r.json(); });
   }
@@ -611,6 +612,8 @@
       return bits.join(" ");
     }
     function draw() {
+      // Keep open groups open across a redraw.
+      if (out) out.querySelectorAll("details[data-g]").forEach(function (d) { openGroups[d.getAttribute("data-g")] = d.open; });
       var area = m2();
       var est = regionalEstimate(data, country, area, storeys, rates, picks, { finish: finish, site: site }, regionFactor);
       if (!est) { out.innerHTML = "<p>Choose a country we cover.</p>"; return; }
@@ -619,10 +622,16 @@
       var houseRow = data.houses.filter(function (x) { return x.id === house; })[0] || {};
       var houseName = custom ? Math.round(area) + " m²" : ui(houseRow.name || "", houseRow.name || "", (houseRow.id || "") + " vyumba", (houseRow.id || "") + " غرف");
       var shape = storeys === 2 ? ui("maisonette, two floors", "maison à deux niveaux", "ghorofa mbili", "طابقان") : ui("bungalow, one floor", "plain-pied", "ghorofa moja", "طابق واحد");
-      var lastGroup = "";
+      // The receipt folds by group (structure, roof, finishes...): each group shows its total and opens on a tap.
+      // Which groups are open is kept between redraws, so changing a roof sheet doesn't close the group.
+      var groupOrder = [], groupRows = {}, groupCost = {};
+      est.lines.forEach(function (l) {
+        var g = l.group || "";
+        if (!groupRows[g]) { groupRows[g] = []; groupCost[g] = 0; groupOrder.push(g); }
+        if (l.cost > 0 && !l.slab) groupCost[g] += l.cost;
+      });
       var lines = est.lines.map(function (l) {
         var head = "";
-        if (l.group && l.group !== lastGroup) { lastGroup = l.group; head = '<div class="build-group">' + esc(shownGroup(l.group)) + "</div>"; }
         var tag = l.slab ? "" : l.cost > 0 ? (l.quoted ? '<span class="build-tag is-quoted">' + ui("Listed price", "Prix affiché", "Bei iliyoorodheshwa", "سعر مدرج") + "</span>" : '<span class="build-tag is-guide">' + ui("Guide", "Guide", "Mwongozo", "دليل") + "</span>") : '<span class="build-tag">' + ui("No price", "Sans prix", "Hakuna bei", "بلا سعر") + "</span>";
         if (l.allIn && l.cost > 0) tag += '<span class="build-tag is-allin" title="' + esc(lang === "fr" ? "Tarif tout compris d'un entrepreneur : matériaux, main-d'œuvre, matériel et marge. Pas de main-d'œuvre à ajouter pour cette ligne." : "A contractor's all-in rate: materials, labour, equipment and margin. Don't add separate labour for this line.") + '">' + (lang === "fr" ? "Tout compris" : "All-in rate") + "</span>";
         var cost = l.slab ? ui("Included above", "Compris au-dessus", "Imejumuishwa juu", "مشمول أعلاه") : l.cost > 0 ? money(l.cost, est.currency) : "–";
@@ -632,7 +641,13 @@
             return '<option value="' + esc(o.id) + '"' + (o.id === l.choice ? " selected" : "") + ">" + esc(o.name) + " · " + esc(unitMoney(o.price, est.currency)) + (l.unitName ? " " + esc(l.unitName) : "") + "</option>";
           }).join("") + "</select></label>";
         }
-        return head + '<div class="build-line"><div><strong>' + esc(shownLabel(l)) + "</strong> " + tag + '<span class="build-qty">' + esc(l.qtyLabel) + "</span>" + pickHtml + '</div><div class="num">' + esc(cost) + "</div></div>";
+        groupRows[l.group || ""].push('<div class="build-line"><div><strong>' + esc(shownLabel(l)) + "</strong> " + tag + '<span class="build-qty">' + esc(l.qtyLabel) + "</span>" + pickHtml + '</div><div class="num">' + esc(cost) + "</div></div>");
+        return "";
+      });
+      lines = groupOrder.map(function (g) {
+        var n = groupRows[g].length;
+        var count = n + " " + (n === 1 ? ui("line", "ligne", "mstari", "بند") : ui("lines", "lignes", "mistari", "بنود"));
+        return '<details class="build-grp" data-g="' + esc(g) + '"' + (openGroups[g] ? " open" : "") + '><summary><span class="bg-name">' + esc(shownGroup(g) || ui("Other", "Autre", "Nyingine", "أخرى")) + '</span><span class="bg-n">' + esc(count) + '</span><strong class="num">' + esc(groupCost[g] > 0 ? money(groupCost[g], est.currency) : "–") + "</strong></summary>" + groupRows[g].join("") + "</details>";
       }).join("");
       var sheetRows = "";
       var sheetGroup = "";
@@ -664,7 +679,7 @@
       var slabNote = byKey.roof && byKey.roof.slab ? (lang === "fr" ? " Toiture en dalle : pas de tôles dans cette liste." : " Concrete roof: no sheets on this list.") : "";
       var orderTitle = ui("Order list", "À commander", "Orodha ya kuagiza", "قائمة الطلب");
       var orderLead = ui("The quantities on this receipt, for the person on the plot. This is not a quote.", "Les quantités de ce reçu, à envoyer à la personne sur le terrain. Ce n'est pas un devis.", "Kiasi kwenye risiti hii, kwa mtu aliye kiwanjani. Hii si nukuu.", "الكميات في هذا الإيصال، لمن هو في الموقع. هذا ليس عرض سعر.");
-      var orderHtml = '<div class="build-order"><div class="build-group">' + orderTitle + "</div><p>" + esc(orderLead + slabNote) + "</p><ul>" + orderCsv.join("") + "</ul></div>";
+      var orderHtml = '<details class="build-order"' + (openGroups.__order ? " open" : "") + ' data-g="__order"><summary class="build-group">' + orderTitle + "</summary><p>" + esc(orderLead + slabNote) + "</p><ul>" + orderCsv.join("") + "</ul></details>";
       var bandHtml = est.band
         ? '<div class="build-finish"><span class="k">' + ui("Published whole-house band, includes a contractor", "Fourchette publiée, entrepreneur inclus", "Kiwango kilichochapishwa cha nyumba nzima, mkandarasi yumo", "نطاق منشور للبيت كله، يشمل المقاول") + '</span><strong class="num">' + esc(money(est.band.low, est.currency)) + " – " + esc(money(est.band.high, est.currency)) + '</strong><span class="s">' + esc(est.band.label) + ". " + esc(est.band.source) + "</span></div>"
         : '<div class="build-finish"><span class="k">' + ui("Published whole-house band", "Fourchette publiée", "Kiwango kilichochapishwa cha nyumba nzima", "نطاق منشور للبيت كله") + '</span><strong class="num">' + ui("No band in this check", "Aucune dans ce contrôle", "Hakuna kiwango katika ukaguzi huu", "لا نطاق في هذا الفحص") + '</strong><span class="s">' + ui("The receipt is the figure you can match to bags, blocks and days. A contractor's quote will sit above it.", "Le reçu est le chiffre à rapprocher des sacs, des blocs et des jours. Le devis d'un entrepreneur sera au-dessus.", "Risiti ndiyo takwimu unayoweza kulinganisha na magunia, matofali na siku. Nukuu ya mkandarasi itakuwa juu yake.", "الإيصال هو الرقم الذي تطابقه مع الأكياس والطوب والأيام. عرض المقاول سيكون أعلى منه.") + "</span></div>";

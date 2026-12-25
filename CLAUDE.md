@@ -34,6 +34,8 @@ button, step 3 is the flight box, three guides per topic, FAQ, and a compact wee
 way. Footer: four grouped columns plus one small legal row. Keep long link lists in a `foldBox`, not open
 on the page.
 
+**Site polish pass (25 Dec 2026).** House receipt lines fold into groups with a total each (src/build-cost.js keeps open groups open across redraws). Route pages keep the ranking, FAQ and amounts table open; the small print sits in "How this ranking works" (src/rank.js) and the how-to, rate history and other routes are folds; src/app.js opens a fold when a #link points into it. The material prices page shows one country at a time with a picker (all show without JS). Guides with 8+ sections get an "In this guide" jump list. FR/AR homepages use translated country names and dates and have their own short FAQ (scripts/native-pages.mjs). Homepage step photos live under "steps" in data/site-photos.json (Unsplash). Route pages link the country's main house cost guide first. LICENSE: all rights reserved, Continental Flow Ltd.
+
 Brand images: `brand/` (HD logo PNG/SVG, YouTube profile, banner, watermark), rendered by `node scripts/brand-assets.mjs`.
 
 ## Tech

@@ -37,6 +37,16 @@ function photoBanner(cid, kind) {
   if (!p) return "";
   return `<figure class="photo-banner">${imgTag(c.id, "wide", { alt: c.alt, sizes: "(min-width: 1040px) 960px, calc(100vw - 36px)", eager: true })}<figcaption>${esc(c.place)} · Photo: <a href="${esc(p.page)}" target="_blank" rel="noopener">Unsplash</a></figcaption></figure>`;
 }
+// The homepage step photos (SITE_PHOTOS.steps): a small picture on each of the three step cards, and a
+// larger one beside steps 2 and 3 (and beside the headline on computers). Decorative, so empty alt where
+// the text beside them already says what they show.
+const stepPhoto = (k) => { const c = (SITE_PHOTOS.steps || {})[k]; return c && SITE_PHOTOS.photos[c.id] ? c : null; };
+function chapterPhoto(k, cls = "") {
+  const c = stepPhoto(k);
+  if (!c) return "";
+  const p = SITE_PHOTOS.photos[c.id];
+  return `<figure class="ch-photo${cls ? " " + cls : ""}">${imgTag(c.id, "card", { alt: c.alt, sizes: "(min-width: 1120px) 440px, (min-width: 900px) 40vw, calc(100vw - 36px)" })}<figcaption>Photo: <a href="${esc(p.page)}" target="_blank" rel="noopener">Unsplash</a></figcaption></figure>`;
+}
 const rateText = (v) => Number(v).toLocaleString("en", { maximumFractionDigits: 4 });
 
 function read(p) {
@@ -1171,7 +1181,7 @@ function houseHero(prefix, strip) {
   const d0 = data[def];
   const preview = (d0.p && d0.p[defH]) || [];
   return `<section class="hero house-hero"><div class="wrap hero-grid">
-<div class="hero-copy"><h1>What will it cost to build your house back home?</h1><p class="lede">SendFair is a free, independent helper for building back home from abroad: price the house line by line, send the money where more of it arrives, and find the flight home.</p>${strip}</div>
+<div class="hero-copy"><h1>What will it cost to build your house back home?</h1><p class="lede">SendFair is a free, independent helper for building back home from abroad: price the house line by line, send the money where more of it arrives, and find the flight home.</p>${strip}${chapterPhoto("house", "hero-photo")}</div>
 <div class="hero-side"><div class="quick-house" id="sf-qh">
 <label for="sf-qh-country">Where are you building?</label>
 <select id="sf-qh-country">${list.map((id) => `<option value="${id}"${id === def ? " selected" : ""}>${esc(data[id].n)}</option>`).join("")}${thin.length ? `<optgroup label="Fewer local prices so far">${thin.map((id) => `<option value="${id}">${esc(data[id].n)}</option>`).join("")}</optgroup>` : ""}</select>
@@ -1215,8 +1225,9 @@ ${anyThin ? `<p class="note">* Fewer local prices so far: part of this total use
 // The story in three steps, under the homepage headline: an icon, a number and a short line each.
 // Each step links to its section further down the page.
 function storySteps() {
-  const steps = [["#sf-qh", "Price the house", "Every cost line, in local money", ICON_HOUSE], ["#send-money", "Send the money", "The service that delivers the most", ICON_SEND], ["#fly-home", "Fly home", "See it built, receipt in hand", ICON_PLANE]];
-  return `<ol class="journey journey-mini" aria-label="Building back home in three steps">${steps.map(([href, name, sub, icon], i) => `<li><a href="${href}"><span class="j-icon">${icon}</span><span class="j-txt"><strong><span class="j-n">${i + 1}.</span> ${name}</strong></span></a></li>`).join("")}</ol>`;
+  const steps = [["#sf-qh", "Price the house", "Every cost line, in local money", ICON_HOUSE, "house"], ["#send-money", "Send the money", "The service that delivers the most", ICON_SEND, "money"], ["#fly-home", "Fly home", "See it built, receipt in hand", ICON_PLANE, "fly"]];
+  const thumb = (k, icon) => { const c = stepPhoto(k); return c ? `<span class="j-icon j-photo">${imgTag(c.id, "card", { alt: "", sizes: "48px" })}</span>` : `<span class="j-icon">${icon}</span>`; };
+  return `<ol class="journey journey-mini" aria-label="Building back home in three steps">${steps.map(([href, name, sub, icon, k], i) => `<li><a href="${href}">${thumb(k, icon)}<span class="j-txt"><strong><span class="j-n">${i + 1}.</span> ${name}</strong></span></a></li>`).join("")}</ol>`;
 }
 const ICON_HOUSE = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 11 12 4l9 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9.5V20h13V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
 const ICON_SEND = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m13 7 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="6" r="2" fill="currentColor"/><circle cx="6" cy="18" r="2" fill="currentColor"/></svg>';
@@ -1236,7 +1247,7 @@ function flyHome(prefix) {
     : "Flight links open the search sites directly. SendFair earns nothing from them.";
   return `<section class="block chapter" id="fly-home"><div class="wrap ch-grid">
 <div class="ch-intro"><span class="ch-n" aria-hidden="true">3</span><p class="story-kicker">Step 3</p><h2>Fly home to see it built</h2><p class="lede">When the walls are up, go and see them. Search flights to the airport nearest your build.</p>
-<p class="note">${esc(disclosure)}</p></div>
+<p class="note">${esc(disclosure)}</p>${chapterPhoto("fly")}</div>
 <div class="ch-tool">${flightForm(prefix, r0, { origin: orig.uk || "", dest: dest[r0.id] || "" }, { shortNote: true })}</div>
 <script>(function(){var D=${JSON.stringify(dest).replace(/</g, "\\u003c")},O=${JSON.stringify(orig).replace(/</g, "\\u003c")},P=${JSON.stringify(fly).replace(/</g, "\\u003c")};
 var sec=document.getElementById("fly-home");if(!sec)return;var f=sec.querySelector(".fly-form");if(!f)return;var o=f.querySelector('[name="o"]'),d=f.querySelector('[name="d"]'),r=f.querySelector('[name="r"]'),a=document.getElementById("sf-fly-country");
@@ -1270,7 +1281,7 @@ function moneyMini(prefix) {
   }
   const n = corridors.senders.length * corridors.receivers.length;
   return `<section class="block money-mini chapter chapter-alt" id="send-money"><div class="wrap ch-grid">
-<div class="ch-intro"><span class="ch-n" aria-hidden="true">2</span><p class="story-kicker">Step 2</p><h2>Send the money so more of it arrives</h2><p class="lede">Every service takes a fee and a cut of the exchange rate. We rank them by what your family receives, and commissions never change the order.</p></div>
+<div class="ch-intro"><span class="ch-n" aria-hidden="true">2</span><p class="story-kicker">Step 2</p><h2>Send the money so more of it arrives</h2><p class="lede">Every service takes a fee and a cut of the exchange rate. We rank them by what your family receives, and commissions never change the order.</p>${chapterPhoto("money")}</div>
 <div class="ch-tool"><div class="mm-card">
 <div class="mm-form" id="sf-mm">
 <label>Sending from <select id="sf-mm-from">${corridors.senders.map((s) => `<option value="${s.id}"${s.id === homeCtx.s.id ? " selected" : ""}>${esc(s.label)}</option>`).join("")}</select></label>
@@ -1823,7 +1834,9 @@ const SENDER_IDS = new Set((corridors.senders || []).map((x) => x.id));
 function routeGuideNote(s, r, prefix) {
   // A sending guide written for another sending country (for example Canada) is left off this route.
   const send = guidesForCountry(r.id, "send-money").find((a) => !(a.tags || []).some((t) => SENDER_IDS.has(t) && t !== s.id));
-  const picks = [send, guidesForCountry(r.id, "build-a-house")[0]].filter(Boolean);
+  // The country's main house cost guide comes first when there is one; otherwise the newest building guide.
+  const builds = guidesForCountry(r.id, "build-a-house");
+  const picks = [send, builds.find((a) => /^cost-to-build-a-house-in-/.test(a.slug)) || builds[0]].filter(Boolean);
   if (!picks.length) return "";
   return `<p class="note"><strong>Guides for ${esc(r.name)}:</strong> ${picks.map((a) => `<a href="${link(prefix, `guides/${a.pillar}/${a.slug}/`)}">${esc(a.title)}</a>`).join(" · ")}</p>`;
 }
@@ -2596,8 +2609,15 @@ function writeMaterialPrices() {
       const lead = priced.quoted ? "Listed price. " : "";
       return `<tr><td>${esc(label)}</td><td class="num">${moneyPlain(priced.price, c.currency)}</td><td>${range}</td><td>${esc(lead + priced.source)}</td></tr>`;
     }).join("");
-    return `<h2>${esc(c.name)}</h2><p>${esc(c.city)}. Updated ${esc(BUILD_DATE)}.</p><div class="table-wrap"><table class="rates-table price-sheet"><thead><tr><th>Material</th><th>Price in the receipt</th><th>Published range</th><th>Source</th></tr></thead><tbody>${cells}</tbody></table></div>`;
+    return `<section class="mp-country" id="mp-${id}" data-id="${id}"><h2>${esc(c.name)}</h2><p>${esc(c.city)}. Updated ${esc(BUILD_DATE)}.</p><div class="table-wrap"><table class="rates-table price-sheet"><thead><tr><th>Material</th><th>Price in the receipt</th><th>Published range</th><th>Source</th></tr></thead><tbody>${cells}</tbody></table></div></section>`;
   }).join("");
+  // One country at a time, picked from a list (lean pass, Dec 2026). Without script every country shows.
+  const mpIds = Object.keys(buildCosts.countries).sort((a, b) => buildCosts.countries[a].name.localeCompare(buildCosts.countries[b].name));
+  const mpPicker = `<p class="mp-pick"><label for="sf-mp">Country</label><select id="sf-mp">${mpIds.map((id) => `<option value="${id}"${id === "kenya" ? " selected" : ""}>${esc(buildCosts.countries[id].name)}</option>`).join("")}</select></p>`;
+  const mpScript = `<script>(function(){var s=document.getElementById("sf-mp");if(!s)return;var all=[].slice.call(document.querySelectorAll(".mp-country"));
+function show(id){all.forEach(function(x){x.hidden=x.getAttribute("data-id")!==id;});}
+var h=location.hash.replace("#mp-","");if(h&&document.getElementById("mp-"+h))s.value=h;else{try{var m=JSON.parse(localStorage.getItem("sf-house")||"null");if(m&&m.country&&document.getElementById("mp-"+m.country))s.value=m.country;}catch(e){}}
+show(s.value);s.addEventListener("change",function(){show(s.value);if(history.replaceState)history.replaceState(null,"","#mp-"+s.value);});})();</script>`;
   const rel = "cost-to-build/material-prices/";
   write(rel + "index.html", page({
     prefix: "../../", canonical: rel, buildPage: false, rank: false, og: "home",
@@ -2608,7 +2628,9 @@ function writeMaterialPrices() {
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="${link("../../", "")}">SendFair</a></li><li><a href="${link("../../", "cost-to-build/")}">Build a house</a></li><li aria-current="page">Material prices</li></ol></nav>
 <h1>Material prices inside the house receipt</h1>
 <p class="lede">Cement, steel, blocks, sand and a mason's day. The price is the one the house calculator uses. A range appears only when that line publishes more than one type. A guide was scaled from another country's figure, or read from a single list. Updated ${esc(BUILD_DATE)}.</p>
+${mpPicker}
 ${rows}
+${mpScript}
 <p><a href="${link("../../", "cost-to-build/")}">Open the house calculator</a> to see these prices turned into bags, bars and days.</p>
 </article></div></section>`
   }));
@@ -3429,36 +3451,33 @@ ${crumbNav(prefix, trail)}
 ${summary}
 ${routeAbout(ctx)}
 ${amountsTable(ctx)}
-<h2 id="history">${esc(s.currency)} to ${esc(r.currency)} rate history</h2>
-${histChart(ctx)}
-${(config.priorityRoutes || []).includes(ctx.key) ? routeHistoryNote(ctx) : ""}
-${routeNotesBlock(ctx.key)}
-${(() => { const w = winsFor(ctx.key); if (w.days < 3) return ""; return `<h3>Who delivered the most, day by day</h3><p>Over the last ${w.days} days we checked this route, ${esc(joinList(w.wins.slice(0, 4).map(([id, c]) => `${(providers[id] || { name: id }).name} on ${c}`)))}. Ties count for each service.</p>`; })()}
-${s.currency !== r.currency ? `<p class="note"><a href="${link(prefix, `rates/${s.currency.toLowerCase()}-to-${r.currency.toLowerCase()}/`)}">${esc(s.currency)} to ${esc(r.currency)} converter and today's rate</a></p>` : ""}
-<h2>How to send money from ${esc(s.short)} to ${esc(r.name)}</h2>
-<ol class="howto">
+<h2 id="faq">Questions about sending money to ${esc(r.name)}</h2>
+${faqBlock(faqs)}
+${config.whatsappNumber ? `<p class="wa"><a class="btn" href="https://wa.me/${esc(String(config.whatsappNumber).replace(/[^\d]/g, ""))}?text=${encodeURIComponent(`Hi SendFair, ${s.currency} to ${r.name} ${ctx.amount}`)}" target="_blank" rel="noopener">Ask us on WhatsApp</a></p>` : ""}
+${peopleAlsoAsk({ prefix, country: r.id, sender: s.id, topic: "send" })}
+${foldBox(`How to send money from ${esc(s.short)} to ${esc(r.name)}`, "Four steps, ways to receive and what to know first", `<ol class="howto">
 <li>${noPrice ? `<strong>Compare in the app or at a branch.</strong> No service publishes an online price for this route yet, so there is no ranking to use. Open the services listed above and compare what they quote for your amount.` : `<strong>Compare today's options.</strong> Enter the amount you will pay above. The service at the top delivers the most ${esc(rCur)} after its fee and exchange-rate margin.`}</li>
 <li><strong>Open an account with the provider.</strong> ${s.region === "gulf" ? `Services in ${esc(s.short)} must check your identity, so have your ${esc(s.idDoc || "residence ID")} ready. At an exchange house branch you can do this at the counter; apps check it on your phone.` : "Providers must check your identity, so have photo ID ready."} Your first transfer may take longer while this is done.</li>
 <li><strong>Add your recipient.</strong> For mobile money${nets.length ? ` (${esc(joinList(nets))})` : ""}, you need their phone number registered for the wallet. For a bank deposit, their account number and bank. For cash pickup, their full name exactly as on their ID.</li>
 <li><strong>Pay and track the transfer.</strong> ${s.region === "gulf" ? "Pay by bank transfer, debit card, wallet balance or cash at a branch, depending on the service." : "Bank transfers are often cheapest to pay with; cards can add a fee."} Check the final amount on the provider's screen before you confirm.</li>
 </ol>
-<h2>Ways to receive money in ${esc(r.name)}</h2>
+<h3>Ways to receive money in ${esc(r.name)}</h3>
 <ul class="payout-list">${Object.entries(r.payout).map(([k, v]) => `<li><span>${R.LABEL[k]}</span><span>${esc(v)}</span></li>`).join("")}</ul>
 ${r.note ? `<p class="note">${esc(r.note)}</p>` : ""}
+<h3 id="tips">Good to know before you send</h3>
+<ul class="tips">${tipsFor(s, r).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+${s.region === "gulf" ? `<p class="note"><a href="${link(prefix, GULF_GUIDE)}">Exchange house, bank, wallet or app? How the ways of sending from the Gulf compare</a></p>` : ""}`)}
+<div id="history">${foldBox(`${esc(s.currency)} to ${esc(r.currency)} rate history`, "Day by day, and who led on this route", `${histChart(ctx)}
+${(config.priorityRoutes || []).includes(ctx.key) ? routeHistoryNote(ctx) : ""}
+${routeNotesBlock(ctx.key)}
+${(() => { const w = winsFor(ctx.key); if (w.days < 3) return ""; return `<h3>Who delivered the most, day by day</h3><p>Over the last ${w.days} days we checked this route, ${esc(joinList(w.wins.slice(0, 4).map(([id, c]) => `${(providers[id] || { name: id }).name} on ${c}`)))}. Ties count for each service.</p>`; })()}
+${s.currency !== r.currency ? `<p class="note"><a href="${link(prefix, `rates/${s.currency.toLowerCase()}-to-${r.currency.toLowerCase()}/`)}">${esc(s.currency)} to ${esc(r.currency)} converter and today's rate</a></p>` : ""}`)}</div>
 ${walletLinks(r, prefix)}
 ${houseNote(r, prefix)}
 ${routeGuideNote(s, r, prefix)}
 ${flyNote(r, prefix)}
 ${!PRUNE.monthlyGuides && (config.priorityRoutes || []).includes(`${s.id}-${r.id}`) && monthlyGuideOk(s, r) ? `<p class="fly-note"><a href="${link(prefix, `guides/best-way-to-send-money/${s.id}-to-${r.id}/`)}">This month's guide: the best way to send money from ${esc(s.short)} to ${esc(r.name)}</a></p>` : ""}
-<h2 id="tips">Good to know before you send</h2>
-<ul class="tips">${tipsFor(s, r).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-${s.region === "gulf" ? `<p class="note"><a href="${link(prefix, GULF_GUIDE)}">Exchange house, bank, wallet or app? How the ways of sending from the Gulf compare</a></p>` : ""}
-<h2 id="faq">Questions about sending money to ${esc(r.name)}</h2>
-${faqBlock(faqs)}
-${config.whatsappNumber ? `<p class="wa"><a class="btn" href="https://wa.me/${esc(String(config.whatsappNumber).replace(/[^\d]/g, ""))}?text=${encodeURIComponent(`Hi SendFair, ${s.currency} to ${r.name} ${ctx.amount}`)}" target="_blank" rel="noopener">Ask us on WhatsApp</a></p>` : ""}
-${peopleAlsoAsk({ prefix, country: r.id, sender: s.id, topic: "send" })}
-<h2>Other routes</h2>
-<ul class="route-links">${corridors.receivers.filter((x) => x.id !== r.id).map((x) => `<li><a href="${link(prefix, corridorPath(s, x))}">${esc(s.label)} to ${esc(x.name)}</a></li>`).join("")}${corridors.senders.filter((x) => x.id !== s.id).map((x) => `<li><a href="${link(prefix, corridorPath(x, r))}">${esc(x.label)} to ${esc(r.name)}</a></li>`).join("")}</ul>
+${foldBox("Other routes", `Every route from ${esc(s.short)}, and to ${esc(r.name)} from elsewhere`, `<ul class="route-links">${corridors.receivers.filter((x) => x.id !== r.id).map((x) => `<li><a href="${link(prefix, corridorPath(s, x))}">${esc(s.label)} to ${esc(x.name)}</a></li>`).join("")}${corridors.senders.filter((x) => x.id !== s.id).map((x) => `<li><a href="${link(prefix, corridorPath(x, r))}">${esc(x.label)} to ${esc(r.name)}</a></li>`).join("")}</ul>`)}
 </div></div></section>` + reportSection(ctx) + alerts(ctx, prefix);
     // A route with no fresh quotes stays reachable but is kept out of search results and the sitemap until it is filled.
     write(rel + "index.html", page({
@@ -4419,7 +4438,9 @@ function writeGuides() {
       ...(faqs.length ? [["questions", "Questions"]] : [])
     ];
     const toc = tocItems.length > 1 ? `<nav class="secnav" aria-label="On this page"><div class="wrap">${tocItems.map(([id, label]) => `<a href="#${esc(id)}">${esc(label)}</a>`).join("")}</div></nav>` : "";
-    const html = `${crumbNav(prefix, crumbsItems)}<h1>${esc(item.title)}</h1>${byline}${tags}<p class="lede">${inlineLinks(prefix, item.lede || "")}</p>${share}${steps}${sections}${isArticle ? newsForm(item, prefix) : ""}${more}${faqHtml}`;
+    // Long guides get a short jump list under the opening paragraph (lean pass, Dec 2026).
+    const inGuide = tocItems.length >= 8 ? `<nav class="in-guide" aria-label="In this guide"><details><summary>In this guide: ${tocItems.length} parts</summary><ol>${tocItems.map(([id, label]) => `<li><a href="#${esc(id)}">${esc(label)}</a></li>`).join("")}</ol></details></nav>` : "";
+    const html = `${crumbNav(prefix, crumbsItems)}<h1>${esc(item.title)}</h1>${byline}${tags}<p class="lede">${inlineLinks(prefix, item.lede || "")}</p>${inGuide}${share}${steps}${sections}${isArticle ? newsForm(item, prefix) : ""}${more}${faqHtml}`;
     const rel = crumbsItems[crumbsItems.length - 1][1];
     const ld = [articleLd(item, rel), crumbs(crumbsItems)];
     if (item.steps && item.steps.length) ld.push(howToLd(item.seoTitle || item.title, item.seoDescription || item.description, item.steps));
