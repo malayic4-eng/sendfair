@@ -663,7 +663,9 @@
     btn.id = "sf-ai-btn";
     btn.className = "ai-btn";
     btn.setAttribute("aria-label", "Ask SendFair");
-    btn.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+    // A visible word beside the icon (owner's ask, 25 Dec 2026), in the page's language.
+    var askWord = { fr: "Demander", sw: "Uliza", ar: "اسأل" }[(document.documentElement.getAttribute("lang") || "en").slice(0, 2)] || "Ask";
+    btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="ai-btn-word" aria-hidden="true">' + askWord + '</span>';
     var panel = document.createElement("div");
     panel.id = "sf-ai";
     panel.className = "ai-panel";
