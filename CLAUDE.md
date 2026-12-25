@@ -24,6 +24,16 @@ Also: `/send-money-to/`, country pages, `/follow/` (one link to all socials, wit
 
 **Story homepage (Dec 2026, owner: "a story that connects the home build, the sending money home and flying home"):** the homepage is one journey in three steps: 1 price the house (hero estimate; the 17 countries sit in one fold-out table with a single footnote for "fewer local prices"), 2 send the money (top three, the gap between best and lowest, picker), 3 fly home (the Book a flight search box). Picking a country in step 1 also sets step 2's "Sending to" and step 3's destination; step 2's "Sending from" sets the flight's starting city. **Redesign (25 Dec 2026, owner: trust points repeated the footer; guides should be all guides; wants a striking, easy design):** indigo hero with an adire-cloth pattern (CSS only, no photos), three step cards with icons, steps 2 and 3 as two-column chapters (words left, tool right; on phones the tool comes right after the heading), no trust bar (the footer already says it), and a Guides section with both topics (building, sending money) and a link to every guide. Homepage styles are scoped to `body.home-page`. The top menu is flat on every page (Build a house, Send money, Book a flight, Guides, Search, About); the Services dropdown is gone. Rates, the Cost Index and rate alerts are in the footer.
 
+**Lean site pass (25 Dec 2026, owner: the homepage felt bulky and the Send money page was a wall of
+links).** Homepage: H1, one sentence on what SendFair does, a slim three-step row, the house card
+(two sending currencies, budget folded, one date line), step 2 is two dropdowns, the top three and one
+button, step 3 is the flight box, three guides per topic, FAQ, and a compact weekly-email box
+(`alerts(ctx, prefix, { compact: true })`). `/send-money-to/` leads with the full comparison tool
+(`tool({ bare: true })`, switches route in place); the country chips stay open, the long lists sit in
+`foldBox()` (`<details class="fold">`). Country hubs and house calculators fold their link lists the same
+way. Footer: four grouped columns plus one small legal row. Keep long link lists in a `foldBox`, not open
+on the page.
+
 Brand images: `brand/` (HD logo PNG/SVG, YouTube profile, banner, watermark), rendered by `node scripts/brand-assets.mjs`.
 
 ## Tech

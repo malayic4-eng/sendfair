@@ -380,19 +380,24 @@ ${limText ? `<h2>Limits</h2><p>${esc(limText)}. A large transfer, such as a buil
     body: article("../../", [[config.siteName, ""], ["Guides", "guides/"], ["Diaspora mortgages", "guides/diaspora-mortgages/"]], `<h1>Diaspora mortgages</h1><p class="lede">Home loans for people living abroad, compared country by country from each lender's own page.</p><h2>What to compare</h2><ul><li><strong>The interest rate and whether it is fixed or variable.</strong> Many loans back home are variable, so the instalment can rise.</li><li><strong>The loan currency.</strong> A loan in local currency is cheaper to repay when that currency falls against the one you earn in, and dearer when it rises. A loan in dollars, pounds or euros removes that risk but is offered by fewer lenders.</li><li><strong>The deposit and the longest term.</strong> Lenders usually ask for a share of the price up front.</li><li><strong>What they need from abroad</strong>: proof of income, residence, bank statements and often a local representative.</li><li><strong>All the fees</strong>: arrangement, valuation, legal and insurance costs, not only the rate.</li></ul><p>Figures come from each lender's own published page and can change. This is general information, not financial advice; ask the lender for a written offer.</p><h2>Pick the country</h2><ul class="route-links">${mCountries.map((x) => `<li><a href="${link("../../", `guides/diaspora-mortgages/${x}/`)}">${esc(receiverById[x].name)}</a></li>`).join("")}</ul>`) });
 
   // ---------- Tools hub ----------
-  const hubLinks = [
-    ...G.wallets.wallets.filter((w) => receiverById[w.country]).map((w) => [`${w.name} charges calculator`, `tools/${w.id}-charges/`]),
-    ["Bank codes and SWIFT codes", "bank-codes/"],
-    ["How to receive money from abroad", "guides/receive-money/"],
-    ...corridors.receivers.filter((r) => made.includes(`best-apps-to-send-money-to/${r.id}/`)).slice(0, 6).map((r) => [`Best apps to send money to ${r.name}`, `best-apps-to-send-money-to/${r.id}/`]),
-    ...HOUSE_SIZE_COUNTRIES.filter((id) => buildCosts.countries[id]).map((id) => [`Cost to build a 3-bedroom house in ${buildCosts.countries[id].name}`, `cost-to-build/${id}/3-bedroom/`]),
-    ...HOUSE_SIZE_COUNTRIES.filter((id) => made.includes(`downloads/house-cost-list/${id}/`)).map((id) => [`Printable house cost list: ${buildCosts.countries[id].name}`, `downloads/house-cost-list/${id}/`]),
-    ["Diaspora mortgages", "guides/diaspora-mortgages/"],
-    ...SW_RECEIVERS.filter((x) => made.includes(`sw/tuma-pesa/${x}/`)).map((x) => [`Kiswahili: tuma pesa ${receiverById[x].name}`, `sw/tuma-pesa/${x}/`])
-  ];
+  // Grouped by job (lean pass, 25 Dec 2026): one short list per topic instead of one long wall of links.
+  const hubGroups = [
+    ["Sending money", "Charges calculators, codes and the best apps for each country", [
+      ...G.wallets.wallets.filter((w) => receiverById[w.country]).map((w) => [`${w.name} charges calculator`, `tools/${w.id}-charges/`]),
+      ["Bank codes and SWIFT codes", "bank-codes/"],
+      ["How to receive money from abroad", "guides/receive-money/"],
+      ...corridors.receivers.filter((r) => made.includes(`best-apps-to-send-money-to/${r.id}/`)).slice(0, 6).map((r) => [`Best apps to send money to ${r.name}`, `best-apps-to-send-money-to/${r.id}/`])
+    ]],
+    ["Building a house", "House costs by size, printable cost lists and home loans", [
+      ...HOUSE_SIZE_COUNTRIES.filter((id) => buildCosts.countries[id]).map((id) => [`Cost to build a 3-bedroom house in ${buildCosts.countries[id].name}`, `cost-to-build/${id}/3-bedroom/`]),
+      ...HOUSE_SIZE_COUNTRIES.filter((id) => made.includes(`downloads/house-cost-list/${id}/`)).map((id) => [`Printable house cost list: ${buildCosts.countries[id].name}`, `downloads/house-cost-list/${id}/`]),
+      ["Diaspora mortgages", "guides/diaspora-mortgages/"]
+    ]],
+    ["In Kiswahili", "", SW_RECEIVERS.filter((x) => made.includes(`sw/tuma-pesa/${x}/`)).map((x) => [`Tuma pesa ${receiverById[x].name}`, `sw/tuma-pesa/${x}/`])]
+  ].filter(([, , list]) => list.length);
   put("tools/", { prefix: "../", title: `Free tools for sending money and building back home · ${config.siteName}`,
     description: "Mobile money charges calculators, bank and SWIFT codes, best apps, house costs by size, a printable cost list and diaspora mortgages.",
     jsonld: [crumbs([[config.siteName, ""], ["Tools", "tools/"]])],
-    body: article("../", [[config.siteName, ""], ["Tools", "tools/"]], `<h1>Free tools and guides</h1><p class="lede">Everything beyond the daily comparison, in one place.</p><ul class="route-links">${hubLinks.map(([t, rel]) => `<li><a href="${link("../", rel)}">${esc(t)}</a></li>`).join("")}</ul>`) });
+    body: article("../", [[config.siteName, ""], ["Tools", "tools/"]], `<h1>Free tools and guides</h1><p class="lede">Everything beyond the daily comparison, in one place.</p>${hubGroups.map(([h, sub, list]) => `<h2>${esc(h)}</h2>${sub ? `<p>${esc(sub)}.</p>` : ""}<ul class="tool-list">${list.map(([t, rel]) => `<li><a href="${link("../", rel)}">${esc(t)}</a></li>`).join("")}</ul>`).join("")}`) });
   return made;
 }

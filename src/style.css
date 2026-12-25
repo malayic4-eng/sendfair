@@ -1116,3 +1116,85 @@ html[dir="rtl"] .hg-list a::after { right: auto; left: 2px; content: "‹"; }
 }
 /* Step cards jump to their sections: leave room for the sticky top menu so the step number shows. */
 .home-page .chapter, .home-page #sf-qh, .home-page #guides { scroll-margin-top: 64px; }
+/* Lean site pass (25 Dec 2026): a shorter homepage, the calculator first on the Send money page,
+   long link lists folded away, and a grouped footer. */
+.journey-mini { margin-top: 18px; gap: 8px; }
+.journey-mini a { align-items: center; padding: 8px 10px; border-radius: 14px; }
+.journey-mini .j-icon { width: 32px; height: 32px; border-radius: 10px; }
+.journey-mini .j-txt strong { font-size: .92rem; }
+.journey-mini .j-n { color: var(--marigold); }
+.qh-budget-d { border-top: 1px solid var(--line); padding-top: 4px; }
+.qh-budget-d summary { cursor: pointer; padding: 8px 0; font-size: .9rem; font-weight: 650; color: var(--link); }
+.qh-budget-d[open] summary { margin-bottom: 6px; }
+.qh-more a { font-weight: 650; }
+.mm-card { display: grid; gap: 12px; }
+.mm-card .mm-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; }
+.mm-card .mm-form label { min-width: 0; }
+.mm-card .mm-form select { width: 100%; min-width: 0; }
+.mm-card .mm-today, .mm-card .mm-top, .mm-card .mm-gap { margin: 0; }
+.mm-card .mm-go { justify-self: stretch; text-align: center; }
+/* Folded lists */
+.fold { border: 1px solid var(--line); border-radius: 18px; background: var(--surface); margin: 14px 0; }
+.fold > summary { cursor: pointer; list-style: none; display: grid; gap: 2px; padding: 16px 48px 16px 18px; position: relative; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after { content: ""; position: absolute; right: 20px; top: 50%; width: 10px; height: 10px; margin-top: -7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s; }
+.fold[open] > summary::after { transform: rotate(-135deg); margin-top: -2px; }
+.fold > summary h2 { margin: 0; font-size: 1.12rem; line-height: 1.25; }
+.fold-sub { font-size: .88rem; color: var(--muted); }
+.fold > :not(summary) { margin-left: 18px; margin-right: 18px; }
+.fold > :last-child { margin-bottom: 18px; }
+.fold h3 { font-size: 1rem; margin: 14px 18px 6px; }
+.fold .route-links { margin-top: 4px; }
+html[dir="rtl"] .fold > summary { padding: 16px 18px 16px 48px; }
+html[dir="rtl"] .fold > summary::after { right: auto; left: 20px; }
+.fold#corridors > div { margin-left: 18px; margin-right: 18px; }
+/* Footer: four grouped columns, legal links in one small row */
+.foot-cols { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 760px) { .foot-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.site-footer nav.foot-legal { font-weight: 500; font-size: .85rem; gap: 6px 16px; }
+.site-footer nav.foot-legal a { color: var(--on-band-muted); }
+@media (max-width: 600px) {
+  .journey-mini { margin-top: 12px; }
+  .journey-mini a { flex-direction: row; justify-content: center; gap: 6px; padding: 8px 4px; }
+  .journey-mini .j-icon { width: 26px; height: 26px; border-radius: 8px; }
+  .journey-mini .j-icon svg { width: 16px; height: 16px; }
+  .journey-mini .j-txt strong { font-size: .78rem; }
+  .journey-mini .j-n { display: none; }
+  .home-page .house-hero .lede { font-size: 1.02rem; }
+  .fold > summary { padding: 14px 44px 14px 14px; }
+  .fold > :not(summary) { margin-left: 14px; margin-right: 14px; }
+}
+/* Homepage steps on phones: a small number beside the heading, and a two-column flight box */
+@media (max-width: 900px) {
+  .home-page .ch-n { width: 38px; height: 38px; border-radius: 12px; font-size: 1.2rem; }
+  .home-page .ch-intro h2 { font-size: 1.55rem; }
+}
+#fly-home .fly-form { grid-template-columns: 1fr 1fr; gap: 10px; padding: 16px; }
+#fly-home .fly-form .btn { grid-column: 1 / -1; justify-self: stretch; }
+#fly-home .fly-form .btn-alt { grid-column: 1 / -1; background: none; border: 0; min-height: 0; padding: 0; justify-self: center; text-decoration: underline; font-weight: 650; }
+@media (max-width: 600px) {
+  #fly-home .fly-form { grid-template-columns: 1fr 1fr; }
+  #fly-home .fly-form input, #fly-home .fly-form select { font-size: .95rem; padding: 8px 10px; }
+  #fly-home .fly-form input[type="date"] { font-size: .88rem; }
+}
+#fly-home .fly-form .btn:not(.btn-alt) { grid-column: auto; align-self: end; }
+.prose .fold, .fold { margin: 10px 0; }
+.prose .fold > summary h2, .fold > summary h2 { margin: 0; }
+.prose .fold + .fold { margin-top: 10px; }
+.search-404 { display: flex; gap: 8px; margin: 8px 0 4px; max-width: 30rem; }
+.search-404 input { flex: 1; min-width: 0; min-height: 46px; padding: 8px 12px; border: 1.5px solid var(--line-strong); border-radius: 12px; font: 600 1rem var(--font-body); }
+/* Tools hub: plain lists grouped by topic */
+.tool-list { list-style: none; margin: 6px 0 10px; padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.tool-list li + li { border-top: 1px solid var(--line); }
+.tool-list a { display: block; padding: 11px 34px 11px 16px; color: var(--ink); text-decoration: none; font-weight: 600; position: relative; }
+.tool-list a::after { content: "›"; position: absolute; right: 14px; top: 10px; color: var(--muted); }
+.tool-list a:hover { color: var(--link); }
+html[dir="rtl"] .tool-list a { padding: 11px 16px 11px 34px; }
+html[dir="rtl"] .tool-list a::after { right: auto; left: 14px; content: "‹"; }
+/* Flight search box on phones: two fields per row instead of one long column */
+@media (max-width: 600px) {
+  .fly-form { grid-template-columns: 1fr 1fr; gap: 10px; padding: 16px; }
+  .fly-form .btn { grid-column: 1 / -1; }
+  .fly-form input[type="date"] { font-size: .88rem; padding: 8px 8px; }
+}
+@media (max-width: 600px) { .fly-form .btn:not(.btn-alt) { grid-column: auto; align-self: end; } }

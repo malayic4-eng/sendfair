@@ -553,9 +553,11 @@ function footer(prefix, lang) {
 <div class="foot-cols">
 <div><h2>${L.buildHouse}</h2><ul>${QC_ON ? `<li><a href="${link(prefix, "quote-check/")}">Quote Check</a></li>` : ""}<li><a href="${link(prefix, "cost-to-build/same-house/")}">${L.sameHouse}</a></li><li><a href="${link(prefix, "cost-to-build/material-prices/")}">${L.materialPrices}</a></li><li><a href="${link(prefix, fr ? "fr/cost-to-build/what-this-receipt-is/" : "cost-to-build/what-this-receipt-is/")}">${L.whatReceipt}</a></li>${fr ? Object.keys(buildCosts.countries || {}).filter((id) => FR_COST.has(id)).map((id) => `<li><a href="${link(prefix, `fr/cost-to-build/${id}/`)}">${esc(capFirst(frReceiver(receiverById[id] || { id, name: buildCosts.countries[id].name })))}</a></li>`).join("") : ""}<li><a href="${link(prefix, lang === "fr" ? "fr/cost-to-build/" : lang === "sw" ? "sw/cost-to-build/" : lang === "ar" ? "ar/cost-to-build/" : "cost-to-build/")}">${L.costToBuild}</a></li></ul></div>
 <div><h2>${L.sendTo}</h2><ul>${fr ? corridors.receivers.filter((r) => FR_RECEIVERS.has(r.id)).map((r) => `<li><a href="${link(prefix, frHubRel(r))}">${esc(capFirst(frReceiver(r)))}</a></li>`).join("") : ""}<li><a href="${link(prefix, "send-money-to/")}#countries">${L.allCountries}</a></li><li><a href="${link(prefix, "send-money-to/")}">${L.allRoutes}</a></li><li><a href="${link(prefix, "rates/")}">${L.exchangeRates}</a></li><li><a href="${link(prefix, "")}#alerts">${L.rateAlerts}</a></li></ul></div>
+<div><h2>${fr ? "Explorer" : sw ? "Gundua" : ar ? "استكشف" : "Explore"}</h2><ul><li><a href="${link(prefix, "guides/")}">${L.guides}</a></li>${fr || sw || ar ? "" : `<li><a href="${link(prefix, "tools/")}">Tools</a></li>`}${!PRUNE.questions && questions.some((q) => q.status === "live") ? `<li><a href="${link(prefix, "questions/")}">Questions</a></li>` : ""}<li><a href="${link(prefix, "flying-home/")}">${fr ? "Réserver un vol" : sw ? "Weka ndege" : ar ? "احجز رحلة" : "Book a flight"}</a></li>${gulfSenders.length ? `<li><a href="${link(prefix, GULF_GUIDE)}">${L.fromGulf}</a></li>` : ""}<li><a href="${link(prefix, "reports/")}">${L.costIndex}</a></li><li><a href="${link(prefix, "search/")}">${L.search}</a></li><li><a href="${link(prefix, "sitemap/")}">${L.allPages}</a></li></ul></div>
+<div><h2>SendFair</h2><ul><li><a href="${link(prefix, "about/")}">${L.about}</a></li><li><a href="${link(prefix, "contact/")}">${L.contact}</a></li><li><a href="${link(prefix, "methodology/")}">${L.howRank}</a></li><li><a href="${link(prefix, "disclosure/")}">${L.howMakeMoney}</a></li><li><a href="${link(prefix, "advertise/")}">${fr ? "Publicité" : sw ? "Tangaza" : ar ? "أعلن" : "Advertise"}</a></li><li><a href="${link(prefix, "embed/")}">${L.embed}</a></li>${fr || sw || ar ? "" : `<li><a href="${link(prefix, "follow/")}">Follow us</a></li>`}</ul></div>
 </div>
 ${footerSocials.length ? `<nav class="social" aria-label="Social media">${footerSocials.map((s) => `<a href="${esc(s.url)}" rel="noopener" target="_blank">${s.icon}<span>${s.name}</span></a>`).join("")}</nav>` : ""}
-<nav aria-label="${fr ? "Liens de pied de page" : sw ? "Viungo vya chini" : ar ? "روابط التذييل" : "Footer"}"><a href="${link(prefix, "search/")}">${L.search}</a><a href="${link(prefix, "sitemap/")}">${L.allPages}</a><a href="${link(prefix, "reports/")}">${L.costIndex}</a><a href="${link(prefix, "guides/")}">${L.guides}</a>${fr || sw || ar ? "" : `<a href="${link(prefix, "tools/")}">Tools</a>`}${!PRUNE.questions && questions.some((q) => q.status === "live") ? `<a href="${link(prefix, "questions/")}">Questions</a>` : ""}<a href="${link(prefix, "flying-home/")}">${fr ? "Réserver un vol" : sw ? "Weka ndege" : ar ? "احجز رحلة" : "Book a flight"}</a>${gulfSenders.length ? `<a href="${link(prefix, GULF_GUIDE)}">${L.fromGulf}</a>` : ""}${fr || sw || ar ? "" : `<a href="${link(prefix, "follow/")}">Follow us</a>`}<a href="${link(prefix, "about/")}">${L.about}</a><a href="${link(prefix, "contact/")}">${L.contact}</a><a href="${link(prefix, "methodology/")}">${L.howRank}</a><a href="${link(prefix, "disclosure/")}">${L.howMakeMoney}</a><a href="${link(prefix, "advertise/")}">${fr ? "Publicité" : sw ? "Tangaza" : ar ? "أعلن" : "Advertise"}</a><a href="${link(prefix, "embed/")}">${L.embed}</a><a href="${link(prefix, "privacy/")}">${L.privacy}</a><a href="${link(prefix, "terms/")}">${L.terms}</a><a href="${link(prefix, "cookies/")}">${L.cookies}</a><a href="${link(prefix, "accessibility/")}">${L.accessibility}</a><button type="button" class="cookie-settings" id="sf-cookie-settings" hidden>${L.cookieSettings}</button><button type="button" class="install-btn" id="sf-install" hidden>${L.install}</button></nav>
+<nav class="foot-legal" aria-label="${fr ? "Liens de pied de page" : sw ? "Viungo vya chini" : ar ? "روابط التذييل" : "Footer"}"><a href="${link(prefix, "privacy/")}">${L.privacy}</a><a href="${link(prefix, "terms/")}">${L.terms}</a><a href="${link(prefix, "cookies/")}">${L.cookies}</a><a href="${link(prefix, "accessibility/")}">${L.accessibility}</a><button type="button" class="cookie-settings" id="sf-cookie-settings" hidden>${L.cookieSettings}</button><button type="button" class="install-btn" id="sf-install" hidden>${L.install}</button></nav>
 <p>${L.disclaimer}</p>
 <p>${L.ratesBy} <a href="https://www.exchangerate-api.com" rel="noopener" target="_blank">ExchangeRate-API</a>.</p>
 <p>${L.copyright}</p>
@@ -583,7 +585,7 @@ function resultsHtml(ctx) {
   return routeHasPromo(ctx.key) ? html : html.replace(" (turn on first-transfer offers above if you are new)", "");
 }
 
-function tool({ heading, sub, ctx, after = "", strip = "", level = "h1", id = "" }) {
+function tool({ heading, sub, ctx, after = "", strip = "", level = "h1", id = "", bare = false }) {
   const baseQuick = STEP_AMOUNTS[ctx.s.currency] || [];
   const quickList = baseQuick.indexOf(ctx.amount) > -1 ? baseQuick : [...baseQuick, ctx.amount].sort((a, b) => a - b);
   return `<section class="hero"${id ? ` id="${id}"` : ""}><div class="wrap hero-grid">
@@ -604,13 +606,13 @@ function tool({ heading, sub, ctx, after = "", strip = "", level = "h1", id = ""
   <div class="tool-meta" id="sf-meta">${R.metaLine(ctx)}</div>
   <p class="note" id="sf-note"${ctx.r.note ? "" : " hidden"}>${esc(ctx.r.note)}</p>
 </div>
-<ul class="trustbar" aria-label="Why you can trust these rankings">
+${bare ? "" : `<ul class="trustbar" aria-label="Why you can trust these rankings">
   <li><strong>Independent.</strong> Run from Nairobi; no provider owns us.</li>
   <li><strong>Checked automatically</strong> through the day, mostly from Wise's public comparison data (the order is still set only by what arrives)${handCheckedRoutes === 0 ? "" : `, and ${handCheckedRoutes} routes checked by hand`}${ctx.rows && ctx.rows.length ? "; each row shows how old it is" : ". This route has no checked price yet"}.</li>
   <li><strong>Standard rates only.</strong> No paid placements; commissions never change the order.</li>
   <li><strong>Ratings shown</strong> from Trustpilot, so you see what customers say.</li>
-</ul>
-${shareBar(ctx)}${after}
+</ul>`}
+${bare ? "" : shareBar(ctx)}${after}
 </div></section>`;
 }
 
@@ -670,7 +672,7 @@ function weeklyForm(s, r, prefix) {
 // posts a weekly sign-up (kind "weekly": every Monday, the best service for the route). While /api/alert
 // answers 503 (email sending not switched on), it subscribes the address to the newsletter
 // (config.newsletterFormAction) instead. Without JavaScript the form posts the email to the newsletter only.
-function alerts(ctx, prefix = "") {
+function alerts(ctx, prefix = "", opts = {}) {
   const nl = config.newsletterFormAction || "";
   if (!nl && !config.whatsappChannelUrl && !DEMO) return "";
   const s = ctx ? ctx.s : S0, r = ctx ? ctx.r : R0;
@@ -683,25 +685,25 @@ function alerts(ctx, prefix = "") {
   const ts = config.turnstileSiteKey && !DEMO ? ` data-turnstile="${esc(config.turnstileSiteKey)}"` : "";
   const opt = (list, sel, lab) => list.map((x) => `<option value="${x.id}" data-cur="${x.currency}"${x.id === sel ? " selected" : ""}>${esc(lab(x))}</option>`).join("");
   return `<section class="alerts" id="alerts"><div class="wrap">
-<h2>Rate alerts</h2>
-<p>Get a free email every Monday with the service that gets the most to your country, or set a target and we email you once when the best service on your route reaches it. Stop anytime.</p>
+<h2>${opts.compact ? "Free weekly rate email" : "Rate alerts"}</h2>
+<p>${opts.compact ? "Every Monday: the service that gets the most money to your country. Stop anytime." : "Get a free email every Monday with the service that gets the most to your country, or set a target and we email you once when the best service on your route reaches it. Stop anytime."}</p>
 <form class="alert-box" id="sf-alert-form"${nl ? ` action="${esc(nl)}" method="post"` : ""} data-api="${prefix}api/alert"${ts}${DEMO ? ' data-demo="1"' : ""} novalidate>${embed}
 <div class="ab-row">
 <label class="ab-field ab-email"><span>Email</span><input id="sf-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
 <label class="ab-field ab-js" hidden><span>Sending from</span><select id="sf-ab-from">${opt(corridors.senders, s.id, (x) => `${x.label} (${x.currency})`)}</select></label>
 <label class="ab-field ab-js" hidden><span>Sending to</span><select id="sf-ab-to">${opt(corridors.receivers, r.id, (x) => `${x.name} (${x.currency})`)}</select></label>
 </div>
-<fieldset class="ab-target ab-js" hidden><legend>Optional: email me once when they'd receive at least this much</legend>
+${opts.compact ? "" : `<fieldset class="ab-target ab-js" hidden><legend>Optional: email me once when they'd receive at least this much</legend>
 <div class="ab-row">
 <label class="ab-field"><span>When I send <b id="sf-ab-scur">${s.currency}</b></span><input id="sf-ab-amount" type="number" min="1" step="any" inputmode="decimal" value="${amount}"></label>
 <label class="ab-field"><span>they'd receive at least <b id="sf-ab-rcur">${r.currency}</b></span><input id="sf-ab-target" type="number" min="1" step="any" inputmode="decimal" placeholder="${hint ? `e.g. ${hint}` : "Leave empty for the weekly email"}"></label>
 </div>
-</fieldset>
+</fieldset>`}
 <div class="ab-ts" id="sf-ab-ts"></div>
-<div class="ab-row"><button type="submit">Get rate alerts</button></div>
-<p class="ab-note">No target: the free weekly rate email for this route, every Monday. With a target: one email when it is reached. Either way you confirm your address first. <a href="${link(prefix, "privacy/")}">Privacy</a></p>
+<div class="ab-row"><button type="submit">${opts.compact ? "Get the weekly email" : "Get rate alerts"}</button></div>
+<p class="ab-note">${opts.compact ? "You confirm your address first." : "No target: the free weekly rate email for this route, every Monday. With a target: one email when it is reached. Either way you confirm your address first."} <a href="${link(prefix, "privacy/")}">Privacy</a></p>
 <p class="af-msg" id="sf-alert-msg" role="status" aria-live="polite"></p>
-</form>${wa}
+</form>${opts.compact ? "" : wa}
 </div></section>`;
 }
 
@@ -1169,28 +1171,28 @@ function houseHero(prefix, strip) {
   const d0 = data[def];
   const preview = (d0.p && d0.p[defH]) || [];
   return `<section class="hero house-hero"><div class="wrap hero-grid">
-<div class="hero-copy"><p class="hero-kicker">Build back home, without guesswork</p><h1>What will it cost to build your house back home?</h1><p class="lede">Price the house line by line, send the money where more of it arrives, then fly home to see it built.</p><ul class="hero-facts"><li>${all} African countries</li><li>Local prices, updated ${esc(BUILD_DATE)}</li><li>Materials, labour and the permit</li></ul>${strip}</div>
+<div class="hero-copy"><h1>What will it cost to build your house back home?</h1><p class="lede">SendFair is a free, independent helper for building back home from abroad: price the house line by line, send the money where more of it arrives, and find the flight home.</p>${strip}</div>
 <div class="hero-side"><div class="quick-house" id="sf-qh">
 <label for="sf-qh-country">Where are you building?</label>
 <select id="sf-qh-country">${list.map((id) => `<option value="${id}"${id === def ? " selected" : ""}>${esc(data[id].n)}</option>`).join("")}${thin.length ? `<optgroup label="Fewer local prices so far">${thin.map((id) => `<option value="${id}">${esc(data[id].n)}</option>`).join("")}</optgroup>` : ""}</select>
 <div class="size-picks" id="sf-qh-size" role="group" aria-label="House size">${buildCosts.houses.map((h, i) => `<button type="button" data-i="${i}" data-size="${h.id}" aria-pressed="${i === defH}">${h.id} bed<span>${h.m2} m²</span></button>`).join("")}</div>
-<p class="qh-out" aria-live="polite"><span class="k" id="sf-qh-k">${esc(buildCosts.houses[defH].name)} bungalow, about ${buildCosts.houses[defH].m2} m², ${esc(d0.n)}</span><strong class="num" id="sf-qh-total">${esc(d0.t[defH])}</strong><span class="qh-fx" id="sf-qh-fx">About ${esc(senderLine(d0.v[defH], d0.c))} at today's mid-market rate</span><span class="s">Materials, labour and the permit, standard finish, one floor. Land and the contractor's fee are not included.</span></p>
+<p class="qh-out" aria-live="polite"><span class="k" id="sf-qh-k">${esc(buildCosts.houses[defH].name)} bungalow, about ${buildCosts.houses[defH].m2} m², ${esc(d0.n)}</span><strong class="num" id="sf-qh-total">${esc(d0.t[defH])}</strong><span class="qh-fx" id="sf-qh-fx">About ${esc(senderLine(d0.v[defH], d0.c).split(" · ").slice(0, 2).join(" · "))} at today's rate</span><span class="s">Materials, labour and the permit, standard finish. Land and the contractor's fee are extra.</span></p>
 <ul class="qh-receipt" id="sf-qh-receipt">${preview.map(([name, amt]) => `<li><span>${esc(name)}</span><strong class="num">${esc(amt)}</strong></li>`).join("")}</ul>
 <a class="btn" id="sf-qh-go" href="${link(prefix, `cost-to-build/${def}/`)}">See every cost line</a>
-<div class="qh-budget"><label for="sf-qh-budget">Have a budget? Enter it in <span id="sf-qh-cur">${esc(d0.c)}</span> to see what it builds</label><input id="sf-qh-budget" inputmode="decimal" autocomplete="off" placeholder="For example ${esc(Math.round(d0.v[1] / 100000) * 100000 > 0 ? (Math.round(d0.v[1] / 100000) * 100000).toLocaleString("en") : "")}"><p class="qh-bout" id="sf-qh-bout" aria-live="polite" hidden></p></div>
-<p class="qh-more">Change the roof, windows, tiles and finish on the next page. · <a id="sf-qh-save" href="${link(prefix, `cost-to-build/${def}/`)}">Save and share this plan</a></p>
+<details class="qh-budget-d"><summary>Have a budget? See what it builds</summary><div class="qh-budget"><label for="sf-qh-budget">Your budget in <span id="sf-qh-cur">${esc(d0.c)}</span></label><input id="sf-qh-budget" inputmode="decimal" autocomplete="off" placeholder="For example ${esc(Math.round(d0.v[1] / 100000) * 100000 > 0 ? (Math.round(d0.v[1] / 100000) * 100000).toLocaleString("en") : "")}"><p class="qh-bout" id="sf-qh-bout" aria-live="polite" hidden></p></div></details>
+<p class="qh-more">Local prices in ${all} countries, updated ${esc(BUILD_DATE)}.${QC_ON ? ` <a href="${link(prefix, "quote-check/")}">Got a builder's quote? Check it</a>` : ""}</p>
 </div>
 ${countryList(prefix)}
 <script>(function(){var D=${JSON.stringify(data).replace(/</g, "\\u003c")},H=${JSON.stringify(buildCosts.houses.map((h) => [h.id, h.name, h.m2]))},R=${JSON.stringify(link(prefix, "cost-to-build/"))},X=${JSON.stringify(SENDER_CURS)};
 var $=function(x){return document.getElementById(x);},c=$("sf-qh-country"),g=$("sf-qh-size"),bi=$("sf-qh-budget"),bo=$("sf-qh-bout"),i=${defH};if(!c||!g)return;
 try{var mem=JSON.parse(localStorage.getItem("sf-house")||"null");if(mem&&D[mem.country]){c.value=mem.country;if(mem.size>=0&&mem.size<H.length)i=+mem.size;}}catch(e){}
 function fmt(n,cur,r){n=r?Math.round(n/r)*r:Math.round(n);return cur+" "+n.toLocaleString("en");}
-function fx(d,v){return X.filter(function(k){return d.f[k];}).map(function(k){return fmt(v*d.f[k],k,10);}).join(" · ");}
+function fx(d,v){return X.filter(function(k){return d.f[k];}).slice(0,2).map(function(k){return fmt(v*d.f[k],k,10);}).join(" · ");}
 function budget(){var d=D[c.value];if(!d||!bi)return;var s=String(bi.value||"").toLowerCase().replace(/[,\\s]/g,"").replace(new RegExp("^"+d.c.toLowerCase()),"");var m=s.match(/^(\\d+(?:\\.\\d+)?)(k|m|million)?$/);if(!m){bo.hidden=true;return;}
 var b=parseFloat(m[1])*(m[2]==="k"?1e3:m[2]?1e6:1);if(!(b>0)){bo.hidden=true;return;}var k=-1;for(var j=0;j<d.v.length;j++)if(d.v[j]<=b)k=j;var t;
 if(k<0){t="That is "+fmt(d.v[0]-b,d.c)+" short of the 1-bedroom house ("+d.t[0]+") on this receipt.";bo.innerHTML="";bo.appendChild(document.createTextNode(t));if(d.g){var a=document.createElement("a");a.href=d.g;a.textContent=c.value==="ghana"?"What a chamber and hall costs instead":"What a single room or bedsitter costs instead";bo.appendChild(document.createTextNode(" "));bo.appendChild(a);}}
 else{t="Covers the "+H[k][0]+"-bedroom house ("+d.t[k]+"), with "+fmt(b-d.v[k],d.c)+" left."+(k<d.v.length-1?" The "+H[k+1][0]+"-bedroom needs "+fmt(d.v[k+1]-b,d.c)+" more.":"");bo.textContent=t+" Land and the contractor's fee are extra.";}bo.hidden=false;}
-function draw(){var d=D[c.value];if(!d)return;var h=H[i];$("sf-qh-total").textContent=d.t[i];$("sf-qh-fx").textContent="About "+fx(d,d.v[i])+" at today's mid-market rate";$("sf-qh-k").textContent=h[1]+" bungalow, about "+h[2]+" m², "+d.n+(d.x?" (most of this total uses other countries' prices for now)":"");$("sf-qh-go").href=R+c.value+"/"+(h[0]==="3"?"":"?size="+h[0]);if($("sf-qh-save"))$("sf-qh-save").href=$("sf-qh-go").href;$("sf-qh-cur").textContent=d.c;bi.placeholder="For example "+(Math.round(d.v[1]/1e5)*1e5).toLocaleString("en");var rec=$("sf-qh-receipt");if(rec){rec.innerHTML=(d.p&&d.p[i]||[]).map(function(row){return "<li><span>"+row[0]+"</span><strong class=\\"num\\">"+row[1]+"</strong></li>";}).join("");}try{var prev={};try{prev=JSON.parse(localStorage.getItem("sf-house")||"null")||{};}catch(err){}localStorage.setItem("sf-house",JSON.stringify({country:c.value,size:i,total:d.t[i],name:d.n,seen:prev.seen||Date.now()}));}catch(e){}budget();}
+function draw(){var d=D[c.value];if(!d)return;var h=H[i];$("sf-qh-total").textContent=d.t[i];$("sf-qh-fx").textContent="About "+fx(d,d.v[i])+" at today's rate";$("sf-qh-k").textContent=h[1]+" bungalow, about "+h[2]+" m², "+d.n+(d.x?" (most of this total uses other countries' prices for now)":"");$("sf-qh-go").href=R+c.value+"/"+(h[0]==="3"?"":"?size="+h[0]);if($("sf-qh-save"))$("sf-qh-save").href=$("sf-qh-go").href;$("sf-qh-cur").textContent=d.c;bi.placeholder="For example "+(Math.round(d.v[1]/1e5)*1e5).toLocaleString("en");var rec=$("sf-qh-receipt");if(rec){rec.innerHTML=(d.p&&d.p[i]||[]).map(function(row){return "<li><span>"+row[0]+"</span><strong class=\\"num\\">"+row[1]+"</strong></li>";}).join("");}try{var prev={};try{prev=JSON.parse(localStorage.getItem("sf-house")||"null")||{};}catch(err){}localStorage.setItem("sf-house",JSON.stringify({country:c.value,size:i,total:d.t[i],name:d.n,seen:prev.seen||Date.now()}));}catch(e){}budget();}
 c.addEventListener("change",draw);bi.addEventListener("input",budget);g.addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(!b)return;i=+b.getAttribute("data-i");g.querySelectorAll("[data-i]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});draw();});
 g.querySelectorAll("[data-i]").forEach(function(x){x.setAttribute("aria-pressed",String(+x.getAttribute("data-i")===i));});draw();})();</script>
 </div>
@@ -1214,7 +1216,7 @@ ${anyThin ? `<p class="note">* Fewer local prices so far: part of this total use
 // Each step links to its section further down the page.
 function storySteps() {
   const steps = [["#sf-qh", "Price the house", "Every cost line, in local money", ICON_HOUSE], ["#send-money", "Send the money", "The service that delivers the most", ICON_SEND], ["#fly-home", "Fly home", "See it built, receipt in hand", ICON_PLANE]];
-  return `<ol class="journey" aria-label="Building back home in three steps">${steps.map(([href, name, sub, icon], i) => `<li><a href="${href}"><span class="j-icon">${icon}</span><span class="j-txt"><span class="j-step">Step ${i + 1}</span><strong>${name}</strong><span class="j-sub">${sub}</span></span></a></li>`).join("")}</ol>`;
+  return `<ol class="journey journey-mini" aria-label="Building back home in three steps">${steps.map(([href, name, sub, icon], i) => `<li><a href="${href}"><span class="j-icon">${icon}</span><span class="j-txt"><strong><span class="j-n">${i + 1}.</span> ${name}</strong></span></a></li>`).join("")}</ol>`;
 }
 const ICON_HOUSE = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 11 12 4l9 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9.5V20h13V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
 const ICON_SEND = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m13 7 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="6" r="2" fill="currentColor"/><circle cx="6" cy="18" r="2" fill="currentColor"/></svg>';
@@ -1233,8 +1235,7 @@ function flyHome(prefix) {
     ? "Some flight links are affiliate links: if you book, we may earn a commission at no extra cost to you. It never changes the advice."
     : "Flight links open the search sites directly. SendFair earns nothing from them.";
   return `<section class="block chapter" id="fly-home"><div class="wrap ch-grid">
-<div class="ch-intro"><span class="ch-n" aria-hidden="true">3</span><p class="story-kicker">Step 3</p><h2>Fly home to see it built</h2><p class="lede">When the walls are up, go and see them, with the receipt in your hand. Search flights to the city near your build, then book and pay on Aviasales or Kiwi.com. SendFair does not sell tickets.</p>
-<p class="mm-links"><a id="sf-fly-country" href="${fly[r0.id][0]}">Airport pickup, a travel eSIM and money tips for ${esc(r0.name)}</a> · <a href="${link(prefix, "flying-home/")}">Flights to any city</a></p>
+<div class="ch-intro"><span class="ch-n" aria-hidden="true">3</span><p class="story-kicker">Step 3</p><h2>Fly home to see it built</h2><p class="lede">When the walls are up, go and see them. Search flights to the airport nearest your build.</p>
 <p class="note">${esc(disclosure)}</p></div>
 <div class="ch-tool">${flightForm(prefix, r0, { origin: orig.uk || "", dest: dest[r0.id] || "" }, { shortNote: true })}</div>
 <script>(function(){var D=${JSON.stringify(dest).replace(/</g, "\\u003c")},O=${JSON.stringify(orig).replace(/</g, "\\u003c")},P=${JSON.stringify(fly).replace(/</g, "\\u003c")};
@@ -1269,27 +1270,25 @@ function moneyMini(prefix) {
   }
   const n = corridors.senders.length * corridors.receivers.length;
   return `<section class="block money-mini chapter chapter-alt" id="send-money"><div class="wrap ch-grid">
-<div class="ch-intro"><span class="ch-n" aria-hidden="true">2</span><p class="story-kicker">Step 2</p><h2>Send the money so more of it arrives</h2><p class="lede">A house is paid for in many transfers, and every service takes a fee and a cut of the exchange rate. We rank them by what your family receives, so more of the money goes into the build. Commissions never change the order.</p>
-<p class="mm-links"><a href="${link(prefix, "send-money-to/")}">Today's best on all ${n} routes</a> · <a href="${link(prefix, "rates/")}">Exchange rates</a> · <a href="${link(prefix, "guides/send-money/")}">Guides to sending money</a> · <a href="${link(prefix, "methodology/")}">How we rank</a></p>
-<p class="note">SendFair currently compares transfers from the UK, the US, Canada, Australia and Europe. Gulf routes are not ranked yet.</p>
-</div>
-<div class="ch-tool">${top ? `<p class="mm-today" id="sf-mm-today">Today from ${esc(homeCtx.s.short)} to ${esc(homeCtx.r.name)}, for ${esc(plain(R.money(homeCtx.amount, homeCtx.s.currency, 0)))}, what arrives:</p>
-<ol class="mm-top" id="sf-mm-top">${top3.map((x) => `<li><span>${esc(x.p.name)}</span><strong class="num">${esc(plain(R.money(x.gets, homeCtx.r.currency)))}</strong></li>`).join("")}</ol>
-${(() => { const lo = fresh[fresh.length - 1], gap = fresh.length > 1 && lo ? top.gets - lo.gets : 0; return `<p class="mm-gap" id="sf-mm-gap"${gap >= 1 ? "" : " hidden"}>${gap >= 1 ? `On this one transfer, the best service delivers ${esc(plain(R.money(gap, homeCtx.r.currency)))} more than the lowest of the ${fresh.length} we checked today.` : ""}</p>`; })()}
-<p class="mm-more"><a id="sf-mm-more" href="${link(prefix, corridorPath(homeCtx.s, homeCtx.r))}">See all ${fresh.length} services from ${esc(homeCtx.s.short)} to ${esc(homeCtx.r.name)}, with fees and rates</a></p>` : ""}
-<form class="mm-form" id="sf-mm" action="${link(prefix, "send-money-to/")}" method="get">
+<div class="ch-intro"><span class="ch-n" aria-hidden="true">2</span><p class="story-kicker">Step 2</p><h2>Send the money so more of it arrives</h2><p class="lede">Every service takes a fee and a cut of the exchange rate. We rank them by what your family receives, and commissions never change the order.</p></div>
+<div class="ch-tool"><div class="mm-card">
+<div class="mm-form" id="sf-mm">
 <label>Sending from <select id="sf-mm-from">${corridors.senders.map((s) => `<option value="${s.id}"${s.id === homeCtx.s.id ? " selected" : ""}>${esc(s.label)}</option>`).join("")}</select></label>
 <label>Sending to <select id="sf-mm-to">${corridors.receivers.map((r) => `<option value="${r.id}"${r.id === homeCtx.r.id ? " selected" : ""}>${esc(r.name)}</option>`).join("")}</select></label>
-<label>Amount <input id="sf-mm-amount" type="number" inputmode="decimal" min="1" step="any" value="${esc(String(homeCtx.amount))}"></label>
-<button class="btn" type="submit">Compare services</button>
-</form>
-<script>(function(){var f=document.getElementById("sf-mm"),R=${JSON.stringify(routes)},T=${JSON.stringify(tops).replace(/</g, "\\u003c")},A=${JSON.stringify(Object.fromEntries(corridors.senders.map((s) => [s.id, config.defaultAmounts[s.currency] || 300])))};if(!f)return;var from=document.getElementById("sf-mm-from"),to=document.getElementById("sf-mm-to"),amt=document.getElementById("sf-mm-amount");
-try{var mem=JSON.parse(localStorage.getItem("sf-send")||"null");if(mem){if(mem.from&&from.querySelector('[value="'+mem.from+'"]'))from.value=mem.from;if(mem.to&&to.querySelector('[value="'+mem.to+'"]'))to.value=mem.to;if(mem.amount>0)amt.value=mem.amount;}}catch(e){}
-function save(){try{localStorage.setItem("sf-send",JSON.stringify({from:from.value,to:to.value,amount:parseFloat(amt.value)||A[from.value]||300}));}catch(e){}}
-function show(){var d=T[from.value+"-"+to.value];if(!d)return;var today=document.getElementById("sf-mm-today"),list=document.getElementById("sf-mm-top"),more=document.getElementById("sf-mm-more");if(today)today.textContent="Today from "+d.short+" to "+d.name+", for "+d.amount+", what arrives:";if(list)list.innerHTML=d.rows.map(function(row){return "<li><span>"+row[0]+"</span><strong class=\\"num\\">"+row[1]+"</strong></li>";}).join("");if(more){more.href=d.href;more.textContent="See all "+d.n+" services from "+d.short+" to "+d.name+", with fees and rates";}var gp=document.getElementById("sf-mm-gap");if(gp){gp.hidden=!d.gap;gp.textContent=d.gap?"On this one transfer, the best service delivers "+d.gap+" more than the lowest of the "+d.n+" we checked today.":"";}}
-from.addEventListener("change",function(){if(!(parseFloat(amt.value)>0))amt.value=A[from.value]||300;save();show();});to.addEventListener("change",function(){save();show();});amt.addEventListener("input",save);
-show();
-f.addEventListener("submit",function(e){var k=from.value+"-"+to.value;if(R[k]){e.preventDefault();save();var n=parseFloat(amt.value);location.href=R[k]+(n>0?"?amount="+encodeURIComponent(n):"");}});})();</script>
+</div>
+${top ? `<p class="mm-today" id="sf-mm-today">What arrives today for ${esc(plain(R.money(homeCtx.amount, homeCtx.s.currency, 0)))}:</p>
+<ol class="mm-top" id="sf-mm-top">${top3.map((x) => `<li><span>${esc(x.p.name)}</span><strong class="num">${esc(plain(R.money(x.gets, homeCtx.r.currency)))}</strong></li>`).join("")}</ol>
+${(() => { const lo = fresh[fresh.length - 1], gap = fresh.length > 1 && lo ? top.gets - lo.gets : 0; return `<p class="mm-gap" id="sf-mm-gap"${gap >= 1 ? "" : " hidden"}>${gap >= 1 ? `The best service delivers ${esc(plain(R.money(gap, homeCtx.r.currency)))} more than the lowest of the ${fresh.length} checked today.` : ""}</p>`; })()}
+<a class="btn mm-go" id="sf-mm-more" href="${link(prefix, corridorPath(homeCtx.s, homeCtx.r))}">Compare all ${fresh.length} services, any amount</a>` : `<a class="btn mm-go" id="sf-mm-more" href="${link(prefix, "send-money-to/")}">Compare services</a>`}
+</div>
+<script>(function(){var T=${JSON.stringify(tops).replace(/</g, "\\u003c")};var from=document.getElementById("sf-mm-from"),to=document.getElementById("sf-mm-to");if(!from||!to)return;
+try{var mem=JSON.parse(localStorage.getItem("sf-send")||"null");if(mem){if(mem.from&&from.querySelector('[value="'+mem.from+'"]'))from.value=mem.from;if(mem.to&&to.querySelector('[value="'+mem.to+'"]'))to.value=mem.to;}}catch(e){}
+function save(){try{var m=JSON.parse(localStorage.getItem("sf-send")||"null")||{};m.from=from.value;m.to=to.value;localStorage.setItem("sf-send",JSON.stringify(m));}catch(e){}}
+function show(){var d=T[from.value+"-"+to.value];var today=document.getElementById("sf-mm-today"),list=document.getElementById("sf-mm-top"),more=document.getElementById("sf-mm-more"),gp=document.getElementById("sf-mm-gap");if(!d||!more)return;more.href=d.href;
+if(!d.rows.length){if(today)today.textContent="No online price is published for "+d.short+" to "+d.name+" yet.";if(list)list.innerHTML="";if(gp)gp.hidden=true;more.textContent="See the services on this route";return;}
+if(today)today.textContent="What arrives today for "+d.amount+":";if(list)list.innerHTML=d.rows.map(function(row){return "<li><span>"+row[0]+"</span><strong class=\\"num\\">"+row[1]+"</strong></li>";}).join("");more.textContent="Compare all "+d.n+" services, any amount";if(gp){gp.hidden=!d.gap;gp.textContent=d.gap?"The best service delivers "+d.gap+" more than the lowest of the "+d.n+" checked today.":"";}}
+from.addEventListener("change",function(){save();show();});to.addEventListener("change",function(){save();show();});
+show();})();</script>
 </div></div></section>`;
 }
 
@@ -2297,7 +2296,7 @@ ${faqBlock(faqs)}
   const body = `<section class="block page"><div class="wrap"><div class="prose wide">
 ${crumbNav("../", trail)}
 <h1>Book a flight</h1>
-<p class="lede">Search flights between any cities, then book and pay on Aviasales or Kiwi.com. SendFair does not sell the ticket. Going to a country we cover? Open that page for airport pickup, car hire, a travel eSIM and the cheapest way to have money waiting.</p>
+<p class="lede">Search flights between any cities, then book and pay on Aviasales or Kiwi.com. SendFair does not sell the ticket.</p>
 <h2>Search any route</h2>
 ${flightForm("../", null)}
 ${rs.length ? `<h2>Countries we cover</h2>
@@ -2419,17 +2418,19 @@ ${!id ? `<script>(function(){try{var m=JSON.parse(localStorage.getItem("sf-house
 ${quoteCheckInlineCta(prefix, id)}
 ${id ? sizeTable(id, prefix) : ""}
 ${id ? sponsorBox(id, prefix) : ""}
-<p class="build-links"><a href="${link(prefix, "cost-to-build/material-prices/")}">Material prices</a> <a href="${link(prefix, "cost-to-build/same-house/")}">The same 3-bedroom bungalow in every country</a> <a href="${link(prefix, "cost-to-build/what-this-receipt-is/")}">What this receipt prices</a></p>
 ${id && ["senegal", "ivorycoast", "mali", "cameroon", "drc", "rwanda"].includes(id) ? `<p><a href="${link(prefix, `fr/cost-to-build/${id}/`)}">Lire cette page en français</a></p>` : ""}
-${id ? `<h2>By size</h2><ul class="route-links">${[2, 3, 4].map((n) => `<li><a href="${link(prefix, `cost-to-build/${id}/${n}-bedroom/`)}">${n}-bedroom house</a></li>`).join("")}</ul>` : ""}
-${id && materialAvail(id).length ? `<h2>Material prices in ${esc(buildCosts.countries[id].name)}</h2><ul class="route-links">${materialAvail(id).map((m) => `<li><a href="${link(prefix, `cost-to-build/${id}/${m.slug}/`)}">${esc(capFirst(m.name))}</a></li>`).join("")}</ul>` : ""}
 ${id ? guideList(prefix, guidesForCountry(id, "build-a-house", 4), `Guides for building in ${buildCosts.countries[id].name}`) : ""}
+${id ? peopleAlsoAsk({ prefix, country: id, topic: "build" }) : ""}
+${foldBox(id ? `More for building in ${esc(buildCosts.countries[id].name)}` : "More for building back home", id ? "House sizes, material prices, cities and planning tools" : "Material prices and planning tools", `
+${id ? `<h3>By size</h3><ul class="route-links">${[2, 3, 4].map((n) => `<li><a href="${link(prefix, `cost-to-build/${id}/${n}-bedroom/`)}">${n}-bedroom house</a></li>`).join("")}</ul>` : ""}
+${id && materialAvail(id).length ? `<h3>Material prices</h3><ul class="route-links">${materialAvail(id).map((m) => `<li><a href="${link(prefix, `cost-to-build/${id}/${m.slug}/`)}">${esc(capFirst(m.name))}</a></li>`).join("")}</ul>` : ""}
+${id ? (() => { const rc = regionalFactors.countries[id]; const filled = rc ? Object.entries(rc.cities || {}).filter(([, city]) => city.factor > 0) : []; return filled.length ? `<h3>By city</h3><ul class="route-links">${filled.map(([slug, city]) => `<li><a href="${link(prefix, `cost-to-build/${id}/${slug}/`)}">${esc(city.name)}</a></li>`).join("")}</ul>` : ""; })() : ""}
+<h3>Plan and check</h3>
+<p class="build-links"><a href="${link(prefix, "cost-to-build/material-prices/")}">Material prices</a> <a href="${link(prefix, "cost-to-build/same-house/")}">The same 3-bedroom bungalow in every country</a> <a href="${link(prefix, "cost-to-build/what-this-receipt-is/")}">What this receipt prices</a></p>
 <p><a href="${link(prefix, "cost-to-build/survey/")}">Built back home? Tell us what it cost (2-minute survey)</a></p>
 <p><a href="${link(prefix, "downloads/building-from-abroad-checklist/")}"><strong>Free checklist: building back home from abroad</strong></a> · <a href="${link(prefix, "cost-to-build/stage-payments/")}">Plan payments to your builder, stage by stage</a>${id && LAND_GUIDES[id] ? ` · <a href="${link(prefix, `guides/buying-land/${id}/`)}">Buying land in ${esc(LAND_GUIDES[id].name)} safely</a>` : ""}</p>
-${id ? (() => { const rc = regionalFactors.countries[id]; const filled = rc ? Object.entries(rc.cities || {}).filter(([, city]) => city.factor > 0) : []; return filled.length ? `<h2>By city</h2><ul class="route-links">${filled.map(([slug, city]) => `<li><a href="${link(prefix, `cost-to-build/${id}/${slug}/`)}">${esc(city.name)}</a></li>`).join("")}</ul>` : ""; })() : ""}
-${id ? peopleAlsoAsk({ prefix, country: id, topic: "build" }) : ""}
-<h2 id="countries">${id ? "Other countries" : "All countries"}</h2>
-<ul class="route-links">${Object.keys(buildCosts.countries).map((cid) => `<li><a href="${link(prefix, `cost-to-build/${cid}/`)}">${esc(buildCosts.countries[cid].name)}</a></li>`).join("")}</ul>
+`)}
+<div id="countries">${foldBox(id ? "Other countries" : "All countries", "The same calculator for each country", `<ul class="route-links">${Object.keys(buildCosts.countries).map((cid) => `<li><a href="${link(prefix, `cost-to-build/${cid}/`)}">${esc(buildCosts.countries[cid].name)}</a></li>`).join("")}</ul>`)}</div>
 <h2>Questions</h2>
 ${faqBlock(faqs)}
 </div></div></section>`;
@@ -2828,7 +2829,13 @@ ${prio.length ? `<h3 class="route-from">Most-used routes</h3><ul class="route-li
 </div></section>`;
 }
 
-function corridorGrid(prefix) {
+// A long list of links folded under one heading: the links stay in the page for search engines and
+// for anyone who opens it, but the page reads short (site-wide tidy-up, 25 Dec 2026).
+function foldBox(title, sub, inner) {
+  return `<details class="fold"><summary><h2>${title}</h2>${sub ? `<span class="fold-sub">${sub}</span>` : ""}</summary>${inner}</details>`;
+}
+
+function corridorGrid(prefix, opts = {}) {
   const col = (s) => {
     const amount = config.defaultAmounts[s.currency];
     const rows = corridors.receivers.map((r) => {
@@ -2841,10 +2848,11 @@ function corridorGrid(prefix) {
     return `<div class="board-col"><h3>From ${esc(s.short)}</h3><p class="board-sub">Best result for <span class="num">${esc(R.money(amount, s.currency, 0))}</span></p><ul>${rows}</ul></div>`;
   };
   const groups = REGION_IDS.map((id) => ({ id, reg: (corridors.regions || {})[id] || {}, list: corridors.senders.filter((s) => (s.region || "west") === id) })).filter((g) => g.list.length);
-  return `<section class="block" id="corridors"><div class="wrap">
-<div class="section-head"><h2>Today's best on every route</h2><p class="lede">What arrives for a typical transfer, from the service that delivers the most. Open a route to compare every service and enter your own amount.</p></div>
+  const nRoutes = corridors.senders.length * corridors.receivers.length;
+  return `${opts.fold ? `<details class="fold" id="corridors"><summary><h2>Today's best on all ${nRoutes} routes</h2><span class="fold-sub">What arrives for a typical transfer on each route</span></summary>` : `<section class="block" id="corridors"><div class="wrap">
+<div class="section-head"><h2>Today's best on every route</h2><p class="lede">What arrives for a typical transfer, from the service that delivers the most. Open a route to compare every service and enter your own amount.</p></div>`}
 ${groups.map((g) => !g.list.some((s) => corridors.receivers.some((r) => (quotes[`${s.id}-${r.id}`] || []).length)) ? `<div class="board-group" id="from-${g.id}"><h3>${esc(g.reg.heading || "")}</h3>${g.reg.guide ? `<a href="${link(prefix, g.reg.guide)}">How exchange houses, apps, banks and wallets compare</a>` : ""}</div><p class="board-soon">Rates from ${esc(joinList(g.list.map((s) => s.short)))} are being added. Until then, <a href="${link(prefix, g.reg.guide || GULF_GUIDE)}">the guide</a> explains each way of sending and what a fair deal looks like.</p>` : `${groups.length > 1 ? `<div class="board-group" id="from-${g.id}"><h3>${esc(g.reg.heading || "")}</h3>${g.reg.guide ? `<a href="${link(prefix, g.reg.guide)}">Compare exchange houses, apps, banks and wallets</a>` : ""}</div>` : ""}<div class="board${g.list.length % 3 === 0 && g.list.length > 4 ? " board-3" : ""}">${g.list.map(col).join("")}</div>`).join("")}
-</div></section>`;
+${opts.fold ? "</details>" : "</div></section>"}`;
 }
 
 // Seasonal campaign strip (22 Nov 2026), under the header on English pages. The site rebuilds every
@@ -3353,10 +3361,10 @@ write("index.html", page({
     appLd("SendFair house cost calculator and transfer comparison", site + "/", "Estimate the cost to build a house back home in Africa, then compare money transfers by the amount that arrives.")],
   bodyClass: "home-page",
   alternates: [{ lang: "en", href: `${site}/` }, { lang: "fr", href: `${site}/fr/` }, { lang: "sw", href: `${site}/sw/` }, { lang: "ar", href: `${site}/ar/` }, { lang: "x-default", href: `${site}/` }],
-  body: houseHero("", storySteps()) + returnHouse("") + moneyMini("") + flyHome("") + homeGuides("") + quoteCheckCard("", null) + `
+  body: houseHero("", storySteps()) + returnHouse("") + moneyMini("") + flyHome("") + homeGuides("") + `
 <section class="block"><div class="wrap"><div class="section-head"><h2>Questions</h2></div>
 ${faqBlock(homeFaqs)}
-</div></section>` + alerts(homeCtx, "")
+</div></section>` + alerts(homeCtx, "", { compact: true })
 }));
 urls.push("");
 
@@ -3543,23 +3551,23 @@ ${crumbNav(prefix, trail)}
   const rel = "send-money-to/", prefix = "../";
   const trail = [[config.siteName, ""], ["All routes", rel]];
   const n = corridors.senders.length * corridors.receivers.length;
-  const body = `<section class="block page"><div class="wrap"><div class="prose wide">
-${crumbNav(prefix, trail)}
-<h1>Send money to Africa: all routes</h1>
-<p class="lede">${n} routes from ${esc(allSendersText)} to ${corridors.receivers.length} African countries. Pick a country for every sending country side by side, or a route for the full ranking.</p>
-<h2 id="countries">Countries</h2>
-<ul class="route-links big">${corridors.receivers.map((r) => `<li><a href="${link(prefix, hubPath(r))}">${esc(r.name)}</a></li>`).join("")}</ul>
-</div></div></section>
-${corridorGrid(prefix)}
+  const hubCtx = routeContext(S0, R0, prefix, config.defaultAmounts[S0.currency]);
+  const fold = foldBox;
+  const provs = providersWithQuotes();
+  const body = tool({ ctx: hubCtx, bare: true,
+    heading: "Compare money transfers to Africa",
+    sub: `Pick where you send from and to. Every service is ranked by what your family receives after the fee and the exchange rate, on ${n} routes from ${esc(allSendersText)}. Commissions never change the order.` }) + `
 <section class="block"><div class="wrap"><div class="prose wide">
-<h2>Services we compare</h2>
-<ul class="route-links big">${providersWithQuotes().map((p) => `<li><a class="with-badge" href="${link(prefix, provPath(p))}">${R.badge(p)}${esc(p.name)} review</a></li>`).join("")}</ul>
-${PRUNE.compare ? "" : `<h2>Head to head</h2>
-<ul class="route-links">${vsPairs().map(([a, b]) => `<li><a href="${link(prefix, vsPath(a, b))}">${esc(a.name)} vs ${esc(b.name)}</a></li>`).join("")}</ul>`}
-<h2 id="rates-today">Exchange rates today</h2>
-<ul class="route-links">${ratePairs.map(({ s, r }) => `<li><a href="${link(prefix, ratePath(s, r))}">${s.currency} to ${r.currency}</a></li>`).join("")}</ul>
-<p><a class="btn btn-ghost" href="${link(prefix, "rates/")}">All exchange rates</a></p>
-</div></div></section>`;
+${crumbNav(prefix, trail)}
+<h2 id="countries">Send money to a country</h2>
+<ul class="route-links big">${corridors.receivers.map((r) => `<li><a href="${link(prefix, hubPath(r))}">${esc(r.name)}</a></li>`).join("")}</ul>
+<p class="note">Routes from the Gulf states are listed but not ranked yet. <a href="${link(prefix, "methodology/")}">How we rank</a></p>
+${corridorGrid(prefix, { fold: true })}
+${fold(`Services we compare (${provs.length})`, "Reviews, fees and where each one sends", `<ul class="route-links big">${provs.map((p) => `<li><a class="with-badge" href="${link(prefix, provPath(p))}">${R.badge(p)}${esc(p.name)} review</a></li>`).join("")}</ul>`)}
+${PRUNE.compare ? "" : fold("Head to head", "Two services side by side", `<ul class="route-links">${vsPairs().map(([a, b]) => `<li><a href="${link(prefix, vsPath(a, b))}">${esc(a.name)} vs ${esc(b.name)}</a></li>`).join("")}</ul>`)}
+${fold("Exchange rates today", "Mid-market rate for each currency pair", `<ul class="route-links">${ratePairs.map(({ s, r }) => `<li><a href="${link(prefix, ratePath(s, r))}">${s.currency} to ${r.currency}</a></li>`).join("")}</ul>
+<p><a class="btn btn-ghost" href="${link(prefix, "rates/")}">All exchange rates</a></p>`)}
+</div></div></section>` + alerts(hubCtx, prefix, { compact: true });
   write(rel + "index.html", page({
     prefix, canonical: rel, title: `All money transfer routes to Africa · ${config.siteName}`,
     description: `Compare money transfers on ${n} routes from ${allSendersText} to ${corridors.receivers.length} African countries, with today's best service on each.`,
@@ -3608,10 +3616,8 @@ ${flyNote(r, prefix)}
 <h2>Questions</h2>
 ${faqBlock(faqs)}
 ${guideList(prefix, [...guidesForCountry(r.id, "send-money"), ...guidesForCountry(r.id, "build-a-house")].slice(0, 6), `Guides for ${r.name}`)}
-<h2>More for ${esc(r.name)}</h2>
-<ul class="route-links">${moreLinksFor(GROWTH, r.id, { bestApps: new Set(corridors.senders.filter((s) => s.region !== "gulf").flatMap((s) => routeContext(s, r, prefix, config.defaultAmounts[s.currency]).rows.filter((x) => !x.stale).map((x) => x.p.id))).size >= 2 }).map(([t, rel]) => `<li><a href="${link(prefix, rel)}">${esc(t)}</a></li>`).join("")}</ul>
-<h2>Compare a route</h2>
-<ul class="route-links">${corridors.senders.map((s) => `<li><a href="${link(prefix, corridorPath(s, r))}">${esc(s.label)} to ${esc(r.name)}</a></li>`).join("")}</ul>
+${foldBox(`More for ${esc(r.name)}`, "", `<ul class="route-links">${moreLinksFor(GROWTH, r.id, { bestApps: new Set(corridors.senders.filter((s) => s.region !== "gulf").flatMap((s) => routeContext(s, r, prefix, config.defaultAmounts[s.currency]).rows.filter((x) => !x.stale).map((x) => x.p.id))).size >= 2 }).map(([t, rel]) => `<li><a href="${link(prefix, rel)}">${esc(t)}</a></li>`).join("")}</ul>`)}
+${foldBox("Compare a route", `Every sending country to ${esc(r.name)}`, `<ul class="route-links">${corridors.senders.map((s) => `<li><a href="${link(prefix, corridorPath(s, r))}">${esc(s.label)} to ${esc(r.name)}</a></li>`).join("")}</ul>`)}
 </div></div></section>`;
   write(rel + "index.html", page({ prefix, canonical: rel, og: "home",
     title: fitTitle([`Send money to ${r.name}: cheapest services compared (${MONTH_SHORT})`, `Send money to ${r.name}: best rates (${MONTH_SHORT})`, `Send money to ${r.name}: today's best rates compared`]),
@@ -4301,7 +4307,7 @@ for (const [rel, [title, desc, html, extraLd]] of Object.entries(trust)) {
 writeGuides();
 
 write("offline.html", page({ prefix: "/", canonical: null, rank: false, title: `You're offline · ${config.siteName}`, description: "No connection.", noindex: true, body: `<section class="block page"><div class="wrap"><article class="prose"><h1>You're offline</h1><p>SendFair needs a connection to show today's rates. A page you already opened can still appear, with the figures from that visit, not a new check.</p><p><a class="btn" href="/">Try again</a></p></article></div></section>` }));
-write("404.html", page({ prefix: "/", canonical: null, rank: false, title: `Page not found · ${config.siteName}`, description: "Page not found.", noindex: true, body: `<section class="block page"><div class="wrap"><article class="prose"><h1>That page isn't here</h1><p>The link may be old or mistyped.</p><p><a class="btn" href="/cost-to-build/">Cost to build a house</a> <a class="btn" href="/send-money-to/">Compare transfers</a></p></article></div></section>` }));
+write("404.html", page({ prefix: "/", canonical: null, rank: false, title: `Page not found · ${config.siteName}`, description: "Page not found.", noindex: true, body: `<section class="block page"><div class="wrap"><article class="prose"><h1>That page isn't here</h1><p>The link may be old or mistyped. Search the site, or pick up from one of the three steps.</p><form class="search-404" action="/search/" method="get" role="search"><label for="q404" class="sr-only">Search SendFair</label><input id="q404" name="q" type="search" placeholder="Search SendFair"><button class="btn" type="submit">Search</button></form><ul class="route-links big"><li><a href="/">Home</a></li><li><a href="/cost-to-build/">Price a house</a></li><li><a href="/send-money-to/">Compare transfers</a></li><li><a href="/flying-home/">Book a flight</a></li><li><a href="/guides/">Guides</a></li></ul></article></div></section>` }));
 
 // Rate Desk (never indexed)
 fs.mkdirSync(path.join(OUT, "admin"), { recursive: true });
@@ -4346,13 +4352,13 @@ function homeGuides(prefix) {
   const live = (guides.articles || []).filter((a) => a.status !== "draft" && !(a.publishAt && a.publishAt > day));
   const pick = (slugs) => slugs.map((slug) => live.find((a) => a.slug === slug)).filter(Boolean);
   const cols = [
-    ["build-a-house", "Building back home", pick(["3-bedroom-house-cost-kenya", "cost-to-build-a-house-in-nigeria", "cost-to-build-a-house-in-ghana", "how-many-bags-of-cement-for-a-house", "mason-and-fundi-day-rates"])],
-    ["send-money", "Sending money home", pick(["send-money-to-build-a-house", "how-to-cut-remittance-costs", "zero-fee-is-not-free", "avoid-transfer-scams", "send-a-large-amount"])]
+    ["build-a-house", "Building back home", pick(["3-bedroom-house-cost-kenya", "cost-to-build-a-house-in-nigeria", "cost-to-build-a-house-in-ghana", "how-many-bags-of-cement-for-a-house", "mason-and-fundi-day-rates"]).slice(0, 3)],
+    ["send-money", "Sending money home", pick(["send-money-to-build-a-house", "how-to-cut-remittance-costs", "zero-fee-is-not-free", "avoid-transfer-scams", "send-a-large-amount"]).slice(0, 3)]
   ].filter(([slug, , list]) => list.length && (guides.pillars || []).some((p) => p.slug === slug));
   if (!cols.length) return "";
   return `<section class="block home-guides" id="guides"><div class="wrap">
-<div class="section-head"><h2>Guides</h2><p class="lede">Plain answers before you spend: what a house costs, what builders charge, and how to send money without losing it on the way.</p></div>
-<div class="hg-grid">${cols.map(([slug, name, list]) => `<div class="hg-col"><h3><a href="${link(prefix, `guides/${slug}/`)}">${esc(name)}</a></h3><ul class="hg-list">${list.map((a) => `<li><a href="${link(prefix, `guides/${a.pillar}/${a.slug}/`)}">${esc(a.title)}</a></li>`).join("")}</ul><p class="hg-more"><a href="${link(prefix, `guides/${slug}/`)}">All ${live.filter((a) => a.pillar === slug).length} guides on ${esc(name.toLowerCase())}</a></p></div>`).join("")}</div>
+<div class="section-head"><h2>Guides</h2></div>
+<div class="hg-grid">${cols.map(([slug, name, list]) => `<div class="hg-col"><h3><a href="${link(prefix, `guides/${slug}/`)}">${esc(name)}</a></h3><ul class="hg-list">${list.map((a) => `<li><a href="${link(prefix, `guides/${a.pillar}/${a.slug}/`)}">${esc(a.title)}</a></li>`).join("")}</ul></div>`).join("")}</div>
 <p class="hg-all"><a class="btn btn-ghost" href="${link(prefix, "guides/")}">Browse all ${live.length} guides</a></p>
 </div></section>`;
 }
