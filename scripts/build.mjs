@@ -4439,8 +4439,7 @@ function writeGuides() {
     ];
     const toc = tocItems.length > 1 ? `<nav class="secnav" aria-label="On this page"><div class="wrap">${tocItems.map(([id, label]) => `<a href="#${esc(id)}">${esc(label)}</a>`).join("")}</div></nav>` : "";
     // Long guides get a short jump list under the opening paragraph (lean pass, Dec 2026).
-    const inGuide = tocItems.length >= 8 ? `<nav class="in-guide" aria-label="In this guide"><details><summary>In this guide: ${tocItems.length} parts</summary><ol>${tocItems.map(([id, label]) => `<li><a href="#${esc(id)}">${esc(label)}</a></li>`).join("")}</ol></details></nav>` : "";
-    const html = `${crumbNav(prefix, crumbsItems)}<h1>${esc(item.title)}</h1>${byline}${tags}<p class="lede">${inlineLinks(prefix, item.lede || "")}</p>${inGuide}${share}${steps}${sections}${isArticle ? newsForm(item, prefix) : ""}${more}${faqHtml}`;
+    const html = `${crumbNav(prefix, crumbsItems)}<h1>${esc(item.title)}</h1>${byline}${tags}<p class="lede">${inlineLinks(prefix, item.lede || "")}</p>${share}${steps}${sections}${isArticle ? newsForm(item, prefix) : ""}${more}${faqHtml}`;
     const rel = crumbsItems[crumbsItems.length - 1][1];
     const ld = [articleLd(item, rel), crumbs(crumbsItems)];
     if (item.steps && item.steps.length) ld.push(howToLd(item.seoTitle || item.title, item.seoDescription || item.description, item.steps));
