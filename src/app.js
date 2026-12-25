@@ -95,14 +95,14 @@
     btn.className = "nav-toggle";
     btn.setAttribute("aria-expanded", "false");
     btn.setAttribute("aria-controls", "sf-nav");
-    btn.setAttribute("aria-label", "Open menu");
+    btn.setAttribute("aria-label", uiWord("open"));
     btn.innerHTML = "<span></span><span></span><span></span>";
     nav.id = nav.id || "sf-nav";
     header.querySelector(".wrap").appendChild(btn);
     btn.addEventListener("click", function () {
       var on = header.classList.toggle("is-open");
       btn.setAttribute("aria-expanded", String(on));
-      btn.setAttribute("aria-label", on ? "Close menu" : "Open menu");
+      btn.setAttribute("aria-label", uiWord(on ? "close" : "open"));
     });
   }
 
@@ -586,7 +586,23 @@
       deskSearch.textContent = words.length ? "Searches in this browser: " + words.join(", ") : "No searches stored in this browser.";
     }
   }
+  // Words the script writes into the page, for the French, Swahili and Arabic pages (by <html lang>).
+  function uiLang() { return (document.documentElement.getAttribute("lang") || "en").slice(0, 2); }
+  function uiWords() {
+    return {
+    fr: { open: "Ouvrir le menu", close: "Fermer le menu", counted: "Les visites sont comptées. ", optional: "Les outils facultatifs restent désactivés tant que vous n'acceptez pas.", privacy: "Confidentialité", essential: "Essentiel seulement", accept: "Accepter" },
+    sw: { open: "Fungua menyu", close: "Funga menyu", counted: "Ziara zinahesabiwa. ", optional: "Zana za hiari hubaki zimezimwa hadi ukubali.", privacy: "Faragha", essential: "Muhimu pekee", accept: "Kubali" },
+    ar: { open: "افتح القائمة", close: "أغلق القائمة", counted: "نحسب عدد الزيارات. ", optional: "تبقى الأدوات الاختيارية متوقفة حتى توافق.", privacy: "الخصوصية", essential: "الضروري فقط", accept: "موافق" }
+  };
+  }
+  function uiWord(k) {
+    var en = { open: "Open menu", close: "Close menu", privacy: "Privacy", essential: "Essential only", accept: "Accept" };
+    var w = uiWords()[uiLang()];
+    return (w && w[k]) || en[k];
+  }
   function consentCopy(gaOn) {
+    var w = uiWords()[uiLang()];
+    if (w) return (gaOn ? w.counted : "") + w.optional;
     var extra = ["Google Translate", "Impact (credits signups)"];
     if (cfg.ga4 && !gaOn) extra.push("Google Analytics");
     if (cfg.gtm) extra.push("Tag Manager");
@@ -610,7 +626,7 @@
       var bar = document.createElement("div");
       bar.id = "sf-consent";
       bar.className = "consent";
-      bar.innerHTML = '<div class="wrap"><p>' + consentCopy(gaOn) + ' <a href="' + (root || "") + 'privacy/">Privacy</a></p><div class="consent-actions"><button type="button" data-c="essential">Essential only</button><button type="button" class="btn" data-c="all">Accept</button></div></div>';
+      bar.innerHTML = '<div class="wrap"><p>' + consentCopy(gaOn) + ' <a href="' + (root || "") + 'privacy/">' + uiWord("privacy") + '</a></p><div class="consent-actions"><button type="button" data-c="essential">' + uiWord("essential") + '</button><button type="button" class="btn" data-c="all">' + uiWord("accept") + '</button></div></div>';
       (document.body || document.documentElement).appendChild(bar);
       document.body.classList.add("has-consent");
       bar.addEventListener("click", function (e) {
