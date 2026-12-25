@@ -34,6 +34,42 @@ async function eventCounts(kv, mon, route, into) {
   } while (cursor);
 }
 
+// Same per-report keys, every route at once: repe:<month>:<route>:<provider>:<bucket>:<id>.
+async function allEventCounts(kv, mon, into) {
+  let cursor;
+  do {
+    const page = await kv.list({ prefix: `repe:${mon}:`, cursor });
+    for (const k of page.keys) {
+      const [, , route, prov, bucket] = k.name.split(":");
+      if (!BUCKETS[bucket] || !/^[a-z]+-[a-z]+$/.test(route)) continue;
+      into[route] = into[route] || {};
+      into[route][prov] = into[route][prov] || {};
+      into[route][prov][bucket] = (into[route][prov][bucket] || 0) + 1;
+    }
+    cursor = page.list_complete ? null : page.cursor;
+  } while (cursor);
+  // Older reports were kept as one JSON object per route and month: rep:<month>:<route>.
+  cursor = undefined;
+  do {
+    const page = await kv.list({ prefix: `rep:${mon}:`, cursor });
+    for (const k of page.keys) {
+      const route = k.name.slice(`rep:${mon}:`.length);
+      if (!/^[a-z]+-[a-z]+$/.test(route)) continue;
+      let obj = {};
+      try { obj = JSON.parse((await kv.get(k.name)) || "{}"); } catch {}
+      for (const [prov, counts] of Object.entries(obj)) {
+        for (const [bucket, n] of Object.entries(counts || {})) {
+          if (!BUCKETS[bucket] || !(n > 0)) continue;
+          into[route] = into[route] || {};
+          into[route][prov] = into[route][prov] || {};
+          into[route][prov][bucket] = (into[route][prov][bucket] || 0) + n;
+        }
+      }
+    }
+    cursor = page.list_complete ? null : page.cursor;
+  } while (cursor);
+}
+
 async function approvedComments(kv, route) {
   const ids = await commentIds(kv, route);
   const list = await Promise.all(ids.slice(0, 60).map(async (id) => {
@@ -72,6 +108,27 @@ export async function onRequestGet(context) {
     const pending = await pendingComments(context, kv);
     if (pending === null) return json({ error: "Site data is unavailable." }, 503);
     return json({ pending });
+  }
+
+  // GET /api/reports?all=1 -> every route's delivery-time counts for the last two months (the
+  // /send-money/delivery-times/ page). Counts only: no comments, nothing about who reported.
+  if (url.searchParams.get("all") === "1") {
+    if (!kv) return json({ routes: {}, total: 0 });
+    const counts = {};
+    await Promise.all([allEventCounts(kv, month(), counts), allEventCounts(kv, month(-1), counts)]).catch(() => {});
+    const routes = {};
+    let total = 0;
+    for (const [rt, provs] of Object.entries(counts)) {
+      for (const [prov, c] of Object.entries(provs)) {
+        const n = Object.values(c).reduce((x, y) => x + y, 0);
+        if (!n) continue;
+        total += n;
+        const top = Object.entries(c).sort((x, y) => y[1] - x[1])[0];
+        routes[rt] = routes[rt] || {};
+        routes[rt][prov] = { n, typical: BUCKETS[top[0]], counts: c };
+      }
+    }
+    return json({ routes, total, months: [month(-1), month()] }, 200, { "cache-control": "public, max-age=300" });
   }
 
   const route = url.searchParams.get("route") || "";

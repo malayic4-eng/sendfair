@@ -29,4 +29,15 @@ assert.equal(j.providers.wise.n, 3, JSON.stringify(j));
 assert.equal(j.providers.remitly.n, 1);
 // Same visitor twice in a day is refused.
 assert.equal((await post("1.1.1.1", "wise")).status, 429);
+// Every route at once (the delivery-times page): same counts, no comments.
+const all = await (await onRequestGet({ env: { SENDFAIR_KV: kv, ASSETS: assets }, request: new Request("https://x/api/reports?all=1") })).json();
+assert.equal(all.routes["uk-kenya"].wise.n, 3, JSON.stringify(all));
+assert.equal(all.routes["uk-kenya"].wise.typical, "Under 1 hour");
+assert.equal(all.total, 4);
+assert.equal(all.comments, undefined);
+// A filled hidden field (a bot) is answered politely and nothing is saved.
+const before = store.size;
+const bot = await onRequestPost({ env: { SENDFAIR_KV: kv, ASSETS: assets }, request: new Request("https://x/api/report", { method: "POST", headers: { "CF-Connecting-IP": "9.9.9.9", "content-type": "application/json" }, body: JSON.stringify({ route: "uk-kenya", provider: "wise", bucket: "under1h", website: "http://spam" }) }) });
+assert.equal(bot.status, 200);
+assert.equal(store.size, before);
 console.log("reports: all tests passed");

@@ -16,6 +16,7 @@ import { applyOverrides, sharedCurrencies } from "./feed-lib.mjs";
 import { loadQuestions, questionPage, questionsIndex, relatedQuestions } from "./questions.mjs";
 import { minifyJs, MINIFIED_JS } from "./minify-assets.mjs";
 import { imgTag } from "../src/site-photos.mjs";
+import { writeDataPages, loadMaterialsIndex } from "./data-pages.mjs";
 import { loadGrowthData, writeGrowthPages, moreLinksFor, LAYOUTS, HOUSE_SIZE_COUNTRIES } from "./growth-pages.mjs";
 import { writeNativePages } from "./native-pages.mjs";
 
@@ -561,8 +562,8 @@ function footer(prefix, lang) {
   return `<footer class="site-footer"><div class="wrap">
 <a class="brand" href="${link(prefix, home)}">${logo}<span>SendFair</span></a>
 <div class="foot-cols">
-<div><h2>${L.buildHouse}</h2><ul>${QC_ON ? `<li><a href="${link(prefix, "quote-check/")}">Quote Check</a></li>` : ""}<li><a href="${link(prefix, "cost-to-build/same-house/")}">${L.sameHouse}</a></li><li><a href="${link(prefix, "cost-to-build/material-prices/")}">${L.materialPrices}</a></li><li><a href="${link(prefix, fr ? "fr/cost-to-build/what-this-receipt-is/" : "cost-to-build/what-this-receipt-is/")}">${L.whatReceipt}</a></li>${fr ? Object.keys(buildCosts.countries || {}).filter((id) => FR_COST.has(id)).map((id) => `<li><a href="${link(prefix, `fr/cost-to-build/${id}/`)}">${esc(capFirst(frReceiver(receiverById[id] || { id, name: buildCosts.countries[id].name })))}</a></li>`).join("") : ""}<li><a href="${link(prefix, lang === "fr" ? "fr/cost-to-build/" : lang === "sw" ? "sw/cost-to-build/" : lang === "ar" ? "ar/cost-to-build/" : "cost-to-build/")}">${L.costToBuild}</a></li></ul></div>
-<div><h2>${L.sendTo}</h2><ul>${fr ? corridors.receivers.filter((r) => FR_RECEIVERS.has(r.id)).map((r) => `<li><a href="${link(prefix, frHubRel(r))}">${esc(capFirst(frReceiver(r)))}</a></li>`).join("") : ""}<li><a href="${link(prefix, "send-money-to/")}#countries">${L.allCountries}</a></li><li><a href="${link(prefix, "send-money-to/")}">${L.allRoutes}</a></li><li><a href="${link(prefix, "rates/")}">${L.exchangeRates}</a></li><li><a href="${link(prefix, "")}#alerts">${L.rateAlerts}</a></li></ul></div>
+<div><h2>${L.buildHouse}</h2><ul>${QC_ON ? `<li><a href="${link(prefix, "quote-check/")}">Quote Check</a></li>` : ""}<li><a href="${link(prefix, "cost-to-build/same-house/")}">${L.sameHouse}</a></li><li><a href="${link(prefix, "cost-to-build/material-prices/")}">${L.materialPrices}</a></li>${fr || sw || ar ? "" : `<li><a href="${link(prefix, "cost-to-build/check-your-quote/")}">Check a quote (free)</a></li><li><a href="${link(prefix, "cost-to-build/materials-index/")}">Materials Price Index</a></li><li><a href="${link(prefix, "cost-to-build/labour-costs/")}">Labour costs</a></li>`}<li><a href="${link(prefix, fr ? "fr/cost-to-build/what-this-receipt-is/" : "cost-to-build/what-this-receipt-is/")}">${L.whatReceipt}</a></li>${fr ? Object.keys(buildCosts.countries || {}).filter((id) => FR_COST.has(id)).map((id) => `<li><a href="${link(prefix, `fr/cost-to-build/${id}/`)}">${esc(capFirst(frReceiver(receiverById[id] || { id, name: buildCosts.countries[id].name })))}</a></li>`).join("") : ""}<li><a href="${link(prefix, lang === "fr" ? "fr/cost-to-build/" : lang === "sw" ? "sw/cost-to-build/" : lang === "ar" ? "ar/cost-to-build/" : "cost-to-build/")}">${L.costToBuild}</a></li></ul></div>
+<div><h2>${L.sendTo}</h2><ul>${fr ? corridors.receivers.filter((r) => FR_RECEIVERS.has(r.id)).map((r) => `<li><a href="${link(prefix, frHubRel(r))}">${esc(capFirst(frReceiver(r)))}</a></li>`).join("") : ""}<li><a href="${link(prefix, "send-money-to/")}#countries">${L.allCountries}</a></li><li><a href="${link(prefix, "send-money-to/")}">${L.allRoutes}</a></li><li><a href="${link(prefix, "rates/")}">${L.exchangeRates}</a></li>${fr || sw || ar ? "" : `<li><a href="${link(prefix, "send-money/delivery-times/")}">Delivery times from senders</a></li>`}<li><a href="${link(prefix, "")}#alerts">${L.rateAlerts}</a></li></ul></div>
 <div><h2>${fr ? "Explorer" : sw ? "Gundua" : ar ? "استكشف" : "Explore"}</h2><ul><li><a href="${link(prefix, "guides/")}">${L.guides}</a></li>${fr || sw || ar ? "" : `<li><a href="${link(prefix, "tools/")}">Tools</a></li>`}${!PRUNE.questions && questions.some((q) => q.status === "live") ? `<li><a href="${link(prefix, "questions/")}">Questions</a></li>` : ""}<li><a href="${link(prefix, "flying-home/")}">${fr ? "Réserver un vol" : sw ? "Weka ndege" : ar ? "احجز رحلة" : "Book a flight"}</a></li>${gulfSenders.length ? `<li><a href="${link(prefix, GULF_GUIDE)}">${L.fromGulf}</a></li>` : ""}<li><a href="${link(prefix, "reports/")}">${L.costIndex}</a></li><li><a href="${link(prefix, "search/")}">${L.search}</a></li><li><a href="${link(prefix, "sitemap/")}">${L.allPages}</a></li></ul></div>
 <div><h2>SendFair</h2><ul><li><a href="${link(prefix, "about/")}">${L.about}</a></li><li><a href="${link(prefix, "contact/")}">${L.contact}</a></li><li><a href="${link(prefix, "methodology/")}">${L.howRank}</a></li><li><a href="${link(prefix, "disclosure/")}">${L.howMakeMoney}</a></li><li><a href="${link(prefix, "advertise/")}">${fr ? "Publicité" : sw ? "Tangaza" : ar ? "أعلن" : "Advertise"}</a></li><li><a href="${link(prefix, "embed/")}">${L.embed}</a></li>${fr || sw || ar ? "" : `<li><a href="${link(prefix, "follow/")}">Follow us</a></li>`}</ul></div>
 </div>
@@ -2439,7 +2440,7 @@ ${id ? `<h3>By size</h3><ul class="route-links">${[2, 3, 4].map((n) => `<li><a h
 ${id && materialAvail(id).length ? `<h3>Material prices</h3><ul class="route-links">${materialAvail(id).map((m) => `<li><a href="${link(prefix, `cost-to-build/${id}/${m.slug}/`)}">${esc(capFirst(m.name))}</a></li>`).join("")}</ul>` : ""}
 ${id ? (() => { const rc = regionalFactors.countries[id]; const filled = rc ? Object.entries(rc.cities || {}).filter(([, city]) => city.factor > 0) : []; return filled.length ? `<h3>By city</h3><ul class="route-links">${filled.map(([slug, city]) => `<li><a href="${link(prefix, `cost-to-build/${id}/${slug}/`)}">${esc(city.name)}</a></li>`).join("")}</ul>` : ""; })() : ""}
 <h3>Plan and check</h3>
-<p class="build-links"><a href="${link(prefix, "cost-to-build/material-prices/")}">Material prices</a> <a href="${link(prefix, "cost-to-build/same-house/")}">The same 3-bedroom bungalow in every country</a> <a href="${link(prefix, "cost-to-build/what-this-receipt-is/")}">What this receipt prices</a></p>
+<p class="build-links"><a href="${link(prefix, "cost-to-build/check-your-quote/")}">Check a builder's quote, line by line (free)</a> <a href="${link(prefix, "cost-to-build/material-prices/")}">Material prices</a> <a href="${link(prefix, "cost-to-build/materials-index/")}">Materials Price Index</a> <a href="${link(prefix, "cost-to-build/labour-costs/")}">Labour costs by country</a> <a href="${link(prefix, "cost-to-build/same-house/")}">The same 3-bedroom bungalow in every country</a> <a href="${link(prefix, "guides/build-a-house/building-permits/")}">Building permits, country by country</a> <a href="${link(prefix, "cost-to-build/what-this-receipt-is/")}">What this receipt prices</a></p>
 <p><a href="${link(prefix, "cost-to-build/survey/")}">Built back home? Tell us what it cost (2-minute survey)</a></p>
 <p><a href="${link(prefix, "downloads/building-from-abroad-checklist/")}"><strong>Free checklist: building back home from abroad</strong></a> · <a href="${link(prefix, "cost-to-build/stage-payments/")}">Plan payments to your builder, stage by stage</a>${id && LAND_GUIDES[id] ? ` · <a href="${link(prefix, `guides/buying-land/${id}/`)}">Buying land in ${esc(LAND_GUIDES[id].name)} safely</a>` : ""}</p>
 `)}
@@ -3035,13 +3036,13 @@ function copyDir(src, dst) {
 // Each page asks for style.css?v=<hash> etc., so browsers fetch new files as soon as they change.
 import crypto from "node:crypto";
 // The hash is taken from the file as shipped (minified), so a ?v= always names the exact bytes served.
-const ASSET_FILES = ["style.css", "app.js", "rank.js", "fonts.css", "build-cost.js", "quote-check.css", "quote-check.js", "quote-check-report.js"];
+const ASSET_FILES = ["style.css", "app.js", "rank.js", "fonts.css", "build-cost.js", "quote-check.css", "quote-check.js", "quote-check-report.js", "quote-tool.js"];
 const shippedAsset = (f) => { const src = fs.readFileSync(path.join(ROOT, "src", f), "utf8"); return f.endsWith(".css") ? minifyCss(src) : MINIFIED_JS.has(f) ? minifyJs(src, f) : src; };
 const ASSET_TEXT = Object.fromEntries(ASSET_FILES.map((f) => [f, shippedAsset(f)]));
 const ver = (f) => crypto.createHash("sha256").update(ASSET_TEXT[f]).digest("hex").slice(0, 10);
 // fonts.css is tiny: inline it so it doesn't block the first paint (the file stays for /admin).
 const FONTS_INLINE = fs.readFileSync(path.join(ROOT, "src/fonts.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*\n\s*/g, "");
-const V = { css: ver("style.css"), app: ver("app.js"), rank: ver("rank.js"), fonts: ver("fonts.css"), build: ver("build-cost.js"), qccss: ver("quote-check.css"), qcjs: ver("quote-check.js"), qcreport: ver("quote-check-report.js") };
+const V = { css: ver("style.css"), app: ver("app.js"), rank: ver("rank.js"), fonts: ver("fonts.css"), build: ver("build-cost.js"), qccss: ver("quote-check.css"), qcjs: ver("quote-check.js"), qcreport: ver("quote-check-report.js"), "quote-tool": ver("quote-tool.js") };
 const sitemapAlts = {};
 
 // ---------- SEO helpers ----------
@@ -4350,6 +4351,7 @@ writeAdvertisePage();
 writeFollowPage();
 writeEmbedPage();
 writeReports();
+writeDataPages({ page, write, link, esc, plain, R, BC, buildCosts, midmarket, config, site, urls, crumbs, crumbNav, faqLd, faqBlock, NOW, corridors, providers, BUILD_DATE }, loadMaterialsIndex(ROOT));
 writeFrenchPages();
 writeGrowthPages({ page, write, link, esc, plain, R, BC, buildCosts, midmarket, corridors, receiverById, senderById, providers, routeContext, history, config, site, urls, crumbs, faqLd, crumbNav, faqBlock, waChannel, fitTitle, fitDescription, joinList, dateLong, NOW, hubPath, corridorPath, MONTH_SHORT, coverage }, GROWTH);
 writeNativePages({ page, write, link, esc, plain, R, BC, buildCosts, midmarket, corridors, config, site, urls, buildWidget, BUILD_DATE, HOUSE_CONVERTED, routeContext, dateLong });

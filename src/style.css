@@ -1248,3 +1248,45 @@ html[dir="rtl"] .tool-list a::after { right: auto; left: 14px; content: "‹"; }
 @media (max-width: 600px) {
   body.home-page .ai-btn { width: auto; min-width: 40px; height: 40px; padding: 0 12px 0 10px; gap: 5px; font-size: .9rem; }
 }
+
+/* Data pages (25 Dec 2026): materials index, labour costs, free quote checker, delivery times. */
+.mi-table th .sub, .mi-table td .sub { display: block; font-size: .76rem; font-weight: 500; color: var(--muted); margin-top: 2px; }
+.mi-table th { font-weight: 650; }
+.sub-inline { font-size: .85rem; font-weight: 500; color: var(--muted); }
+.tag-guide, .tag-listed { display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; border-radius: 999px; padding: 1px 7px; vertical-align: 2px; }
+.tag-guide { background: var(--marigold-soft); color: var(--marigold-ink); }
+.tag-listed { background: var(--leaf-soft); color: var(--ink); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.qt-form { margin: 8px 0 18px; }
+.qt-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 8px 0 6px; }
+.qt-form label > span { display: block; font-size: .8rem; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+.qt-form input, .qt-form select, .qt-form textarea { width: 100%; box-sizing: border-box; font: 500 1rem var(--font-body); color: var(--ink); background: var(--paper); border: 1.5px solid var(--line-strong); border-radius: 10px; padding: 8px 10px; min-height: 44px; }
+.qt-rows { display: grid; gap: 10px; }
+.qt-row { display: grid; grid-template-columns: 1fr 1fr 40px; grid-template-areas: "d d x" "q u x" "p p x"; gap: 6px 8px; padding: 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.qt-desc { grid-area: d; } .qt-qty { grid-area: q; } .qt-unit { grid-area: u; } .qt-price { grid-area: p; }
+.qt-del { grid-area: x; align-self: start; width: 40px; height: 40px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--paper); color: var(--ink); font-size: 1.3rem; line-height: 1; cursor: pointer; }
+@media (min-width: 760px) { .qt-row { grid-template-columns: 2.2fr 1fr 1fr 1.2fr 40px; grid-template-areas: "d q u p x"; align-items: end; } }
+.qt-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.qt-paste-box { margin: 10px 0; }
+.qt-paste-box summary { cursor: pointer; font-weight: 650; }
+.qt-msg { font-weight: 600; min-height: 1.2em; }
+.qt-result { border-top: 1px solid var(--line); padding-top: 6px; }
+.qt-result h2:focus { outline: none; }
+.qt-verdict { border-radius: 16px; padding: 12px 16px; border: 1px solid var(--line); background: var(--surface); }
+.qt-band { font-weight: 800; font-size: 1.15rem; margin: 0 0 4px; }
+.qt-lines { list-style: none; padding: 0; display: grid; gap: 8px; }
+.qt-lines li { border: 1px solid var(--line); border-left-width: 5px; border-radius: 12px; padding: 8px 12px; background: var(--paper); }
+.qt-lines p { margin: 2px 0; }
+.qt-line-h { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; justify-content: space-between; }
+.qt-tag { font-size: .8rem; font-weight: 700; white-space: nowrap; }
+.qt-ok { border-left-color: var(--leaf) !important; }
+.qt-high { border-left-color: var(--warn) !important; }
+.qt-low { border-left-color: var(--marigold) !important; }
+.qt-none { border-left-color: var(--line-strong) !important; }
+.qt-verdict.qt-ok, .qt-verdict.qt-high, .qt-verdict.qt-low, .qt-verdict.qt-none { border-left-width: 6px; }
+.qt-high .qt-tag { color: var(--warn); }
+.rates-table.mi-table { min-width: 0; font-size: .86rem; }
+.rates-table.mi-table th, .rates-table.mi-table td { white-space: normal; padding: 9px 8px; vertical-align: top; }
+.rates-table.mi-table td.num { white-space: nowrap; }
+.rates-table.mi-table th:first-child, .rates-table.mi-table td:first-child { padding-left: 12px; }
+@media (max-width: 420px) { .rates-table.mi-table { font-size: .8rem; } .rates-table.mi-table th, .rates-table.mi-table td { padding: 8px 5px; } }

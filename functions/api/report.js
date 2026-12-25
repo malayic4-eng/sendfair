@@ -18,6 +18,8 @@ export async function onRequestPost(context) {
 
   let body;
   try { body = await context.request.json(); } catch { return json({ error: "Send the report as JSON." }, 400); }
+  // A hidden field people never see: a form filled in by a bot gets a polite answer and nothing is saved.
+  if (body.website) return json({ ok: true, pending: false });
   const route = String(body.route || ""), provider = String(body.provider || ""), bucket = String(body.bucket || "");
 
   let data;
