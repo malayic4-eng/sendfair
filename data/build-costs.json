@@ -2674,13 +2674,17 @@
    "permits": [
     {
      "key": "planFee",
-     "label": "Harare building plan approval",
-     "method": "flat",
+     "label": "Harare building plan fee",
+     "method": "perM2",
      "guide": true,
-     "amount": 200,
-     "qtyLabel": "One approval. The town clerk's stated fee for a single-storey house in a low-density area. The statement was not split by floor area, so every size on this page uses US$200. A two-storey house was not given a separate fee.",
-     "source": "City of Harare, Schedule 25A, as stated by the town clerk: US$200 for a single-storey house in a low-density area, reduced from an earlier higher charge.",
-     "url": "https://www.propertybook.co.zw/blog/harare-slashes-building-plan-approval-fee"
+     "perFootprint": true,
+     "rate": 1.6,
+     "rateTwoStorey": 2.4,
+     "minimum": 160,
+     "vat": 0.15,
+     "qtyLabel": "The City of Harare 2026 tariff notice charges 1% of the estimated cost, with a low-density house costed at no less than US$160 a square metre of plinth area on one floor and US$240 on two, a minimum charge of US$160, and 15% VAT. The notice calls these proposed tariffs, and a May 2026 government reform said plan fees would be capped, which has not been published. Stage inspections are extra.",
+     "source": "City of Harare 2026 Budget Tariffs (notice under section 219 of the Urban Councils Act): ordinary residential houses 1% of the estimated cost; minimum cost US$160 a square metre for a low-density single-storey house and US$240 for double-storey; minimum charge US$160; VAT at 15%.",
+     "url": "https://www.hararecity.co.zw/resources/download/380"
     }
    ]
   },
@@ -2792,31 +2796,15 @@
    "permits": [
     {
      "key": "planFee",
-     "label": "Licence insurance deposit",
-     "method": "perM2",
-     "qtyLabel": "Building Law article 45 requires a deposit of 0.2% of the licensed works. Decree 773 of 2025 sets the deemed cost a square metre. The governor's own issuing fee is capped by the law and is not added, because the current governor's decision was not in this check. The deposit is held against demolition and correction.",
-     "url": "https://blogs.realestate.gov.eg/news/minister-of-housing-issues-decision-on-estimating-the-average-cost-of-constructing-a-square-meter-of-buildings/",
-     "options": [
-      {
-       "id": "city",
-       "name": "Cairo, Giza and Alexandria",
-       "rate": 2.8,
-       "default": true,
-       "source": "0.2% of EGP 1,400 a square metre, Decree 773 of 2025 for Cairo, Giza and Alexandria. That is EGP 2.80 a square metre."
-      },
-      {
-       "id": "town",
-       "name": "Other towns",
-       "rate": 1.6,
-       "source": "0.2% of EGP 800 a square metre, Decree 773 of 2025 for towns in the other governorates. That is EGP 1.60 a square metre."
-      },
-      {
-       "id": "village",
-       "name": "Village",
-       "rate": 0.6,
-       "source": "0.2% of EGP 300 a square metre, Decree 773 of 2025 for villages. That is EGP 0.60 a square metre."
-      }
-     ]
+     "label": "Building licence deposit and fees",
+     "method": "percent",
+     "guide": true,
+     "rate": 0.002,
+     "extra": 20,
+     "perStorey": 200,
+     "qtyLabel": "A deposit of 0.2% of the value of the works (Building Law 119 of 2008, Article 45), using this page's own total before the permit as that value, plus a EGP 20 inspection fee and a EGP 200 issuing fee for each floor from Cairo Governorate's 2017 list. The issuing fee may have risen since 2017 within the legal cap, so treat it as a guide.",
+     "source": "Building Law 119 of 2008, Article 45: a deposit of 0.2% of the value of the works, and issuing fees set by the governor, each capped at EGP 1,000 rising 3% a year. Cairo Governorate services guide (Decision 2841 of 2017): inspection EGP 20, issuing EGP 200 a floor.",
+     "url": "https://eg.andersen.com/wp-content/uploads/2026/08/Law-No.-119-of-2008.pdf"
     }
    ],
    "why": "Heirstone's 2026 city note: a 50kg bag of cement was about US$4.13 in Egypt in 2025, the lowest of the ten cities it compared."
@@ -2981,33 +2969,24 @@
    "permits": [
     {
      "key": "planFee",
-     "label": "Municipal building permit",
-     "method": "flat",
-     "guide": true,
-     "qtyLabel": "One villa permit. Architect's fees are legally required and are not in this line.",
-     "url": "https://buildmarrakech.com/blog/building-permits-morocco/",
+     "label": "Construction tax for the building permit",
+     "method": "perM2",
+     "minimum": 1000,
+     "qtyLabel": "Law 47-06 on local taxation, Article 54: MAD 20 to 30 a square metre of covered floor for a single family house, at least MAD 1,000, paid once when the permit is issued. Each commune sets its rate within that range. Architect's fees are not in this line.",
+     "url": "https://adala.justice.gov.ma/api/uploads/2026/07/27/Dahir%20n%C2%B0%201-07-195%20portant%20promulgation%20de%20la%20loi%20n%C2%B0%2047-06%20relative%20%C3%A0%20la%20fiscalit%C3%A9%20des%20collectivit%C3%A9s%20locales-1785161433649.pdf",
      "options": [
       {
        "id": "low",
-       "name": "Lower reported fee",
-       "amount": 5000,
-       "guide": true,
-       "source": "Bottom of a 2025 reported range of MAD 5,000–25,000 for a municipal villa permit in Marrakech. Communes differ."
-      },
-      {
-       "id": "mid",
-       "name": "Middle of the reported range",
-       "amount": 15000,
-       "guide": true,
-       "default": true,
-       "source": "Middle of a 2025 reported range of MAD 5,000–25,000 for a municipal villa permit. Communes differ. Architect's fees are not included."
+       "name": "Lowest rate the law allows",
+       "rate": 20,
+       "source": "Law 47-06, Article 54, consolidated to 3 July 2025 (Ministry of Justice, Adala portal): MAD 20 a square metre of covered floor, the bottom of the range for individual dwellings, at least MAD 1,000."
       },
       {
        "id": "high",
-       "name": "Upper reported fee",
-       "amount": 25000,
-       "guide": true,
-       "source": "Top of a 2025 reported range of MAD 5,000–25,000 for a municipal villa permit in Marrakech."
+       "name": "Highest rate the law allows",
+       "rate": 30,
+       "default": true,
+       "source": "Law 47-06, Article 54, consolidated to 3 July 2025 (Ministry of Justice, Adala portal): MAD 30 a square metre of covered floor, the top of the range for individual dwellings, at least MAD 1,000."
       }
      ]
     }
@@ -3143,21 +3122,22 @@
      "key": "planFee",
      "label": "Authorisation to build",
      "method": "flat",
-     "qtyLabel": "The ministry's urbanism tax plus the fiscal stamp. A commune may add a charge that was not on this list.",
-     "url": "https://www.urbanisme.gouv.sn/services-aux-usagers/demande-dune-autorisation-de-construire",
+     "guide": true,
+     "qtyLabel": "Urbanism tax plus one fiscal stamp. No official fee schedule could be opened, so this follows a public procedure guide. A commune may add a charge that is not on it.",
+     "url": "https://www.au-senegal.com/demander-une-autorisation-de-construire,13678.html?lang=fr",
      "options": [
       {
        "id": "low",
        "name": "Lower urbanism tax plus stamp",
-       "amount": 11000,
-       "source": "Ministry of Urban Renewal: urbanism tax at the bottom of XOF 1,000–5,000, plus a fiscal stamp of XOF 10,000."
+       "amount": 2000,
+       "source": "Au Sénégal procedure page (updated March 2024, citing the government's Sénégal Services portal): urbanism tax XOF 1,000, the bottom of XOF 1,000–5,000 depending on the locality, plus a XOF 1,000 fiscal stamp."
       },
       {
        "id": "high",
        "name": "Upper urbanism tax plus stamp",
-       "amount": 15000,
+       "amount": 6000,
        "default": true,
-       "source": "Ministry of Urban Renewal: urbanism tax at the top of XOF 1,000–5,000, plus a fiscal stamp of XOF 10,000."
+       "source": "Au Sénégal procedure page (updated March 2024, citing the government's Sénégal Services portal): urbanism tax XOF 5,000, the top of XOF 1,000–5,000 depending on the locality, plus a XOF 1,000 fiscal stamp."
       }
      ]
     }
@@ -3340,12 +3320,13 @@
    "permits": [
     {
      "key": "planFee",
-     "label": "Bamako building permit",
+     "label": "Bamako building permit (estimate)",
      "method": "flat",
      "amount": 10250,
-     "qtyLabel": "One file fee and the stamp on the application. A September 2026 ordinance caps the home authorisation tax at XOF 10,000.",
-     "source": "Bamako town hall: file fee XOF 10,000 plus a XOF 250 stamp on the application. Checked from the city portal on 17 October 2026.",
-     "url": "https://www.ibamako.com/en/demarches/building-permit-bamako/"
+     "qtyLabel": "Estimate. No official fee schedule for Bamako could be found, so this uses a private guide's figures: a file fee that it says varies between town halls, and the stamp on the application. Ask the town hall for the current fee.",
+     "source": "iBamako, a private guide and not a government office (checked 17 October 2026): file fee XOF 10,000, varying between town halls, plus a XOF 250 stamp. Not confirmed by an official source.",
+     "url": "https://www.ibamako.com/en/demarches/building-permit-bamako/",
+     "guide": true
     }
    ]
   },
@@ -3454,11 +3435,10 @@
      "method": "percent",
      "guide": true,
      "rate": 0.01,
-     "minimum": 25000,
-     "extra": 10000,
-     "qtyLabel": "Yaoundé 1 charges 1% of the estimated works, and at least XAF 25,000, plus a planning certificate of XAF 10,000. This page uses its own total before the permit as that estimate. Douala's own tariff was not in this check.",
-     "source": "Yaoundé 1st town hall: a building permit for work over 40 m² is 1% of the estimated cost of the works, minimum XAF 25,000. A planning certificate is XAF 10,000.",
-     "url": "https://www.mairie-yde1.cm/en/services/urbanisme-construction"
+     "extra": 47400,
+     "qtyLabel": "1% of the cost of the construction, using this page's own total before the permit as that cost, plus XAF 1,500 in stamps for the planning certificate and XAF 45,900 of small charges on the eRegulations listing (stamps, sanitation, the form, the plans and a land fee). That listing is undated. Other towns set their own rates.",
+     "source": "City of Yaoundé guide to planning documents: the permit is 1% of the total cost of the construction, and the planning certificate file takes XAF 1,500 in stamps. eRegulations Yaoundé (undated): XAF 45,900 of other charges before the 1%.",
+     "url": "https://yaounde.cm/wp-content/uploads/2023/06/procedure_acte_urbanisme.pdf"
     }
    ],
    "why": "Heirstone's 2026 note: Douala has no current published whole-house rate, only a national or regional average. This receipt is the check."
@@ -4245,12 +4225,12 @@
    "permits": [
     {
      "key": "planFee",
-     "label": "Kinshasa building permit",
+     "label": "Kinshasa building permit (estimate)",
      "method": "usdPerM2",
      "guide": true,
      "rate": 1.8,
-     "qtyLabel": "Residential buildings of at most two floors are assessed by the province at USD 1.80 a square metre.",
-     "source": "Agence Nationale pour la Promotion des Investissements: a residential building of at most two floors costs USD 1.80 a square metre. Shown here in francs at the mid-market rate.",
+     "qtyLabel": "Estimate. The building tax rate is set by an interministerial order that could not be opened, and no official per-metre table was found. This uses the investment agency's figure of USD 1.80 a square metre for a house of at most two floors, which could not be rechecked on 25 December 2026. The official charge depends on the type of building and where it is.",
+     "source": "Agence Nationale pour la Promotion des Investissements (ANAPI) page: USD 1.80 a square metre for a residential building of at most two floors. The page could not be opened on 25 December 2026, so this is not confirmed. Shown in francs at the mid-market rate.",
      "url": "https://www.dev.investindrc.cd/en/Permis-de-construire"
     }
    ],
@@ -4333,7 +4313,7 @@
      "key": "planFee",
      "label": "Construction permit",
      "method": "band",
-     "qtyLabel": "Rwanda Revenue Authority fee on built-up floor area. A Kigali occupation permit is free, and a fence authorisation is exempt.",
+     "qtyLabel": "Rwanda Revenue Authority fee on built-up floor area. A fence authorisation is exempt.",
      "source": "Rwanda Revenue Authority: building permit FRW 20,000 up to 100 m², FRW 100,000 from 101 to 200 m², FRW 150,000 from 201 to 500 m², and FRW 200,000 above 500 m².",
      "url": "https://www.rra.gov.rw/en/domestic-tax-services/local-government-taxes/other-fees",
      "steps": [
