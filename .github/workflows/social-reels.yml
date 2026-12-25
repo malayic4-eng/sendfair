@@ -6,7 +6,13 @@ on:
     # These runs only prepare the Reel: Instagram's container is handed to the Worker, which publishes
     # it at 19:30:00 (scripts/social-slot.mjs, functions/social/slot.js). Four tries from 12:10 Nairobi,
     # because GitHub starts scheduled runs late (3–6.5 h seen) or drops them; the first one does the work.
-    - cron: "10 9,11,13,15 * * *"
+    # More tries (owner, 25 Dec 2026): GitHub skipped 3 of the 4 tries on 23 and 24 Dec and started
+    # the last one over an hour late (its hourly rates job ran 8 of 48 times on 24 Dec), so Facebook
+    # missed its scheduler. Now a try every 20 minutes from 12:00 to about 19:10 Nairobi; the check job
+    # stops in seconds once the day is set. Not earlier: a run before noon Nairobi counts as the
+    # previous evening's (postDate) and would post a missed day's post late.
+    - cron: "*/20 9-15 * * *"
+    - cron: "0,20 16 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
