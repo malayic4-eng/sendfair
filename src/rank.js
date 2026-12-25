@@ -354,7 +354,7 @@
     var top = !x.stale && x.pos === 1 && c.rows.length > 1;
     var pid = "sf-more-" + x.p.id + (x.q.variant ? "-" + String(x.q.variant).toLowerCase().replace(/[^a-z0-9]+/g, "-") : "");
     var open = !!(c.open && c.open[pid]);
-    var costTxt = x.cost == null ? "" : (x.cost <= 0 ? "Above the mid-market rate — please check" : fixed(x.cost * 100, 1) + "% cost vs mid-market");
+    var costTxt = x.cost == null ? "" : (x.cost <= 0 ? "Better than the mid-market rate today" : fixed(x.cost * 100, 1) + "% cost vs mid-market");
     var how = (x.q.payout || []).map(function (m) { return SHORT[m]; }).join(", ");
     var checked = x.q.checkedAt ? "checked " + (c.timeStyle === "absolute" ? absTime(x.q.checkedAt) : ago(x.q.checkedAt, c.now)) : "";
     var rep = c.reports && c.reports[x.p.id];
@@ -471,12 +471,15 @@
       html += '<div class="results"><div class="results-head" aria-hidden="true"><span></span><span>Service</span><span>' + (c.target ? "You pay" : "They get") + '</span><span></span></div>' + rows + "</div>";
       html += amountNote(c);
       if (warn) html += '<p class="refwarn">' + esc(warn) + "</p>";
+      var reg = REGISTER[c.s.id];
+      // One short line stays in view: what the order is based on and that commissions don't change it.
+      // The rest of the small print folds into "How this ranking works" (lean pass, Dec 2026).
+      html += '<p class="disclose rank-basis">' + (c.target ? "Ranked by the least you pay for " + esc(money(c.target, c.r.currency)) + " to arrive" : "Ranked by the amount that arrives") +
+        ". Some providers pay us a commission when you sign up; it never changes the order. <a href=\"" + esc(c.disclosureHref) + '">How we make money</a></p>';
+      html += '<details class="rank-more"><summary>How this ranking works</summary>';
       if (c.rows.some(function (x) { return isAuto(x.q); })) html += '<p class="note">"(auto)" rows are refreshed automatically from Wise\'s comparison data or the provider\'s own website. Payout options on those rows may be incomplete.</p>';
       if (c.rows.some(function (x) { return x.tied; })) html += '<p class="note tie-note">"=" means tied: the same amount arrives. Tied services are listed with the lower fee first.</p>';
-      var reg = REGISTER[c.s.id];
-      html += '<div class="below"><p class="disclose">' + (c.target ? "Ranked by the least you pay for " + esc(money(c.target, c.r.currency)) + " to arrive" : "Ranked by the amount that arrives") +
-        (c.promo ? ", using first-transfer rates where the provider publishes one" : ", using standard rates" + (c.hasPromo === false ? "" : " (turn on first-transfer offers above if you are new)")) +
-        '. Some providers pay us a commission when you sign up; it never changes the order. <a href="' + esc(c.disclosureHref) + '">How we make money</a></p>' +
+      html += '<div class="below"><p class="disclose">' + (c.promo ? "Prices use first-transfer rates where the provider publishes one." : "Prices use standard rates" + (c.hasPromo === false ? "." : " (turn on first-transfer offers above if you are new).")) + "</p>" +
         (reg ? '<p class="disclose">Before you send, check the service is licensed ' + (reg[2] || "on") + ' <a href="' + reg[1] + '" target="_blank" rel="noopener">' + reg[0] + "</a>.</p>" : "") +
         (notes.length ? '<ol class="notes">' + notes.map(function (n, k) { return '<li id="sf-fn-' + (k + 1) + '"><strong>' + esc(n.who) + ":</strong> " + esc(n.text) + "</li>"; }).join("") + "</ol>" : "") + "</div>";
     } else if (c.payout && c.payout !== "all" && c.anyQuotes) {
@@ -517,6 +520,7 @@
       html += '<p class="note pending-note">These services also send on this route. We have no checked price for them today: ' +
         c.pending.map(function (p) { return '<a href="' + esc(c.hrefFor(p, c.key)) + '" target="_blank" rel="sponsored nofollow noopener">' + esc(p.name) + "</a>"; }).join(DOT) + ".</p>";
     }
+    if (c.rows.length) html += "</details>";
     return html;
   }
 

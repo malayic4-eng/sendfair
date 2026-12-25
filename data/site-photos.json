@@ -1,5 +1,5 @@
 {
- "note": "Website photos (Unsplash License: free for commercial use, no attribution required; we credit Unsplash anyway). Every photo is 3,900 px or more on its long side and comes from data/social/photos.json. The Worker serves them from /img/<id>-<shape>-<width>.webp (src/site-photos.mjs), so visitors only ever load sendfair.africa. Mali has no landscape photo yet, so its pages show none.",
+ "note": "Website photos (Unsplash License: free for commercial use, no attribution required; we credit Unsplash anyway). Every photo is 3,900 px or more on its long side and comes from data/social/photos.json, except the four homepage step photos under \"steps\" (picked 25 Dec 2026). The Worker serves them from /img/<id>-<shape>-<width>.webp (src/site-photos.mjs), so visitors only ever load sendfair.africa. Mali has no landscape photo yet, so its pages show none.",
  "photos": {
   "EMjpo0YjHPw": {
    "src": "https://images.unsplash.com/photo-1765475467677-579353b25ce0",
@@ -160,6 +160,26 @@
    "src": "https://images.unsplash.com/photo-1552937075-967cf58b74a4",
    "page": "https://unsplash.com/photos/f0RvpwF-iXE",
    "size": "6000x4000"
+  },
+  "JjvZk9F-8Wg": {
+   "src": "https://images.unsplash.com/photo-1787672358536-6703430a7295",
+   "page": "https://unsplash.com/photos/JjvZk9F-8Wg",
+   "size": "6602x3624"
+  },
+  "xNrgAAIn85g": {
+   "src": "https://images.unsplash.com/photo-1787672357769-afd1d39e0eee",
+   "page": "https://unsplash.com/photos/xNrgAAIn85g",
+   "size": "6199x3447"
+  },
+  "rIQ9A6_BamY": {
+   "src": "https://images.unsplash.com/photo-1673905106341-94bfaf2a1916",
+   "page": "https://unsplash.com/photos/rIQ9A6_BamY",
+   "size": "5328x3999"
+  },
+  "A093ajsVSjc": {
+   "src": "https://images.unsplash.com/photo-1737746036911-75ca45c480ad",
+   "page": "https://unsplash.com/photos/A093ajsVSjc",
+   "size": "4032x3024"
   }
  },
  "countries": {
@@ -363,5 +383,23 @@
   "uganda",
   "southafrica",
   "zimbabwe"
- ]
+ ],
+ "steps": {
+  "house": {
+   "id": "JjvZk9F-8Wg",
+   "alt": "A finished single-storey brick house with a tiled roof and solar panels"
+  },
+  "build": {
+   "id": "xNrgAAIn85g",
+   "alt": "Builders at a house going up, with brick walls and red soil"
+  },
+  "money": {
+   "id": "rIQ9A6_BamY",
+   "alt": "Coins from across Africa"
+  },
+  "fly": {
+   "id": "A093ajsVSjc",
+   "alt": "An aeroplane wing at sunset"
+  }
+ }
 }
