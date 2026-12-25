@@ -1181,7 +1181,7 @@ function houseHero(prefix, strip) {
   const d0 = data[def];
   const preview = (d0.p && d0.p[defH]) || [];
   return `<section class="hero house-hero"><div class="wrap hero-grid">
-<div class="hero-copy"><h1>What will it cost to build your house back home?</h1><p class="lede">SendFair is a free, independent helper for building back home from abroad: price the house line by line, send the money where more of it arrives, and find the flight home.</p>${strip}${chapterPhoto("house", "hero-photo")}</div>
+<div class="hero-copy"><p class="hero-kicker">For Africans living abroad</p><h1 class="h1-three"><span>Build back home.</span> <span>Send money home.</span> <span>Fly home.</span></h1><p class="lede">See what your house should really cost, send money so more of it reaches your family, and find a flight home.</p>${strip}${chapterPhoto("house", "hero-photo")}</div>
 <div class="hero-side"><div class="quick-house" id="sf-qh">
 <label for="sf-qh-country">Where are you building?</label>
 <select id="sf-qh-country">${list.map((id) => `<option value="${id}"${id === def ? " selected" : ""}>${esc(data[id].n)}</option>`).join("")}${thin.length ? `<optgroup label="Fewer local prices so far">${thin.map((id) => `<option value="${id}">${esc(data[id].n)}</option>`).join("")}</optgroup>` : ""}</select>
@@ -1225,7 +1225,7 @@ ${anyThin ? `<p class="note">* Fewer local prices so far: part of this total use
 // The story in three steps, under the homepage headline: an icon, a number and a short line each.
 // Each step links to its section further down the page.
 function storySteps() {
-  const steps = [["#sf-qh", "Price the house", "Every cost line, in local money", ICON_HOUSE, "house"], ["#send-money", "Send the money", "The service that delivers the most", ICON_SEND, "money"], ["#fly-home", "Fly home", "See it built, receipt in hand", ICON_PLANE, "fly"]];
+  const steps = [["#sf-qh", "Price the house", "Every cost line, in local money", ICON_HOUSE, "house"], ["#send-money", "Compare transfers", "The service that delivers the most", ICON_SEND, "money"], ["#fly-home", "Find flights", "See it built, receipt in hand", ICON_PLANE, "fly"]];
   const thumb = (k, icon) => { const c = stepPhoto(k); return c ? `<span class="j-icon j-photo">${imgTag(c.id, "card", { alt: "", sizes: "48px" })}</span>` : `<span class="j-icon">${icon}</span>`; };
   return `<ol class="journey journey-mini" aria-label="Building back home in three steps">${steps.map(([href, name, sub, icon, k], i) => `<li><a href="${href}">${thumb(k, icon)}<span class="j-txt"><strong><span class="j-n">${i + 1}.</span> ${name}</strong></span></a></li>`).join("")}</ol>`;
 }
@@ -1246,7 +1246,7 @@ function flyHome(prefix) {
     ? "Some flight links are affiliate links: if you book, we may earn a commission at no extra cost to you. It never changes the advice."
     : "Flight links open the search sites directly. SendFair earns nothing from them.";
   return `<section class="block chapter" id="fly-home"><div class="wrap ch-grid">
-<div class="ch-intro"><span class="ch-n" aria-hidden="true">3</span><p class="story-kicker">Step 3</p><h2>Fly home to see it built</h2><p class="lede">When the walls are up, go and see them. Search flights to the airport nearest your build.</p>
+<div class="ch-intro"><span class="ch-n" aria-hidden="true">3</span><p class="story-kicker">Step 3</p><h2>Find flights home</h2><p class="lede">Visit the family or see the walls go up. Search flights to the airport nearest your build.</p>
 <p class="note">${esc(disclosure)}</p>${chapterPhoto("fly")}</div>
 <div class="ch-tool">${flightForm(prefix, r0, { origin: orig.uk || "", dest: dest[r0.id] || "" }, { shortNote: true })}</div>
 <script>(function(){var D=${JSON.stringify(dest).replace(/</g, "\\u003c")},O=${JSON.stringify(orig).replace(/</g, "\\u003c")},P=${JSON.stringify(fly).replace(/</g, "\\u003c")};
@@ -3364,7 +3364,7 @@ const homeProof = quotedProviders > 1
 const yourRoutesHtml = `<section class="block your-routes" id="sf-your-routes" hidden><div class="wrap"><h2>Your routes</h2><div id="sf-your-routes-list"></div><p class="savings" id="sf-savings" hidden></p></div></section>`;
 const homeCtx = routeContext(S0, R0, "", config.defaultAmounts[S0.currency]);
 const homeFaqs = [
-  ["What does SendFair do?", `SendFair helps Africans abroad build a house back home. It prices a simple house in ${Object.keys(buildCosts.countries).length} African countries, line by line, so a builder's lump-sum quote can be checked against materials, labour and the permit. It also compares money transfer services by the amount that arrives, so more of the money reaches the build.`],
+  ["What does SendFair do?", `SendFair helps Africans abroad build a house back home. It prices a simple house in ${Object.keys(buildCosts.countries).length} African countries, line by line, so a builder's lump-sum quote can be checked against materials, labour and the permit. It also compares money transfer services by the amount that arrives, so more of the money reaches the build. And it opens a flight search for the trip home; you book with the airline or booking site.`],
   ["How much does it cost to build a house back home?", "Pick the country and the size at the top of this page for a first figure. The full receipt then lets you choose the type of roof sheet, windows, doors, tiles, ceiling and paint. Land and the contractor's fee are not included, and every line shows its quantity and its source."],
   ["Does SendFair build the house or send the money?", "No. We do not build houses, and we do not send, hold or exchange money. The house figure is a receipt check, not a contractor's quote. The transfer ranking sends you to the provider to complete the transfer."],
   ["Do commissions change which service ranks first?", "No. The transfer ranking is sorted only by how much your family receives."],
@@ -3372,9 +3372,9 @@ const homeFaqs = [
 ];
 write("index.html", page({
   prefix: "", canonical: "", bodyOnly: PREVIEW, og: "home", rank: false,
-  title: PREVIEW ? config.siteName : `Cost to build a house back home in Africa | ${config.siteName}`,
-  description: `Price a house in ${Object.keys(buildCosts.countries).length} African countries before you send money for it: materials, labour and the permit, line by line. Then compare transfers by what arrives.`,
-  jsonld: [{ "@context": "https://schema.org", "@type": "WebSite", name: config.siteName, alternateName: "SendFair house cost calculator", url: site + "/", description: "SendFair helps Africans abroad build a house back home: it prices a simple house in African countries line by line, and compares money transfers by what arrives." },
+  title: PREVIEW ? config.siteName : `${config.siteName} Africa: Building Costs, Money Transfers & Flights`,
+  description: `Building a house in Africa from abroad? Price it line by line in ${Object.keys(buildCosts.countries).length} countries, compare money transfers by what arrives, and find flights home.`,
+  jsonld: [{ "@context": "https://schema.org", "@type": "WebSite", name: config.siteName, alternateName: "SendFair house cost calculator", url: site + "/", description: "SendFair helps Africans abroad build back home, send money home and fly home: it prices a simple house in African countries line by line, compares money transfers by what arrives, and opens a flight search for the trip home." },
     { "@context": "https://schema.org", "@type": "Organization", name: config.siteName, url: site + "/", logo: `${site}/icon-512.png`, email: config.contactEmail,
       ...(socialProfiles.length ? { sameAs: socialProfiles.map((s) => s.url) } : {}),
       ...(config.legalName || config.businessName ? { legalName: config.legalName || config.businessName } : {}), ...(config.founderName ? { founder: { "@type": "Person", name: config.founderName } } : {}), areaServed: [...corridors.senders, ...corridors.receivers].map((x) => x.iso2) },

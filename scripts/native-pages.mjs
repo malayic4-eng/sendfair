@@ -26,6 +26,10 @@ export function writeNativePages(c) {
     fr: {
       prefixHome: "../", prefixTool: "../../", prefixCountry: "../../../",
       h1: "Combien coûtera la maison au pays ?",
+      kicker: "Pour les Africains vivant à l'étranger",
+      h1Parts: ["Construire au pays.", "Envoyer de l'argent au pays.", "Rentrer au pays."],
+      tagline: "Voyez ce que votre maison devrait vraiment coûter, envoyez l'argent pour qu'il en arrive plus à votre famille, et trouvez un vol pour rentrer.",
+      cardNote: `Prix locaux mis à jour le ${dateIn("fr", BUILD_DATE)}. Le terrain et la marge de l'entrepreneur ne sont pas inclus.`,
       lede: `Chiffrez une maison dans ${countries.length} pays africains avant d'envoyer l'argent : blocs, ciment, toiture, finitions, main-d'œuvre et permis, aux prix locaux mis à jour le ${dateIn("fr", BUILD_DATE)}. Le terrain et la marge de l'entrepreneur ne sont pas inclus.`,
       where: "Où construisez-vous ?", size: "Taille de la maison", go: "Voir chaque ligne",
       thin: "Moins de prix locaux pour l'instant", all: "Toutes les maisons",
@@ -44,7 +48,7 @@ export function writeNativePages(c) {
       calcLede: "Choisissez le pays et la taille. Le total comprend les matériaux, les jours de métier et le permis publié. Le terrain et la marge de l'entrepreneur ne sont pas inclus.",
       sendHub: "Envoyer de l'argent en Afrique",
       sendHubLede: "Comparez ce qui arrive, pays par pays. Les pages de route restent en anglais lorsque la page native n'existe pas encore.",
-      titleHome: "Coût pour construire une maison au pays",
+      titleHome: "Construire, envoyer de l'argent, rentrer au pays",
       titleCalc: "Calculateur du coût d'une maison en Afrique",
       titleSend: "Envoyer de l'argent en Afrique",
       retH: "Continuez votre maison", retGo: "Ouvrir le reçu", retNote: "Revenez quand le constructeur envoie un nouveau devis."
@@ -52,6 +56,10 @@ export function writeNativePages(c) {
     sw: {
       prefixHome: "../", prefixTool: "../../", prefixCountry: "../../../",
       h1: "Itagharimu kiasi gani kujenga nyumba nyumbani?",
+      kicker: "Kwa Waafrika wanaoishi ughaibuni",
+      h1Parts: ["Jenga nyumbani.", "Tuma pesa nyumbani.", "Safiri nyumbani."],
+      tagline: "Ona nyumba yako inapaswa kugharimu kiasi gani hasa, tuma pesa ili zaidi zifike kwa familia yako, na utafute ndege ya kurudi nyumbani.",
+      cardNote: `Bei za mahali zimesasishwa ${dateIn("sw", BUILD_DATE)}. Ardhi na ada ya mkandarasi hazimo.`,
       lede: `Piga bei ya nyumba katika nchi ${countries.length} za Afrika kabla ya kutuma pesa: matofali, saruji, paa, umaliziaji, kazi na kibali, kwa bei za mahali zilizosasishwa ${dateIn("sw", BUILD_DATE)}. Ardhi na ada ya mkandarasi hazimo.`,
       where: "Unajenga wapi?", size: "Ukubwa wa nyumba", go: "Ona kila mstari wa gharama",
       thin: "Bei chache za mahali kwa sasa", all: "Nyumba zote",
@@ -70,7 +78,7 @@ export function writeNativePages(c) {
       calcLede: "Chagua nchi na ukubwa. Jumla ni vifaa, siku za kazi na kibali kilichochapishwa. Ardhi na ada ya mkandarasi hazimo.",
       sendHub: "Tuma pesa Afrika",
       sendHubLede: "Linganisha kinachofika, nchi kwa nchi.",
-      titleHome: "Gharama ya kujenga nyumba nyumbani",
+      titleHome: "Jenga, tuma pesa, safiri nyumbani",
       titleCalc: "Kikokotoo cha gharama ya nyumba Afrika",
       titleSend: "Tuma pesa Afrika",
       retH: "Endelea na nyumba yako", retGo: "Fungua risiti", retNote: "Rudi wakati fundi anapotuma bei mpya."
@@ -78,6 +86,10 @@ export function writeNativePages(c) {
     ar: {
       prefixHome: "../", prefixTool: "../../", prefixCountry: "../../../",
       h1: "كم سيكلف بناء بيتك في الوطن؟",
+      kicker: "للأفارقة المقيمين في الخارج",
+      h1Parts: ["ابنِ في الوطن.", "أرسل المال إلى الوطن.", "سافر إلى الوطن."],
+      tagline: "اعرف كم يجب أن يكلف بيتك فعلاً، وأرسل المال بحيث يصل أكثر منه إلى عائلتك، وابحث عن رحلة إلى الوطن.",
+      cardNote: `أسعار محلية حُدّثت في ${dateIn("ar", BUILD_DATE)}. الأرض وأتعاب المقاول غير مشمولة.`,
       lede: `سعّر بيتاً في ${countries.length} دولة أفريقية قبل أن ترسل المال: الطوب والإسمنت والسقف والتشطيب والعمالة ورخصة البناء، بأسعار محلية حُدّثت في ${dateIn("ar", BUILD_DATE)}. الأرض وأتعاب المقاول غير مشمولة.`,
       where: "أين تبني؟", size: "حجم البيت", go: "اعرض كل بنود التكلفة",
       thin: "أسعار محلية أقل حتى الآن", all: "كل البيوت",
@@ -96,7 +108,7 @@ export function writeNativePages(c) {
       calcLede: "اختر الدولة والحجم. المجموع هو المواد وأيام الحرفة والرخصة المنشورة. الأرض وأتعاب المقاول غير مشمولة.",
       sendHub: "أرسل مالاً إلى أفريقيا",
       sendHubLede: "قارن ما يصل، دولة بدولة.",
-      titleHome: "تكلفة بناء بيت في الوطن",
+      titleHome: "تكلفة البناء وتحويل المال ورحلات العودة إلى الوطن",
       titleCalc: "حاسبة تكلفة بناء بيت في أفريقيا",
       titleSend: "أرسل مالاً إلى أفريقيا",
       retH: "تابع بيتك", retGo: "افتح القائمة", retNote: "عد عندما يرسل البنّاء عرضاً جديداً."
@@ -150,13 +162,14 @@ export function writeNativePages(c) {
       title: `${L.titleHome} · ${config.siteName}`,
       description: L.lede,
       body: `<section class="hero house-hero"><div class="wrap hero-grid">
-<div class="hero-copy"><h1>${esc(L.h1)}</h1><p class="lede">${esc(L.lede)}</p></div>
+<div class="hero-copy"><p class="hero-kicker">${esc(L.kicker)}</p><h1 class="h1-three">${L.h1Parts.map((x) => `<span>${esc(x)}</span>`).join(" ")}</h1><p class="lede">${esc(L.tagline)}</p></div>
 <div class="hero-side"><div class="quick-house" id="sf-qh">
 <label for="sf-qh-country">${esc(L.where)}</label>
 <select id="sf-qh-country">${options}</select>
 <div class="size-picks" id="sf-qh-size" role="group" aria-label="${esc(L.size)}">${houses.map((h, i) => `<button type="button" data-i="${i}" data-size="${h.id}" aria-pressed="${i === defH}">${h.id}<span>${h.m2} m²</span></button>`).join("")}</div>
 <p class="qh-out" aria-live="polite"><span class="k" id="sf-qh-k">${esc(d0.n)}</span><strong class="num" id="sf-qh-total">${esc(d0.t[defH])}</strong></p>
 <a class="btn" id="sf-qh-go" href="${link(L.prefixHome, `${lang}/cost-to-build/${def}/`)}">${esc(L.go)}</a>
+<p class="qh-more">${esc(L.cardNote)}</p>
 </div>
 <script>(function(){var D=${JSON.stringify(data).replace(/</g, "\\u003c")},R=${JSON.stringify(link(L.prefixHome, `${lang}/cost-to-build/`))},H=${JSON.stringify(houses.map((h) => h.id))};var c=document.getElementById("sf-qh-country"),g=document.getElementById("sf-qh-size"),i=${defH};if(!c||!g)return;try{var mem=JSON.parse(localStorage.getItem("sf-house")||"null");if(mem&&D[mem.country]){c.value=mem.country;if(mem.size>=0&&mem.size<H.length)i=+mem.size;}}catch(e){}
 function draw(){var d=D[c.value];if(!d)return;document.getElementById("sf-qh-total").textContent=d.t[i];document.getElementById("sf-qh-k").textContent=d.n;document.getElementById("sf-qh-go").href=R+c.value+"/"+(H[i]==="3"?"":"?size="+H[i]);try{var prev={};try{prev=JSON.parse(localStorage.getItem("sf-house")||"null")||{};}catch(err){}localStorage.setItem("sf-house",JSON.stringify({country:c.value,size:i,total:d.t[i],name:d.n,seen:prev.seen||Date.now()}));}catch(e){}}
