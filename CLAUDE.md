@@ -36,6 +36,24 @@ on the page.
 
 **Site polish pass (25 Dec 2026).** House receipt lines fold into groups with a total each (src/build-cost.js keeps open groups open across redraws). Route pages keep the ranking, FAQ and amounts table open; the small print sits in "How this ranking works" (src/rank.js) and the how-to, rate history and other routes are folds; src/app.js opens a fold when a #link points into it. The material prices page shows one country at a time with a picker (all show without JS). FR/AR homepages use translated country names and dates and have their own short FAQ (scripts/native-pages.mjs). Homepage step photos live under "steps" in data/site-photos.json (Unsplash). Route pages link the country's main house cost guide first. LICENSE: all rights reserved, Continental Flow Ltd.
 
+**Seven content additions (owner's list, 25 Dec 2026; built in `scripts/data-pages.mjs` unless noted).**
+(1) Building Materials Price Index `/cost-to-build/materials-index/` + monthly issue pages and CSV: six own prices per
+country (cement, steel kg, block, sand, ballast, roofing m²) and the basket for the calculator's 110 m² bungalow,
+from `data/materials-index.json`, written by `scripts/materials-index.mjs` (lib `materials-index-lib.mjs`, test
+`scripts/test-materials-index.mjs`) and `.github/workflows/materials-index.yml` on the 1st for the month before. A
+borrowed/scaled line never counts; a line not rechecked since the last issue shows "not rechecked", never 0%. First
+issue December 2026. (2) The Remittance Cost Index already existed at `/reports/` (automatic monthly). (3) Permit
+guides in `data/guides.json`: Kenya, Lagos, Ghana, Kampala, South Africa, Tanzania, linked from `building-permits`.
+(4) Free quote checker `/cost-to-build/check-your-quote/`: typed or pasted lines run through the Quote Check engine in
+the browser (`src/quote-tool/entry.mjs`, bundled and committed as `src/quote-tool.js` by
+`scripts/bundle-quote-tool.mjs`; `test/quote-tool-bundle.test.mjs` fails if stale; uses window.SFBuild from
+build-cost.js). Nothing typed is sent anywhere. (5) `/cost-to-build/labour-costs/`: mason and labourer day rates (own
+rates only) and whole-house labour, ranked only where all six trades have own rates. (6) `/send-money/delivery-times/`:
+user-reported delivery times across routes from `GET /api/reports?all=1` (counts only, 3+ reports to show), a report
+form with a hidden honeypot field (`website`, also checked in `/api/report`); noindex until reports exist. (7) Money
+guides `plan-the-money-for-a-house-build-from-abroad` and `building-costs-rise-while-you-save` (official KNBS, GSS,
+Stats SA, UBOS figures; Nigeria has no official construction index).
+
 Brand images: `brand/` (HD logo PNG/SVG, YouTube profile, banner, watermark), rendered by `node scripts/brand-assets.mjs`.
 
 ## Tech
