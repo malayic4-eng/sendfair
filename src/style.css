@@ -1027,6 +1027,9 @@ body.home-page section.block { padding-block: 64px; }
 .home-page .house-hero .hero-grid { align-items: start; gap: 22px 48px; }
 .home-page .house-hero h1 { color: #fff; font-size: clamp(2rem, 4.4vw, 3.3rem); line-height: 1.04; letter-spacing: -0.03em; margin: 6px 0 0; }
 .home-page .house-hero .lede { color: var(--on-indigo-muted); font-size: 1.12rem; max-width: 34em; }
+/* Homepage wording (25 Dec 2026): who it is for above the headline, and the three-part headline on three lines. */
+.home-page .hero-kicker { margin: 0; color: #f6b52b; font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.home-page .h1-three span { display: block; }
 .hero-kicker { display: inline-block; margin: 18px 0 0; padding: 5px 12px; border-radius: 999px; background: rgba(246, 181, 43, .16); color: var(--marigold); font: 800 .76rem/1.2 var(--font-body); text-transform: uppercase; letter-spacing: .08em; }
 .hero-facts { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .9rem; font-weight: 650; color: #fff; }
 .hero-facts li { display: inline-flex; align-items: center; gap: 8px; }
