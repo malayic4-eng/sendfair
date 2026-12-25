@@ -1238,3 +1238,10 @@ html[dir="rtl"] .tool-list a::after { right: auto; left: 14px; content: "‹"; }
   .ch-photo img { aspect-ratio: 16 / 7; border-radius: 16px; }
   .ch-photo figcaption { display: none; }
 }
+
+/* "Ask" word beside the Ask SendFair icon: the round button becomes a pill. */
+.ai-btn { width: auto; min-width: 52px; padding: 0 18px 0 14px; gap: 7px; border-radius: 999px; font: 750 1rem/1 var(--font-body); }
+.ai-btn-word { white-space: nowrap; }
+@media (max-width: 600px) {
+  body.home-page .ai-btn { width: auto; min-width: 40px; height: 40px; padding: 0 12px 0 10px; gap: 5px; font-size: .9rem; }
+}
