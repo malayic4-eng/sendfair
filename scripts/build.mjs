@@ -4383,8 +4383,12 @@ function homeGuides(prefix) {
 }
 
 function tagLabel(tag) {
-  const names = { uk: "UK", us: "US" };
-  return names[tag] || tag.charAt(0).toUpperCase() + tag.slice(1);
+  // Country tags show the country's name ("Côte d'Ivoire", not "Ivorycoast"); other tags read as words.
+  const names = { uk: "UK", us: "US", "cfa-franc": "CFA franc" };
+  if (names[tag]) return names[tag];
+  if (receiverById[tag]) return receiverById[tag].name;
+  const t = tag.replace(/-/g, " ");
+  return t.charAt(0).toUpperCase() + t.slice(1);
 }
 function guideLive(article) {
   if (!article || article.status === "draft") return false;
