@@ -1114,3 +1114,5 @@ html[dir="rtl"] .hg-list a::after { right: auto; left: 2px; content: "‹"; }
   .ch-intro > .mm-links, .ch-intro > .note { order: 2; }
   .ch-tool { order: 1; margin: 8px 0; }
 }
+/* Step cards jump to their sections: leave room for the sticky top menu so the step number shows. */
+.home-page .chapter, .home-page #sf-qh, .home-page #guides { scroll-margin-top: 64px; }
