@@ -45,3 +45,11 @@ jobs:
           if [ -n "$failed" ]; then echo "::error::Failed:$failed"; exit 1; fi
       - name: SEO audit (fails on high/critical issues; the report is not committed here)
         run: node scripts/seo-audit.mjs
+      - name: Keep the sample house share pictures (scripts/test-house-card.mjs) for a look
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: house-share-pictures
+          path: dist/og-test-house-*.png
+          if-no-files-found: ignore
+          retention-days: 7

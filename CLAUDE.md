@@ -54,6 +54,8 @@ form with a hidden honeypot field (`website`, also checked in `/api/report`); no
 guides `plan-the-money-for-a-house-build-from-abroad` and `building-costs-rise-while-you-save` (official KNBS, GSS,
 Stats SA, UBOS figures; Nigeria has no official construction index).
 
+**House share pictures and house-cost widget (26 Dec 2026, owner asked for builds that bring more daily visitors).** The build writes `data/house-cards.json` (1–5 bedroom totals per country and published city, pounds/dollars/euros, the three biggest stages, from the same receipt as the size tables). The Worker draws `/og/house.png?c=<id>[&b=1-5][&city=<slug>][&size=story]` (Satori, `src/og-house.mjs` + `houseImage` in `src/og-worker.js`; without `b` it lists all five sizes) and `/og/house.png?plan=<id>` for a saved plan (KV). Country calculators, size pages and city pages use it as their link picture (before: the same home.png everywhere), with a "picture for WhatsApp Status" link; saved plan pages got og tags and a Status picture button. `/embed/house/?c=&b=&theme=` (`src/embed-house.mjs`) is a framable, tracker-free widget (country and size switch inside it), configured on `/embed/` above the rate widget; loads count in KV as `embed:<day>:<host>#house` (`/api/embeds`). Test: `scripts/test-house-card.mjs` (figures vs the pages, handler, and sample pictures in CI, kept as the "house-share-pictures" artifact of the PR check). Never let a card take a figure from the address: totals come from this build or the saved plan only.
+
 Brand images: `brand/` (HD logo PNG/SVG, YouTube profile, banner, watermark), rendered by `node scripts/brand-assets.mjs`.
 
 ## Tech

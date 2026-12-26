@@ -52,6 +52,14 @@ export function planPage({ plan, logo, site, analytics = {} }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>House receipt: ${esc(r.houseName)} in ${esc(r.countryName)} · SendFair</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SendFair">
+<meta property="og:title" content="${esc(`${r.houseName} house in ${r.citySlug ? r.city + ", " : ""}${r.countryName}: ${money(r.total, cur)}`)}">
+<meta property="og:description" content="Itemised house cost: materials, labour and the permit, line by line. Land and the contractor's fee are not included.">
+<meta property="og:url" content="${esc(link)}">
+<meta property="og:image" content="${esc(`${site}/og/house.png?plan=${plan.id}`)}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:Figtree;src:url(/assets/fonts/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
 :root{--ink:#151b45;--muted:#5c6287;--indigo:#1b2470;--marigold:#f6b52b;--line:#e4e6f0;--bg:#f4f5fa}
@@ -103,6 +111,7 @@ footer{color:var(--muted);font-size:.85rem;margin-top:22px;border-top:1px solid 
     <button type="button" id="copy">Copy link</button>
     <a id="wa" href="https://wa.me/?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener">WhatsApp</a>
     <button type="button" class="primary" id="print">Download PDF</button>
+    <a href="${esc(`/og/house.png?plan=${plan.id}&size=story`)}" target="_blank" rel="noopener" download="sendfair-house-${esc(plan.id)}.png">Picture for WhatsApp Status</a>
     <a href="${esc(reprice)}">Re-price at today's prices</a>
   </div>
 </header>
