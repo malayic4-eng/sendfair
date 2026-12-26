@@ -145,24 +145,23 @@ export function keepPreviousQuotes(prevQuotes, freshQuotes) {
 
 async function main() {
   const prevFile = readOpt("data/direct-quotes.json", { quotes: {} });
-  const last = prevFile.updatedAt;
   const quotesFile = read("data/quotes.json");
   const config = read("config.json");
   const allJobs = pickJobs(quotesFile, config.defaultAmounts);
-  const retry = staleJobs(allJobs, prevFile.quotes);
-  const fullDue = process.env.RS_FORCE === "1" || isDue(last);
-  if (!fullDue && !retry.length) {
-    console.log(`Remitly/Sendwave: last reading ${last} is under ${READ_EVERY_H} h old; nothing to do.`);
+  // Only refresh quotes that are missing or due. A quote read in the last READ_EVERY_H hours
+  // is left alone, so the :47 backup run and the hour after a rate-limit do not repeat work.
+  const jobs = process.env.RS_FORCE === "1" ? allJobs : staleJobs(allJobs, prevFile.quotes);
+  if (!jobs.length) {
+    console.log(`Remitly/Sendwave: every saved scrape is under ${READ_EVERY_H} h old; nothing to do.`);
     return;
   }
   const { chromium } = await import("playwright");
   // Same mid-market reference the site shows: the free feed corrected with Wise's own rates.
   const midmarket = readOpt("data/midmarket.json", {});
   try { applyOverrides(midmarket, read("data/mid-overrides.json")); } catch {}
-  // A full read covers every job. Otherwise only retry routes whose last scrape is missing or old,
-  // so a Remitly rate-limit on one corridor is tried again on the next hourly run.
-  const jobs = fullDue ? allJobs : retry;
-  if (!fullDue) console.log(`Remitly/Sendwave: retrying ${jobs.length} route(s) whose last scrape is missing or ${READ_EVERY_H}+ h old.`);
+  console.log(process.env.RS_FORCE === "1"
+    ? `Remitly/Sendwave: forced read of ${jobs.length} route(s).`
+    : `Remitly/Sendwave: reading ${jobs.length} route(s) whose last scrape is missing or ${READ_EVERY_H}+ h old.`);
   const prevOf = (job) => ((quotesFile.quotes || {})[job.route] || []).find((q) => q.provider === job.provider && !isFeed(q));
 
   const browser = await chromium.launch();
