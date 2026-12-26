@@ -663,12 +663,18 @@
       bar.innerHTML = '<div class="wrap"><p>' + consentCopy(gaOn) + ' <a href="' + (root || "") + 'privacy/">' + uiWord("privacy") + '</a></p><div class="consent-actions"><button type="button" data-c="essential">' + uiWord("essential") + '</button><button type="button" class="btn" data-c="all">' + uiWord("accept") + '</button></div></div>';
       (document.body || document.documentElement).appendChild(bar);
       document.body.classList.add("has-consent");
+      // Keep the Ask SendFair button just above the bar (see body.has-consent .ai-btn in style.css).
+      var barHeight = function () { if (bar.isConnected) document.documentElement.style.setProperty("--sf-consent-h", bar.offsetHeight + "px"); };
+      barHeight();
+      window.addEventListener("resize", barHeight);
       bar.addEventListener("click", function (e) {
         var b = e.target.closest("[data-c]"); if (!b) return;
         var choice = b.getAttribute("data-c");
         try { localStorage.setItem("sf-consent", JSON.stringify(choice)); } catch (err) {}
         bar.remove();
         document.body.classList.remove("has-consent");
+        window.removeEventListener("resize", barHeight);
+        document.documentElement.style.removeProperty("--sf-consent-h");
         if (choice === "essential") { stripImpact(); stopAnalytics(); }
         if (choice === "all") {
           if (window.__sfGA && window.gtag) window.gtag("set", { allow_google_signals: true, allow_ad_personalization_signals: true });
