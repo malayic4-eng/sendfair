@@ -128,6 +128,8 @@ try {
     ["nigeria-5-wide", houseModel(cards, { c: "nigeria", b: "5" })],
     ["ivorycoast-3-wide", houseModel(cards, { c: "ivorycoast", b: "3" })],
     ["zimbabwe-sizes-wide", houseModel(cards, { c: "zimbabwe" })],
+    ["uganda-5-story", houseModel(cards, { c: "uganda", b: "5", story: true })],
+    ["drc-5-wide", houseModel(cards, { c: "drc", b: "5" })],
     ["plan-story", planModel(plan, { USD: 1, KES: 130, GBP: 0.78 }, true)]
   ];
   for (const [name, m] of samples) {

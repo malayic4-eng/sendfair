@@ -1495,8 +1495,9 @@ function code(){
   var o=$("eh-country").selectedOptions[0],c=o.value,name=o.textContent,b=$("eh-size").value;
   var theme=$("eh-theme").value==="dark"?"dark":"light",w=clamp($("eh-width").value,240,600,360);
   var src=site+"/embed/house/?c="+c+"&b="+b+"&theme="+theme;
+  var ht=w<320?370:330;
   var page=site+"/cost-to-build/"+c+"/";
-  return {w:w,html:'<div class="sendfair-widget" style="max-width:'+w+'px">\\n<iframe src="'+esc(src)+'" title="'+esc("Cost to build a house in "+name)+'" width="'+w+'" height="330" loading="lazy" style="border:0;width:100%;max-width:'+w+'px;height:330px"></iframe>\\n<p style="margin:4px 0 0;font:12px/1.4 system-ui,sans-serif">House costs by <a '+H+'="'+esc(page)+'">SendFair: cost to build a house in '+esc(name)+'</a></p>\\n</div>'};
+  return {w:w,html:'<div class="sendfair-widget" style="max-width:'+w+'px">\\n<iframe src="'+esc(src)+'" title="'+esc("Cost to build a house in "+name)+'" width="'+w+'" height="'+ht+'" loading="lazy" style="border:0;width:100%;max-width:'+w+'px;height:'+ht+'px"></iframe>\\n<p style="margin:4px 0 0;font:12px/1.4 system-ui,sans-serif">House costs by <a '+H+'="'+esc(page)+'">SendFair: cost to build a house in '+esc(name)+'</a></p>\\n</div>'};
 }
 var t;function draw(){clearTimeout(t);t=setTimeout(function(){var c=code();$("eh-code").value=c.html;var p=$("eh-preview");p.style.maxWidth=c.w+"px";p.innerHTML=c.html;},200)}
 ["eh-country","eh-size","eh-theme","eh-width"].forEach(function(i){$(i).addEventListener("input",draw);$(i).addEventListener("change",draw)});

@@ -76,12 +76,13 @@ select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(-
 .s button{font-weight:600;font-size:12px;line-height:1;font-family:inherit;color:var(--accent);background:var(--chip);border:1px solid transparent;border-radius:999px;padding:7px 9px;cursor:pointer}
 .s button[aria-pressed="true"]{background:var(--accent);color:${dark ? "#111853" : "#fff"}}
 .k{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin:0}
+.h{color:var(--muted);font-size:12px;font-weight:600;margin:0}
 .t{font-size:26px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;margin:2px 0 0;letter-spacing:-.5px}
 .a{color:var(--muted);margin:2px 0 0;font-size:13px}
 .n{color:var(--muted);font-size:11px;margin:10px 0 0}
 .f{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--muted)}
 a.c{display:inline-block;background:var(--accent);color:${dark ? "#111853" : "#fff"};text-decoration:none;font-weight:700;border-radius:999px;padding:7px 12px;font-size:12px;white-space:nowrap}
-@media (max-width:300px){.w{padding:10px 10px 8px}.t{font-size:22px}.f{flex-wrap:wrap}}
+@media (max-width:300px){.w{padding:10px 10px 8px}h1{font-size:14px;margin-bottom:6px}.s{gap:3px;margin:8px 0 10px}.s button{font-size:11px;padding:6px 7px}.t{font-size:22px}.n{margin-top:8px}.f{margin-top:8px;flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -90,7 +91,7 @@ a.c{display:inline-block;background:var(--accent);color:${dark ? "#111853" : "#f
 <label class="k" for="cty">Country</label><br>
 <select id="cty">${opts}</select>
 <div class="s" role="group" aria-label="House size">${sizes}</div>
-<p class="k" id="lbl">${esc(b)}-bedroom bungalow, ${esc(x[1])} m²</p>
+<p class="h" id="lbl">${esc(b)}-bedroom bungalow, ${esc(x[1])} m²</p>
 <p class="t" id="tot">${esc(fmt(x[0], country[1]))}</p>
 <p class="a" id="ab">${ab ? "About " + esc(ab) : ""}</p>
 <p class="n" id="note">Materials, labour and the permit${country[2] ? ", with some guide prices" : ""}. Land and the contractor's fee are not included. Prices checked ${esc(dateLabel(cards.pricesUpdated))}.</p>
