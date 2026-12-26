@@ -29,9 +29,10 @@ import { runPurge } from "../functions/quote-check/orders.js";
 import { renderTestPayPage } from "../functions/quote-check/pay-test-page.mjs";
 import { priceFor } from "../src/quote-check/config.mjs";
 import { sha256 } from "../functions/_lib.js";
-import { resultImage } from "./og-worker.js";
+import { resultImage, houseImage } from "./og-worker.js";
 import { planResponse } from "./plan-worker.js";
 import { embedWidget, embedStats } from "./embed-worker.js";
+import { embedHouse } from "./embed-house.mjs";
 import { json } from "../functions/_lib.js";
 // Social comment reply drafts (admin only; see functions/social/comments-admin.js).
 import * as socialComments from "../functions/social/comments-admin.js";
@@ -296,7 +297,9 @@ export default {
       return go.onRequestGet(context);
     }
     if (path === "/og/result.png" && request.method === "GET") return resultImage(request, env, ctx);
+    if (path === "/og/house.png" && request.method === "GET") return houseImage(request, env, ctx);
     if (path === "/embed/widget" && request.method === "GET") return embedWidget(request, env, ctx);
+    if (path === "/embed/house" && request.method === "GET") return embedHouse(request, env, ctx);
     if (path === "/api/embeds" && request.method === "GET") return embedStats(request, env, reports.safeEqual, json);
     const gone = await goneRedirect(request, env, url, path);
     if (gone) return gone;

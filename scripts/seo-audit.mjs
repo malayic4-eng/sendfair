@@ -17,7 +17,8 @@ const titleMap = new Map();
 const descMap = new Map();
 const linked = new Set();
 
-const skipHref = (h) => !h || /^(https?:|mailto:|tel:|data:|javascript:)/.test(h) || h.startsWith("//") || h.includes("/go/") || /^go\//.test(h) || h.startsWith("/admin/") || h.startsWith("admin/");
+const skipHref = (h) => !h || /^(https?:|mailto:|tel:|data:|javascript:)/.test(h) || h.startsWith("//") || h.includes("/go/") || /^go\//.test(h) || h.startsWith("/admin/") || h.startsWith("admin/") || h.startsWith("/og/house.png?");
+// /og/house.png is drawn by the Worker (src/og-worker.js), so it has no file in dist/.
 const resolve = (file, href) => {
   if (href.startsWith("/")) return path.join(OUT, href.slice(1));
   return path.resolve(path.dirname(file), href);

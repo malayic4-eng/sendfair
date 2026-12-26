@@ -34,11 +34,13 @@ function hostOf(request) {
     return /^[a-z0-9.-]{1,253}$/.test(h) ? h : "";
   } catch { return ""; }
 }
-function countLoad(env, ctx, request) {
+// kind "house" counts the house-cost widget (src/embed-house.mjs) under "<host>#house".
+export function countLoad(env, ctx, request, kind) {
   const kv = env.SENDFAIR_KV;
   const self = new URL(request.url).hostname.replace(/^www\./, "");
-  const host = hostOf(request) || "(no referrer)";
-  if (!kv || host === self) return; // our own /embed/ preview is not an embed
+  const bare = hostOf(request) || "(no referrer)";
+  if (!kv || bare === self) return; // our own /embed/ preview is not an embed
+  const host = kind === "house" ? bare + "#house" : bare;
   const p = pending.get(host) || { n: 0, last: 0 };
   p.n += 1;
   pending.set(host, p);

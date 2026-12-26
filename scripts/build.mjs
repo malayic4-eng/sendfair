@@ -415,11 +415,13 @@ function head({ title, description, canonical, prefix, jsonld = [], noindex = fa
     : `<link rel="preload" href="${prefix}assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${prefix}assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>${FONTS_INLINE.replace(/url\("fonts\//g, `url("${prefix}assets/fonts/`)}</style>`;
-  if (hasOg && !fs.existsSync(path.join(ROOT, "src/og", og + ".png"))) og = "home";
+  // A path such as "/og/house.png?c=kenya&b=3" is a picture drawn by the Worker (src/og-worker.js).
+  const ogPath = typeof og === "string" && og.startsWith("/og/") ? og : "";
+  if (hasOg && !ogPath && !fs.existsSync(path.join(ROOT, "src/og", og + ".png"))) og = "home";
   // home.png shows the house calculator (the homepage since 24 Dec 2026); money pages keep the
   // transfer-comparison picture, so a shared link shows what the page is about.
   if (og === "home" && /^(fr\/)?(send-money-to|send-money|rates|reports|providers|compare|methodology|disclosure|embed|guides\/send-money|send-money-home-for-christmas)\//.test(canonical || "")) og = "money";
-  const ogImg = hasOg ? `<meta property="og:image" content="${site}/og/${og}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">` : `<meta name="twitter:card" content="summary">`;
+  const ogImg = hasOg ? `<meta property="og:image" content="${esc(ogPath ? site + ogPath : `${site}/og/${og}.png`)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">` : `<meta name="twitter:card" content="summary">`;
   description = clip(description, 158);
   return `<title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
@@ -1149,6 +1151,7 @@ function sizeTable(id, prefix) {
 ${rows.map(({ h, e }) => { const href = sizePage(h.id); const name = `${h.id}-bedroom`; return `<tr><td>${href ? `<a href="${href}">${name}</a>` : name}</td><td>${h.m2} m²</td><td class="num">${esc(plain(R.money(e.total, e.currency)))}</td><td class="num">${esc(plain(R.money(e.total / h.m2, e.currency)))}</td><td>${esc(senderLine(e.total, e.currency))}</td></tr>`; }).join("\n")}
 </tbody></table></div>
 ${stageList ? `<p>For the 3-bedroom house, the money goes out in this order:</p><ul class="stage-list">${stageList}</ul>` : ""}
+<p class="share-pic"><a href="/og/house.png?c=${id}&amp;size=story" target="_blank" rel="noopener">Get this table as a picture for WhatsApp Status</a></p>
 </section>`;
 }
 
@@ -1359,6 +1362,7 @@ ${convertedNote(cid)}
   <div><span class="k">Luxury</span><span class="v num">${esc(plain(R.money(lux.total, c.currency)))}</span></div>
   <div><span class="k">Prices updated</span><span class="v">${esc(BUILD_DATE)}</span></div>
 </div>
+<p class="share-pic"><a href="/og/house.png?c=${cid}&amp;b=${house ? house.id : "3"}${city ? `&amp;city=${rel.split("/")[2]}` : ""}&amp;size=story" target="_blank" rel="noopener">Get this total as a picture for WhatsApp Status</a></p>
 ${buildWidget(prefix, cid, "en", { factor, size: house ? house.id : "", city: city ? rel.split("/")[2] : "" })}
 ${sponsorBox(cid, prefix)}
 <h2>The itemised receipt</h2>
@@ -1383,7 +1387,8 @@ ${HOUSE_SIZE_COUNTRIES.includes(cid) ? `<p><a class="btn btn-ghost" href="${link
 <h2>Questions</h2>
 ${faqBlock(faqs)}
 </div></div></section>`;
-  write(rel + "index.html", page({ prefix, canonical: rel, buildPage: true, rank: false, og: "home", title, description, jsonld: [faqLd(faqs), crumbs(trail), appLd(`House calculator for ${where}`, `${site}/${rel}`, `Estimate a simple house in ${where}.`)], body }));
+  const ogHouse = `/og/house.png?c=${cid}${house ? `&b=${house.id}` : "&b=3"}${city ? `&city=${rel.split("/")[2]}` : ""}`;
+  write(rel + "index.html", page({ prefix, canonical: rel, buildPage: true, rank: false, og: ogHouse, title, description, jsonld: [faqLd(faqs), crumbs(trail), appLd(`House calculator for ${where}`, `${site}/${rel}`, `Estimate a simple house in ${where}.`)], body }));
   urls.push(rel);
 }
 function writeRegionPages() {
@@ -1415,16 +1420,37 @@ function writeEmbedPage() {
   if (!routes.length) return;
   const first = routes.find((r) => r.k === "uk-nigeria") || routes[0];
   const faqs = [
-    ["Is the widget free?", "Yes. Copy the code into any page that accepts HTML. Keep the Powered by SendFair line under the widget."],
-    ["Does it track my visitors?", "No. The widget loads no third-party scripts, cookies or trackers. SendFair counts how many times the widget loads on each website, from the browser's referrer, so we know who uses it."],
+    ["Are the widgets free?", "Yes. Copy the code into any page that accepts HTML. Keep the line under the widget that links to SendFair."],
+    ["Where do the house figures come from?", `From the SendFair house calculator: published local prices for cement, steel, blocks, roofing, finishes, trade days and the permit, updated ${BUILD_DATE}, on a standard one-floor bungalow. Land and the contractor's fee are not included. Countries with fewer local prices say so in the widget.`],
+    ["Do they track my visitors?", "No. The widgets load no third-party scripts, cookies or trackers. SendFair counts how many times each widget loads on each website, from the browser's referrer, so we know who uses it."],
     ["How fresh are the rates?", `The widget shows the same ranking as the route page: the three services that deliver the most money home after fees, with the time the prices were checked. It refreshes at least every ${15} minutes.`],
     ["Can I change the route later?", "Yes. Change route, amount or theme in the address inside the code, or make a new code here."]
   ];
   const opts = routes.map((r) => `<option value="${esc(r.k)}" data-def="${r.def}" data-cur="${esc(r.cur)}"${r.k === first.k ? " selected" : ""}>${esc(r.label)}</option>`).join("");
+  const houseIds = Object.keys(buildCosts.countries).sort((x, y) => (HOUSE_CONVERTED.has(x) - HOUSE_CONVERTED.has(y)) || buildCosts.countries[x].name.localeCompare(buildCosts.countries[y].name));
+  const houseOpts = houseIds.map((id) => `<option value="${esc(id)}"${id === "kenya" ? " selected" : ""}>${esc(buildCosts.countries[id].name)}</option>`).join("");
   const body = `<section class="block page"><div class="wrap"><div class="prose wide">
-${crumbNav(prefix, [[config.siteName, ""], ["Rate widget", rel]])}
-<h1>Free money transfer rate widget for your website</h1>
-<p class="lede">Show your readers which services send the most money home today. The widget lists the top three services for a route and amount, after fees, with the time the prices were checked and a link to compare every service. It is free for blogs, associations, churches and community sites.</p>
+${crumbNav(prefix, [[config.siteName, ""], ["Free widgets", rel]])}
+<h1>Free widgets for your website: house costs and money transfer rates</h1>
+<p class="lede">Two free widgets for diaspora blogs, associations, churches, architects and property sites. One shows what a house costs to build back home, by country and size. The other shows which services send the most money home today. Both are free, carry no trackers and update themselves.</p>
+<h2 id="house">House cost widget</h2>
+<p>Shows what a bungalow costs to build in each of 17 African countries, from 1 to 5 bedrooms: materials, labour and the permit, with the total in pounds and dollars. Your readers can switch country and size, and open every line on SendFair.</p>
+<div class="embed-config" id="sf-embed-house">
+  <div class="build-controls">
+    <label>Country <select id="eh-country">${houseOpts}</select></label>
+    <label>House size <select id="eh-size">${["1", "2", "3", "4", "5"].map((n) => `<option value="${n}"${n === "3" ? " selected" : ""}>${n} bedrooms</option>`).join("")}</select></label>
+    <label>Theme <select id="eh-theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <label>Width (px) <input id="eh-width" type="number" min="240" max="600" step="10" value="360" inputmode="numeric"></label>
+  </div>
+  <h3>Preview</h3>
+  <div id="eh-preview" style="max-width:360px"></div>
+  <h3>Your code</h3>
+  <p id="eh-code-help"><label for="eh-code">Paste this code where you want the widget to appear.</label></p>
+  <textarea id="eh-code" aria-describedby="eh-code-help" rows="7" readonly style="width:100%;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace"></textarea>
+  <p><button type="button" class="btn" id="eh-copy">Copy the code</button> <span id="eh-msg" aria-live="polite"></span></p>
+</div>
+<h2 id="rates">Money transfer rate widget</h2>
+<p>Show your readers which services send the most money home today. The widget lists the top three services for a route and amount, after fees, with the time the prices were checked and a link to compare every service. It is free for blogs, associations, churches and community sites.</p>
 <div class="embed-config" id="sf-embed">
   <div class="build-controls">
     <label>Route <select id="em-route">${opts}</select></label>
@@ -1432,9 +1458,9 @@ ${crumbNav(prefix, [[config.siteName, ""], ["Rate widget", rel]])}
     <label>Theme <select id="em-theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
     <label>Width (px) <input id="em-width" type="number" min="240" max="600" step="10" value="360" inputmode="numeric"></label>
   </div>
-  <h2>Preview</h2>
+  <h3>Preview</h3>
   <div id="em-preview" style="max-width:360px"></div>
-  <h2 id="em-code-h">Your code</h2>
+  <h3 id="em-code-h">Your code</h3>
   <p id="em-code-help"><label for="em-code">Paste this code where you want the widget to appear.</label></p>
   <textarea id="em-code" aria-describedby="em-code-help" rows="7" readonly style="width:100%;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace"></textarea>
   <p><button type="button" class="btn" id="em-copy">Copy the code</button> <span id="em-msg" aria-live="polite"></span></p>
@@ -1460,12 +1486,29 @@ $("em-route").addEventListener("change",function(){var o=this.selectedOptions[0]
 $("em-copy").addEventListener("click",function(){var v=$("em-code").value;function ok(){$("em-msg").textContent="Copied."}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(ok).catch(function(){$("em-code").select();document.execCommand("copy");ok()});else{$("em-code").select();document.execCommand("copy");ok()}});
 draw();
+})();</script>
+<script>(function(){
+var site=${JSON.stringify(site)},H="hr"+"ef",$=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function clamp(v,a,b,d){v=Math.round(Number(v));return isFinite(v)&&v>=a&&v<=b?v:d}
+function code(){
+  var o=$("eh-country").selectedOptions[0],c=o.value,name=o.textContent,b=$("eh-size").value;
+  var theme=$("eh-theme").value==="dark"?"dark":"light",w=clamp($("eh-width").value,240,600,360);
+  var src=site+"/embed/house/?c="+c+"&b="+b+"&theme="+theme;
+  var page=site+"/cost-to-build/"+c+"/";
+  return {w:w,html:'<div class="sendfair-widget" style="max-width:'+w+'px">\\n<iframe src="'+esc(src)+'" title="'+esc("Cost to build a house in "+name)+'" width="'+w+'" height="330" loading="lazy" style="border:0;width:100%;max-width:'+w+'px;height:330px"></iframe>\\n<p style="margin:4px 0 0;font:12px/1.4 system-ui,sans-serif">House costs by <a '+H+'="'+esc(page)+'">SendFair: cost to build a house in '+esc(name)+'</a></p>\\n</div>'};
+}
+var t;function draw(){clearTimeout(t);t=setTimeout(function(){var c=code();$("eh-code").value=c.html;var p=$("eh-preview");p.style.maxWidth=c.w+"px";p.innerHTML=c.html;},200)}
+["eh-country","eh-size","eh-theme","eh-width"].forEach(function(i){$(i).addEventListener("input",draw);$(i).addEventListener("change",draw)});
+$("eh-copy").addEventListener("click",function(){var v=$("eh-code").value;function ok(){$("eh-msg").textContent="Copied."}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(ok).catch(function(){$("eh-code").select();document.execCommand("copy");ok()});else{$("eh-code").select();document.execCommand("copy");ok()}});
+draw();
 })();</script>`;
   write(rel + "index.html", page({
     prefix, canonical: rel, rank: false, og: "home",
-    title: `Free money transfer rate widget for your website · ${config.siteName}`,
-    description: "A free widget that shows the three services sending the most money home today, after fees, for diaspora blogs, associations and churches. No trackers.",
-    jsonld: [faqLd(faqs), crumbs([[config.siteName, ""], ["Rate widget", rel]])],
+    title: `Free house cost and money transfer widgets for your website · ${config.siteName}`,
+    description: "Free widgets for diaspora sites: what a house costs to build in 17 African countries, and the services sending the most money home today. No trackers.",
+    jsonld: [faqLd(faqs), crumbs([[config.siteName, ""], ["Free widgets", rel]])],
     body
   }));
   urls.push(rel);
@@ -2463,7 +2506,7 @@ ${faqBlock(faqs)}
       ? [{ lang: "en", href: `${site}/${rel}` }, { lang: "fr", href: `${site}/fr/${rel}` }, { lang: "x-default", href: `${site}/${rel}` }]
       : [];
     write(rel + "index.html", page({
-      prefix: "../../", canonical: rel, buildPage: true, rank: false, og: "home", alternates: alts,
+      prefix: "../../", canonical: rel, buildPage: true, rank: false, og: `/og/house.png?c=${id}`, alternates: alts,
       title: fitTitle([`Cost to build a house in ${c.name} (${new Date(NOW).getUTCFullYear()}): calculator`, `Cost to build a house in ${c.name} (${new Date(NOW).getUTCFullYear()})`], 50) + ` · ${config.siteName}`,
       description: (() => {
         const est = BC.estimate(buildCosts, id, 110, 1, midmarket.rates || {});
@@ -3344,6 +3387,30 @@ fs.copyFileSync(flightPlacesFile, path.join(OUT, "data/flight-places.json"));
 // Published city factors only (null = not published), for saved plans priced by the Worker.
 write("data/regional-factors.json", JSON.stringify({ countries: Object.fromEntries(Object.entries(regionalFactors.countries || {}).map(([cid, rc]) => [cid, { cities: Object.fromEntries(Object.entries(rc.cities || {}).filter(([, c]) => c.factor > 0).map(([slug, c]) => [slug, { name: c.name, factor: c.factor }])) }])) }));
 write("data/history.json", JSON.stringify(history));
+// House totals for the share pictures (/og/house.png) and the house-cost widget (/embed/house/), both drawn
+// by the Worker. Same receipt and rates as the size tables on the calculator pages of this build.
+function houseCards() {
+  const rates = midmarket.rates || {};
+  const round10 = (v) => (v > 0 ? Math.round(v / 10) * 10 : null);
+  const sizesFor = (cid, factor) => Object.fromEntries(buildCosts.houses.map((h) => {
+    const e = BC.regionalEstimate(buildCosts, cid, h.m2, 1, rates, {}, {}, factor);
+    if (!e || !(e.total > 0)) return null;
+    const top = e.stages.filter((g) => g.cost > 0).sort((a, b) => b.cost - a.cost).slice(0, 3).map((g) => [g.group, Math.round(g.cost)]);
+    return [h.id, { m2: h.m2, total: Math.round(e.total), gbp: round10(fxAmount(e.total, e.currency, "GBP")), usd: round10(fxAmount(e.total, e.currency, "USD")), eur: round10(fxAmount(e.total, e.currency, "EUR")), top }];
+  }).filter(Boolean));
+  const countries = {};
+  for (const [cid, c] of Object.entries(buildCosts.countries)) {
+    const sizes = sizesFor(cid, 1);
+    if (!Object.keys(sizes).length) continue;
+    const cities = {};
+    for (const [slug, city] of Object.entries(((regionalFactors.countries || {})[cid] || {}).cities || {})) {
+      if (city.factor > 0) cities[slug] = { name: city.name, sizes: Math.abs(city.factor - 1) < 1e-9 ? null : sizesFor(cid, city.factor) };
+    }
+    countries[cid] = { name: c.name, currency: c.currency, converted: HOUSE_CONVERTED.has(cid), sizes, cities };
+  }
+  return { generatedAt: new Date(NOW).toISOString(), pricesUpdated: buildCosts.updated, pricesLabel: BUILD_DATE, countries };
+}
+write("data/house-cards.json", JSON.stringify(houseCards()));
 const wiseFeed = path.join(ROOT, "data/wise-feed.json");
 if (fs.existsSync(wiseFeed) && !DEMO) fs.copyFileSync(wiseFeed, path.join(OUT, "data/wise-feed.json"));
 if (demoReports) write("data/reports-demo.json", JSON.stringify(demoReports));

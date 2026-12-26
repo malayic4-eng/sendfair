@@ -11,6 +11,7 @@ import resvgWasm from "@resvg/resvg-wasm/index_bg.wasm";
 import figtree400 from "./fonts/figtree-latin-400-normal.woff";
 import figtree700 from "./fonts/figtree-latin-700-normal.woff";
 import { resultCard } from "./og-result.mjs";
+import { houseCard, houseModel, planModel } from "./og-house.mjs";
 import { resultModel } from "./og-model.mjs";
 import { loadData } from "./site-data.mjs";
 
@@ -97,5 +98,72 @@ async function render(request, env, ctx) {
     }
   });
   ctx.waitUntil(caches.default.put(cacheKey, res.clone()));
+  return res;
+}
+
+// GET /og/house.png?c=kenya[&b=3][&city=nairobi][&size=story]  — a standard house from data/house-cards.json
+// GET /og/house.png?plan=<id>[&size=story]                         — a saved plan (KV plan:<id>)
+// Without b, the picture lists the 1- to 5-bedroom totals for the country. Unknown values get 404, never a
+// made-up figure: every number comes from this build's receipt or from the saved plan itself.
+let CARDS = { at: 0, value: null };
+async function houseCards(env, origin) {
+  if (CARDS.value && Date.now() - CARDS.at < 60000) return CARDS.value;
+  const r = await env.ASSETS.fetch(new Request(origin + "/data/house-cards.json"));
+  const value = r.ok ? await r.json() : null;
+  CARDS = { at: Date.now(), value };
+  return value;
+}
+export async function houseImage(request, env, ctx) {
+  try {
+    return await renderHouse(request, env, ctx);
+  } catch (e) {
+    console.error("house image failed", e && e.stack ? e.stack : String(e));
+    return new Response("Image unavailable right now.", { status: 500, headers: { "Cache-Control": "no-store" } });
+  }
+}
+async function renderHouse(request, env, ctx) {
+  const u = new URL(request.url);
+  const story = u.searchParams.get("size") === "story";
+  const planId = String(u.searchParams.get("plan") || "");
+  const c = String(u.searchParams.get("c") || "").toLowerCase();
+  const b = String(u.searchParams.get("b") || "");
+  const city = String(u.searchParams.get("city") || "").toLowerCase();
+  const bad = () => new Response("Bad request", { status: 400, headers: { "Cache-Control": "no-store" } });
+  let model, key;
+  if (planId) {
+    if (!/^[a-z0-9]{6,16}$/.test(planId)) return bad();
+    const day = new Date().toISOString().slice(0, 10);
+    key = `${u.origin}/og/house.png?plan=${planId}&size=${story ? "story" : "wide"}&d=${day}`;
+    const hit = await caches.default.match(new Request(key));
+    if (hit) return hit;
+    const raw = env.SENDFAIR_KV ? await env.SENDFAIR_KV.get("plan:" + planId) : null;
+    if (!raw) return new Response("Plan not found.", { status: 404, headers: { "Cache-Control": "no-store" } });
+    let plan;
+    try { plan = JSON.parse(raw); } catch { return new Response("Plan not found.", { status: 404 }); }
+    const data = await loadData(env, u.origin);
+    model = planModel(plan, data.midmarket && data.midmarket.rates, story);
+  } else {
+    if (!/^[a-z]{2,20}$/.test(c) || (b && !/^[1-5]$/.test(b)) || (city && !/^[a-z]{2,30}$/.test(city))) return bad();
+    const cards = await houseCards(env, u.origin);
+    if (!cards) return new Response("Image unavailable right now.", { status: 503, headers: { "Cache-Control": "no-store" } });
+    key = `${u.origin}/og/house.png?c=${c}&b=${b}&city=${city}&size=${story ? "story" : "wide"}&v=${encodeURIComponent(cards.generatedAt || "0")}`;
+    const hit = await caches.default.match(new Request(key));
+    if (hit) return hit;
+    model = houseModel(cards, { c, b, city, story });
+  }
+  if (!model) return new Response("No such house.", { status: 404, headers: { "Cache-Control": "no-store" } });
+  await ready();
+  const W = story ? 1080 : 1200, H = story ? 1920 : 630;
+  const svg = await satori(houseCard(model), { width: W, height: H, fonts: FONTS });
+  const png = new Resvg(svg, { fitTo: { mode: "width", value: W } }).render().asPng();
+  const res = new Response(png, {
+    headers: {
+      "Content-Type": "image/png",
+      // The totals move with the hourly rate update; the cache key already changes with each build.
+      "Cache-Control": "public, max-age=3600, s-maxage=3600",
+      "Access-Control-Allow-Origin": "*"
+    }
+  });
+  ctx.waitUntil(caches.default.put(new Request(key), res.clone()));
   return res;
 }
