@@ -87,6 +87,19 @@ tr.total th,tr.total td{border-top:2px solid var(--indigo);font-weight:800;font-
 .item{font-weight:600}.src{color:var(--muted);font-size:.78rem;margin-top:2px}
 ul{margin:8px 0 0;padding-left:18px}li{margin:4px 0}
 footer{color:var(--muted);font-size:.85rem;margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+.ai-btn{position:fixed;right:16px;bottom:16px;z-index:70;display:flex;align-items:center;gap:7px;height:52px;padding:0 18px 0 14px;border:0;border-radius:999px;background:#111853;color:#f6b52b;font:750 1rem/1 Figtree,system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.ai-panel{position:fixed;right:16px;bottom:80px;z-index:75;width:min(360px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 32px rgba(0,0,0,.22);overflow:hidden;display:flex;flex-direction:column}
+.ai-panel[hidden]{display:none}
+.ai-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#111853;color:#fff}
+.ai-head button{background:none;border:0;color:#fff;font-size:1.4rem;cursor:pointer;line-height:1}
+.ai-msgs{height:280px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#f6f5f1}
+.ai-msg{max-width:85%;padding:8px 12px;border-radius:12px;font-size:.9rem;line-height:1.4;white-space:pre-wrap;color:#1a1a1a}
+.ai-user{align-self:flex-end;background:#111853;color:#fff}
+.ai-bot{align-self:flex-start;background:#fff;border:1px solid var(--line)}
+.ai-form{display:flex;border-top:1px solid var(--line)}
+.ai-form input{flex:1;border:0;padding:12px;font:inherit;outline:none;min-width:0}
+.ai-form button{border:0;background:#f6b52b;color:#111853;font-weight:700;padding:0 16px;cursor:pointer}
+@media (max-width:600px){.ai-panel{left:0;right:0;bottom:0;width:100%;max-height:85vh;border-radius:16px 16px 0 0}body.ai-open .ai-btn{display:none}}
 @media print{
   @page{margin:14mm}
   body{background:#fff;font-size:11.5pt}
@@ -140,6 +153,22 @@ footer{color:var(--muted);font-size:.85rem;margin-top:22px;border-top:1px solid 
   </section>
   <footer>SendFair · <a href="${esc(site)}/cost-to-build/${esc(country)}/">${esc(site.replace(/^https?:\/\//, ""))}/cost-to-build/${esc(country)}/</a> · This receipt is a check on a contractor's quote, not a quote.</footer>
 </main>
+<button type="button" class="ai-btn no-print" id="sf-ai-btn" aria-label="Ask SendFair"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span aria-hidden="true">Ask</span></button>
+<div class="ai-panel no-print" id="sf-ai" hidden><div class="ai-head"><strong>Ask SendFair</strong><button type="button" id="sf-ai-close" aria-label="Close">×</button></div><div class="ai-msgs" id="sf-ai-msgs"><div class="ai-msg ai-bot">Hi! Ask me about a route (e.g. "UK to Kenya for 250") or building a house.</div></div><form class="ai-form" id="sf-ai-form"><input id="sf-ai-input" placeholder="e.g. UK to Kenya for 250" autocomplete="off" aria-label="Your question"><button type="submit">Send</button></form></div>
+<script>
+// Ask SendFair, the same helper as on every other page (src/app.js setupAiHelper), posting to /api/ask.
+(function(){
+  var btn=document.getElementById("sf-ai-btn"),panel=document.getElementById("sf-ai"),box=document.getElementById("sf-ai-msgs"),input=document.getElementById("sf-ai-input");
+  function add(cls,text){var d=document.createElement("div");d.className="ai-msg "+cls;d.textContent=text;box.appendChild(d);box.scrollTop=box.scrollHeight;return d}
+  function open(o){panel.hidden=!o;document.body.classList.toggle("ai-open",o);if(o)input.focus()}
+  btn.addEventListener("click",function(){open(panel.hidden)});
+  document.getElementById("sf-ai-close").addEventListener("click",function(){open(false)});
+  document.getElementById("sf-ai-form").addEventListener("submit",function(e){
+    e.preventDefault();var q=input.value.trim();if(!q)return;input.value="";add("ai-user",q);var a=add("ai-bot","…");
+    fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q})}).then(function(r){return r.json()}).then(function(d){a.textContent=d.answer||"Sorry, something went wrong.";box.scrollTop=box.scrollHeight}).catch(function(){a.textContent="Sorry, couldn't reach the assistant. Try again."});
+  });
+})();
+</script>
 <script>
 (function(){
   // Same consent rule as the rest of the site: app.js stores the choice as JSON, and Google Analytics,

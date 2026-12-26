@@ -533,7 +533,11 @@ details p { margin-top: 10px; color: var(--muted); }
 .site-footer p a { color: var(--on-band); }
 .consent { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; color: var(--on-band-muted); box-shadow: 0 -6px 24px rgba(0, 0, 0, .18); padding: 14px 0; font-size: .9rem; border-top: 1px solid var(--line); }
 body.has-consent { padding-bottom: 8.5rem; }
-body.has-consent .ai-btn, body.has-consent .ai-panel { display: none; }
+/* Ask SendFair stays on every page while the cookie bar is up: the button sits just above the bar
+   (app.js sets --sf-consent-h to the bar's height) and the chat opens over it. */
+body.has-consent .ai-btn { bottom: calc(var(--sf-consent-h, 8.5rem) + 12px); }
+body.has-consent .ai-panel { z-index: 75; bottom: calc(var(--sf-consent-h, 8.5rem) + 76px); }
+@media (min-width: 601px) { body.home-page.has-consent .ai-btn { bottom: calc(var(--sf-consent-h, 8.5rem) + 12px); } }
 .consent .wrap { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
 .consent p { margin: 0; max-width: 66ch; }
 .consent a { color: var(--on-band); }
@@ -1011,7 +1015,7 @@ html[dir="rtl"] .ai-panel { left: 16px; right: auto; }
 }
 /* Ask SendFair on a phone opens as a sheet along the bottom, so it doesn't sit over the page's controls. */
 @media (max-width: 600px) {
-  .ai-panel { left: 0; right: 0; bottom: 0; width: 100%; max-height: 85vh; border-radius: 16px 16px 0 0; }
+  .ai-panel, body.has-consent .ai-panel { left: 0; right: 0; bottom: 0; width: 100%; max-height: 85vh; border-radius: 16px 16px 0 0; }
   .ai-msgs { height: auto; min-height: 200px; flex: 1 1 auto; }
   body.ai-open { padding-bottom: 85vh; }
   body.ai-open .ai-btn { display: none; }
