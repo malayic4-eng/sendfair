@@ -450,7 +450,9 @@
     try {
       var choice = null;
       try { choice = JSON.parse(localStorage.getItem("sf-consent") || "null"); } catch (e) {}
-      if (choice !== "all") return finish();
+      var off = false;
+      try { off = localStorage.getItem("sf-nocount") === "1" || sessionStorage.getItem("sf-dc") === "1"; } catch (e) {}
+      if (choice !== "all" || off) return finish();
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push(Object.assign({ event: name }, params || {}));
       if (window.gtag) {

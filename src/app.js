@@ -43,10 +43,34 @@
   // the UK, the EEA and Switzerland, where the law asks for opt-in. "Essential only" still turns it off.
   // The country comes from Cloudflare (/cdn-cgi/trace); if it can't be read, we treat the visitor as opt-in.
   var OPT_IN = "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB UK CH GG JE IM GI".split(" ");
-  var visitorCountry = null;
-  try { visitorCountry = sessionStorage.getItem("sf-cc"); } catch (e) {}
+  var visitorCountry = null, visitorDC = false;
+  try { visitorCountry = sessionStorage.getItem("sf-cc"); visitorDC = sessionStorage.getItem("sf-dc") === "1"; } catch (e) {}
+  // Owner's own browsers (26 Dec 2026): opening any page with ?sf-count=off marks this browser as the
+  // owner's, and from then on it is never counted in Google Analytics (nor Tag Manager or Clarity),
+  // whatever network it is on. ?sf-count=on counts it again. The mark stays in this browser only.
+  function noCount() { try { return localStorage.getItem("sf-nocount") === "1"; } catch (e) { return false; } }
+  (function ownerSwitch() {
+    var m = /[?&]sf-count=(on|off)\b/.exec(location.search);
+    if (!m) return;
+    try {
+      if (m[1] === "off") localStorage.setItem("sf-nocount", "1"); else localStorage.removeItem("sf-nocount");
+    } catch (e) {}
+    try {
+      var u = new URL(location.href);
+      u.searchParams.delete("sf-count");
+      history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+    } catch (e) {}
+    if (m[1] === "off") stopAnalytics();
+    var note = document.createElement("div");
+    note.className = "count-note";
+    note.setAttribute("role", "status");
+    note.textContent = m[1] === "off" ? "This browser is no longer counted in SendFair's visitor numbers." : "This browser is counted in SendFair's visitor numbers again.";
+    (document.body || document.documentElement).appendChild(note);
+    setTimeout(function () { if (note.parentNode) note.parentNode.removeChild(note); }, 6000);
+  })();
   function analyticsDefaultOn() { return !!visitorCountry && visitorCountry !== "XX" && OPT_IN.indexOf(visitorCountry) < 0; }
   function allowAnalytics() {
+    if (visitorDC) return false;
     var c = consentChoice();
     return c === "all" || (c !== "essential" && analyticsDefaultOn());
   }
@@ -63,11 +87,21 @@
     };
     if (!window.fetch) { finish(""); return; }
     var timer = setTimeout(function () { finish(""); }, 3000);
-    fetch("/cdn-cgi/trace", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
+    var trace = function () {
+      fetch("/cdn-cgi/trace", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
+        clearTimeout(timer);
+        var m = /(?:^|\n)loc=([A-Z]{2})/.exec(t || "");
+        finish(m ? m[1] : "");
+      }).catch(function () { clearTimeout(timer); finish(""); });
+    };
+    // /api/where (src/datacentre.mjs) gives the country and whether the visitor's network is a data
+    // centre (Facebook's link previews, cloud servers, scrapers); those visits are not counted.
+    fetch("/api/where", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (w) {
+      if (!w || typeof w.cc !== "string") { trace(); return; }
+      if (w.dc) { visitorDC = true; try { sessionStorage.setItem("sf-dc", "1"); } catch (e) {} }
       clearTimeout(timer);
-      var m = /(?:^|\n)loc=([A-Z]{2})/.exec(t || "");
-      finish(m ? m[1] : "");
-    }).catch(function () { clearTimeout(timer); finish(""); });
+      finish(/^[A-Z]{2}$/.test(w.cc) ? w.cc : "");
+    }).catch(trace);
   }
   function stopAnalytics() {
     if (cfg.ga4) { try { window["ga-disable-" + cfg.ga4] = true; } catch (e) {} }
@@ -186,7 +220,7 @@
     if (m && m[1] !== "en" && allowOptional()) loadGoogle();
   }
 
-  function trackerOn() { return !!(cfg.ga4 || cfg.gtm || cfg.clarity); }
+  function trackerOn() { return !!(cfg.ga4 || cfg.gtm || cfg.clarity) && !noCount() && !visitorDC; }
   // Every outbound partner click (/go/<id>) as one GA4 event, "partner_click", so it can be marked a
   // key event: which partner, which kind (transfer, flights, esim, trip extra, sponsor), which route
   // or country, and which kind of page sent it.
@@ -621,7 +655,7 @@
     }
     readCountry(function () {
       if (consentChoice() || document.getElementById("sf-consent")) return;
-      var gaOn = !!cfg.ga4 && analyticsDefaultOn();
+      var gaOn = !!cfg.ga4 && analyticsDefaultOn() && !visitorDC;
       if (gaOn) loadTrackers();
       var bar = document.createElement("div");
       bar.id = "sf-consent";
