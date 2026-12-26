@@ -133,7 +133,7 @@ try {
   for (const [name, m] of samples) {
     const w = m.story ? 1080 : 1200, h = m.story ? 1920 : 630;
     const svg = await satori(houseCard(m), { width: w, height: h, fonts });
-    const png = new Resvg(svg, { fitTo: { mode: "width", value: w } }).render().asPng();
+    const png = Buffer.from(new Resvg(svg, { fitTo: { mode: "width", value: w } }).render().asPng());
     fs.writeFileSync(new URL(`../dist/og-test-house-${name}.png`, import.meta.url), png);
     ok(`rendered ${name}`, png.length > 10000 && png.readUInt32BE(16) === w && png.readUInt32BE(20) === h, png.length + " bytes");
   }
