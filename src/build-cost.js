@@ -188,7 +188,11 @@
       if (method === "flat") {
         pushPermit(lines, item, picks[item.key], 1, item.qtyLabel, amount, "each", amount);
       } else if (method === "perM2") {
-        pushPermit(lines, item, picks[item.key], Math.round(m2), Math.round(m2) + " m² of floor. " + item.qtyLabel, rate, "per m²", Math.round(m2 * rate));
+        var area = item.perFootprint ? footprint : m2;
+        var areaRate = storeys >= 2 && item.rateTwoStorey != null ? item.rateTwoStorey : rate;
+        var areaFee = Math.max(item.minimum || 0, area * areaRate) * (1 + (item.vat || 0));
+        var areaLabel = Math.round(area) + (item.perFootprint ? " m² on the ground. " : " m² of floor. ") + (item.minimum && area * areaRate < item.minimum ? "The minimum charge applies. " : "") + item.qtyLabel;
+        pushPermit(lines, item, picks[item.key], Math.round(area), areaLabel, item.vat ? Math.round(areaRate * (1 + item.vat) * 100) / 100 : areaRate, "per m²", Math.round(areaFee));
       } else if (method === "usdPerM2") {
         var local = fx(rate, "USD", currency, rates);
         if (!(local > 0)) {
@@ -204,7 +208,7 @@
         var bandAmount = step ? step.amount : null;
         pushPermit(lines, item, null, 1, Math.round(m2) + " m² of floor, the " + (step ? step.name : "listed") + " band. " + item.qtyLabel, bandAmount, "each", bandAmount);
       } else if (method === "percent") {
-        var base = Math.max(item.minimum || 0, (item.rate || 0) * subtotal) + (item.extra || 0);
+        var base = Math.max(item.minimum || 0, (item.rate || 0) * subtotal) + (item.extra || 0) + (item.perStorey || 0) * storeys;
         pushPermit(lines, item, null, 1, item.qtyLabel, Math.round(base), "each", Math.round(base));
       } else if (method === "joburg") {
         var fee = m2 <= item.smallMax ? item.smallFee : Math.max(item.minimum, item.rate * m2);
