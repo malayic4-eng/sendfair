@@ -143,9 +143,10 @@ footer{color:var(--muted);font-size:.85rem;margin-top:22px;border-top:1px solid 
 <script>
 (function(){
   // Same consent rule as the rest of the site: app.js stores the choice as JSON, and Google Analytics,
-  // Tag Manager and Clarity load only after "all" (optional cookies) was accepted on sendfair.africa.
+  // Tag Manager and Clarity load only after "all" (optional cookies) was accepted on sendfair.africa,
+  // and never in the owner's own browsers (sf-nocount) or from a data-centre network (sf-dc).
   var A=${JSON.stringify({ ga4: analytics.ga4 || "", gtm: analytics.gtm || "", clarity: analytics.clarity || "" }).replace(/</g, "\\u003c")};
-  function allowed(){try{return JSON.parse(localStorage.getItem("sf-consent")||"null")==="all";}catch(e){return false;}}
+  function allowed(){try{return localStorage.getItem("sf-nocount")!=="1"&&sessionStorage.getItem("sf-dc")!=="1"&&JSON.parse(localStorage.getItem("sf-consent")||"null")==="all";}catch(e){return false;}}
   function load(){
     if(!allowed()||!(A.ga4||A.gtm||A.clarity)||window.__sfTrackers)return;
     window.__sfTrackers=true;window.dataLayer=window.dataLayer||[];

@@ -16,6 +16,7 @@ import * as ask from "../functions/api/ask.js";
 import * as plan from "../functions/api/plan.js";
 import * as correct from "../functions/api/correct.js";
 import * as whatsapp from "../functions/api/whatsapp.js";
+import { whereResponse } from "./datacentre.mjs";
 import * as quoteUpload from "../functions/quote-check/upload.js";
 import * as quoteStatus from "../functions/quote-check/status.js";
 import * as quoteCheckout from "../functions/quote-check/checkout.js";
@@ -277,6 +278,7 @@ export default {
     if (path === "/api/report") return request.method === "POST" ? report.onRequestPost(context) : report.onRequest(context);
     if (path === "/api/reports") return request.method === "POST" ? reports.onRequestPost(context) : reports.onRequestGet(context);
     if (path === "/api/stats" && request.method === "GET") return stats.onRequestGet(context);
+    if (path === "/api/where" && request.method === "GET") return whereResponse(request);
     if (path === "/api/latest-short" && request.method === "GET") return latestShort(env);
     // The day's prepared posts for 19:30 Nairobi, handed over by the social workflows (slot.js).
     if (path === "/api/social/queue") return socialQueue(request, env, { postAtUtc: SOCIAL_OPTS.postAtUtc });
