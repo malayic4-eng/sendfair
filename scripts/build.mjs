@@ -495,15 +495,15 @@ function header(prefix, lang, alternates = []) {
     translateNote: t("nav.translateNote"), privacy: t("nav.privacy")
   } : sw ? {
     allRoutes: "Tuma pesa", buildHouse: "Jenga nyumba", guides: "Miongozo", search: "Tafuta",
-    embed: "Kifaa cha viwango", howWeRank: "Jinsi tunavyopanga", about: "Kuhusu", language: "Lugha",
+    embed: "Vifaa vya bure kwa tovuti yako", howWeRank: "Jinsi tunavyopanga", about: "Kuhusu", language: "Lugha",
     translateNote: "Tafsiri ya mashine na Google. Kiasi na majina ya huduma hubaki kama yalivyo.", privacy: "Faragha"
   } : ar ? {
     allRoutes: "أرسل مالاً", buildHouse: "ابنِ بيتاً", guides: "أدلة", search: "بحث",
-    embed: "أداة الأسعار", howWeRank: "كيف نرتّب", about: "من نحن", language: "اللغة",
+    embed: "أدوات مجانية لموقعك", howWeRank: "كيف نرتّب", about: "من نحن", language: "اللغة",
     translateNote: "ترجمة آلية من Google. المبالغ وأسماء الخدمات تبقى كما هي.", privacy: "الخصوصية"
   } : {
     allRoutes: "Send money", buildHouse: "Build a house", guides: "Guides", search: "Search",
-    embed: "Rate widget for your site", howWeRank: "How we rank", about: "About", language: "Language",
+    embed: "Free widgets for your site", howWeRank: "How we rank", about: "About", language: "Language",
     translateNote: "Native pages exist in French, Kiswahili and Arabic. Other languages use Google Translate. Amounts and service names stay as they are.", privacy: "Privacy"
   };
   const native = `<nav class="lang-native" aria-label="${L.language}"><a href="${link(prefix, "")}" hreflang="en" lang="en">English</a><a href="${link(prefix, "fr/")}" hreflang="fr" lang="fr">Français</a><a href="${link(prefix, "sw/")}" hreflang="sw" lang="sw">Kiswahili</a><a href="${link(prefix, "ar/")}" hreflang="ar" lang="ar">العربية</a></nav>`;
@@ -534,7 +534,7 @@ function footer(prefix, lang) {
     search: "Tafuta", allPages: "Kurasa zote", costIndex: "Kielezo cha gharama", guides: "Miongozo",
     costToBuild: "Gharama ya kujenga nyumba", fromGulf: "Kutuma kutoka Ghuba", about: "Kuhusu", contact: "Mawasiliano",
     howRank: "Jinsi tunavyopanga", howMakeMoney: "Jinsi tunavyopata pesa", privacy: "Faragha", terms: "Masharti",
-    cookies: "Vidakuzi", accessibility: "Ufikivu", embed: "Kifaa cha viwango", cookieSettings: "Mipangilio ya vidakuzi", install: "Ongeza SendFair kwenye skrini ya nyumbani",
+    cookies: "Vidakuzi", accessibility: "Ufikivu", embed: "Vifaa vya bure kwa tovuti yako", cookieSettings: "Mipangilio ya vidakuzi", install: "Ongeza SendFair kwenye skrini ya nyumbani",
     disclaimer: "SendFair inalinganisha huduma za kutuma pesa na kukadiria gharama ya kujenga nyumba nyumbani. Hatutumi, kushikilia wala kubadilisha pesa, wala hatujengi nyumba. Viwango hubadilika siku nzima; thibitisha kiasi cha mwisho kwenye skrini ya mtoa huduma kabla ya kulipa.",
     ratesBy: "Viwango vya soko kutoka",
     copyright: `\u00a9 ${new Date(NOW).getUTCFullYear()} ${config.siteName}${(config.legalName || config.businessName) ? `, huduma ya ${esc(config.legalName || config.businessName)}` : ""}. Inaendeshwa kutoka Nairobi. Mawasiliano: <span class="email">${esc(config.contactEmail)}</span>`
@@ -544,7 +544,7 @@ function footer(prefix, lang) {
     search: "بحث", allPages: "كل الصفحات", costIndex: "مؤشر تكلفة التحويل", guides: "أدلة",
     costToBuild: "تكلفة بناء بيت", fromGulf: "الإرسال من الخليج", about: "من نحن", contact: "اتصل",
     howRank: "كيف نرتّب", howMakeMoney: "كيف نكسب المال", privacy: "الخصوصية", terms: "الشروط",
-    cookies: "ملفات الارتباط", accessibility: "إمكانية الوصول", embed: "أداة الأسعار", cookieSettings: "إعدادات ملفات الارتباط", install: "أضف SendFair إلى الشاشة الرئيسية",
+    cookies: "ملفات الارتباط", accessibility: "إمكانية الوصول", embed: "أدوات مجانية لموقعك", cookieSettings: "إعدادات ملفات الارتباط", install: "أضف SendFair إلى الشاشة الرئيسية",
     disclaimer: "تقارن SendFair خدمات تحويل الأموال وتقدّر تكلفة بناء بيت في الوطن. نحن لا نرسل المال ولا نحتفظ به ولا نصرفه، ولا نبني البيت. الأسعار تتغير خلال اليوم؛ أكّد المبلغ النهائي على شاشة الشركة قبل الدفع.",
     ratesBy: "أسعار السوق المرجعية من",
     copyright: `\u00a9 ${new Date(NOW).getUTCFullYear()} ${config.siteName}${(config.legalName || config.businessName) ? `، خدمة ${esc(config.legalName || config.businessName)}` : ""}. تُدار من نيروبي. للتواصل: <span class="email">${esc(config.contactEmail)}</span>`
@@ -554,7 +554,7 @@ function footer(prefix, lang) {
     search: "Search", allPages: "All pages", costIndex: "Remittance Cost Index", guides: "Guides",
     costToBuild: "Cost to build a house", fromGulf: "Sending from the Gulf", about: "About", contact: "Contact",
     howRank: "How we rank", howMakeMoney: "How we make money", privacy: "Privacy", terms: "Terms",
-    cookies: "Cookies", accessibility: "Accessibility", embed: "Rate widget for your site", cookieSettings: "Cookie settings", install: "Add SendFair to your home screen",
+    cookies: "Cookies", accessibility: "Accessibility", embed: "Free widgets for your site", cookieSettings: "Cookie settings", install: "Add SendFair to your home screen",
     disclaimer: "SendFair compares money transfer services and estimates what it costs to build a house back home. We do not send, hold or exchange money, and we do not build the house. Rates change through the day; always confirm the final amount on the provider's own screen before you pay.",
     ratesBy: "Mid-market reference rates by",
     copyright: `\u00a9 ${new Date(NOW).getUTCFullYear()} ${config.siteName}${(config.legalName || config.businessName) ? `, a ${esc(config.legalName || config.businessName)} service` : ""}${config.companyNumber ? ` (company no. ${esc(config.companyNumber)})` : ""}. Run independently from Nairobi${config.legalAddress ? `; ${esc(config.legalAddress)}` : ""}. Contact: <span class="email">${esc(config.contactEmail)}</span>`
@@ -1438,7 +1438,7 @@ ${crumbNav(prefix, [[config.siteName, ""], ["Free widgets", rel]])}
 <div class="embed-config" id="sf-embed-house">
   <div class="build-controls">
     <label>Country <select id="eh-country">${houseOpts}</select></label>
-    <label>House size <select id="eh-size">${["1", "2", "3", "4", "5"].map((n) => `<option value="${n}"${n === "3" ? " selected" : ""}>${n} bedrooms</option>`).join("")}</select></label>
+    <label>House size <select id="eh-size">${["1", "2", "3", "4", "5"].map((n) => `<option value="${n}"${n === "3" ? " selected" : ""}>${n} bedroom${n === "1" ? "" : "s"}</option>`).join("")}</select></label>
     <label>Theme <select id="eh-theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
     <label>Width (px) <input id="eh-width" type="number" min="240" max="600" step="10" value="360" inputmode="numeric"></label>
   </div>
