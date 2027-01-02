@@ -3013,12 +3013,14 @@ function hiddenFamily(rel) {
   const m = rel.match(/^(?:fr\/)?cost-to-build\/([^/]+)\//);
   return !!(m && HOUSE_CONVERTED.has(m[1]));
 }
+// Author pages for a named person (with credentials) stay in search; other author pages are lists only.
+const PERSON_AUTHOR_PAGES = new Set();
 function mainWords(html) {
   const t = String(html || "").replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/g, " ").replace(/<nav[^>]*class="crumbs"[\s\S]*?<\/nav>/g, " ").replace(/<[^>]+>/g, " ");
   return (t.match(/[A-Za-zÀ-ÿ\u0600-\u06FF]{2,}/g) || []).length;
 }
 function page({ prefix, title, description, canonical, body, jsonld, noindex, init, bodyOnly, og, ogType, buildPage, lang = "en", alternates = [], rank = true, extraCss = [], extraJs = "", bodyClass = "" }) {
-  if (!noindex && canonical != null && !bodyOnly && !THIN_EXEMPT.has(canonical) && !buildPage && (String(canonical).startsWith("deals/") || String(canonical).startsWith("guides/author/") || mainWords(body) < THIN_MIN)) {
+  if (!noindex && canonical != null && !bodyOnly && !THIN_EXEMPT.has(canonical) && !buildPage && (String(canonical).startsWith("deals/") || (String(canonical).startsWith("guides/author/") && !PERSON_AUTHOR_PAGES.has(canonical)) || mainWords(body) < THIN_MIN)) {
     noindex = "follow";
     thinPages.add(canonical);
   }
@@ -4288,7 +4290,7 @@ const trust = {
 <p>The <a href="${link("../", "cost-to-build/")}">house calculator</a> prices the structure, the finish, the plot works and the building permit: cement, steel, blocks, roof sheets, windows, doors, floor and wall tiles, a framed ceiling, paint, kitchen cupboards, wardrobes, wiring, plumbing, a basin, a shower, a sink, a septic tank, a boundary wall, a gate, the trade days, and the permit fee published for that country. Materials use the same quantities everywhere. The permit keeps that country's own tariff. On each line you can switch to another published type, or to the ends of a published price range, and the total follows what you pick. Land and the contractor's fee are not included. Every line shows a quantity, so a round sum can be checked against receipts. Prices are refreshed monthly.</p>
 <p>SendFair is run by ${esc(config.legalName || config.businessName || config.siteName)}${config.founderName ? `, founded by ${esc(config.founderName)}` : ""}, independently from Nairobi, Kenya. We are not owned by any transfer company.</p>
 <h2>Who's behind SendFair</h2>
-<p>${config.founderName ? `SendFair was founded by ${esc(config.founderName)} to make the true cost of sending money home easy to compare. ` : ""}${esc(config.legalName || config.businessName || config.siteName)} runs the site, checks the rates and handles corrections.</p>
+<p>${config.founderName ? `SendFair was founded by ${config.founderAuthor ? `<a href="${link("../", `guides/author/${config.founderAuthor}/`)}">${esc(config.founderName)}</a>` : esc(config.founderName)} to make the true cost of sending money home easy to compare. ` : ""}${esc(config.legalName || config.businessName || config.siteName)} runs the site, checks the rates and handles corrections.</p>
 <h2>How the numbers are made</h2>
 <p>Quotes for the big providers are checked automatically through the day from Wise's comparison data; ${handCheckedRoutes === 0 ? "every price is collected automatically" : `the rest are read by hand from each provider's own calculator or app, for a typical amount on each route`}. Every quote is saved with the time it was checked. Each row on a route page shows when it was checked, and quotes that are too old are marked or removed. The full method is on <a href="${link("../", "methodology/")}">How we rank</a>.</p>
 <h2>Editorial independence</h2>
@@ -4469,12 +4471,16 @@ function writeGuides() {
   const guides = read("data/guides.json");
   const authors = guides.authors || [{ slug: "sendfair", name: "SendFair", bio: "SendFair is written by Continental Flow Ltd in Nairobi." }];
   const authorOf = (slug) => authors.find((a) => a.slug === slug) || authors[0];
+  const isPerson = (a) => a && a.type === "Person";
+  const authorLd = (a) => isPerson(a)
+    ? { "@type": "Person", name: a.name, url: `${site}/guides/author/${a.slug}/`, ...(a.jobTitle ? { jobTitle: a.jobTitle } : {}), ...(a.credentials ? { hasCredential: a.credentials.map((c) => ({ "@type": "EducationalOccupationalCredential", name: c })) } : {}), ...(a.alumniOf ? { alumniOf: a.alumniOf.map((n) => ({ "@type": "EducationalOrganization", name: n })) } : {}), ...(a.knowsAbout ? { knowsAbout: a.knowsAbout } : {}), worksFor: { "@type": "Organization", name: config.siteName, url: site + "/" } }
+    : { "@type": "Organization", name: a.name, url: `${site}/guides/author/${a.slug}/` };
   const articleLd = (item, rel) => {
     const author = authorOf(item.author);
     return {
       "@context": "https://schema.org", "@type": "Article", headline: item.seoTitle || item.title, description: item.seoDescription || item.description,
       dateModified: item.updated, datePublished: item.updated,
-      author: { "@type": "Organization", name: author.name, url: `${site}/guides/author/${author.slug}/` },
+      author: authorLd(author),
       publisher: { "@type": "Organization", name: config.siteName, url: site + "/" }, mainEntityOfPage: `${site}/${rel}`
     };
   };
@@ -4502,7 +4508,7 @@ function writeGuides() {
     const faqs = item.faq || [];
     const faqHtml = faqs.length ? `<h2 id="questions">Questions</h2>${faqBlock(faqs)}` : "";
     const author = isArticle ? authorOf(item.author) : null;
-    const byline = author ? `<p class="note">By <a href="${link(prefix, `guides/author/${author.slug}/`)}">${esc(author.name)}</a>. Updated ${esc(item.updated || "")}.</p>` : "";
+    const byline = author ? `<p class="note byline">By <a href="${link(prefix, `guides/author/${author.slug}/`)}">${esc(author.name)}</a>${author.byline ? `, ${esc(author.byline)}` : ""}. Updated ${esc(item.updated || "")}.</p>` : "";
     const tags = isArticle && (item.tags || []).length ? `<p class="tag-row">${item.tags.map((t) => `<a href="${link(prefix, `guides/tag/${t}/`)}">${esc(tagLabel(t))}</a>`).join("")}</p>` : "";
     const share = isArticle ? guideShare(crumbsItems[crumbsItems.length - 1][1], item.title) : "";
     const tocItems = [
@@ -4585,11 +4591,21 @@ function writeGuides() {
   for (const author of authors) {
     const rel = `guides/author/${author.slug}/`;
     const rows = live.filter((a) => (a.author || "sendfair") === author.slug);
+    const person = isPerson(author);
+    if (person) PERSON_AUTHOR_PAGES.add(rel);
+    // A person's page: who they are, what they bring, how the guides are checked, then their guides by subject.
+    const about = person ? `${(author.about || []).map((p) => `<p>${inlineLinks("../../../", p)}</p>`).join("")}${(author.credentials || []).length ? `<h2>Qualifications</h2><ul>${author.credentials.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}${(author.method || []).length ? `<h2>How the guides are checked</h2>${author.method.map((p) => `<p>${inlineLinks("../../../", p)}</p>`).join("")}` : ""}` : "";
+    const byPillar = person ? guides.pillars.map((pl) => {
+      const list = rows.filter((a) => a.pillar === pl.slug);
+      return list.length ? `<h2>${esc(pl.title)}</h2><ul class="route-links">${list.map((a) => `<li><a href="${link("../../../", `guides/${a.pillar}/${a.slug}/`)}">${esc(a.title)}</a></li>`).join("")}</ul>` : "";
+    }).join("") : `<ul class="route-links">${rows.map((a) => `<li><a href="${link("../../../", `guides/${a.pillar}/${a.slug}/`)}">${esc(a.title)}</a></li>`).join("")}</ul>`;
+    const ld = [crumbs([[config.siteName, ""], ["Guides", "guides/"], [author.name, rel]])];
+    if (person) ld.unshift({ "@context": "https://schema.org", "@type": "ProfilePage", url: `${site}/${rel}`, mainEntity: authorLd(author) });
     write(rel + "index.html", page({
-      prefix: "../../../", canonical: rel, rank: false, title: `${author.name} · ${config.siteName}`,
+      prefix: "../../../", canonical: rel, rank: false, title: person ? `${author.name}, ${author.byline || "author"} · ${config.siteName}` : `${author.name} · ${config.siteName}`,
       description: author.bio,
-      jsonld: [crumbs([[config.siteName, ""], ["Guides", "guides/"], [author.name, rel]])],
-      body: `<section class="block page"><div class="wrap"><article class="prose wide">${crumbNav("../../../", [[config.siteName, ""], ["Guides", "guides/"], [author.name, rel]])}<h1>${esc(author.name)}</h1><p class="lede">${esc(author.bio || "")}</p><ul class="route-links">${rows.map((a) => `<li><a href="${link("../../../", `guides/${a.pillar}/${a.slug}/`)}">${esc(a.title)}</a></li>`).join("")}</ul></article></div></section>`
+      jsonld: ld,
+      body: `<section class="block page"><div class="wrap"><article class="prose wide">${crumbNav("../../../", [[config.siteName, ""], ["Guides", "guides/"], [author.name, rel]])}<h1>${esc(author.name)}</h1><p class="lede">${esc(author.bio || "")}</p>${about}${person && rows.length ? `<h2 id="guides">Guides by ${esc(author.name)}</h2>` : ""}${byPillar}</article></div></section>`
     }));
     urls.push(rel);
   }
